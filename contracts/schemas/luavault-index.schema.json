@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lua.tools/contracts/luavault-index.schema.json",
+  "title": "luavault/<appid>/index.json (v1) — variant index (PascalCase fields)",
+  "type": "object",
+  "required": ["AppId", "Variants", "Revision"],
+  "properties": {
+    "SchemaVersion": { "type": "integer", "const": 1 },
+    "AppId": { "type": "integer" },
+    "Variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["Hash", "Kind", "CapturedAt", "ManifestIds", "DepotCount", "DlcCount"],
+        "properties": {
+          "Hash": { "type": "string", "description": "sha256 of the lua bytes = the filename" },
+          "Kind": { "type": "string", "enum": ["default", "build", "preset"] },
+          "BuildId": { "type": ["string", "null"] },
+          "Label": { "type": ["string", "null"] },
+          "CapturedAt": { "type": "string", "format": "date-time" },
+          "Source": { "type": ["string", "null"] },
+          "ManifestIds": { "type": "object", "additionalProperties": { "type": "string" } },
+          "DepotCount": { "type": "integer" },
+          "DlcCount": { "type": "integer" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "EditBaseHash": { "type": ["string", "null"] },
+    "Revision": { "type": "integer", "description": "REL-005 generation marker, bumped on every save" }
+  },
+  "additionalProperties": true
+}

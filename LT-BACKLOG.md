@@ -1,0 +1,94 @@
+# LT-BACKLOG — backlog técnico competitivo
+
+> Estado por ticket: `[ ]` pendiente · `[~]` parcial · `[x]` hecho · `[!]` bloqueado.
+> Spec completa: propuesta de backlog por épicas (sesión comparativa vs competidores).
+> Límites del producto: sin DLC unlockers, sin spoofing, sin evasión de propiedad,
+> sin extracción de credenciales, sin fuentes no autorizadas.
+
+## Seguimiento
+
+| Ticket | Alcance | Estado |
+|---|---|---|
+| LT-ACF-001 | Modelo tipado `appmanifest_*.acf` + parser/serializer VDF-texto con round-trip | [x] `TextVdf`+`SteamAppManifest` (Domain/AppInfo): ordenado, duplicados, casing, desconocidos, strict+lenient |
+| LT-ACF-002 | Escritor ACF transaccional (temp→validar→backup→replace atómico→rollback) | [x] `AppManifestStore.UpdateAsync`: lock exclusivo → validar → diff/dry-run → TOCTOU hash → backup versionado → `AtomicFileWriter` → re-validación → rollback |
+| LT-ACF-003 | Actualización post-descarga depot (buildid/manifests/SizeOnDisk) | [x] `ReconcileManifestAsync`: gids+size de `InstalledDepots` y `SizeOnDisk` = Σ sizes reales (`SumDepotSizes`) — solo cuando outDir == installdir real; buildid/StateFlags/LastOwner intactos por diseño |
+| LT-ACF-004 | Reconciliación con Steam (detectar cambios externos) | [x] `SteamLibraryService.EnumerateManifests` + `ManifestReconciler` (snapshot persistido `manifest-watch.json`; Added/Removed/BuildUpdated/InstallDirMoved/DepotsChanged/StateChanged; baseline silenciosa; manifest corrupto conserva baseline — no falso Removed) |
+| LT-KEYS-001 | Proveedor local `config.vdf` (consentimiento, provenance, toggle) | [x] `ConfigVdfDepotKeyProvider` (prioridad 20): consentimiento vía `Settings.LocalDepotKeys` (default ON, OFF→Disabled), provenance en `DepotKeySourceNote` |
+| LT-KEYS-002 | Cadena `IDepotKeyProvider` tipada con prioridades | [x] `IDepotKeyProvider`+`DepotKeyResolver`: prioridades (lua 10 > config-vdf 20), first-wins por depot, validación 64-char, estados Ok/Unavailable/Malformed/Disabled, provenance sin secretos; `DepotDownloaderService.ResolveKeys(Detailed)` delega |
+| LT-KEYS-003 | Auditoría de exposición de secretos (canarios en tests) | [x] `LogRedactor` cubre `depotkey|decryptionkey|manifestkey`; canarios en `AtomicFileWriterTests` |
+| LT-QUEUE-001 | Paralelismo configurable (límites por proveedor/disco/host) | [x] `QueueConcurrencyPolicy` en el pump: global + por kind + por disco (raíz de `OutputPath`) + por host (vía `Job.Source` — cada source nombra una familia de backend). Settings `MaxConcurrent*` re-leídos por ciclo; Depot default 1. Bonus: el empty-check de settings.json pasó a reflexión — ya no puede dejar campos huérfanos |
+| LT-QUEUE-002 | Persistencia de cola por transición | [x] `SchedulePersist` — debounce 250 ms en `OnItemPropertyChanged(Status)`: TODA transición (Downloading/AwaitingConfirmation/Installing/Paused/Retrying) aterriza en queue.json, no solo enqueue/remove/finish |
+| LT-QUEUE-003 | Pausa/reanudación real por proveedor | [x] Checkpoints en snapshot: `completedDepots` persistido por item Depot; el resume restaura depots verificados + `NeedsValidate` siempre (el depot interrumpido se re-hashea). Otros providers no tienen trabajo parcial resumible |
+| LT-QUEUE-004 | Política de reintentos por clase de error | [x] `DownloadRetryPolicy.IsRetryable` delega en `FailureClassifier` — una sola tabla de transiency para retry + códigos de fallo (429/5xx/red/timeout/IO retriable; aborts/4xx/denied/desconocidos no). Backoff 10/20/40s acotado |
+| LT-QUEUE-005 | Grafo de operaciones | [x] `DownloadJob.DependsOn`/`JobSpec.dependsOn` — gate pre-política en el pump (dep activo→espera, dep Failed/Cancelled→cancela con `Downloads_Err_Dependency`, dep ausente→satisfecho), ciclo (self/transitivo) falla en Enqueue, cascada de cancelaciones, edges persisten en rebuild |
+| LT-LOCK-001 | Locks por recurso (shared/exclusive, orden, timeout) | [x] `ResourceLockService`: reader/writer por recurso, preferencia de escritor, timeout+cancelación |
+| LT-LOCK-002 | Exclusión entre instancias | [x] `ReadOnlySession` + `--read-only`/`LUATOOLS_READONLY=1`: la 2ª instancia abre como viewer (lee stores, toda escritura en Settings/QueuePersistence/LuaVault-index/ManifestReconciler/StoreRepair es no-op) en vez de morir |
+| LT-VAULT-001..004 | Identidad de contenido, GC, verificación, cuotas | [x] `LuaVault`: hash-addressed (identidad), `Groom` (orphans→borrar, corrupt→cuarentena→borrar, LRU→cap) lanzado al arranque y desde Settings, verify SHA-256 en `Apply`/`CollectStats`/`Groom`, cap `LuaVaultMaxBytes` |
+| LT-DIAG-001 | Errores tipados con códigos estables | [x] `AppFailure.FromException` clasifica (http/api/net/timeout/io/abort/unexpected) con transiency alineada a la política de reintentos; `DownloadItem.Failure` viaja a `DownloadHistoryRecord.FailureCode` (persistido) y a la métrica `download.failure{code}` |
+| LT-DIAG-002 | Activity Center | [x] Downloads page es el centro unificado: cola viva (ItemsView) + historial persistido (Queue.History) con provenance, context menu (copy appid/correlation/show-in-folder) y badge de `FailureCode` tipado (DIAG-001) por fila |
+| LT-DIAG-003 | Paquete de diagnóstico sanitizado | [x] `DescribeContents` preview + `DescribeExclusions` formal; ambas viajan en `inventory.txt` |
+| LT-SEC-001 | Modelo de amenazas | [x] `THREATMODEL.md` — filas añadidas: ACF/TOCTOU (lock+hash+rollback), plugin frontend/loader (sha256 de assets + dllMatches), credenciales steamcmd (stdin+DPAPI), segunda instancia read-only, SUP-003 ejecutado |
+| LT-SEC-002 | Sandbox y permisos de plugins | [x] Documentado en THREATMODEL: el plugin corre DENTRO del contexto de Steam/webhelper — el aislamiento no es posible desde el GUI; la frontera real es verificación de supply-chain (sha256 por asset + dllMatches por DLL). Diseño, no pendiente |
+| LT-SEC-003 | Endurecimiento de procesos externos | [x] `ArgumentList` + timeouts ya en uso; SUP-003 hecho: `ExeSha256` en provenance + `VerifyManagedExe` (Mismatch→rechaza run en DepotDownloader) + `SteamCmdLocator.Verify` (managed=hash-pin, ajeno=firma Valve; bloquea en provider y login); árbol de procesos: `KillTree(entireProcessTree: true)` + `ProcessTreeTests` (nieto `timeout.exe` muere con el padre) |
+| LT-SEC-004 | Cadena de suministro (SBOM, firmas, checksums) | [~] `gen-sbom.py` + release adjunta `bom.json` y `SHA256SUMS.txt` post-firma. **Pipeline Authenticode verificado end-to-end local** (self-signed: mint→sign→verify OK). Rutas de firma real listas para activar en ~15 min: job `signpath:` dormido en release.yml + `signing/artifact-configuration.xml` (SignPath Foundation, gratis OSS aprobado — solo signup + 2 secretos/vars), o cert CA→job `sign` existente (`set-signing-secrets.ps1`), o Azure Trusted Signing. RUNBOOK documenta los 3 caminos. Solo queda la decisión/signup del maintainer |
+| LT-DATA-001..003 | Esquema persistente, migraciones, reparación | [x] `StoreHealthService` — audit unificado (Missing/Ok/LegacyFormat/TooNew/Corrupt por sonda, globs incluidos) + `Repair` en cuarentena `.corrupt-<ts>` preservando bytes; probes por defecto cubren los stores de AppData |
+| LT-CLI-001 | Comandos básicos completos | [x] `status/queue/cache/diagnostics/config/manifests/auth status/update rollback` — presencia de credenciales sin valores, lecturas nunca mutan |
+| LT-CLI-002 | `--dry-run` global | [x] Flag global `--dry-run`/`-n`: `queue clear` (reporta count, no borra), `cache groom` (ya lo tenía), `manifests fetch` (intención sin sesión/red), `diagnostics export` (recolecta + reporta, no escribe zip). Help actualizado |
+| LT-UI-001..003 | Dashboard, centro de notificaciones, temas | [x] 001 Home existe (dashboard). 002: `NotificationCenter` (feed retenido cap 100, newest-first, unread → badge `InfoBadge` en el nav) al que `ToastService` reporta en Show/ShowAction + página `NotificationsView` (mark-read al abrir, Clear all). 003 temas: **dark-only por diseño** (ThemesDictionary Theme=Dark; los brushes están afinados a oscuro) — decisión documentada, no un hueco |
+| LT-A11Y-001..003 | Teclado, lectores, escalado | [x] auditoría e2e + nombres + LiveSetting + pseudoloc + lint (`check-a11y.py`) |
+| LT-I18N-001..002 | Cobertura y calidad de locales | [x] paridad 30×815 exigida + guards marca/placeholders/hardcoded |
+| LT-TEST-001..005 | Unitarias, integración, E2E, adversariales, rendimiento | [~] 942 tests + e2e + benchmarks; `SteamFixture` compartido (árbol real: libraryfolders/appmanifest/config.vdf/stplug-in, multi-librería) adoptado; casos adversariales ampliados (MO2 nombres vacíos, binario, JSON truncado/escalar); CI con format-gate whitespace/EOL/charset |
+| LT-CI-001..003 | Pipeline, matriz, releases firmadas | [~] ci.yml (format-gate + tests + coverage + i18n/a11y + SBOM + vulnerable-pkgs) + release.yml (SBOM + firma condicional + SHA256SUMS post-firma) + codeql.yml + dependabot.yml. Solo falta el certificado para activar el firmado |
+| LT-UPDATE-001 | Canales de actualización + rollback | [x] `UpdateChannel` (stable/beta→prerelease Velopack, normalize estricto) + managers perezosos (VelopackLocator solo al primer check) + `UpdateRollbackStore` (punto registrado al aplicar) + `RollbackAsync` (feed→asset por versión, `UpdateInfo(isDowngrade)`, **mismo consenso multi-repo** — un mirror hostil no puede "ayudar" a un downgrade) + `update rollback` CLI [--dry-run] |
+| LT-LINUX-001..003 | Análisis, núcleo portable, UI multiplataforma | [~] 001+002 hechos y **verificados en Linux real (WSL)**: `Domain`+`Application` compilan `net8.0` limpio; `Infrastructure` pasa a dual-target `net8.0;net8.0-windows` — el target neutro declara `[SupportedOSPlatform("windows")]` a nivel ensamblado (`PlatformBoundary.cs`), así la frontera de plataforma queda **gated por el compilador** (70 sitios CA1416 — Registry/DPAPI/Velopack — ya detrás de ports). `PORTABILITY.md` lista el catálogo exacto de APIs a reimplementar. 003 **sigue bloqueado por decisión de diseño**: un host real (CLI Linux) + injector Linux nuevo para el payload — decisión de producto, no técnica |
+| LT-DEBT-001..006 | Deuda transversal (excepciones, cancelación, config, capas, IClock/IFileSystem, IDs) | [~] IClock/IFileSystem/IUiMarshaller inyectados. Wall-clock cerrado: los sellos de historial se toman con `_clock.UtcNow` en los sitios del installer, `NotificationCenter`/`SettingsViewModel` (validated-at, nombre de ZIP de diagnóstico) usan IClock, y el `PluginLog` estático expone `Now`/`SetNowForTests` como seam. Residual intencional: throttles/elapsed-guards en VMs (no son dato testeable) y el fallback `UtcNow` de `AddHistory`/`LaunchMod.SavedAt` para llamantes sin reloj. Contraste WCAG auditado → CI (`check-contrast.py`: FaintTextBrush 2:1→6.25:1, iconos decorativos → `GhostIconBrush`); resto continuo |
+| LT-DOC-001..004 | Guías usuario/arquitectura/devs/privacidad | [x] RUNBOOK/CONTRIBUTING/SECURITY/THREATMODEL/PORTABILITY + PRIVACY.md (egress real: sin telemetría remota, donación de claves opt-in, credenciales DPAPI/stdin, exclusiones de diagnóstico) + sección Documentation en README enlazándolos |
+
+## Mods-manager — descartado
+
+El track completo de gestor de mods (providers Workshop/Nexus/GameBanana,SteamCMD
+autenticado para workshop, perfiles de instalación, load order, conflictos
+cross-mod, historial de versiones con rollback, snapshots de partidas,
+pre-flight de lanzamiento, import/export de listas, página Mods con tabs y
+flyouts) se implementó en el árbol de trabajo y **fue eliminado completo** —
+decisión de producto, no pendiente. Los tickets que lo cubrían
+(LT-STEAMKIT, LT-AUTH-*, LT-LOAD-*, LT-CONFLICT-*, LT-VERSION-*, LT-PROFILE-*,
+LT-MODS-*, LT-INSTALL-*, LT-SAVES-*, LT-LAUNCH-*, LT-COMPAT-*) quedan anulados;
+la eliminación está registrada en CONTEXT.md §5 (~100 archivos + DI +
+navegación + tests). Lo que queda del concepto "mod" en el producto actual:
+`LaunchMod`/`LaunchModStore` (snapshots de launch options) y
+`SaveGameManager` (backups de partidas con rotación) — features independientes
+del gestor eliminado. `ModConflictScanner` (el diff de carpetas de Game Info)
+también se retiró después por la misma decisión.
+
+## Rechazado por diseño (LT-NOGO)
+
+- DLC unlockers (CreamAPI/SmokeAPI/Koaloader) — evasión de propiedad.
+- Multiplayer spoof / Spacewar — suplantación de identificadores.
+- Fuentes no autorizadas — solo fuentes legítimas (manifests, packs, tools firmados).
+- Logros y estadísticas — fuera del núcleo.
+
+## Orden de ejecución adoptado
+
+1. Fundación transaccional: LT-TEST-002 fixture → LT-ACF-001 → LT-LOCK-001 →
+   LT-KEYS-003 (canarios) → LT-ACF-003.
+2. Luego: LT-KEYS-002, LT-QUEUE-001.
+
+## AT-E2E [x] — verificación AT real automatizada
+
+- `A11y_Nvda_Speaks_App_Window_And_Toast` (`GuiE2ETests.Nvda.cs`): NVDA real
+  hablando, verificado vía su propio log (`%TEMP%\nvda.log`, entradas
+  `Speaking […]` — solo existen a log level IO/DEBUG; la instancia propia se
+  lanza con `--log-level=10`). Attach-or-start: `LUATOOLS_NVDA` → portables en
+  `%TEMP%` → instalación → nvda.exe corriendo. Sin NVDA → retorno silencioso
+  (mismo gate que LUATOOLS_E2E, nunca pase falso). Verificado real: NVDA
+  2024.4.2 portable habló `Gestionar` (foco nav) y `Biblioteca actualizada.
+  661 juegos a bordo.` (la Notification UIA del toast, verbatim). Gotchas
+  resueltos y documentados en RUNBOOK: rotación del log, foco re-driven,
+  `--no-addons` inválido en portable, synth oneCore loguea sin audio
+  (espeak/`silence` no).
+- E2E serial: confirmado como diseño inherente (un escritorio interactivo =
+  foco/ratón compartidos; paralelizar sin sesiones aisladas = falsos
+  positivos). Canalización deliberada: workflow `e2e-gui` manual-dispatch
+  sobre runner self-hosted `e2e` en sesión interactiva + `run-e2e.ps1` local.
+  En CI default siguen gated off (`LUATOOLS_E2E=1`) — documentado, no deuda.

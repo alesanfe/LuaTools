@@ -54,7 +54,17 @@ You can find release builds on the [luatools website](https://lua.tools/app) or 
 - [SteamAutoCrack](https://github.com/SteamAutoCracks/Steam-auto-crack): fetched and launched from the
   Downloads page
 - [Steamless](https://github.com/atom0s/Steamless): removes SteamStub from game executables
-- [CloudRedirect](https://github.com/Selectively11/CloudRedirect): Steam Cloud revival project, can be turned on via the mode page
+- [CloudRedirect](https://github.com/Vigno04/CloudRedirect): Steam Cloud revival project, can be turned on via the mode page
+
+## Documentation
+
+- [PRIVACY.md](PRIVACY.md) — what leaves your machine (no remote telemetry; opt-in key donation; DPAPI credentials) and what diagnostics include/exclude.
+- [SECURITY.md](SECURITY.md) — trust model: verified external tools, transaction safety, supply chain.
+- [THREATMODEL.md](THREATMODEL.md) — assets, threats and mitigations the code implements.
+- [PORTABILITY.md](PORTABILITY.md) — why the runtime is Windows-only and what a port would take.
+- [RUNBOOK.md](RUNBOOK.md) — recovery playbook: corrupt stores, stuck queue, interrupted jobs, diagnostics.
+- [CONTRIBUTING.md](CONTRIBUTING.md) — build, test, i18n and architecture rules.
+- [METRICS.md](METRICS.md) — the local-only metrics registry.
 
 ## Licence
 

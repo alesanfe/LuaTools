@@ -1,14 +1,14 @@
-## Building from source / Developing
+﻿## Building from source / Developing
 
 ```powershell
-dotnet build LuaToolsGui.sln
-dotnet run --project src/LuaToolsGui/LuaToolsGui.csproj
+dotnet build LuaTools.sln
+dotnet run --project src/LuaTools.Presentation.Wpf/LuaTools.Presentation.Wpf.csproj
 ```
 
 For iterative development:
 
 ```powershell
-dotnet watch --project src/LuaToolsGui/LuaToolsGui.csproj
+dotnet watch --project src/LuaTools.Presentation.Wpf/LuaTools.Presentation.Wpf.csproj
 ```
 
 ### Test
@@ -29,9 +29,9 @@ To produce a local build for testing, `dotnet publish -c Release` is enough.
 
 | Path | Contents |
 |---|---|
-| `src/LuaToolsGui/` | The application: `Views/` (XAML), `ViewModels/`, `Services/`, `Models/`, `Resources/` (localization) |
-| `src/LuaToolsGui/AppConfig.cs` | All compiled-in endpoints, mirrors and public client values |
-| `tests/LuaToolsGui.Tests/` | xUnit tests |
+| `src/LuaTools.Presentation.Wpf/` | The application: `Views/` (XAML), `ViewModels/`, `Services/`, `Models/`, `Resources/` (localization) |
+| `src/LuaTools.Presentation.Wpf/AppConfig.cs` | All compiled-in endpoints, mirrors and public client values |
+| `tests/LuaTools.Tests/` | xUnit tests |
 | `scripts/check-i18n.py` | Translation validator, run by CI on every RESX change |
 
 ## Contribution Guidelines
@@ -43,7 +43,7 @@ Three rules are non-negotiable.
 The app ships 29 languages. **Never hardcode a visible string**, whether in XAML, a toast, a
 `MessageBox`, or an empty-state label. Adding text means:
 
-1. Add the key to the English source, `src/LuaToolsGui/Resources/Strings.resx`.
+1. Add the key to the English source, `src/LuaTools.Presentation.Wpf/Resources/Strings.resx`.
 2. Add the accessor to the hand-maintained `Strings.Designer.cs`
    (`public static string Key => Get(nameof(Key));`).
 3. Add the same key, with a real translation, to all `Strings.<tag>.resx` files. A key missing
@@ -53,7 +53,7 @@ The app ships 29 languages. **Never hardcode a visible string**, whether in XAML
 
 `.github/workflows/i18n-check.yml` runs `scripts/check-i18n.py` on every PR touching the RESX files.
 Translation contributions are pull requests against those files. See
-[`src/LuaToolsGui/Resources/README.md`](src/LuaToolsGui/Resources/README.md) for the translator
+[`src/LuaTools.Presentation.Wpf/Resources/README.md`](src/LuaTools.Presentation.Wpf/Resources/README.md) for the translator
 guide, including which terms to leave untranslated and why.
 
 ### 2. Every GitHub request goes through `GithubProxy`

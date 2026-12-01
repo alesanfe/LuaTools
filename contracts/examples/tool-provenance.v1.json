@@ -1,0 +1,9 @@
+{
+  "Tool": "DepotDownloaderMod",
+  "SourceUrl": "https://github.com/SteamAutoCracks/DepotDownloaderMod/releases/download/v3.4.0/DepotDownloaderMod-3.4.0.zip",
+  "Version": "3.4.0",
+  "ArchiveSha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+  "SignatureStatus": "Signed",
+  "InstalledAt": "2026-01-15T10:30:00+00:00",
+  "SchemaVersion": 1
+}

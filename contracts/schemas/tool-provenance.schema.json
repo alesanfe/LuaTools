@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lua.tools/contracts/tool-provenance.schema.json",
+  "title": "<tool>.provenance.json (v1) — where an external tool binary came from",
+  "type": "object",
+  "required": ["Tool", "SourceUrl", "SignatureStatus", "InstalledAt"],
+  "properties": {
+    "Tool": { "type": "string" },
+    "SourceUrl": { "type": "string", "format": "uri" },
+    "Version": { "type": ["string", "null"] },
+    "ArchiveSha256": { "type": ["string", "null"] },
+    "SignatureStatus": { "type": "string" },
+    "InstalledAt": { "type": "string", "format": "date-time" },
+    "SchemaVersion": { "type": "integer", "const": 1 }
+  },
+  "additionalProperties": true
+}
