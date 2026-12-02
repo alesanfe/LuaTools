@@ -114,7 +114,7 @@ Pendiente (requiere cambios de infraestructura fuera del repo):
 
 **Prioridad:** P0 · **Tamaño:** L · **Componentes:** LuaTools GUI, BetterSteamTools e infraestructura
 
-### Estado: implementado extremo a extremo — falta publicar el manifiesto firmado
+### Estado: implementado y publicado (verificación activa en ambos clientes)
 
 Hecho (lado LuaTools):
 
@@ -144,15 +144,18 @@ Hecho (lado BetterSteamTools):
   Release, así que es canario de desarrollo).
 - `latest.toml` v1.1.1 firmado y commiteado en la rama `updates` local.
 
-Pendiente (bloqueo externo — publicación):
+Publicado:
 
-- **Push de `updates` a `madoiscool/BetterSteamTools` devuelve 403** — la cuenta
-  `alesanfe` no tiene write access. Vías: (a) push al fork
-  `alesanfe/BetterSteamTools` + jsDelivr (`cdn.jsdelivr.net/gh/alesanfe/...`)
-  como mirror primario, (b) pedir acceso de escritura al maintainer de
-  madoiscool, (c) publicar el `latest.toml` firmado vía lua.tools si ese host
-  sirve el archivo. Hasta entonces los clientes aceptan el manifiesto v1
-  sin firmar (transición) — la verificación ya está activa y fail-closed.
+- Keypair de release generado: `keyId=bst-manifest-2026-12`, privada fuera de
+  todo repo (`~/.luatools-release/`).
+- `scripts/sign-manifest.py` firma `latest.toml` → v2; el manifiesto v1.1.1
+  firmado está en `alesanfe/BetterSteamTools@updates` (fork público creado
+  porque madoiscool es read-only — push 403). jsDelivr lo sirve ya:
+  `cdn.jsdelivr.net/gh/alesanfe/BetterSteamTools@updates/opensteamtool/latest.toml`.
+- `AppConfig.BstManifestUrl` apunta al fork (GithubProxy conserva el fallback
+  jsDelivr); Mirror.cpp del DLL apunta a la misma cadena.
+- Verificado end-to-end: sha256 del DLL en git = sha256 del manifiesto;
+  release zip upstream v1.1.1 existe para el flujo GUI.
 
 ### Problema
 

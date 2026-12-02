@@ -108,9 +108,11 @@ public static class AppConfig
     public const string MorrenusAppListUrl = "https://applist.morrenus.xyz/";
 
     // BetterSteamTools upstream manifest: the unlocker checks this .toml for the latest
-    // opensteamtool build before downloading.
+    // opensteamtool build before downloading. Served from our fork's `updates` branch —
+    // the signed manifest (SEC-002) is published there; GithubProxy still maps this
+    // raw URL onto the jsDelivr mirror for blocked/throttled regions.
     public const string BstManifestUrl =
-        "https://raw.githubusercontent.com/madoiscool/BetterSteamTools/refs/heads/updates/opensteamtool/latest.toml";
+        "https://raw.githubusercontent.com/alesanfe/BetterSteamTools/refs/heads/updates/opensteamtool/latest.toml";
 
     // lancache-pics depot→app mappings (regix1/lancache-pics): ~300k depot ownership records built
     // hourly from Steam PICS. Stable release URL — always the latest dataset; DepotAppIndex compacts
