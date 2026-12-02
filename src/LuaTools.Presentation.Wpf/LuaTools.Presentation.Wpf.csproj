@@ -52,6 +52,10 @@
   <!-- PORT-003: versioned compatibility matrix, shipped next to the exe and evaluated at startup -->
   <ItemGroup>
     <None Include="compatibility.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- SUP-003: approved tool-version pins (canonical file at repo root; the pin-refresh
+         script rewrites it). Shipped next to the exe — AppData override still wins. -->
+    <None Include="..\..\tools-versions.json" Link="tools-versions.json"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <!-- Nothing in public/ is bundled anymore. The frontend (luatools.js) is fetched from GitHub releases

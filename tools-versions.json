@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "_comment": "SUP-003 approved tool-version pins, resolved 2026-12-02 via scripts/update-tool-pins.py. Keys = tool ids (depotdownloader, steamless, steamautocrack, plugin, ost, bst); values = exact GitHub release tag. ost is deliberately UNPINNED: it is a nightly rolling channel whose purpose is freshness, and its update manifests are already Ed25519-signed (SEC-002). Refresh before each release: python scripts/update-tool-pins.py. An entry whose release can't be fetched keeps the installed version — never silently falls back to latest. User override: %AppData%/LuaToolsGui/tools-versions.json wins over this file.",
+  "pins": {
+    "depotdownloader": "DepotDownloaderMod_3.4.0.2",
+    "steamless": "v3.1.0.5",
+    "steamautocrack": "3.5.1.0",
+    "plugin": "v2.2",
+    "bst": "v1.1.1"
+  }
+}

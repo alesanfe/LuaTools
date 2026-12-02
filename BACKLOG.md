@@ -1045,9 +1045,13 @@ Pendiente:
 
 - **Mecanismo de pins hecho (SUP-003):** `ToolVersionPins` lee
   `tools-versions.json` (`%AppData%/LuaToolsGui/` gana sobre el archivo
-  shipped junto al exe; `tools-versions.example.json` documenta el
-  formato). Pins por herramienta: `depotdownloader`, `steamless`,
-  `steamautocrack`, `plugin`, `ost`, `bst` — valores = tag de GitHub
+  shipped junto al exe vía csproj link). El archivo shipped ya viene
+  **poblado** con los últimos tags (2026-12-02); `ost` queda sin pin a
+  propósito (canal nightly — su propósito es la frescura y sus
+  manifiestos ya van firmados SEC-002). `scripts/update-tool-pins.py`
+  refresca los pins antes de cada release. Pins por herramienta:
+  `depotdownloader`, `steamless`, `steamautocrack`, `plugin`, `ost`,
+  `bst` — valores = tag de GitHub
   exacto. Los 5 resolvers (DepotDownloader/Steamless/SteamAutoCrack/
   PluginInstaller/Unlocker modes) usan `releases/tags/{pin}` cuando hay
   pin; un pin no descargable conserva la versión instalada (nunca cae a
