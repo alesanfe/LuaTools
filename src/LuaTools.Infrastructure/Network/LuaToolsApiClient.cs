@@ -92,13 +92,25 @@ public sealed class LuaToolsApiClient(AuthService auth, SteamAppInfoCache appInf
     /// <summary>Source name → "available" | "unavailable" | other status.</summary>
     public async Task<IReadOnlyDictionary<string, string>> CheckSourcesAsync(string appid, CancellationToken ct = default)
     {
+        // SEC-001 esquive: signed-in users get availability over HTTPS via the lua.tools API —
+        // the same JWT the app already uses for downloads. Guests and endpoint failures fall
+        // back to the legacy HTTP backend, which only exposes which appids were probed (no
+        // secrets — donatekeys already refuses cleartext).
+        try
+        {
+            using var res = await SendAsync(HttpMethod.Get, $"/api/manifest/check?appid={appid}", ct).ConfigureAwait(false);
+            var parsed = ParseSourceStatuses(await res.Content.ReadAsStringAsync(ct).ConfigureAwait(false));
+            if (parsed is { Count: > 0 }) return parsed;
+        }
+        catch { /* not signed in / endpoint absent / unexpected shape → legacy path */ }
+
         // Calls the manifest backend directly (no lua.tools, no auth). The backend is gated
         // by a fixed User-Agent rather than a token, so guests can check availability.
         using var req = new HttpRequestMessage(HttpMethod.Get, $"{AppConfig.ManifestBackendUrl}/check_apis?appid={appid}");
         req.Headers.TryAddWithoutValidation("User-Agent", AppConfig.ManifestBackendUserAgent);
-        using var res = await _http.SendAsync(req, ct).ConfigureAwait(false);
-        if (!res.IsSuccessStatusCode) return new Dictionary<string, string>(StringComparer.Ordinal);
-        return await ReadJsonAsync<Dictionary<string, string>>(res, ct).ConfigureAwait(false) ?? new Dictionary<string, string>(StringComparer.Ordinal);
+        using var res2 = await _http.SendAsync(req, ct).ConfigureAwait(false);
+        if (!res2.IsSuccessStatusCode) return new Dictionary<string, string>(StringComparer.Ordinal);
+        return await ReadJsonAsync<Dictionary<string, string>>(res2, ct).ConfigureAwait(false) ?? new Dictionary<string, string>(StringComparer.Ordinal);
     }
 
     /// <summary>
@@ -328,6 +340,104 @@ public sealed class LuaToolsApiClient(AuthService auth, SteamAppInfoCache appInf
 
     private static async Task<T?> ReadJsonAsync<T>(HttpResponseMessage res, CancellationToken ct) =>
         JsonSerializer.Deserialize<T>(await res.Content.ReadAsStringAsync(ct).ConfigureAwait(false), JsonOpts);
+
+    /// <summary>
+    /// Tolerant reader for /api/manifest/check: the envelope isn't contractual, so flat
+    /// {source: status} maps, nested {"sources": …} objects and {name,status} arrays all
+    /// collapse into the name→status dictionary the selector consumes. Keys are filtered to
+    /// <see cref="SourceMeta.All"/> so response metadata can't become bogus source rows, and
+    /// statuses normalize to the check_apis vocabulary ("available" | "unavailable" | "unknown").
+    /// Returns null when nothing recognizable is found → caller falls back to the legacy probe.
+    /// </summary>
+    internal static Dictionary<string, string>? ParseSourceStatuses(string json)
+    {
+        try
+        {
+            using var doc = JsonDocument.Parse(json);
+            var into = new Dictionary<string, string>(StringComparer.Ordinal);
+            CollectStatuses(doc.RootElement, into, 0);
+            if (into.Count == 0) return null;
+            // Keep only keys the UI can render — and canonicalize casing ("ryuu" → "Ryuu").
+            var canonical = new Dictionary<string, string>(StringComparer.Ordinal);
+            foreach (var kv in into)
+            {
+                string? key = SourceMeta.All.Keys.FirstOrDefault(k => string.Equals(k, kv.Key, StringComparison.OrdinalIgnoreCase));
+                if (key is not null) canonical[key] = kv.Value;
+            }
+            return canonical.Count == 0 ? null : canonical;
+        }
+        catch (JsonException) { return null; }
+    }
+
+    private static void CollectStatuses(JsonElement el, Dictionary<string, string> into, int depth)
+    {
+        if (depth > 3) return;
+        if (el.ValueKind == JsonValueKind.Object)
+        {
+            // {"name": "x", "status"/"available": …} list entry.
+            if (el.TryGetProperty("name", out var n) && n.ValueKind == JsonValueKind.String &&
+                TryReadStatus(el, out var entryStatus))
+            {
+                into[n.GetString()!] = entryStatus;
+                return;
+            }
+#pragma warning disable IDISP004 // JsonElement enumerators are value-type no-op disposables; the parent JsonDocument is disposed
+            foreach (var p in el.EnumerateObject())
+#pragma warning restore IDISP004
+            {
+                if (TryReadStatus(p.Value, out var s)) into[p.Name] = s;
+                else CollectStatuses(p.Value, into, depth + 1);
+            }
+            return;
+        }
+        if (el.ValueKind == JsonValueKind.Array)
+#pragma warning disable IDISP004 // JsonElement enumerators are value-type no-op disposables; the parent JsonDocument is disposed
+            foreach (var item in el.EnumerateArray()) CollectStatuses(item, into, depth + 1);
+#pragma warning restore IDISP004
+    }
+
+    /// <summary>Reads a status out of a JSON value: a string passes through normalized,
+    /// true/false become available/unavailable, and {"status"|"available": …} objects unwrap.</summary>
+    private static bool TryReadStatus(JsonElement el, out string status)
+    {
+        status = "unknown";
+        switch (el.ValueKind)
+        {
+            case JsonValueKind.String:
+                status = NormalizeStatus(el.GetString());
+                return true;
+            case JsonValueKind.True: status = "available"; return true;
+            case JsonValueKind.False: status = "unavailable"; return true;
+            case JsonValueKind.Object:
+                if (el.TryGetProperty("status", out var s) && s.ValueKind == JsonValueKind.String)
+                { status = NormalizeStatus(s.GetString()); return true; }
+                if (el.TryGetProperty("available", out var a))
+                {
+                    if (a.ValueKind == JsonValueKind.True) { status = "available"; return true; }
+                    if (a.ValueKind == JsonValueKind.False) { status = "unavailable"; return true; }
+                }
+                return false;
+            default: return false;
+        }
+    }
+
+    private static string NormalizeStatus(string? raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw)) return "unknown";
+        var v = raw.Trim();
+        if (v.Equals("available", StringComparison.OrdinalIgnoreCase) ||
+            v.Equals("ok", StringComparison.OrdinalIgnoreCase) ||
+            v.Equals("found", StringComparison.OrdinalIgnoreCase) ||
+            v.Equals("yes", StringComparison.OrdinalIgnoreCase) ||
+            v.Equals("true", StringComparison.OrdinalIgnoreCase)) return "available";
+        if (v.Equals("unavailable", StringComparison.OrdinalIgnoreCase) ||
+            v.Equals("no", StringComparison.OrdinalIgnoreCase) ||
+            v.Equals("false", StringComparison.OrdinalIgnoreCase) ||
+            v.Equals("missing", StringComparison.OrdinalIgnoreCase) ||
+            v.Equals("not_found", StringComparison.OrdinalIgnoreCase) ||
+            v.Equals("none", StringComparison.OrdinalIgnoreCase)) return "unavailable";
+        return v; // unknown vocabulary passes through — the UI already renders arbitrary statuses
+    }
 
     private async Task<DownloadedFile> DownloadFileAsync(
         string url, string fallbackName, IProgress<DownloadProgress>? progress, CancellationToken ct)

@@ -89,8 +89,15 @@ Implementado en el cliente:
 - Tests dedicados de estos guards pendientes (la suite que los cubría se
   eliminó con el feature Mods — ver TEST-*).
 
-Pendiente — **parche cliente aplicado + dos proxies listos para deploy**:
+Pendiente — **esquiva cliente aplicada + dos proxies listos para deploy**:
 
+- **Esquiva ya en código** (`CheckSourcesAsync`): usuarios logueados obtienen
+  la disponibilidad por HTTPS vía `lua.tools/api/manifest/check` — el mismo
+  JWT que la app ya usa para descargas, sin tocar el backend HTTP. Guests y
+  fallos del endpoint caen al `check_apis` legacy (solo expone appids
+  sondeados, no secretos; donatekeys ya rechaza cleartext). Parser tolerante
+  + filtro a `SourceMeta.All` + normalización de vocabulario — 19 tests en
+  `ManifestCheckParseTests`.
 - **Parche ya en código**: `DonateKeysService` rechaza enviar mientras
   `ManifestBackendUrl` no sea HTTPS — las claves de descifrado de usuarios
   ya no pueden filtrarse en claro (fail closed, se reactiva solo al migrar
