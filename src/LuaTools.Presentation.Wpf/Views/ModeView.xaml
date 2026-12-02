@@ -1,0 +1,330 @@
+<UserControl
+    x:Class="LuaTools.Presentation.Views.ModeView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:res="clr-namespace:LuaTools.Presentation.Resources"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:views="clr-namespace:LuaTools.Presentation.Views"
+    xmlns:vm="clr-namespace:LuaTools.Presentation.ViewModels"
+    d:DataContext="{d:DesignInstance Type=vm:ModeViewModel}"
+    mc:Ignorable="d">
+
+    <Grid x:Name="Root">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <!-- Fixed bottom dock (separator + CloudRedirect add-on + progress) -->
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="{StaticResource PageMargin}" Style="{StaticResource FormPageColumn}">
+
+                <!-- Header -->
+                <views:PageHeader Title="{x:Static res:Strings.Mode_Title}"
+                                  Subtitle="{x:Static res:Strings.Mode_Subtitle}">
+                    <views:PageHeader.ActionsContent>
+                        <ui:Button
+                            VerticalAlignment="Top"
+                            Command="{Binding CheckForUpdatesCommand}"
+                            Content="{x:Static res:Strings.Mode_CheckForUpdates}"
+                            Icon="{ui:SymbolIcon ArrowSync24}"
+                            IsEnabled="{Binding NotBusy}" />
+                    </views:PageHeader.ActionsContent>
+                </views:PageHeader>
+                <TextBlock
+                    Margin="0,4,0,0"
+                    Foreground="{StaticResource MutedTextBrush}"
+                    Text="{Binding NetworkOfflineHint}"
+                    TextWrapping="Wrap"
+                    Visibility="{Binding NetworkOfflineHint, Converter={StaticResource NullToCollapsed}}" />
+
+                <!-- G-03: detection ran and found nothing — explain + offer a retry instead of
+                     leaving every card reading "unavailable" with no cause. -->
+                <Border
+                    Margin="0,12,0,0"
+                    Padding="12,10"
+                    BorderBrush="{StaticResource InfoBrush}"
+                    Style="{StaticResource SubtleCard}"
+                    Visibility="{Binding DetectionFailed, Converter={StaticResource BoolToVis}}">
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon
+                            Margin="0,0,10,0"
+                            VerticalAlignment="Center"
+                            Foreground="{StaticResource InfoBrush}"
+                            Symbol="Info24" />
+                        <StackPanel>
+                            <TextBlock
+                                Style="{StaticResource EmphasisText}"
+                                Text="{x:Static res:Strings.Mode_NotDetected_Title}"/>
+                            <TextBlock
+                                Margin="0,2,0,0"
+                                Style="{StaticResource MutedBodyText}"
+                                Text="{x:Static res:Strings.Mode_NotDetected_Body}"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ui:Button
+                            Margin="12,0,0,0"
+                            VerticalAlignment="Center"
+                            AutomationProperties.AutomationId="Mode_Redetect"
+                            AutomationProperties.Name="{x:Static res:Strings.Mode_DetectAgain}"
+                            Command="{Binding RedetectCommand}"
+                            Content="{x:Static res:Strings.Mode_DetectAgain}"
+                            Icon="{ui:SymbolIcon ArrowSync24}"
+                            IsEnabled="{Binding NotBusy}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Mode cards -->
+                <ItemsControl Margin="{StaticResource SectionTopMargin}" ItemsSource="{Binding Cards}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border
+                                Margin="0,0,0,12"
+                                Padding="18"
+                                BorderBrush="{StaticResource CardBorderStrongBrush}"
+                                Style="{StaticResource TileCard}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <ui:SymbolIcon
+                                                VerticalAlignment="Center"
+                                                Foreground="{StaticResource AccentBrush}"
+                                                Symbol="Wrench24" />
+                                            <TextBlock
+                                                Margin="10,0,0,0"
+                                                VerticalAlignment="Center"
+                                                Style="{StaticResource DialogTitle}"
+                                                Text="{Binding Title}" />
+                                            <!-- UI-001: the four semantic mode badges share the
+                                                 StatusBadge recipe (pill + glyph + semibold label). -->
+                                            <views:StatusBadge
+                                                Margin="10,0,0,0"
+                                                VerticalAlignment="Center"
+                                                Color="{StaticResource SuccessBrush}"
+                                                Fill="{StaticResource SuccessTint20Brush}"
+                                                Glyph="Checkmark24"
+                                                Text="{x:Static res:Strings.Mode_Active}"
+                                                Visibility="{Binding IsActive, Converter={StaticResource BoolToVis}}" />
+                                            <!-- Recommended: accent badge to steer users to the best option. -->
+                                            <views:StatusBadge
+                                                Margin="6,0,0,0"
+                                                VerticalAlignment="Center"
+                                                Color="{StaticResource InfoBrush}"
+                                                Fill="{StaticResource InfoDeepTint20Brush}"
+                                                Glyph="Star24"
+                                                Text="{x:Static res:Strings.Mode_Recommended}"
+                                                ToolTip="{x:Static res:Strings.Mode_Recommended_Tip}"
+                                                Visibility="{Binding IsRecommended, Converter={StaticResource BoolToVis}}" />
+                                            <!-- Nightly: amber "Experimental" badge. -->
+                                            <views:StatusBadge
+                                                Margin="6,0,0,0"
+                                                VerticalAlignment="Center"
+                                                Color="{StaticResource WarningBrush}"
+                                                Fill="{StaticResource AmberTint20Brush}"
+                                                Glyph="Warning24"
+                                                Text="{x:Static res:Strings.Mode_Experimental}"
+                                                ToolTip="{x:Static res:Strings.Mode_Experimental_Tip}"
+                                                Visibility="{Binding IsExperimental, Converter={StaticResource BoolToVis}}" />
+                                            <!-- Nightly: purple "CloudRedirect Support" badge. -->
+                                            <views:StatusBadge
+                                                Margin="6,0,0,0"
+                                                VerticalAlignment="Center"
+                                                Color="{StaticResource AccentLightBrush}"
+                                                Fill="{StaticResource AccentWashBrush}"
+                                                Glyph="Cloud24"
+                                                Text="{x:Static res:Strings.Mode_CloudRedirectSupport}"
+                                                Visibility="{Binding SupportsCloudRedirect, Converter={StaticResource BoolToVis}}" />
+                                        </StackPanel>
+                                        <TextBlock
+                                            Margin="0,6,0,0"
+                                            Style="{StaticResource MutedBodyText}"
+                                            Text="{Binding Description}"
+                                            TextWrapping="Wrap" />
+                                        <!--  MODE-004: what differs between the cards — channel,
+                                              CloudRedirect support, update model — as chips.  -->
+                                        <ItemsControl Margin="0,7,0,0" ItemsSource="{Binding CompareChips}">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <WrapPanel Orientation="Horizontal" />
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <views:StatusBadge
+                                                        Margin="0,0,6,4"
+                                                        Color="{StaticResource MutedTextBrush}"
+                                                        Text="{Binding}"
+                                                        Tone="Neutral" />
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                        <TextBlock
+                                            Margin="0,6,0,0"
+                                            Style="{StaticResource MutedBodyText}"
+                                            Text="{Binding StatusText}"
+                                            TextWrapping="Wrap" />
+                                    </StackPanel>
+                                    <StackPanel
+                                        Grid.Column="1"
+                                        VerticalAlignment="Center">
+                                        <!-- Hidden on the active Custom card: nothing to install or update there. -->
+                                        <ui:Button
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Center"
+                                            Command="{Binding DataContext.InstallCommand, ElementName=Root}"
+                                            CommandParameter="{Binding}"
+                                            Content="{Binding ButtonText}"
+                                            IsEnabled="{Binding DataContext.NotBusy, ElementName=Root}"
+                                            Visibility="{Binding ShowActionButton, Converter={StaticResource BoolToVis}}" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Fixed bottom dock: separator + CloudRedirect add-on + shared progress. -->
+        <StackPanel Grid.Row="1" Margin="8,0,16,16" Style="{StaticResource FormPageColumn}">
+
+                <!-- Divider between the scrolling mode cards and the docked add-on. -->
+                <Border Height="1" Margin="0,0,0,14" Background="{StaticResource CardBorderStrongBrush}" />
+
+                <!-- CloudRedirect add-on: a feature of the Nightly BST build. Locked (dimmed, buttons
+                      disabled) unless BetterSteamTools Nightly is the active mode. -->
+                <Border
+                    Margin="0,0,0,0"
+                    Padding="18"
+                    BorderBrush="{StaticResource CardBorderStrongBrush}">
+                    <Border.Style>
+                        <Style BasedOn="{StaticResource TileCard}" TargetType="Border">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding CloudRedirectUnlocked}" Value="False">
+                                    <Setter Property="Opacity" Value="0.55" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <ui:SymbolIcon
+                                    VerticalAlignment="Center"
+                                    Foreground="{StaticResource InfoBrush}"
+                                    Symbol="Cloud24" />
+                                <TextBlock
+                                    Margin="10,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource DialogTitle}"
+                                    Text="CloudRedirect" />
+                            </StackPanel>
+                            <TextBlock
+                                Margin="0,6,0,0"
+                                Style="{StaticResource MutedBodyText}"
+                                Text="{x:Static res:Strings.Mode_CloudRedirect_AddonDesc}"
+                                TextWrapping="Wrap" />
+                            <TextBlock
+                                Margin="0,6,0,0"
+                                Style="{StaticResource MutedBodyText}"
+                                Text="{Binding CloudRedirectStatusText}"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <!-- MODE-002: a locked add-on shows a state label, not a disabled verb
+                                 button — verbs only appear on actions that can actually run. -->
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                Style="{StaticResource MutedBodyText}"
+                                Text="{x:Static res:Strings.Mode_CloudRedirect_NotAvailable}"
+                                Visibility="{Binding CloudRedirectUnlocked, Converter={StaticResource InverseBoolToVis}}" />
+                            <ui:Button
+                                MinWidth="96"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                Command="{Binding ToggleCloudRedirectCommand}"
+                                Content="{Binding CloudRedirectToggleText}"
+                                IsEnabled="{Binding CanUseCloudRedirect}"
+                                Visibility="{Binding CloudRedirectUnlocked, Converter={StaticResource BoolToVis}}" />
+                            <ui:Button
+                                Margin="0,8,0,0"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                Command="{Binding UpdateCloudRedirectCommand}"
+                                Content="{x:Static res:Strings.Mode_Btn_Update}"
+                                Icon="{ui:SymbolIcon ArrowSync24}"
+                                IsEnabled="{Binding CanUseCloudRedirect}"
+                                Visibility="{Binding ShowCloudRedirectUpdate, Converter={StaticResource BoolToVis}}" />
+                            <ui:Button
+                                Margin="0,8,0,0"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                Command="{Binding ManageCloudRedirectCommand}"
+                                Content="{x:Static res:Strings.Mode_CloudRedirect_Manage}"
+                                Icon="{ui:SymbolIcon Cloud24}"
+                                IsEnabled="{Binding CanUseCloudRedirect}"
+                                Visibility="{Binding ShowCloudRedirectManage, Converter={StaticResource BoolToVis}}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Shared progress while installing/switching -->
+                <views:BusyProgress
+                    Height="6"
+                    Margin="0,2,0,0"
+                    Busy="{Binding IsBusy}"
+                    Indeterminate="{Binding IsProgressIndeterminate}"
+                    Progress="{Binding Progress}" />
+
+        </StackPanel>
+
+        <!-- Steam-shutdown confirmation overlay (covers the whole page, both rows) -->
+        <Grid
+            Grid.Row="0"
+            Grid.RowSpan="2"
+            Background="{StaticResource BlackTint99Brush}"
+            Visibility="{Binding IsConfirming, Converter={StaticResource BoolToVis}}">
+            <Border
+                MaxWidth="420"
+                Margin="8"
+                Padding="20"
+                Style="{StaticResource ModalCard}">
+                <StackPanel>
+                    <TextBlock
+                        Style="{StaticResource ConfirmTitle}"
+                        Text="{Binding ConfirmTitle}"
+                        TextWrapping="Wrap"/>
+                    <TextBlock
+                        Margin="0,8,0,0"
+                        Style="{StaticResource MutedBodyText}"
+                        Text="{x:Static res:Strings.Mode_Confirm_Body}"
+                        TextWrapping="Wrap" />
+                    <StackPanel
+                        Margin="0,16,0,0"
+                        HorizontalAlignment="Right"
+                        Orientation="Horizontal">
+                        <ui:Button
+                            Margin="0,0,8,0"
+                            Command="{Binding CancelConfirmCommand}"
+                            Content="{x:Static res:Strings.Mode_Cancel}" />
+                        <ui:Button
+                            Appearance="Primary"
+                            Command="{Binding ConfirmInstallCommand}"
+                            Content="{x:Static res:Strings.Mode_CloseSteamContinue}"
+                            Icon="{ui:SymbolIcon Power24}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

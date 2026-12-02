@@ -1,0 +1,14 @@
+<Project>
+  <!-- TEST-004: static analysis for every project in the repo.
+       The build is currently warning-free, so warnings-as-errors costs nothing today and
+       makes every NEW warning a build failure — including new analyzer findings.
+       Selected extra rules are promoted to error in .editorconfig (only ones the codebase
+       already satisfies; widening the set is its own cleanup task). -->
+  <PropertyGroup>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Analyzer findings stay VISIBLE warnings and also fail the build (BACKLOG §7
+         finished working the last deferred IDs down to zero — MA0051 via real
+         decomposition, S1075 via AppConfig centralization + documented protocol-endpoint
+         pragmas). Any new warning is now a build failure. -->
+  </PropertyGroup>
+</Project>

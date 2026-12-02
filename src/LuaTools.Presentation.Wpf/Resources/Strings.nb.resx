@@ -1,0 +1,914 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- nb -->
+  <data name="Nav_Home" xml:space="preserve"><value>Hjem</value></data>
+  <data name="Nav_Add" xml:space="preserve"><value>Legg til</value></data>
+  <data name="Nav_Manage" xml:space="preserve"><value>Administrer</value></data>
+  <data name="Nav_Mode" xml:space="preserve"><value>Modus</value></data>
+  <data name="Nav_Fixes" xml:space="preserve"><value>Fikser</value></data>
+  <data name="Nav_RestartSteam" xml:space="preserve"><value>Start Steam på nytt</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Innstillinger</value></data>
+  <data name="Nav_SignInDiscord" xml:space="preserve"><value>Logg inn med Discord</value></data>
+  <data name="Nav_WaitingForBrowser" xml:space="preserve"><value>Venter på nettleseren…</value></data>
+  <data name="Nav_Footer_Guest" xml:space="preserve"><value>Surfer som gjest</value></data>
+  <data name="Nav_Footer_LoggedIn" xml:space="preserve"><value>Logget inn</value></data>
+  <data name="Main_RestartSteam_Ask" xml:space="preserve"><value>Starte Steam på nytt nå? Dette lukker Steam og alle spill som kjører, og starter det deretter på nytt.</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>Innstillinger</value></data>
+  <data name="Settings_Section_Account" xml:space="preserve"><value>KONTO</value></data>
+  <data name="Settings_Section_General" xml:space="preserve"><value>GENERELT</value></data>
+  <data name="Settings_Section_Steam" xml:space="preserve"><value>STEAM</value></data>
+  <data name="Settings_Section_Install" xml:space="preserve"><value>INSTALLASJON</value></data>
+  <data name="Settings_Section_Community" xml:space="preserve"><value>FELLESSKAP</value></data>
+  <data name="Settings_SignOut" xml:space="preserve"><value>Logg ut</value></data>
+  <data name="Settings_BrowsingAsGuest" xml:space="preserve"><value>Surfer som gjest</value></data>
+  <data name="Settings_GuestHint" xml:space="preserve"><value>Logg inn for å laste ned manifester og DLC-opplåsinger</value></data>
+  <data name="Settings_SignInDiscord" xml:space="preserve"><value>Logg inn med Discord</value></data>
+  <data name="Settings_BotCode_Hint" xml:space="preserve"><value>Har du en kode? Kjør /login i Discord og skriv den inn her.</value></data>
+  <data name="Settings_BotCode_Placeholder" xml:space="preserve"><value>A3X9K2</value></data>
+  <data name="Settings_BotCode_Redeem" xml:space="preserve"><value>Løs inn</value></data>
+  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>Koden er utløpt — kjør /login på nytt.</value></data>
+  <data name="Settings_BotCode_Invalid" xml:space="preserve"><value>Ugyldig eller ukjent kode.</value></data>
+  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>Serverfeil — prøv igjen.</value></data>
+  <data name="Settings_BotLink_Title" xml:space="preserve"><value>Fullfør sammenkoblingen av kontoen din</value></data>
+  <data name="Settings_BotLink_Body" xml:space="preserve"><value>Du er logget på med en midlertidig Discord-konto. Logg på lua.tools, kjør deretter /login på nytt og skriv inn koden for å koble til hele kontoen din.</value></data>
+  <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>Avvis</value></data>
+  <data name="Settings_LoginRequired" xml:space="preserve"><value>Innlogging er nødvendig for denne handlingen.</value></data>
+  <data name="Settings_Section_Hubcap" xml:space="preserve"><value>HUBCAP</value></data>
+  <data name="Settings_HubcapKey" xml:space="preserve"><value>Hubcap API-nøkkel</value></data>
+  <data name="Settings_HubcapKey_Hint" xml:space="preserve"><value>Lim inn din personlige Hubcap API-nøkkel for å låse opp Hubcap-manifester. Appen kobler til Hubcap direkte med nøkkelen din.</value></data>
+  <data name="Settings_HubcapKeyPlaceholder" xml:space="preserve"><value>Lim inn API-nøkkelen din (smm_…)</value></data>
+  <data name="Settings_HubcapValidate" xml:space="preserve"><value>Valider og lagre</value></data>
+  <data name="Settings_HubcapClear" xml:space="preserve"><value>Tøm</value></data>
+  <data name="Settings_HubcapGetKey" xml:space="preserve"><value>Få en nøkkel på</value></data>
+  <data name="Settings_HubcapKeyOk" xml:space="preserve"><value>{0}/{1} forespørsler i dag</value></data>
+  <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>{0}/{1} i dag · utløper {2}</value></data>
+  <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>Dette ser ikke ut som en gyldig nøkkel (smm_…).</value></data>
+  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Kunne ikke verifisere nøkkelen — den kan være ugyldig, utløpt, eller Hubcap er utilgjengelig.</value></data>
+  <data name="Settings_HubcapRefresh" xml:space="preserve"><value>Oppdater</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Språk</value></data>
+  <data name="Settings_Language_Hint" xml:space="preserve"><value>Velg appens visningsspråk. Tas i bruk etter en omstart.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Systemstandard</value></data>
+  <data name="Settings_Dns" xml:space="preserve"><value>DNS-oppslag</value></data>
+  <data name="Settings_Dns_Hint" xml:space="preserve"><value>Hvis leverandøren din blokkerer lua.tools, kan appen slå opp adresser via Cloudflare (1.1.1.1) i stedet for systemets oppslag. «Automatisk» bytter først når vanlig DNS feiler.</value></data>
+  <data name="Settings_Dns_Auto" xml:space="preserve"><value>Automatisk</value></data>
+  <data name="Settings_Dns_Always" xml:space="preserve"><value>Bruk alltid Cloudflare</value></data>
+  <data name="Settings_Dns_Never" xml:space="preserve"><value>Bruk bare systemets DNS</value></data>
+  <data name="Settings_SteamLocation" xml:space="preserve"><value>Steam-plassering</value></data>
+  <data name="Settings_Change" xml:space="preserve"><value>Endre…</value></data>
+  <data name="Settings_Open" xml:space="preserve"><value>Åpne</value></data>
+  <data name="Settings_ResetToAuto" xml:space="preserve"><value>Tilbakestill til automatisk</value></data>
+  <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>Oppdater spill automatisk (ikke lås manifester)</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Installerer uten å feste en versjon, slik at Steam holder spillene oppdatert. Slå av for å låse spillene til den nedlastede versjonen.</value></data>
+  <data name="Settings_DonateKeys" xml:space="preserve"><value>Doner dekrypteringsnøkler</value></data>
+  <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>Del overflødige Steam-depotdekrypteringsnøkler for å utvide fellesskapets pool. Bare validerte nøkler sendes — ingen kontoinformasjon eller personlige data.</value></data>
+  <data name="Settings_SteamNotFound" xml:space="preserve"><value>Steam ble ikke funnet</value></data>
+  <data name="Settings_SteamSource_Custom" xml:space="preserve"><value>Egendefinert plassering</value></data>
+  <data name="Settings_SteamSource_NotFound" xml:space="preserve"><value>Ikke funnet</value></data>
+  <data name="Settings_SteamSource_Auto" xml:space="preserve"><value>Oppdaget automatisk fra registeret</value></data>
+  <data name="Settings_SteamWarning_NoExe" xml:space="preserve"><value>steam.exe ble ikke funnet i denne mappen.</value></data>
+  <data name="Settings_ChooseSteamFolder" xml:space="preserve"><value>Velg Steam-mappen din</value></data>
+  <data name="Lang_Changed_Title" xml:space="preserve"><value>Språk endret</value></data>
+  <data name="Lang_Changed_Body" xml:space="preserve"><value>Start appen på nytt for å ta i bruk det nye språket.</value></data>
+  <data name="Lang_Changed_Restart" xml:space="preserve"><value>Start på nytt nå</value></data>
+  <data name="Home_Welcome" xml:space="preserve"><value>Velkommen til LuaTools</value></data>
+  <data name="Home_LuasOnBoard" xml:space="preserve"><value>Lua-er om bord</value></data>
+  <data name="Home_PluginStatus" xml:space="preserve"><value>Programtilleggsstatus</value></data>
+  <data name="Home_RecentlyAdded" xml:space="preserve"><value>Nylig lagt til</value></data>
+  <data name="Home_ViewDetails" xml:space="preserve"><value>Vis detaljer</value></data>
+  <data name="Home_CheckingSteam" xml:space="preserve"><value>Sjekker Steam…</value></data>
+  <data name="Home_SteamDetected" xml:space="preserve"><value>Steam oppdaget · {0}</value></data>
+  <data name="Home_SteamNotFound" xml:space="preserve"><value>Steam ble ikke funnet — angi plasseringen i Innstillinger.</value></data>
+  <data name="Home_BrowsingAsGuest" xml:space="preserve"><value>Surfer som gjest</value></data>
+  <data name="Home_SignedIn" xml:space="preserve"><value>Logget inn</value></data>
+  <data name="Home_SignedInAs" xml:space="preserve"><value>Logget inn som {0}</value></data>
+  <data name="Home_NoModeSelected" xml:space="preserve"><value>Ingen modus valgt</value></data>
+  <data name="Home_ModeIs" xml:space="preserve"><value>Modus · {0}</value></data>
+  <data name="Mode_Title" xml:space="preserve"><value>Modus</value></data>
+  <data name="Mode_Subtitle" xml:space="preserve"><value>Bytt backend som brukes til å låse opp spill lagt til med LuaTools — bare én aktiv om gangen.</value></data>
+  <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Se etter oppdateringer</value></data>
+  <data name="Mode_Active" xml:space="preserve"><value>AKTIV</value></data>
+  <data name="Mode_Recommended" xml:space="preserve"><value>ANBEFALT</value></data>
+  <data name="Mode_Confirm_Body" xml:space="preserve"><value>Steam lukkes slik at filene kan endres, og startes deretter automatisk på nytt. Alle spill eller nedlastinger som kjører, stopper.</value></data>
+  <data name="Mode_Cancel" xml:space="preserve"><value>Avbryt</value></data>
+  <data name="Mode_CloseSteamContinue" xml:space="preserve"><value>Lukk Steam og fortsett</value></data>
+  <data name="Mode_Desc_Bst" xml:space="preserve"><value>En åpen kildekode-fork av OpenSteamTools som vedlikeholdes aktivt av LuaTools-teamet. Med feilrettinger og nye funksjoner!</value></data>
+  <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>Administrer</value></data>
+  <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>Kunne ikke laste ned eller starte CloudRedirect.</value></data>
+  <data name="Mode_Desc_Ost" xml:space="preserve"><value>Nattlig bygg av OpenSteamTools fra nyeste kildekode. De nyeste rettelsene, men kan være mindre stabil.</value></data>
+  <data name="Mode_UserManaged" xml:space="preserve"><value>Nå er du på egen hånd</value></data>
+  <data name="Mode_Desc_Custom" xml:space="preserve"><value>Bruk din egen unlock-løsning, vi rører den ikke</value></data>
+  <data name="Mode_Name_Custom" xml:space="preserve"><value>Egen unlocker</value></data>
+  <data name="Mode_Experimental" xml:space="preserve"><value>EKSPERIMENTELL</value></data>
+  <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>CLOUDREDIRECT-STØTTE</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Bringer tilbake innebygd Steam Cloud-støtte via tredjeparts lagringsleverandører som Google Drive / OneDrive / Cloudflare R2 med flere. Foreløpig bare kompatibel med OpenSteamTools / BetterSteamTools. Ikke glem å konfigurere den ved å klikke "Administrer" etter aktivering, og start deretter Steam på nytt!</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Velg OpenSteamTools / BetterSteamTools for å bruke CloudRedirect.</value></data>
+  <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>Aktiver</value></data>
+  <data name="Mode_CloudRedirect_Disable" xml:space="preserve"><value>Deaktiver</value></data>
+  <data name="Mode_CloudRedirect_Status_Enabled" xml:space="preserve"><value>Aktivert.</value></data>
+  <data name="Mode_CloudRedirect_Status_Disabled" xml:space="preserve"><value>Installert, men deaktivert.</value></data>
+  <data name="Mode_CloudRedirect_Status_NotInstalled" xml:space="preserve"><value>Ikke installert ennå.</value></data>
+  <data name="Mode_CloudRedirect_Status_UpdateAvailable" xml:space="preserve"><value>Oppdatering tilgjengelig.</value></data>
+  <data name="Mode_CloudRedirect_Toast_Enabled" xml:space="preserve"><value>Aktivert — start Steam på nytt for å ta i bruk.</value></data>
+  <data name="Mode_CloudRedirect_Toast_Disabled" xml:space="preserve"><value>Deaktivert — start Steam på nytt for å ta i bruk.</value></data>
+  <data name="Mode_CloudRedirect_Toast_Updated" xml:space="preserve"><value>Oppdatert — start Steam på nytt for å ta i bruk.</value></data>
+  <data name="Onboarding_Title" xml:space="preserve"><value>Velkommen til LuaTools-appen!</value></data>
+  <data name="Onboarding_SignIn_Blurb" xml:space="preserve"><value>Logg inn for å låse opp tillegg av spill og fikser.</value></data>
+  <data name="Onboarding_SignedIn" xml:space="preserve"><value>Logget inn ✓</value></data>
+  <data name="Onboarding_Recommended_Title" xml:space="preserve"><value>Bruk anbefalte innstillinger</value></data>
+  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Modus: BetterSteamTools · FastFetch på</value></data>
+  <data name="Onboarding_Plugin_Title" xml:space="preserve"><value>Installer vår berømte plugin</value></data>
+  <data name="Onboarding_Plugin_Detail" xml:space="preserve"><value>Legger til «Add via LuaTools»-knappen på Steam-butikksider.</value></data>
+  <data name="Onboarding_Yes" xml:space="preserve"><value>Ja takk</value></data>
+  <data name="Onboarding_No" xml:space="preserve"><value>Nei takk</value></data>
+  <data name="Onboarding_Go" xml:space="preserve"><value>Kom i gang!</value></data>
+  <data name="Onboarding_Applying" xml:space="preserve"><value>Setter opp…</value></data>
+  <data name="Mode_Checking" xml:space="preserve"><value>Sjekker…</value></data>
+  <data name="Mode_StatusUnavailable" xml:space="preserve"><value>Status utilgjengelig (frakoblet?)</value></data>
+  <data name="Mode_NotActive" xml:space="preserve"><value>Ikke aktiv</value></data>
+  <data name="Mode_NotInstalled" xml:space="preserve"><value>Ikke installert</value></data>
+  <data name="Mode_UpToDate" xml:space="preserve"><value>Oppdatert</value></data>
+  <data name="Mode_UpdateAvailable" xml:space="preserve"><value>Oppdatering tilgjengelig</value></data>
+  <data name="Mode_Btn_Reinstall" xml:space="preserve"><value>Installer på nytt</value></data>
+  <data name="Mode_Btn_Update" xml:space="preserve"><value>Oppdater</value></data>
+  <data name="Mode_Btn_Install" xml:space="preserve"><value>Installer</value></data>
+  <data name="Mode_Btn_Switch" xml:space="preserve"><value>Bytt til denne</value></data>
+  <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>Installere {0} på nytt?</value></data>
+  <data name="Mode_Confirm_Switch" xml:space="preserve"><value>Bytte til {0}?</value></data>
+  <data name="Mode_Toast_Updated" xml:space="preserve"><value>Modus oppdatert</value></data>
+  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} er installert — Steam starter på nytt.</value></data>
+  <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>{0} er installert. Start Steam for å bruke det.</value></data>
+  <data name="Mode_Toast_InstallFailed" xml:space="preserve"><value>Installasjonen mislyktes</value></data>
+  <data name="Mode_Toast_InstallFailed_Body" xml:space="preserve"><value>Noe gikk galt.</value></data>
+  <data name="Drop_Title" xml:space="preserve"><value>Slipp .lua-, .manifest- eller .zip-filer her</value></data>
+  <data name="Drop_BrowseFiles" xml:space="preserve"><value>Bla gjennom filer…</value></data>
+  <data name="Drop_Picker_Title" xml:space="preserve"><value>Velg .lua- / .manifest- / .zip-filer</value></data>
+  <data name="Drop_Picker_Filter" xml:space="preserve"><value>Lua / manifest / zip|*.lua;*.manifest;*.zip|Alle filer|*.*</value></data>
+  <data name="Drop_Nothing" xml:space="preserve"><value>Ingenting å installere — slipp .lua-, .manifest- eller .zip-filer.</value></data>
+  <data name="Drop_Confirm_Replace" xml:space="preserve"><value>Erstatte "{0}"?</value></data>
+  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>Ingen depot-/DLC-endringer — samme innhold.</value></data>
+  <data name="Drop_NothingInstalled" xml:space="preserve"><value>Ingenting installert (avbrutt eller ugjenkjennelige filnavn).</value></data>
+  <data name="Drop_Count_Luas" xml:space="preserve"><value>{0} lua</value></data>
+  <data name="Drop_Count_Manifests" xml:space="preserve"><value>{0} manifest(er)</value></data>
+  <data name="Drop_Result_Installed" xml:space="preserve"><value>{0} installert i Steam.</value></data>
+  <data name="Drop_Result_Failed" xml:space="preserve"><value> {0} fil(er) mislyktes — lukk Steam og prøv igjen.</value></data>
+  <data name="Common_SearchPlaceholder" xml:space="preserve"><value>Søk etter navn eller App ID...</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Laster…</value></data>
+  <data name="Common_AppId" xml:space="preserve"><value>App ID: {0}</value></data>
+  <data name="Common_AppFallback" xml:space="preserve"><value>App {0}</value></data>
+  <data name="Manage_Title" xml:space="preserve"><value>Administrer</value></data>
+  <data name="Manage_Refresh" xml:space="preserve"><value>Oppdater</value></data>
+  <data name="Manage_Filters" xml:space="preserve"><value>Filtre</value></data>
+  <data name="Manage_Filter_Type" xml:space="preserve"><value>Type</value></data>
+  <data name="Manage_Filter_Genre" xml:space="preserve"><value>Sjanger</value></data>
+  <data name="Manage_Filter_Year" xml:space="preserve"><value>År</value></data>
+  <data name="Manage_Filter_Price" xml:space="preserve"><value>Pris</value></data>
+  <data name="Manage_Filter_Content" xml:space="preserve"><value>Innhold</value></data>
+  <data name="Manage_Content_HideAdult" xml:space="preserve"><value>Skjul vokseninnhold (18+)</value></data>
+  <data name="Manage_Content_AdultOnly" xml:space="preserve"><value>Bare voksen</value></data>
+  <data name="Manage_Filter_SortBy" xml:space="preserve"><value>Sorter etter</value></data>
+  <data name="Manage_ClearFilters" xml:space="preserve"><value>Tøm filtre</value></data>
+  <data name="Manage_Select" xml:space="preserve"><value>Velg</value></data>
+  <data name="Manage_DeleteThisLua" xml:space="preserve"><value>Slett denne lua-en</value></data>
+  <data name="Manage_ResultsPerPage" xml:space="preserve"><value>Resultater per side</value></data>
+  <data name="Manage_Action_ViewDetails" xml:space="preserve"><value>Vis detaljer</value></data>
+  <data name="Manage_Action_Update" xml:space="preserve"><value>Oppdater / last ned på nytt</value></data>
+  <data name="Manage_Action_OpenStore" xml:space="preserve"><value>Åpne butikksiden</value></data>
+  <data name="Manage_Action_OpenInSteam" xml:space="preserve"><value>Åpne i Steam</value></data>
+  <data name="Manage_Action_Reveal" xml:space="preserve"><value>Vis .lua</value></data>
+  <data name="Manage_Action_CopyAppId" xml:space="preserve"><value>Kopier App ID</value></data>
+  <data name="Manage_Action_RemoveDrm" xml:space="preserve"><value>Fjern Steam-DRM</value></data>
+  <data name="Manage_ActionsHeader" xml:space="preserve"><value>Handlinger</value></data>
+  <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>Fjerne Steam-DRM?</value></data>
+  <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>Dette kjører Steamless på spillets kjørbare fil for å fjerne SteamStub-DRM. Den originale .exe-en sikkerhetskopieres først til .bak. Enkelte spill kan trenge en filbekreftelse i Steam etterpå. Fortsette?</value></data>
+  <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>{0} endret, {1} uendret.</value></data>
+  <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Spillmappen ble ikke funnet — er det installert?</value></data>
+  <data name="Manage_Steamless_Failed" xml:space="preserve"><value>Kunne ikke fjerne DRM. {0}</value></data>
+  <data name="Manage_CopyAppIdTip" xml:space="preserve"><value>Klikk for å kopiere App ID</value></data>
+  <data name="Manage_LoadingDepotInfo" xml:space="preserve"><value>Laster depotinformasjon…</value></data>
+  <data name="Manage_MissingHint" xml:space="preserve"><value>På Steam, men ikke i lua-en din (ofte sensurerte eller svartelistede depoter)</value></data>
+  <data name="Manage_UnknownHint" xml:space="preserve"><value>Ødelagte, ikke-utgitte eller delte redistribuerbare depoter — vanligvis ingenting å bekymre seg for</value></data>
+  <data name="Manage_Clear" xml:space="preserve"><value>Tøm</value></data>
+  <data name="Manage_DeleteSelected" xml:space="preserve"><value>Slett valgte</value></data>
+  <data name="Manage_LoadingGames" xml:space="preserve"><value>Laster spillene dine…</value></data>
+  <data name="Manage_Opt_Any" xml:space="preserve"><value>Alle</value></data>
+  <data name="Manage_Opt_Free" xml:space="preserve"><value>Gratis</value></data>
+  <data name="Manage_Opt_Paid" xml:space="preserve"><value>Betalt</value></data>
+  <data name="Manage_Sort_RecentlyAdded" xml:space="preserve"><value>Nylig lagt til</value></data>
+  <data name="Manage_Sort_NameAZ" xml:space="preserve"><value>Navn (A–Å)</value></data>
+  <data name="Manage_Sort_ReleaseNewest" xml:space="preserve"><value>Utgivelsesdato (nyeste)</value></data>
+  <data name="Manage_Sort_Metacritic" xml:space="preserve"><value>Metacritic</value></data>
+  <data name="Manage_Sort_MostReviewed" xml:space="preserve"><value>Mest anmeldt</value></data>
+  <data name="Manage_PageSize_All" xml:space="preserve"><value>Alle</value></data>
+  <data name="Manage_PageLabel" xml:space="preserve"><value>Side {0} av {1}</value></data>
+  <data name="Manage_SelectionLabel" xml:space="preserve"><value>{0} valgt</value></data>
+  <data name="Manage_FetchingDetails" xml:space="preserve"><value>Henter detaljer for {0} apper</value></data>
+  <data name="Manage_Empty_NoMatch" xml:space="preserve"><value>Ingen spill samsvarer med filtrene dine.</value></data>
+  <data name="Manage_Empty_NoLuas" xml:space="preserve"><value>Ingen lua-filer funnet ennå. Legg til et spill fra Legg til-fanen.</value></data>
+  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>Steam-plassering ble ikke funnet — angi den i Innstillinger.</value></data>
+  <data name="Manage_Toast_NotFound_Title" xml:space="preserve"><value>Ikke funnet</value></data>
+  <data name="Manage_Toast_NotFound_Body" xml:space="preserve"><value>Det spillet er ikke lenger i biblioteket ditt.</value></data>
+  <data name="Manage_Toast_Refreshed_Title" xml:space="preserve"><value>Bibliotek oppdatert</value></data>
+  <data name="Manage_Toast_Refreshed_Body" xml:space="preserve"><value>{0} spill om bord.</value></data>
+  <data name="Manage_DepotError" xml:space="preserve"><value>Kunne ikke laste depotinformasjon (frakoblet eller ukjent app).</value></data>
+  <data name="Manage_Toggle_InLua" xml:space="preserve"><value>I lua</value></data>
+  <data name="Manage_Toggle_Missing" xml:space="preserve"><value>Manglende depoter / DLC</value></data>
+  <data name="Manage_Toggle_Unknown" xml:space="preserve"><value>Ukjente ting</value></data>
+  <data name="Manage_Depot" xml:space="preserve"><value>Depot</value></data>
+  <data name="Manage_SharedDepot" xml:space="preserve"><value>Delt depot</value></data>
+  <data name="Manage_DlcName" xml:space="preserve"><value>DLC {0}</value></data>
+  <data name="Manage_Delete_Title" xml:space="preserve"><value>Fjern lua-fil</value></data>
+  <data name="Manage_Delete_Body" xml:space="preserve"><value>Fjern «{0}» (App ID {1})?
+
+Dette sletter .lua-filen fra Steam\config\stplug-in.</value></data>
+  <data name="Manage_DeleteMany_Title" xml:space="preserve"><value>Fjern lua-filer</value></data>
+  <data name="Manage_DeleteMany_Body" xml:space="preserve"><value>Fjern {0} lua-filer?
+
+Dette sletter .lua-filene fra Steam\config\stplug-in.</value></data>
+  <data name="Manage_RemoveFailed_Title" xml:space="preserve"><value>Fjerning mislyktes</value></data>
+  <data name="Manage_RemoveFailed_Named" xml:space="preserve"><value>Kunne ikke slette "{0}":
+{1}</value></data>
+  <data name="Manage_RemoveFailed_Count" xml:space="preserve"><value>{0} filer kunne ikke slettes.</value></data>
+  <data name="Manage_RestartSteam_Title" xml:space="preserve"><value>Start Steam på nytt</value></data>
+  <data name="Manage_RestartSteam_Failed" xml:space="preserve"><value>Kunne ikke finne eller starte Steam. Angi plasseringen i Innstillinger.</value></data>
+  <data name="Fixes_Title" xml:space="preserve"><value>Fikser</value></data>
+  <data name="Fixes_Build" xml:space="preserve"><value>Bygg {0}</value></data>
+  <data name="Fixes_Manifest" xml:space="preserve"><value>Manifest</value></data>
+  <data name="Fixes_Fix" xml:space="preserve"><value>Fiks</value></data>
+  <data name="Fixes_Count" xml:space="preserve"><value>{0} fikser</value></data>
+  <data name="Fixes_Err_Load" xml:space="preserve"><value>Kunne ikke laste fikser — sjekk tilkoblingen din.</value></data>
+  <data name="Fixes_Empty_None" xml:space="preserve"><value>Ingen fikser tilgjengelig ennå.</value></data>
+  <data name="Fixes_SignIn" xml:space="preserve"><value>Logg inn med Discord for å laste ned fikser.</value></data>
+  <data name="Fixes_SignInRequired" xml:space="preserve"><value>Innlogging kreves</value></data>
+  <data name="Fixes_Toast_DownloadFailed" xml:space="preserve"><value>Nedlasting mislyktes</value></data>
+  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>Noe gikk galt — prøv igjen.</value></data>
+  <data name="Fixes_Toast_InstallFailed" xml:space="preserve"><value>Installasjonen mislyktes</value></data>
+  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>Kunne ikke installere — lukk Steam (eller start Steam på nytt) og prøv igjen.</value></data>
+  <data name="Fixes_Toast_FixInstalled" xml:space="preserve"><value>Fiks installert</value></data>
+  <data name="Fixes_Toast_FixInstalled_Body" xml:space="preserve"><value>Manifest for {0} installert.</value></data>
+  <data name="Fixes_Toast_GameNotFound" xml:space="preserve"><value>Spill ikke funnet</value></data>
+  <data name="Fixes_Toast_GameNotFound_Body" xml:space="preserve"><value>Installer {0} i Steam først, og bruk deretter fiksen.</value></data>
+  <data name="Fixes_Toast_PartiallyApplied" xml:space="preserve"><value>Fiks delvis brukt</value></data>
+  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>{0} fil(er) kunne ikke skrives — lukk spillet og prøv igjen.</value></data>
+  <data name="Fixes_Toast_FixApplied" xml:space="preserve"><value>Fiks brukt</value></data>
+  <data name="Fixes_Toast_FixApplied_Body" xml:space="preserve"><value>Fiks for {0} pakket ut i spillmappen.</value></data>
+  <data name="Fixes_Toast_CouldntApply" xml:space="preserve"><value>Kunne ikke bruke fiksen</value></data>
+  <data name="Fixes_Toast_Refreshed_Title" xml:space="preserve"><value>Oppdatert</value></data>
+  <data name="Fixes_Toast_Refreshed_Body" xml:space="preserve"><value>{0} spill med fixer.</value></data>
+  <data name="Add_Title" xml:space="preserve"><value>La oss hente Lua™!</value></data>
+  <data name="Add_Subtitle" xml:space="preserve"><value>Skriv inn en App ID, lim inn en Steam-lenke, eller søk etter spillnavn</value></data>
+  <data name="Add_SearchPlaceholder" xml:space="preserve"><value>Skriv inn App ID eller søk spill...</value></data>
+  <data name="Add_Featured_TopSellers" xml:space="preserve"><value>Bestselgere</value></data>
+  <data name="Add_Featured_NewReleases" xml:space="preserve"><value>Nye utgivelser</value></data>
+  <data name="Add_Released" xml:space="preserve"><value>Utgitt {0}</value></data>
+  <data name="Add_Fetch" xml:space="preserve"><value>Hent</value></data>
+  <data name="Add_Checking" xml:space="preserve"><value>Sjekker…</value></data>
+  <data name="Add_Reveal" xml:space="preserve"><value>Vis</value></data>
+  <data name="Add_Supporter" xml:space="preserve"><value>Supporter</value></data>
+  <data name="Add_Unlimited" xml:space="preserve"><value>Ubegrenset</value></data>
+  <data name="Add_RequiresOwnKey" xml:space="preserve"><value>Krever din egen API-nøkkel</value></data>
+  <data name="Add_Discord" xml:space="preserve"><value>Discord</value></data>
+  <data name="Add_JoinDiscord" xml:space="preserve"><value>Bli med i denne kildens Discord</value></data>
+  <data name="Add_Download" xml:space="preserve"><value>Last ned</value></data>
+  <data name="Add_NeedsHubcapKey" xml:space="preserve"><value>Trenger Hubcap-nøkkel</value></data>
+  <data name="Add_NeedsHubcapKey_Tip" xml:space="preserve"><value>Angi Hubcap API-nøkkelen din i Innstillinger for å låse opp denne kilden</value></data>
+  <data name="Add_Depots" xml:space="preserve"><value>DEPOTER</value></data>
+  <data name="Add_Available" xml:space="preserve"><value>TILGJENGELIG</value></data>
+  <data name="Add_Missing" xml:space="preserve"><value>MANGLER</value></data>
+  <data name="Add_NoKey" xml:space="preserve"><value>INGEN NØKKEL</value></data>
+  <data name="Add_DownloadLua" xml:space="preserve"><value>Last ned .lua</value></data>
+  <data name="Add_Generating" xml:space="preserve"><value>Genererer…</value></data>
+  <data name="Add_DlcHint" xml:space="preserve"><value>Legg .lua-filen i steam\config\stplug-in — sørg for at grunnspillet også er lagt til. Teller mot din daglige grense (25/dag).</value></data>
+  <data name="Add_AlreadyHaveFiles" xml:space="preserve"><value>Har du allerede filene?</value></data>
+  <data name="Add_SignIn_Dlc" xml:space="preserve"><value>Logg inn med Discord for å se DLC-opplåsinger.</value></data>
+  <data name="Add_SignIn_Download" xml:space="preserve"><value>Logg inn med Discord for å laste ned.</value></data>
+  <data name="Add_Err_BaseGame" xml:space="preserve"><value>Kunne ikke fastslå grunnspillet for denne DLC-en</value></data>
+  <data name="Add_Err_Generic" xml:space="preserve"><value>Noe gikk galt — sjekk tilkoblingen din og prøv igjen.</value></data>
+  <data name="Add_Err_Download" xml:space="preserve"><value>Nedlasting mislyktes — logg inn i LuaTools-appen med knappen «{0}» og prøv igjen.</value></data>
+  <data name="Add_Confirm_Replace" xml:space="preserve"><value>Erstatte "{0}"?</value></data>
+  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>Ingen depot-/DLC-endringer — samme innhold.</value></data>
+  <data name="Add_Status_Cancelled" xml:space="preserve"><value>Installasjon avbrutt — eksisterende filer er uendret.</value></data>
+  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>Kunne ikke installere {0} fil(er) — lukk Steam (eller bruk Start Steam på nytt) og prøv igjen.</value></data>
+  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>La til {0}: lua + {1} manifest(er).</value></data>
+  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>La til {0}. Steam henter manifester.</value></data>
+  <data name="Confirm_OpenSteamDb" xml:space="preserve"><value>Åpne på SteamDB</value></data>
+  <data name="Confirm_Shared" xml:space="preserve"><value>DELT</value></data>
+  <data name="Confirm_ReviewChanges" xml:space="preserve"><value>Dette erstatter den installerte lua-en. Se gjennom hva som endres:</value></data>
+  <data name="Confirm_Adding" xml:space="preserve"><value>Legger til ({0})</value></data>
+  <data name="Confirm_Removing" xml:space="preserve"><value>Fjerner ({0})</value></data>
+  <data name="Confirm_Skip" xml:space="preserve"><value>Hopp over</value></data>
+  <data name="Confirm_Replace" xml:space="preserve"><value>Erstatt</value></data>
+  <data name="Settings_Section_Startup" xml:space="preserve"><value>OPPSTART</value></data>
+  <data name="Settings_StartWithWindows" xml:space="preserve"><value>Start med Windows</value></data>
+  <data name="Settings_StartWithWindows_Hint" xml:space="preserve"><value>Start LuaTools automatisk når Windows starter.</value></data>
+  <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Minimer til systemstatusfeltet</value></data>
+  <data name="Settings_MinimizeToTray_Hint" xml:space="preserve"><value>Når du lukker vinduet, la LuaTools fortsette å kjøre i systemstatusfeltet i stedet for å avslutte. Dobbeltklikk på ikonet for å gjenopprette.</value></data>
+  <data name="Tray_Open" xml:space="preserve"><value>Åpne LuaTools</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Avslutt</value></data>
+
+  <data name="Add_FastFetch" xml:space="preserve"><value>FastFetch™️</value></data>
+  <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Automatisk nedlasting fra første tilgjengelige kilde</value></data>
+  <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>Ingen tilgjengelige kilder funnet for dette spillet</value></data>
+  <data name="Add_FastFetch_Via" xml:space="preserve"><value>· via {0}</value></data>
+  <data name="Plugin_Title" xml:space="preserve"><value>LuaTools-programtillegg</value></data>
+  <data name="Plugin_Subtitle" xml:space="preserve"><value>LuaTools Steam-programtillegget! — Bruker nå LuaLoader i stedet for Shittenium</value></data>
+  <data name="Plugin_CardTitle" xml:space="preserve"><value>Status</value></data>
+  <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Oppdatering tilgjengelig</value></data>
+  <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>Installert versjon</value></data>
+  <data name="Plugin_Row_Frontend" xml:space="preserve"><value>Frontend</value></data>
+  <data name="Plugin_Row_Loader" xml:space="preserve"><value>Laster (winmm.dll)</value></data>
+  <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Millennium oppdaget — LuaTools kjører ved siden av det. Installasjon deaktiverer Milleniums egen kopi av dette programtillegget, slik at bare LuaLoader injiserer.</value></data>
+  <data name="Plugin_Footer" xml:space="preserve"><value>LuaLoader installeres i Steam-mappen din. Denne appen fungerer som backend — hvis du lukker den fra systemstatusfeltet, slutter programtillegget å fungere!</value></data>
+  <data name="Plugin_Btn_Install" xml:space="preserve"><value>Installer</value></data>
+  <data name="Plugin_Btn_Update" xml:space="preserve"><value>Oppdater</value></data>
+  <data name="Plugin_Btn_Reinstall" xml:space="preserve"><value>Installer på nytt</value></data>
+  <data name="Plugin_Btn_Uninstall" xml:space="preserve"><value>Avinstaller</value></data>
+  <data name="Plugin_Btn_CheckForUpdates" xml:space="preserve"><value>Se etter oppdateringer</value></data>
+  <data name="Plugin_Checking" xml:space="preserve"><value>Sjekker…</value></data>
+  <data name="Plugin_Status_Installed" xml:space="preserve"><value>Installert</value></data>
+  <data name="Plugin_Status_NotInstalled" xml:space="preserve"><value>Ikke installert</value></data>
+  <data name="Plugin_Status_UpToDate" xml:space="preserve"><value>Oppdatert</value></data>
+  <data name="Plugin_Status_OutOfDate" xml:space="preserve"><value>Utdatert</value></data>
+  <data name="Plugin_Version_Unknown" xml:space="preserve"><value>ukjent</value></data>
+  <data name="Plugin_Version_Offline" xml:space="preserve"><value>frakoblet</value></data>
+  <data name="Plugin_Status_OfflineCheck" xml:space="preserve"><value>Kunne ikke nå GitHub for å se etter oppdateringer.</value></data>
+  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>Et annet program bruker allerede port 8080 — programtilleggets nettleserbro fungerer kanskje ikke. Lukk det som bruker den porten, og installer på nytt eller start Steam på nytt.</value></data>
+  <data name="Plugin_Confirm_RestartBody" xml:space="preserve"><value>Dette lukker og starter Steam på nytt for å ta i bruk lasteren. Fortsette?</value></data>
+  <data name="Plugin_Confirm_RestartCaption" xml:space="preserve"><value>Start Steam på nytt</value></data>
+  <data name="Plugin_Toast_Title" xml:space="preserve"><value>Programtillegg</value></data>
+  <data name="Plugin_Toast_Installed" xml:space="preserve"><value>Programtillegg installert. Steam starter på nytt for å laste det.</value></data>
+  <data name="Plugin_Toast_InstallFailed" xml:space="preserve"><value>Installasjonen mislyktes: {0}</value></data>
+  <data name="Plugin_Toast_Removed" xml:space="preserve"><value>Programtillegg fjernet. Steam starter på nytt.</value></data>
+  <data name="Plugin_Toast_UninstallFailed" xml:space="preserve"><value>Avinstallasjonen mislyktes: {0}</value></data>
+  <data name="Plugin_Toast_UpdateAvailable" xml:space="preserve"><value>En oppdatering er tilgjengelig.</value></data>
+  <data name="Plugin_Toast_UpToDate" xml:space="preserve"><value>Du er oppdatert.</value></data>
+  <data name="Plugin_Err_SteamNotFound" xml:space="preserve"><value>Fant ikke Steam-installasjonen.</value></data>
+  <data name="Plugin_Err_GithubUnreachable" xml:space="preserve"><value>Kunne ikke nå GitHub for å hente den nyeste utgivelsen.</value></data>
+  <data name="Plugin_Err_MissingAssets" xml:space="preserve"><value>Utgivelsen {0} mangler {1} eller {2}.</value></data>
+  <data name="Plugin_Err_VerifyFailed" xml:space="preserve"><value>Hash-verifisering av {0} mislyktes.</value></data>
+  <data name="Plugin_Err_NoLuatoolsJs" xml:space="preserve"><value>plugin.zip inneholdt ikke public/luatools.js.</value></data>
+  <data name="Plugin_About_Header" xml:space="preserve"><value>Viktige funksjoner</value></data>
+  <data name="Plugin_Feature_StoreButton" xml:space="preserve"><value>Legger til en «Add via LuaTools»-knapp på Steam-butikksider</value></data>
+  <data name="Plugin_Feature_AutoUpdate" xml:space="preserve"><value>Oppdaterer seg selv automatisk</value></data>
+  <data name="Plugin_Feature_Millennium" xml:space="preserve"><value>Fungerer med eller uten Millennium</value></data>
+  <data name="Drop_LinkHint" xml:space="preserve"><value>…eller dra inn en SteamDB-/Steam-butikklenke for å legge til det spillet.</value></data>
+  <data name="Manage_Action_ManageBuild" xml:space="preserve"><value>Administrer depoter</value></data>
+  <data name="Manage_AboutHeader" xml:space="preserve"><value>Om</value></data>
+  <data name="Manage_Info_Developer" xml:space="preserve"><value>Utvikler</value></data>
+  <data name="Manage_Info_Publisher" xml:space="preserve"><value>Utgiver</value></data>
+  <data name="Nav_Builds" xml:space="preserve"><value>Depoter</value></data>
+  <data name="Builds_Title" xml:space="preserve"><value>Depoter</value></data>
+  <data name="Builds_Subtitle" xml:space="preserve"><value>Ta vare på flere versjoner av et spills lua, og velg hvilken Steam bruker.</value></data>
+  <data name="Builds_NoSelection" xml:space="preserve"><value>Velg et spill til venstre for å se forhåndsinnstillingene til det.</value></data>
+  <data name="Builds_ActiveBuild" xml:space="preserve"><value>Aktiv forhåndsinnstilling</value></data>
+  <data name="Builds_Active" xml:space="preserve"><value>AKTIV</value></data>
+  <data name="Builds_Variant_Default" xml:space="preserve"><value>Standard</value></data>
+  <data name="Builds_Variant_Build" xml:space="preserve"><value>Build {0}</value></data>
+  <data name="Builds_Variant_Preset" xml:space="preserve"><value>Lagret · {0}</value></data>
+  <data name="Builds_Pinned" xml:space="preserve"><value>Låst</value></data>
+  <data name="Builds_AutoUpdating" xml:space="preserve"><value>Oppdateres automatisk</value></data>
+  <data name="Builds_LatestBuild" xml:space="preserve"><value>Nyeste build på Steam: {0}</value></data>
+  <data name="Builds_Manifest" xml:space="preserve"><value>manifest {0}</value></data>
+  <data name="Builds_ManifestLatest" xml:space="preserve"><value>nyeste er {0}</value></data>
+  <data name="Builds_PinDisabled" xml:space="preserve"><value>låsing av (autooppdatering)</value></data>
+  <data name="Builds_Meta_Depots" xml:space="preserve"><value>{0} depoter · {1} DLC</value></data>
+  <data name="Builds_Meta_Unsaved" xml:space="preserve"><value>ikke lagret</value></data>
+  <data name="Builds_Source" xml:space="preserve"><value>fra {0}</value></data>
+  <data name="Builds_Action_Apply" xml:space="preserve"><value>Bruk</value></data>
+  <data name="Builds_Action_Rename" xml:space="preserve"><value>Gi nytt navn</value></data>
+  <data name="Builds_Action_Edit" xml:space="preserve"><value>Rediger</value></data>
+  <data name="Builds_Action_Delete" xml:space="preserve"><value>Slett</value></data>
+  <data name="Builds_Action_Save" xml:space="preserve"><value>Lagre</value></data>
+  <data name="Builds_Action_SaveAsPreset" xml:space="preserve"><value>Lagre som forhåndsinnstilling</value></data>
+  <data name="Builds_Action_Cancel" xml:space="preserve"><value>Avbryt</value></data>
+  <data name="Builds_RenamePlaceholder" xml:space="preserve"><value>Gi denne forhåndsinnstillingen et navn…</value></data>
+  <data name="Builds_Editor_Title" xml:space="preserve"><value>Redigerer luaen Steam bruker</value></data>
+  <data name="Builds_Delete_Title" xml:space="preserve"><value>Slette denne forhåndsinnstillingen?</value></data>
+  <data name="Builds_Delete_Body" xml:space="preserve"><value>«{0}» fjernes fra de lagrede forhåndsinnstillingene dine. Dette påvirker ikke selve spillet.</value></data>
+  <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>Forhåndsinnstillingen som er i bruk, kan ikke slettes.</value></data>
+  <data name="Builds_Apply_Done" xml:space="preserve"><value>Bruker nå «{0}».</value></data>
+  <data name="Builds_Apply_Failed" xml:space="preserve"><value>Kunne ikke bytte forhåndsinnstilling — lua-filen kan være i bruk.</value></data>
+  <data name="Builds_Save_Failed" xml:space="preserve"><value>Kunne ikke lagre — lua-filen kan være i bruk.</value></data>
+  <data name="Builds_Preset_Saved" xml:space="preserve"><value>Lagret som forhåndsinnstilling.</value></data>
+  <data name="Builds_Action_SaveTo" xml:space="preserve"><value>Lagre i «{0}»</value></data>
+  <data name="Builds_Action_SaveAsNew" xml:space="preserve"><value>Lagre som ny</value></data>
+  <data name="Builds_Save_Updated" xml:space="preserve"><value>«{0}» oppdatert.</value></data>
+  <data name="Builds_Depot_Lock" xml:space="preserve"><value>Lås</value></data>
+  <data name="Builds_Depot_LockTip" xml:space="preserve"><value>Låst: dette depotet blir værende på manifestet over. Ulåst: Steam oppdaterer det til nyeste versjon. (Kommenterer setManifestid-linjen inn eller ut.)</value></data>
+  <data name="Builds_Depot_EnableTip" xml:space="preserve"><value>På: dekrypteringsnøkkelen til dette depotet brukes. Av: depotet låses ikke opp i det hele tatt. (Kommenterer addappid-linjen inn eller ut.)</value></data>
+  <data name="Builds_Depot_Search" xml:space="preserve"><value>Søk i depoter etter navn, ID eller type…</value></data>
+  <data name="Builds_Depot_NoMatch" xml:space="preserve"><value>Ingen depoter samsvarer med søket ditt.</value></data>
+  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>Du redigerer en forhåndsinnstilling som ikke er tatt i bruk — endringer lagres rett i den, og Steam fortsetter å bruke den aktive forhåndsinnstillingen til du trykker Bruk.</value></data>
+  <data name="Manage_Action_LaunchOptions" xml:space="preserve"><value>Oppstartsvalg…</value></data>
+  <data name="Launch_Title" xml:space="preserve"><value>Oppstartsvalg</value></data>
+  <data name="Launch_Loading" xml:space="preserve"><value>Leser Steams app-buffer…</value></data>
+  <data name="Launch_NotFound" xml:space="preserve"><value>Steam har ennå ingen bufret informasjon om dette spillet. Start Steam én gang, og prøv på nytt.</value></data>
+  <data name="Launch_UnsupportedFormat" xml:space="preserve"><value>Steams app-buffer har et format denne versjonen ikke forstår ({0}). Oppdater LuaTools.</value></data>
+  <data name="Launch_ReadFailed" xml:space="preserve"><value>Kunne ikke lese Steams app-buffer. {0}</value></data>
+  <data name="Launch_ExecutableRequired" xml:space="preserve"><value>Hvert oppstartsvalg trenger en kjørbar fil.</value></data>
+  <data name="Launch_Add" xml:space="preserve"><value>Legg til</value></data>
+  <data name="Launch_Delete" xml:space="preserve"><value>Slett</value></data>
+  <data name="Launch_Field_Executable" xml:space="preserve"><value>Kjørbar fil</value></data>
+  <data name="Launch_Field_Arguments" xml:space="preserve"><value>Argumenter</value></data>
+  <data name="Launch_Field_WorkingDir" xml:space="preserve"><value>Arbeidsmappe</value></data>
+  <data name="Launch_Field_Description" xml:space="preserve"><value>Etikett (vises i Steams spillmeny)</value></data>
+  <data name="Launch_Field_Os" xml:space="preserve"><value>Operativsystem</value></data>
+  <data name="Launch_Field_Type" xml:space="preserve"><value>Type</value></data>
+  <data name="Launch_Field_BetaKey" xml:space="preserve"><value>Bare på grenen</value></data>
+  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Navnet på grenen dette valget er begrenset til — for eksempel beta, default, development. La stå tomt for å vise det på alle grener.</value></data>
+  <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>Bare hvis DLC-en eies (App ID)</value></data>
+  <data name="Launch_InstallPath" xml:space="preserve"><value>Installasjonsbane: {0}</value></data>
+  <data name="Launch_SteamRestartNote" xml:space="preserve"><value>Når endringene tas i bruk, lukkes og åpnes Steam på nytt.</value></data>
+  <data name="Launch_Restore" xml:space="preserve"><value>Gjenopprett original</value></data>
+  <data name="Launch_Restore_Tip" xml:space="preserve"><value>Setter tilbake oppstartsvalgene Steam kom med, før LuaTools endret dem.</value></data>
+  <data name="Launch_Restore_Title" xml:space="preserve"><value>Gjenopprette de opprinnelige oppstartsvalgene?</value></data>
+  <data name="Launch_Restore_Body" xml:space="preserve"><value>Dette setter oppstartsvalgene tilbake slik Steam hadde dem, og forkaster endringene dine. Steam lukkes og åpnes på nytt. Fortsette?</value></data>
+  <data name="Launch_NothingToRestore" xml:space="preserve"><value>Dette spillet er ikke endret, så det er ingenting å gjenopprette.</value></data>
+  <data name="Launch_ApplyNow_Title" xml:space="preserve"><value>Ta i bruk i Steam nå?</value></data>
+  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>Endringene dine er lagret. For å skrive dem til Steam må Steam lukkes og åpnes på nytt — gjøre det nå? Velg Avbryt for å ta dem i bruk senere.</value></data>
+  <data name="Launch_Staged" xml:space="preserve"><value>Lagret. Ta dem i bruk fra dette vinduet når du kan starte Steam på nytt.</value></data>
+  <data name="Launch_Applied" xml:space="preserve"><value>Oppstartsvalgene er tatt i bruk.</value></data>
+  <data name="Launch_Applied_Restarted" xml:space="preserve"><value>Oppstartsvalgene er tatt i bruk. Steam ble startet på nytt.</value></data>
+  <data name="Launch_ApplyFailed" xml:space="preserve"><value>Kunne ikke ta i bruk oppstartsvalgene. {0}</value></data>
+  <data name="Launch_Drift_Title" xml:space="preserve"><value>Oppstartsvalgene ble tilbakestilt</value></data>
+  <data name="Launch_Drift_Body" xml:space="preserve"><value>Steam har overskrevet oppstartsvalgene dine for {0} spill. Å ta dem i bruk på nytt lukker og åpner Steam.</value></data>
+  <data name="Launch_Drift_Action" xml:space="preserve"><value>Ta i bruk på nytt</value></data>
+  <data name="Err_SteamNotFound" xml:space="preserve"><value>Fant ikke Steam-plasseringen. Angi den i Innstillinger.</value></data>
+  <data name="Err_GithubUnreachable" xml:space="preserve"><value>Kunne ikke nå GitHub. Sjekk tilkoblingen og prøv igjen.</value></data>
+  <data name="Err_UpdateServerUnreachable" xml:space="preserve"><value>Kunne ikke nå oppdateringsserveren. Sjekk tilkoblingen og prøv igjen.</value></data>
+  <data name="Err_Cancelled" xml:space="preserve"><value>Avbrutt.</value></data>
+  <data name="Err_CancelledByUser" xml:space="preserve"><value>Avbrutt av brukeren</value></data>
+  <data name="Err_ReleaseMissingDownload" xml:space="preserve"><value>Den forventede nedlastingen mangler i utgivelsen.</value></data>
+  <data name="Err_ReleaseMissingFile" xml:space="preserve"><value>{0} mangler i utgivelsen.</value></data>
+  <data name="Err_VerifyFailed" xml:space="preserve"><value>Nedlastingen besto ikke verifiseringen (sha256 stemmer ikke).</value></data>
+  <data name="Err_VerifyFailedFile" xml:space="preserve"><value>{0} besto ikke verifiseringen (sha256 stemmer ikke).</value></data>
+  <data name="Err_DownloadMissingFiles" xml:space="preserve"><value>Mangler i nedlastingen: {0}.</value></data>
+  <data name="Err_WriteFailedCount" xml:space="preserve"><value>Kunne ikke skrive {0} fil(er). Lukk Steam og prøv igjen.</value></data>
+  <data name="Err_WriteFailedFile" xml:space="preserve"><value>Kunne ikke skrive {0}. Lukk Steam og prøv igjen.</value></data>
+  <data name="Err_OpenDownloadFailed" xml:space="preserve"><value>Kunne ikke åpne nedlastingen: {0}</value></data>
+  <data name="Err_NoSourceAvailable" xml:space="preserve"><value>Ingen tilgjengelig kilde for dette spillet.</value></data>
+  <data name="Auth_Err_Timeout" xml:space="preserve"><value>Tidsavbrudd ved innlogging. Ingen svar fra nettleseren.</value></data>
+  <data name="Auth_Err_TokenExchangeFailed" xml:space="preserve"><value>Tokenutveksling mislyktes ({0}): {1}</value></data>
+  <data name="Auth_Err_TokenExchangeEmpty" xml:space="preserve"><value>Tokenutvekslingen returnerte en tom økt.</value></data>
+  <data name="Auth_Err_NotSignedIn" xml:space="preserve"><value>Ikke logget inn.</value></data>
+  <data name="Auth_Err_RefreshFailed" xml:space="preserve"><value>Fornyelse av økten mislyktes ({0}).</value></data>
+  <data name="Auth_Err_RefreshEmpty" xml:space="preserve"><value>Fornyelsen av økten returnerte en tom økt.</value></data>
+  <data name="Api_Err_EmptyDownloadLink" xml:space="preserve"><value>Nedlastingslenken var tom. Prøv igjen.</value></data>
+  <data name="Api_Err_DownloadFailed" xml:space="preserve"><value>Nedlastingen mislyktes ({0}).</value></data>
+  <data name="Api_Err_RequestFailed" xml:space="preserve"><value>Forespørselen mislyktes ({0})</value></data>
+  <data name="Api_Err_SessionExpired" xml:space="preserve"><value>Økten er utløpt. Logg inn på nytt.</value></data>
+  <data name="Hubcap_Err_InvalidKey" xml:space="preserve"><value>Hubcap-nøkkelen din er ugyldig eller utløpt.</value></data>
+  <data name="Hubcap_Err_LimitReached" xml:space="preserve"><value>Du har nådd den daglige Hubcap-grensen.</value></data>
+  <data name="Hubcap_Err_NoManifest" xml:space="preserve"><value>Det finnes ingen Hubcap-manifest for denne appen.</value></data>
+  <data name="Hubcap_Err_DownloadFailed" xml:space="preserve"><value>Hubcap-nedlastingen mislyktes ({0}).</value></data>
+  <data name="Nav_Downloads" xml:space="preserve"><value>Nedlastinger</value></data>
+  <data name="Downloads_Title" xml:space="preserve"><value>Nedlastinger</value></data>
+  <data name="Downloads_Empty" xml:space="preserve"><value>Ingen nedlastinger akkurat nå. Kom i gang – last ned noe!</value></data>
+  <data name="Downloads_Section_Active" xml:space="preserve"><value>Kø</value></data>
+  <data name="Downloads_Section_History" xml:space="preserve"><value>Historikk</value></data>
+  <data name="Downloads_Status_Queued" xml:space="preserve"><value>I kø</value></data>
+  <data name="Downloads_Status_Downloading" xml:space="preserve"><value>Laster ned</value></data>
+  <data name="Downloads_Status_AwaitingConfirm" xml:space="preserve"><value>Venter på deg</value></data>
+  <data name="Downloads_Status_Installing" xml:space="preserve"><value>Installerer</value></data>
+  <data name="Downloads_Status_Completed" xml:space="preserve"><value>Ferdig</value></data>
+  <data name="Downloads_Status_Failed" xml:space="preserve"><value>Mislyktes</value></data>
+  <data name="Downloads_Status_Cancelled" xml:space="preserve"><value>Avbrutt</value></data>
+  <data name="Downloads_Action_Cancel" xml:space="preserve"><value>Avbryt</value></data>
+  <data name="Downloads_Action_Retry" xml:space="preserve"><value>Prøv igjen</value></data>
+  <data name="Downloads_Action_Remove" xml:space="preserve"><value>Fjern</value></data>
+  <data name="Downloads_Action_MoveUp" xml:space="preserve"><value>Flytt opp</value></data>
+  <data name="Downloads_Action_MoveDown" xml:space="preserve"><value>Flytt ned</value></data>
+  <data name="Downloads_Action_ClearHistory" xml:space="preserve"><value>Tøm historikk</value></data>
+  <data name="Downloads_Action_Review" xml:space="preserve"><value>Se over</value></data>
+  <data name="Downloads_Of" xml:space="preserve"><value>{0} av {1}</value></data>
+  <data name="Downloads_Eta" xml:space="preserve"><value>{0} igjen</value></data>
+  <data name="Downloads_ActionRequired" xml:space="preserve"><value>Krever handling</value></data>
+  <data name="Downloads_Err_Interrupted" xml:space="preserve"><value>Avbrutt da appen ble lukket.</value></data>
+  <data name="Downloads_Kind_Dlc" xml:space="preserve"><value>DLC-opplåsing</value></data>
+  <data name="Fixes_NotInstalled_Hint" xml:space="preserve"><value>Installer spillet først for å bruke en fiks.</value></data>
+  <data name="Downloads_Status_Paused" xml:space="preserve"><value>Satt på pause</value></data>
+  <data name="Downloads_Status_Verifying" xml:space="preserve"><value>Verifiserer…</value></data>
+  <data name="Downloads_Action_Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="Downloads_Action_Resume" xml:space="preserve"><value>Fortsett</value></data>
+  <data name="Downloads_Kind_Depot" xml:space="preserve"><value>Depotfiler</value></data>
+  <data name="Downloads_Depots_Progress" xml:space="preserve"><value>Depoter · {0} av {1}</value></data>
+  <data name="Depot_Err_Tool" xml:space="preserve"><value>Fikk ikke tak i depot-nedlasteren.</value></data>
+  <data name="Depot_Err_NoKeys" xml:space="preserve"><value>Fant ingen dekrypteringsnøkler for dette spillet.</value></data>
+  <data name="Depot_Err_Failed" xml:space="preserve"><value>Depot {0} mislyktes: {1}</value></data>
+  <data name="Depot_Status_Done" xml:space="preserve"><value>Lastet ned {0} depoter til {1}.</value></data>
+  <data name="Builds_Action_Download" xml:space="preserve"><value>Last ned</value></data>
+  <data name="Builds_Select_Title" xml:space="preserve"><value>Velg depoter å laste ned</value></data>
+  <data name="Builds_Select_Confirm" xml:space="preserve"><value>Last ned {0} depoter ({1})</value></data>
+  <data name="Builds_Select_NoManifest" xml:space="preserve"><value>Dette depotet oppgir ingen versjon å laste ned.</value></data>
+  <data name="Builds_Select_All" xml:space="preserve"><value>Velg alle</value></data>
+  <data name="Builds_Select_None" xml:space="preserve"><value>Ingen depoter valgt</value></data>
+  <data name="Builds_Select_ChooseFolder" xml:space="preserve"><value>Velg hvor depotfilene skal lagres</value></data>
+  <data name="Depot_Err_NoSpace" xml:space="preserve"><value>Ikke nok diskplass: trenger {0}, bare {1} ledig.</value></data>
+  <data name="Builds_Select_SaveTo" xml:space="preserve"><value>Lagre i</value></data>
+  <data name="Builds_Select_Space" xml:space="preserve"><value>Trenger {0} · {1} ledig på {2}</value></data>
+  <data name="Builds_Select_SignIn" xml:space="preserve"><value>Logg inn for å laste ned dette depotet.</value></data>
+  <data name="Depot_Err_SignIn" xml:space="preserve"><value>Logg inn for å laste ned depoter.</value></data>
+  <data name="Downloads_Depot_FetchingManifest" xml:space="preserve"><value>henter manifest</value></data>
+  <data name="Depot_Err_NoManifest" xml:space="preserve"><value>Fikk ikke tak i manifestet for dette depotet.</value></data>
+  <data name="Downloads_Depots_Preparing" xml:space="preserve"><value>Forbereder · {0} av {1}</value></data>
+  <data name="Downloads_Depots_GettingTool" xml:space="preserve"><value>Henter nedlasteren</value></data>
+  <data name="Downloads_Kind_Tool" xml:space="preserve"><value>Verktøy</value></data>
+  <data name="Downloads_SteamAutoCrack" xml:space="preserve"><value>SteamAutoCrack</value></data>
+  <data name="Downloads_SAC_GettingRuntime" xml:space="preserve"><value>Kontrollerer .NET-kjøretid</value></data>
+  <data name="Downloads_SAC_GettingTool" xml:space="preserve"><value>Henter SteamAutoCrack</value></data>
+  <data name="Downloads_SAC_Launched" xml:space="preserve"><value>SteamAutoCrack er åpnet.</value></data>
+  <data name="Downloads_SAC_Err_Runtime" xml:space="preserve"><value>Kunne ikke installere .NET-kjøretiden SteamAutoCrack trenger.</value></data>
+  <data name="Downloads_SAC_Err_Restart" xml:space="preserve"><value>.NET-kjøretiden ble installert, men Windows må startes på nytt før SteamAutoCrack kan kjøre.</value></data>
+  <data name="Downloads_SAC_Err_Tool" xml:space="preserve"><value>Kunne ikke laste ned SteamAutoCrack.</value></data>
+  <data name="Downloads_SAC_Err_Launch" xml:space="preserve"><value>Kunne ikke starte SteamAutoCrack.</value></data>
+  <data name="Downloads_SAC_Updated" xml:space="preserve"><value>SteamAutoCrack er oppdatert.</value></data>
+  <data name="Downloads_Depot_PreAllocating" xml:space="preserve"><value>tildeler filer</value></data>
+  <data name="Downloads_Depot_Validating" xml:space="preserve"><value>kontrollerer eksisterende filer</value></data>
+  <data name="Depot_Cancel_Title" xml:space="preserve"><value>Avbryt nedlasting</value></data>
+  <data name="Depot_Cancel_Body" xml:space="preserve"><value>{0} er allerede skrevet til:
+{1}
+
+Ja - stopp og slett filene
+Nei - stopp, men behold dem
+Avbryt - fortsett nedlastingen</value></data>
+  <data name="Depot_Cancel_DeleteFailed" xml:space="preserve"><value>Kunne ikke slette de nedlastede filene. De ligger fortsatt i {0}.</value></data>
+  <data name="Common_CopyAppId" xml:space="preserve"><value>Kopier App ID</value></data>
+  <data name="Common_ShowInFolder" xml:space="preserve"><value>Vis i mappe</value></data>
+  <data name="Err_ClipboardBusy" xml:space="preserve"><value>Kunne ikke kopiere — en annen app bruker utklippstavlen.</value></data>
+  <data name="Err_PathMissing" xml:space="preserve"><value>Kunne ikke åpne {0} — den kan være flyttet eller slettet.</value></data>
+  <data name="Builds_Select_NoKey" xml:space="preserve"><value>Ingen dekrypteringsnøkkel i Lua for denne depoten.</value></data>
+  <data name="Depot_Err_BadKey" xml:space="preserve"><value>Dekrypteringsnøkkelen for depot {0} er feil.</value></data>
+  <data name="Depot_Err_NoKeyFor" xml:space="preserve"><value>Ingen dekrypteringsnøkkel i Lua for depot {0}.</value></data>
+  <data name="Builds_Select_SharedHint" xml:space="preserve"><value>Delt kjøretid — vanligvis allerede installert. Huk av for å laste ned likevel.</value></data>
+  <data name="Downloads_ClearHistory_Confirm" xml:space="preserve"><value>Fjerne alle {0} oppføringer fra nedlastingsloggen? Nedlastede filer påvirkes ikke.</value></data>
+  <data name="Fixes_Applied_Hint" xml:space="preserve"><value>Denne rettelsen er allerede brukt. Angre den hvis du vil installere en annen.</value></data>
+  <data name="Fixes_MyGames" xml:space="preserve"><value>Mine spill</value></data>
+  <data name="Fixes_MyGames_Count" xml:space="preserve"><value>{0} av spillene dine har rettelser. Bla i listen for å se resten.</value></data>
+  <data name="Fixes_MyGames_NotInstalled" xml:space="preserve"><value>Ingen lua-filer lagt til ennå. Legg til (eller installer) et spill for å se det her.</value></data>
+  <data name="Fixes_Revert" xml:space="preserve"><value>Angre</value></data>
+  <data name="Fixes_Revert_Cancel" xml:space="preserve"><value>Avbryt</value></data>
+  <data name="Fixes_Revert_Confirm_Body" xml:space="preserve"><value>Angre «{0}»? Endrede filer gjenopprettes fra sikkerhetskopien, og filer lagt til av rettelsen slettes.</value></data>
+  <data name="Fixes_Revert_Confirm_Title" xml:space="preserve"><value>Angre rettelsen for {0}?</value></data>
+  <data name="Fixes_Revert_Done" xml:space="preserve"><value>Rettelse angret</value></data>
+  <data name="Fixes_Revert_Done_Body" xml:space="preserve"><value>{0} gjenopprettet, {1} tillagte filer fjernet.</value></data>
+  <data name="Fixes_Revert_Failed" xml:space="preserve"><value>Kunne ikke angre rettelsen</value></data>
+  <data name="Fixes_Revert_NoRecord" xml:space="preserve"><value>Ingen registrering av at denne rettelsen er brukt. Den kan allerede være angret.</value></data>
+  <data name="Fixes_Revert_Conflict" xml:space="preserve"><value>Fiksen kan ikke tilbakestilles trygt</value></data>
+  <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>{0} er endret siden denne fiksen ble brukt, så gjenoppretting ville overskrive de endringene. Hvis du har brukt en annen fiks oppå, tilbakestill den først. {1} fil(er) berørt.</value></data>
+  <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Rettelse delvis angret</value></data>
+  <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>{0} fil(er) kunne ikke gjenopprettes. Lukk spillet og prøv igjen.</value></data>
+  <data name="Settings_SearchPlaceholder" xml:space="preserve"><value>Søkeinnstillinger...</value></data>
+  <data name="Settings_SearchEmpty" xml:space="preserve"><value>Ingen innstillingsdel samsvarer.</value></data>
+  <data name="Settings_OfflineHint" xml:space="preserve"><value>Frakoblet – pålogging og leverandørnøkkelsjekker trenger en tilkobling.</value></data>
+  <data name="Settings_Section_Glossary" xml:space="preserve"><value>ORDLISTE</value></data>
+  <data name="Settings_Group_Account" xml:space="preserve"><value>KONTO OG LEVERANDØRER</value></data>
+  <data name="Settings_Group_App" xml:space="preserve"><value>SØKNAD</value></data>
+  <data name="Settings_Group_Support" xml:space="preserve"><value>STØTTE OG REFERANSE</value></data>
+  <data name="Glossary_T_Lua" xml:space="preserve"><value>Lua / manifest</value></data>
+  <data name="Glossary_D_Lua" xml:space="preserve"><value>.lua-filen som forteller opplåseren hvilke apper og depoter som skal aktiveres for et spill.</value></data>
+  <data name="Glossary_T_Depot" xml:space="preserve"><value>Depot</value></data>
+  <data name="Glossary_D_Depot" xml:space="preserve"><value>En nedlastbar innholdsenhet Steam leverer; et spills filer live i ett eller flere depoter.</value></data>
+  <data name="Glossary_T_Preset" xml:space="preserve"><value>Forhåndsinnstilling / variant</value></data>
+  <data name="Glossary_D_Preset" xml:space="preserve"><value>En lagret lua-versjon du kan bytte mellom uten å laste ned noe igjen.</value></data>
+  <data name="Glossary_T_Fix" xml:space="preserve"><value>Fix</value></data>
+  <data name="Glossary_D_Fix" xml:space="preserve"><value>En kompatibilitetsoppdatering – et manifest eller ekstra filer – brukt på et spill.</value></data>
+  <data name="Glossary_T_Plugin" xml:space="preserve"><value>Plugin</value></data>
+  <data name="Glossary_D_Plugin" xml:space="preserve"><value>Komponenten injisert i Steam som driver "legg til"-knappen i butikken.</value></data>
+  <data name="Glossary_T_Loader" xml:space="preserve"><value>Laster</value></data>
+  <data name="Glossary_D_Loader" xml:space="preserve"><value>DLL-en plassert ved siden av Steam som starter plugin-en når Steam starter.</value></data>  <data name="Downloads_ShowMore" xml:space="preserve"><value>Vis {0} til</value></data>
+  <data name="Settings_ResetPrefs" xml:space="preserve"><value>Tilbakestill preferanser</value></data>
+  <data name="Settings_ResetPrefs_Hint" xml:space="preserve"><value>Gjenoppretter standardinnstillinger (automatisk oppdatering, sidestørrelser, oppstartsatferd, DNS). Din Steam-bane, modus, språk og API-nøkler beholdes.</value></data>
+  <data name="Settings_ResetPrefs_Confirm" xml:space="preserve"><value>Vil du gjenopprette alle innstillinger til standardinnstillingene? Steam-sti, modus, språk og API-nøkler vil IKKE bli endret.</value></data>
+  <data name="Settings_ResetPrefs_Done" xml:space="preserve"><value>Preferanser gjenopprettet til standardverdier.</value></data>
+  <data name="Plugin_Chip_Active" xml:space="preserve"><value>Aktiv</value></data>
+  <data name="Plugin_Chip_NeedsInstall" xml:space="preserve"><value>Krever installasjon</value></data>
+  <data name="Plugin_Chip_Update" xml:space="preserve"><value>Oppdatering tilgjengelig</value></data>
+  <data name="Plugin_Chip_UpToDate" xml:space="preserve"><value>Oppdatert</value></data>
+  <data name="Plugin_Chip_Detected" xml:space="preserve"><value>Oppdaget</value></data>
+  <data name="Plugin_Chip_NotDetected" xml:space="preserve"><value>Ikke oppdaget</value></data>
+  <data name="Plugin_ViewGitHub" xml:space="preserve"><value>Se på GitHub</value></data>
+  <data name="Settings_Transfer_Title" xml:space="preserve"><value>Eksporter / importer innstillinger</value></data>
+  <data name="Settings_Transfer_Hint" xml:space="preserve"><value>Flytt innstillingene dine mellom maskiner. API-nøkler er aldri inkludert – de forblir i sikker lagring på denne PC-en.</value></data>
+  <data name="Settings_Export" xml:space="preserve"><value>Eksporter innstillinger...</value></data>
+  <data name="Settings_Export_Done" xml:space="preserve"><value>Innstillinger eksportert til {0}.</value></data>
+  <data name="Settings_Import" xml:space="preserve"><value>Importer innstillinger...</value></data>
+  <data name="Settings_Import_Invalid" xml:space="preserve"><value>Den filen er ikke en gyldig eksport av LuaTools-innstillinger.</value></data>
+  <data name="Settings_Import_Confirm" xml:space="preserve"><value>Vil du bruke {0}-innstillinger fra denne filen? Gjeldende preferanser vil bli overskrevet. API-nøkler importeres aldri.</value></data>
+  <data name="Settings_Import_Done" xml:space="preserve"><value>Innstillinger importert.</value></data>
+  <data name="Common_CopyDetails" xml:space="preserve"><value>Kopier detaljer</value></data>
+  <data name="Settings_Key_Paste" xml:space="preserve"><value>Lim inn</value></data>
+  <data name="Settings_Section_Diagnostics" xml:space="preserve"><value>DIAGNOSTIKK</value></data>
+  <data name="Settings_Diag_Export" xml:space="preserve"><value>Eksporter diagnosepakke...</value></data>
+  <data name="Settings_Diag_Hint" xml:space="preserve"><value>Oppretter en ZIP du kan dele med støtte. Baner er anonymiserte og ingen nøkler, tokens eller informasjonskapsler er inkludert.</value></data>
+  <data name="Settings_Diag_Title" xml:space="preserve"><value>Diagnostisk pakke</value></data>
+  <data name="Settings_Diag_Preview" xml:space="preserve"><value>Pakken vil inneholde:\n\n{0}\n\nIngen API-nøkler, tokens, informasjonskapsler eller personlige data er inkludert. Eksportere den?</value></data>
+  <data name="Settings_Diag_Done" xml:space="preserve"><value>Lagret i {0}</value></data>
+  <data name="Settings_Diag_Summary" xml:space="preserve"><value>Se diagnostisk sammendrag</value></data>
+  <data name="Settings_Website" xml:space="preserve"><value>Prosjektets nettside</value></data>
+  <data name="Settings_Website_Open" xml:space="preserve"><value>Åpne</value></data>
+  <data name="Settings_Diag_Failed" xml:space="preserve"><value>Eksport mislyktes: {0}</value></data>
+  <data name="Nav_Conn_Offline" xml:space="preserve"><value>Frakoblet – kun lokale funksjoner</value></data>
+  <data name="Nav_Conn_BackendDown" xml:space="preserve"><value>Backend utilgjengelig – prøver på nytt</value></data>
+  <data name="Settings_Vault_Title" xml:space="preserve"><value>Lua hvelvlagring</value></data>
+  <data name="Settings_Vault_Stats" xml:space="preserve"><value>{0} lagret · {1} kan gjenopprettes</value></data>
+  <data name="Settings_Vault_Clean" xml:space="preserve"><value>Rengjør nå</value></data>
+  <data name="Settings_Vault_Cleaned" xml:space="preserve"><value>Frigitt {0}. Foreldreløse og korrupte oppføringer fjernet; aktive bygg og forhåndsinnstillinger ble beholdt.</value></data>
+  <data name="Settings_Vault_Hint" xml:space="preserve"><value>Hvelvet er begrenset (standard 2 GB). Cleanup fjerner foreldreløse og korrupte oppføringer først, deretter de eldste versjonene som ikke er festet – aldri forhåndsinnstillinger eller versjonen som er i bruk.</value></data>
+  <data name="Settings_Cache_Row" xml:space="preserve"><value>{0} oppføringer · {1}</value></data>
+  <data name="Settings_Cache_Clear" xml:space="preserve"><value>Klart</value></data>
+  <data name="Settings_Cache_Cleared" xml:space="preserve"><value>Fjernet</value></data>
+  <data name="Settings_Cache_Notes" xml:space="preserve"><value>Cacher gjenoppbygges på forespørsel. Lua-hvelvet er ekskludert - det inneholder dine lagrede versjoner, ikke cache.</value></data>
+  <data name="Home_ViewAll" xml:space="preserve"><value>Se alle</value></data>
+  <data name="Home_DownloadsFailed" xml:space="preserve"><value>{0} mislykkede nedlastinger – trykk for å se gjennom</value></data>
+  <data name="Home_DownloadsActive" xml:space="preserve"><value>{0} nedlasting(er) pågår</value></data>
+  <data name="Home_UpdatedAt" xml:space="preserve"><value>Oppdatert {0}</value></data>
+  <data name="Mode_Recommended_Tip" xml:space="preserve"><value>Beste balanse mellom stabilitet og funksjoner for de fleste oppsett</value></data>
+  <data name="Mode_Experimental_Tip" xml:space="preserve"><value>Nattlig bygg – de nyeste funksjonene, men mindre testet og kan endres uten varsel</value></data>
+  <data name="Mode_Cmp_Bst" xml:space="preserve"><value>Stabil kanal · CloudRedirect · Automatisk oppdatering</value></data>
+  <data name="Mode_Cmp_Ost" xml:space="preserve"><value>Nattkanal · CloudRedirect · Automatisk oppdatering</value></data>
+  <data name="Mode_Cmp_Custom" xml:space="preserve"><value>Brukeradministrert · Ingen automatisk oppdatering · Full kontroll</value></data>
+  <data name="Mode_CloudRedirect_NotAvailable" xml:space="preserve"><value>Utilgjengelig med denne modusen</value></data>
+  <data name="Mode_OfflineHint" xml:space="preserve"><value>Frakoblet – installering av en modus eller se etter oppdateringer krever en tilkobling.</value></data>
+  <data name="Onboarding_OfflineHint" xml:space="preserve"><value>Frakoblet – pålogging og nedlastinger trenger en tilkobling.</value></data>
+  <data name="Drop_Busy_Cancel" xml:space="preserve"><value>Avbryt gjenværende</value></data>
+  <data name="Drop_Busy_Working" xml:space="preserve"><value>Installerer slettede filer …</value></data>
+  <data name="Manage_Action_ChooseCover" xml:space="preserve"><value>Sett deksel fra fil...</value></data>
+  <data name="Manage_ChooseCover_Title" xml:space="preserve"><value>Velg forsidebilde</value></data>
+  <data name="Manage_ChooseCover_Filter" xml:space="preserve"><value>Bilder (*.jpg;*.jpeg;*.png;*.webp)|*.jpg;*.jpeg;*.png;*.webp</value></data>
+  <data name="Manage_Action_RefreshCover" xml:space="preserve"><value>Oppdater omslaget</value></data>
+  <data name="Fixes_OfflineHint" xml:space="preserve"><value>Backend utilgjengelig – reparasjonsoppføringen kan ikke hentes akkurat nå.</value></data>
+  <data name="Fixes_Chip_InLibrary" xml:space="preserve"><value>På biblioteket</value></data>
+  <data name="Add_Retry" xml:space="preserve"><value>Prøv på nytt</value></data>
+  <data name="Add_Searching" xml:space="preserve"><value>Søker …</value></data>
+  <data name="Add_NoResults" xml:space="preserve"><value>Ingen resultater for "{0}".</value></data>
+  <data name="Add_OfflineSearch" xml:space="preserve"><value>Spillsøk trenger en tilkobling — en appid fungerer fortsatt offline.</value></data>
+  <data name="Add_Featured_Loading" xml:space="preserve"><value>Laster frem utvalgte spill …</value></data>
+  <data name="Add_Featured_Failed" xml:space="preserve"><value>Utvalgte spill kunne ikke lastes inn.</value></data>
+  <data name="Plugin_OfflineHint" xml:space="preserve"><value>Frakoblet – installasjons- og oppdateringssjekker krever en tilkobling.</value></data>
+  <data name="Plugin_Details_Toggle" xml:space="preserve"><value>Tekniske detaljer</value></data>
+  <data name="Plugin_Details_FrontendPath" xml:space="preserve"><value>Plugin-mappen</value></data>
+  <data name="Plugin_Details_LoaderPath" xml:space="preserve"><value>Laster</value></data>
+  <data name="Plugin_OpenFolder" xml:space="preserve"><value>Åpne plugin-mappen</value></data>
+  <data name="Plugin_CopyDiagnostics" xml:space="preserve"><value>Kopier diagnostikk</value></data>
+  <data name="Plugin_Confirm_UninstallBody" xml:space="preserve"><value>Dette fjerner LuaTools-pluginen og dens laster fra Steam-installasjonen. Spilltillegg installert gjennom appen forblir på plass.</value></data>
+  <data name="Plugin_Confirm_UninstallCaption" xml:space="preserve"><value>Avinstallere LuaTools-plugin?</value></data>
+  <data name="Builds_NoSelectionSummary" xml:space="preserve"><value>{0} spill · {1} lagrede forhåndsinnstillinger for {2} av dem</value></data>
+  <data name="Builds_NoSelectionAction" xml:space="preserve"><value>Bla gjennom spillene dine</value></data>
+  <data name="Builds_RecentTitle" xml:space="preserve"><value>Nylig fanget</value></data>
+  <data name="Builds_Action_Duplicate" xml:space="preserve"><value>Duplikat</value></data>
+  <data name="Builds_Action_Export" xml:space="preserve"><value>Eksporter</value></data>
+  <data name="Builds_Action_Validate" xml:space="preserve"><value>Bekreft</value></data>
+  <data name="Builds_Action_Import" xml:space="preserve"><value>Importer .lua...</value></data>
+  <data name="Builds_Import_Title" xml:space="preserve"><value>Importer en .lua-fil</value></data>
+  <data name="Builds_Import_Filter" xml:space="preserve"><value>Lua-filer (*.lua)|*.lua|Alle filer (*.*)|*.*</value></data>
+  <data name="Builds_Import_Done" xml:space="preserve"><value>Importert som {0}.</value></data>
+  <data name="Plugin_Activity_Header" xml:space="preserve"><value>Nylig aktivitet</value></data>
+  <data name="Plugin_Activity_Install" xml:space="preserve"><value>Installasjon av plugin</value></data>
+  <data name="Plugin_Activity_Uninstall" xml:space="preserve"><value>Avinstaller plugin</value></data>
+  <data name="Builds_Duplicate_Label" xml:space="preserve"><value>{0} (kopi)</value></data>
+  <data name="Builds_Duplicate_Done" xml:space="preserve"><value>Duplisert "{0}" som en ny forhåndsinnstilling.</value></data>
+  <data name="Builds_Export_Done" xml:space="preserve"><value>Eksportert til {0}.</value></data>
+  <data name="Builds_Validate_Report" xml:space="preserve"><value>Gyldig: {0} oppføringer · {1} festet · {2} deaktivert.</value></data>
+  <data name="Builds_Validate_Invalid" xml:space="preserve"><value>Luaen er tom eller ugjenkjennelig.</value></data>
+  <data name="Downloads_Empty_GoAdd" xml:space="preserve"><value>Gå til Legg til</value></data>
+  <data name="Downloads_Prov_DepotVerified" xml:space="preserve"><value>depot hasj verifisert</value></data>
+  <data name="Downloads_Prov_VaultVerified" xml:space="preserve"><value>hvelv-hash bekreftet</value></data>
+  <data name="Downloads_Action_Details" xml:space="preserve"><value>Detaljer</value></data>
+  <data name="Downloads_Sort_Newest" xml:space="preserve"><value>Nyeste først</value></data>
+  <data name="Downloads_Sort_Oldest" xml:space="preserve"><value>Eldste først</value></data>
+  <data name="Downloads_EtaCalculating" xml:space="preserve"><value>Beregner …</value></data>
+  <data name="Downloads_Status_Retrying" xml:space="preserve"><value>Prøver på nytt …</value></data>
+  <data name="Downloads_AutoRetryScheduled" xml:space="preserve"><value>Prøv automatisk {0}/{1} om {2} s...</value></data>
+  <data name="Err_Unauthorized" xml:space="preserve"><value>Pålogging kreves.</value></data>
+  <data name="Err_Forbidden" xml:space="preserve"><value>Tilgang nektet (403).</value></data>
+  <data name="Err_NotFound" xml:space="preserve"><value>Ikke funnet (404).</value></data>
+  <data name="Err_RateLimited" xml:space="preserve"><value>Prisbegrenset – prøv igjen senere.</value></data>
+  <data name="Err_ServerError" xml:space="preserve"><value>Serverfeil – prøv igjen senere.</value></data>
+  <data name="Downloads_Filter_All" xml:space="preserve"><value>Alle</value></data>
+  <data name="Downloads_Filter_Active" xml:space="preserve"><value>Pågår</value></data>
+  <data name="Downloads_Filter_Queued" xml:space="preserve"><value>I kø</value></data>
+  <data name="Downloads_Filter_Downloading" xml:space="preserve"><value>Laster ned</value></data>
+  <data name="Downloads_Filter_Installing" xml:space="preserve"><value>Installerer</value></data>
+  <data name="Downloads_Filter_Paused" xml:space="preserve"><value>Pause</value></data>
+  <data name="Downloads_Filter_Failed" xml:space="preserve"><value>Mislyktes</value></data>
+  <data name="Downloads_Action_PauseQueue" xml:space="preserve"><value>Sett køen på pause</value></data>
+  <data name="Downloads_Action_ResumeQueue" xml:space="preserve"><value>Gjenoppta køen</value></data>
+  <data name="Downloads_Action_RetryFailed" xml:space="preserve"><value>Forsøk på nytt mislyktes</value></data>
+  <data name="Downloads_CopyCorrelationId" xml:space="preserve"><value>Kopiér korrelasjons-ID</value></data>
+  <data name="Downloads_Action_ClearFinished" xml:space="preserve"><value>Klar ferdig</value></data>
+  <data name="Nav_Plugin" xml:space="preserve"><value>Plugin</value></data>
+  <data name="Manage_AddedOn" xml:space="preserve"><value>Lagt til {0}</value></data>
+  <data name="Manage_Released" xml:space="preserve"><value>Utgitt {0}</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Lukk</value></data>
+  <data name="Common_PrevPage" xml:space="preserve"><value>Forrige side</value></data>
+  <data name="Common_NextPage" xml:space="preserve"><value>Neste side</value></data>
+  <data name="Common_Page" xml:space="preserve"><value>Side {0}</value></data>
+  <data name="Preflight_Title" xml:space="preserve"><value>Kompatibilitetssjekk</value></data>
+  <data name="Preflight_Os" xml:space="preserve"><value>Windows build {0} er for gammel – Windows 10 build {1} eller nyere kreves.</value></data>
+  <data name="Preflight_Arch" xml:space="preserve"><value>Denne PC-en er {0}, men LuaTools krever en {1} Windows.</value></data>
+  <data name="Preflight_Runtime" xml:space="preserve"><value>Denne appen krever .NET {1} Desktop Runtime (funnet: {0}).</value></data>
+  <data name="Preflight_Steam" xml:space="preserve"><value>Steam ble ikke oppdaget. Nedlastinger og installasjoner er utilgjengelige — hvelvet og innstillingene fungerer fortsatt.</value></data>
+  <data name="Preflight_Disk" xml:space="preserve"><value>Lite diskplass: {0} MB ledig. Nedlastinger kan mislykkes.</value></data>
+  <data name="Preflight_Dll" xml:space="preserve"><value>BetterSteamTools {0} er eldre enn den nødvendige {1} — oppdater appen.</value></data>
+  <data name="Downloads_Err_Dependency" xml:space="preserve"><value>Kansellert: en nedlasting den avhenger av ble ikke fullført.</value></data>
+  <data name="Nav_Notifications" xml:space="preserve"><value>Varsler</value></data>
+  <data name="Notif_Empty" xml:space="preserve"><value>Ingen varsler ennå - skåler og varsler lander her slik at du kan lese dem på nytt.</value></data>
+  <data name="Notif_ClearAll" xml:space="preserve"><value>Fjern alle</value></data>
+  <data name="Dialog_OK" xml:space="preserve"><value>OK</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>Avbryt</value></data>
+  <data name="Dialog_Yes" xml:space="preserve"><value>Ja</value></data>
+  <data name="Dialog_No" xml:space="preserve"><value>Nei</value></data>
+  <data name="Dialog_Details" xml:space="preserve"><value>Tekniske detaljer</value></data>
+  <data name="Dialog_Copy" xml:space="preserve"><value>Kopier</value></data>
+  <data name="Mode_NotDetected_Title" xml:space="preserve"><value>Ingen modus oppdaget</value></data>
+  <data name="Mode_NotDetected_Body" xml:space="preserve"><value>Verken OpenSteamTools eller BetterSteamTools ble funnet i denne Steam-installasjonen. Velg en modus nedenfor for å installere den, eller kjør deteksjon igjen hvis Steam nettopp ble satt opp.</value></data>
+  <data name="Mode_DetectAgain" xml:space="preserve"><value>Oppdag igjen</value></data>
+  <data name="Launch_List" xml:space="preserve"><value>Start oppføringer</value></data>
+  <data name="Tag_Dlc" xml:space="preserve"><value>DLC</value></data>
+  <data name="Common_Retry" xml:space="preserve"><value>Prøv på nytt</value></data>
+  <data name="Manage_Loading_Scan" xml:space="preserve"><value>Skanner installert luas...</value></data>
+  <data name="Manage_Loading_Names" xml:space="preserve"><value>Henter spillnavn …</value></data>
+  <data name="Manage_Loading_Stalled" xml:space="preserve"><value>Fungerer fortsatt — den første nedlastingen av spilllisten kan ta en stund.</value></data>
+  <data name="Manage_Loading_Failed" xml:space="preserve"><value>Kunne ikke laste inn spillene dine.</value></data>
+  <data name="Sources_Err_Fetch" xml:space="preserve"><value>Denne kilden har ikke dette spillet, eller kunne ikke nås.</value></data>
+  <data name="Settings_Section_Sources" xml:space="preserve"><value>Manifestkilder</value></data>
+  <data name="Settings_SourcePacks_Hint" xml:space="preserve"><value>Ekstra kilder angitt i .json-filer. Bare data: en fil sier hvor manifester hentes fra, og ingenting i den kjøres.</value></data>
+  <data name="Settings_SourcePacks_Open" xml:space="preserve"><value>Åpne mappen</value></data>
+  <data name="Settings_SourcePacks_Count" xml:space="preserve"><value>kilder: {0}</value></data>
+  <data name="Fixes_Import" xml:space="preserve"><value>Importer fiks zip...</value></data>
+  <data name="Fixes_Import_Title" xml:space="preserve"><value>Importer en fix zip</value></data>
+  <data name="Fixes_Import_Filter" xml:space="preserve"><value>Reparer arkiver (*.zip)|*.zip|Alle filer (*.*)|*.*</value></data>
+  <data name="Fixes_Import_SubTitle" xml:space="preserve"><value>Importert rettelse</value></data>
+  <data name="Sources_Err_NeedsKey" xml:space="preserve"><value>{0} trenger sin egen API-nøkkel – angi den i Innstillinger.</value></data>
+  <data name="Ryuu_Err_InvalidKey" xml:space="preserve"><value>Ryuu API-nøkkel avvist. Sjekk nøkkelen i Innstillinger.</value></data>
+  <data name="Ryuu_Err_LimitReached" xml:space="preserve"><value>Ryuu daglig grense nådd for nøkkelen din.</value></data>
+  <data name="Settings_Section_Ryuu" xml:space="preserve"><value>RYUU</value></data>
+  <data name="Settings_RyuuKey" xml:space="preserve"><value>Ryuu API-nøkkel</value></data>
+  <data name="Settings_RyuuKey_Hint" xml:space="preserve"><value>Lim inn din personlige Ryuu auth-nøkkel for å hente manifester og rettelser direkte fra generator.ryuu.lol – ingen lua.tools-konto nødvendig.</value></data>
+  <data name="Settings_RyuuPlaceholder" xml:space="preserve"><value>Lim inn Ryuu auth-nøkkelen</value></data>
+  <data name="Settings_RyuuSave" xml:space="preserve"><value>Lagre</value></data>
+  <data name="Settings_RyuuClear" xml:space="preserve"><value>Klart</value></data>
+  <data name="Settings_RyuuKeySaved" xml:space="preserve"><value>Ryuu-nøkkelen er lagret.</value></data>
+  <data name="Settings_Section_ManifestDex" xml:space="preserve"><value>MANIFESTDEKS</value></data>
+  <data name="Settings_ManifestDexKey" xml:space="preserve"><value>ManifestDeX API-nøkkel</value></data>
+  <data name="Settings_ManifestDexKey_Hint" xml:space="preserve"><value>Lim inn ManifestDeX Pro-nøkkelen din for å liste og hente bypass / online-fiks nyttelast fra api.manifestdex.com direkte - ingen lua.tools-konto nødvendig.</value></data>
+  <data name="Settings_ManifestDexPlaceholder" xml:space="preserve"><value>Lim inn ManifestDeX-nøkkelen</value></data>
+  <data name="Settings_ManifestDexSave" xml:space="preserve"><value>Lagre</value></data>
+  <data name="Settings_ManifestDexClear" xml:space="preserve"><value>Klart</value></data>
+  <data name="Settings_ManifestDexKeySaved" xml:space="preserve"><value>ManifestDeX-nøkkelen er lagret.</value></data>
+  <data name="Fixes_Locked_Hint" xml:space="preserve"><value>Trenger leverandørnøkkelen din – angi den i Innstillinger.</value></data>
+  <data name="GameInfo_Title" xml:space="preserve"><value>Spill info</value></data>
+  <data name="GameInfo_Players" xml:space="preserve"><value>{0} spiller nå</value></data>
+  <data name="GameInfo_News" xml:space="preserve"><value>Siste nytt</value></data>
+  <data name="GameInfo_Compat" xml:space="preserve"><value>PCGamingWiki</value></data>
+  <data name="GameInfo_SavePaths" xml:space="preserve"><value>Lagre plasseringer</value></data>
+  <data name="GameInfo_Backup" xml:space="preserve"><value>Sikkerhetskopier lagringer</value></data>
+  <data name="GameInfo_BackupDone" xml:space="preserve"><value>Sikkerhetskopiering opprettet: {0}</value></data>
+  <data name="GameInfo_NoSaves" xml:space="preserve"><value>Fant ingen lagringsmapper for dette spillet.</value></data>
+  <data name="GameInfo_NoInstall" xml:space="preserve"><value>Spillet er ikke installert – lokale verktøy er ikke tilgjengelige.</value></data>
+  <data name="GameInfo_Snapshot" xml:space="preserve"><value>Integritetssjekk</value></data>
+  <data name="GameInfo_SnapshotTaken" xml:space="preserve"><value>Grunnlinjebilde tatt ({0} filer) – kjør på nytt senere for å diff.</value></data>
+  <data name="GameInfo_NoChanges" xml:space="preserve"><value>Ingen filendringer siden øyeblikksbildet.</value></data>
+  <data name="GameInfo_Changes" xml:space="preserve"><value>Endret siden øyeblikksbilde: +{0} lagt til, -{1} fjernet, ~{2} endret.</value></data>
+  <data name="Settings_Providers_Hint" xml:space="preserve"><value>Helsen til hver ekstern leverandør appen har snakket med denne økten, verst først.</value></data>
+  <data name="Settings_Providers_None" xml:space="preserve"><value>Ingen leverandøranrop ennå – hent et manifest eller bla gjennom en oppføring først.</value></data>
+  <data name="GameInfo_DiskFree" xml:space="preserve"><value>{0:F1} GB ledig på denne stasjonen</value></data>
+  <data name="GameInfo_Runtimes" xml:space="preserve"><value>Kjøretider</value></data>
+  <data name="GameInfo_Profiles" xml:space="preserve"><value>Startalternativprofiler</value></data>
+  <data name="GameInfo_ProfileNameHint" xml:space="preserve"><value>Profilnavn</value></data>
+  <data name="GameInfo_ProfileOptionsHint" xml:space="preserve"><value>Startalternativer (f.eks. -novid -høy)</value></data>
+  <data name="GameInfo_AddProfile" xml:space="preserve"><value>Lagre profil</value></data>
+  <data name="GameInfo_ProfileSaved" xml:space="preserve"><value>Profil lagret – bruk Kopier for å lime den inn i Steams startalternativer.</value></data>
+  <data name="GameInfo_ProfileCopied" xml:space="preserve"><value>Startalternativer kopiert — lim inn i Steam → spill → Egenskaper → Startalternativer.</value></data>
+  <data name="GameInfo_Copy" xml:space="preserve"><value>Kopier</value></data>
+  <data name="GameInfo_Delete" xml:space="preserve"><value>Slett</value></data>  <data name="Settings_Updates_Title" xml:space="preserve"><value>Siste oppstrømsutgivelser</value></data>
+  <data name="Settings_Section_SteamGridDb" xml:space="preserve"><value>SteamGridDB</value></data>
+  <data name="Settings_SteamGridDbKey" xml:space="preserve"><value>SteamGridDB API-nøkkel</value></data>
+  <data name="Settings_SteamGridDbKey_Hint" xml:space="preserve"><value>Valgfritt. Med en nøkkel faller coverart tilbake til SteamGridDB når Steams CDN ikke har noen. Brukes kun til deksler.</value></data>
+  <data name="Settings_SteamGridDbPlaceholder" xml:space="preserve"><value>Lim inn SteamGridDB API-nøkkelen</value></data>
+  <data name="Settings_SteamGridDbSave" xml:space="preserve"><value>Lagre nøkkel</value></data>
+  <data name="Settings_SteamGridDbClear" xml:space="preserve"><value>Fjern lagret nøkkel</value></data>
+  <data name="Settings_SteamGridDbKeySaved" xml:space="preserve"><value>Nøkkel lagret — deksler vil prøve SteamGridDB når Steam ikke har noen.</value></data>
+  <data name="GameInfo_Backups" xml:space="preserve"><value>Lagre sikkerhetskopier</value></data>
+  <data name="GameInfo_Restore" xml:space="preserve"><value>Gjenopprett</value></data>
+  <data name="GameInfo_RestoreTitle" xml:space="preserve"><value>Gjenopprette lagret sikkerhetskopi?</value></data>
+  <data name="GameInfo_RestoreConfirm" xml:space="preserve"><value>Vil du gjenopprette «{0}» til {1}? Eksisterende filer vil bli overskrevet.</value></data>
+  <data name="GameInfo_RestoreDone" xml:space="preserve"><value>Gjenopprettet {0} fil(er).</value></data>
+  <data name="GameInfo_Open" xml:space="preserve"><value>Åpne</value></data>
+  <data name="GameInfo_Diff_Added" xml:space="preserve"><value>lagt til: {0}</value></data>
+  <data name="GameInfo_Diff_Removed" xml:space="preserve"><value>fjernet: {0}</value></data>
+  <data name="GameInfo_Diff_Modified" xml:space="preserve"><value>endret: {0}</value></data>
+  <data name="GameInfo_Diff_More" xml:space="preserve"><value>…og {0} til</value></data>
+  <data name="Settings_SourcePacks_ToggleTip" xml:space="preserve"><value>Av hopper over hver kilde som denne pakken erklærer – filen blir værende i kildemappen.</value></data>
+  <data name="Manage_Action_Emulator" xml:space="preserve"><value>Emulator (Goldberg)</value></data>
+  <data name="Manage_Emulator_Confirm_Title" xml:space="preserve"><value>Vil du bruke emulatoren?</value></data>
+  <data name="Manage_Emulator_Confirm_Body" xml:space="preserve"><value>Dette bytter ut spillets steam_api DLL-er for Goldberg-emulatoren og legger til steam_appid.txt, slik at det kan startes uten Steam (enkeltspiller / LAN). Originaler beholdes som .bak-filer. Online flerspiller med legitime spillere vil ikke fungere. Fortsette?</value></data>
+  <data name="Manage_Emulator_NoTool" xml:space="preserve"><value>Kunne ikke hente emulatorfilene. Sjekk tilkoblingen og prøv igjen.</value></data>
+  <data name="Manage_Emulator_NoTarget" xml:space="preserve"><value>Ingen Steamworks DLL-er funnet - dette spillet bruker ikke Steam API, ingenting å etterligne.</value></data>
+  <data name="Manage_Emulator_Failed" xml:space="preserve"><value>Kunne ikke bruke emulatoren. {0}</value></data>
+  <data name="Manage_Toast_Emulator_Done" xml:space="preserve"><value>{0} brukt, {1} hoppet over.</value></data>
+  <data name="Sources_Err_ProtectedFix" xml:space="preserve"><value>Denne løsningen er et passordbeskyttet arkiv, som LuaTools ikke kan åpne.</value></data>
+  <data name="Manage_Action_EmulatorRevert" xml:space="preserve"><value>Tilbakestill emulator</value></data>
+  <data name="Manage_Emulator_Revert_Title" xml:space="preserve"><value>Vil du tilbakestille emulatoren?</value></data>
+  <data name="Manage_Emulator_Revert_Body" xml:space="preserve"><value>Dette gjenoppretter de originale steam_api DLL-ene fra .bak-sikkerhetskopiene deres, og angrer emulatoren. steam_appid.txt-filer blir liggende på plass (ufarlige uten emulatoren). Fortsette?</value></data>
+  <data name="Manage_Toast_Emulator_Reverted" xml:space="preserve"><value>{0} gjenopprettet.</value></data>
+  <data name="Manage_Toast_Emulator_RevertNone" xml:space="preserve"><value>Ingen emulator-sikkerhetskopier funnet - ingenting å tilbakestille.</value></data>
+  <data name="Settings_NativeDepots" xml:space="preserve"><value>Native depot nedlastinger</value></data>
+  <data name="Settings_NativeDepots_Hint" xml:space="preserve"><value>Last ned spillfiler direkte gjennom SteamKit2 i stedet for det eksterne DepotDownloader-verktøyet – ingen ekstra nedlasting, ingen hjelpeprosess. Hvis den innebygde motoren ikke kan koble til, faller LuaTools automatisk tilbake til verktøyet. Slå av for alltid å bruke det eksterne verktøyet.</value></data>
+  <data name="Settings_Section_SteamWebApi" xml:space="preserve"><value>Steam Web API</value></data>
+  <data name="Settings_SteamWebApiKey" xml:space="preserve"><value>Steam Web API-nøkkel</value></data>
+  <data name="Settings_SteamWebApiKey_Hint" xml:space="preserve"><value>Valgfritt. Med en nøkkel henter emulatoroppsett spillets virkelige prestasjoner, inventarelementer og kontrollerkonfigurasjoner. Uten det blir disse berikelsene hoppet over - emulatoren fungerer fortsatt.</value></data>
+  <data name="Settings_SteamWebApiPlaceholder" xml:space="preserve"><value>Lim inn Steam Web API-nøkkelen</value></data>
+  <data name="Settings_SteamWebApiSave" xml:space="preserve"><value>Lagre nøkkel</value></data>
+  <data name="Settings_SteamWebApiClear" xml:space="preserve"><value>Fjern lagret nøkkel</value></data>
+  <data name="Settings_SteamWebApiKeySaved" xml:space="preserve"><value>Nøkkel lagret — emulatoroppsett vil hente ekte spilldata når tilgjengelig.</value></data>
+  <data name="Manage_Action_ImportSchema" xml:space="preserve"><value>Importer skjema …</value></data>
+  <data name="Manage_ImportSchema_Title" xml:space="preserve"><value>Importer et Goldberg-skjema</value></data>
+  <data name="Manage_ImportSchema_Invalid" xml:space="preserve"><value>Den filen er ikke et gyldig emulatorskjema – den trenger prestasjoner eller statistikkdata (et GetSchemaForGame-svar eller et bare JSON-skjema).</value></data>
+  <data name="Manage_ImportSchema_Unreadable" xml:space="preserve"><value>Kunne ikke lese den valgte filen.</value></data>
+  <data name="Manage_Toast_Schema_Imported" xml:space="preserve"><value>Skjema lagret – neste emulator som søker om app {0} vil bruke den.</value></data>
+  <data name="ManifestWatch_Title" xml:space="preserve"><value>Endringer i Steam-biblioteket</value></data>
+  <data name="ManifestWatch_Added" xml:space="preserve"><value>{0} ble lagt til i Steam-biblioteket ditt</value></data>
+  <data name="ManifestWatch_Removed" xml:space="preserve"><value>{0} ble fjernet fra Steam-biblioteket ditt</value></data>
+  <data name="ManifestWatch_BuildUpdated" xml:space="preserve"><value>Steam oppdatert {0}</value></data>
+  <data name="ManifestWatch_InstallDirMoved" xml:space="preserve"><value>{0} installasjonsmappe flyttet</value></data>
+  <data name="ManifestWatch_DepotsChanged" xml:space="preserve"><value>{0} depotinnhold endret</value></data>
+  <data name="ManifestWatch_StateChanged" xml:space="preserve"><value>{0} installasjonstilstand endret</value></data>
+  <data name="ManifestWatch_More" xml:space="preserve"><value>…og {0} til</value></data>
+  <data name="Settings_Stores_Title" xml:space="preserve"><value>Datalagre</value></data>
+  <data name="Settings_Stores_Hint" xml:space="preserve"><value>Sjekker JSON-filene LuaTools bruker for å huske dataene dine (kø, innstillinger, biblioteksvakt, hvelvindeks). Reparasjon flytter uleselige filer til side slik at de gjenoppbygges rent – ​​ingenting blir slettet.</value></data>
+  <data name="Settings_Stores_Check" xml:space="preserve"><value>Sjekk butikker</value></data>
+  <data name="Settings_Stores_Repair" xml:space="preserve"><value>Reparer korrupte filer</value></data>
+  <data name="Settings_Stores_AllOk" xml:space="preserve"><value>Alle datalagre er sunne.</value></data>
+  <data name="Settings_Stores_CorruptFound" xml:space="preserve"><value>{0} korrupte fil(er) funnet – se nedenfor, og reparer deretter.</value></data>
+  <data name="Settings_Stores_Repaired" xml:space="preserve"><value>Flyttet {0} korrupte fil(er) til side. De vil gjenoppbygge ved neste lagring.</value></data>
+  <data name="Settings_Stores_NothingToRepair" xml:space="preserve"><value>Ingenting å reparere.</value></data>
+  <data name="Settings_Stores_ReadOnly" xml:space="preserve"><value>Dette er en skrivebeskyttet seerforekomst - hovedvinduet i LuaTools eier reparasjoner.</value></data>
+  <data name="Settings_Stores_RepairConfirm_Title" xml:space="preserve"><value>Reparere datalagre?</value></data>
+  <data name="Settings_Stores_RepairConfirm_Body" xml:space="preserve"><value>{0} ulesbare fil(er) vil bli flyttet til en tidsstemplet .corrupt-kopi slik at LuaTools starter på nytt. De originale bytene er bevart for inspeksjon. Fortsette?</value></data>
+  <data name="Settings_ProviderKeys_Label" xml:space="preserve"><value>API-nøkler for disse kildene:</value></data>
+  <data name="Settings_ProviderKey_Configured" xml:space="preserve"><value>konfigurert</value></data>
+  <data name="Settings_ProviderKey_NotSet" xml:space="preserve"><value>ikke satt</value></data>
+  <data name="Settings_ProviderKey_Save" xml:space="preserve"><value>Lagre</value></data>
+  <data name="Settings_ProviderKey_Clear" xml:space="preserve"><value>Klart</value></data>
+  <data name="Settings_ProviderKey_Saved" xml:space="preserve"><value>Nøkkelen er lagret.</value></data>
+  <data name="Settings_ProviderKey_Cleared" xml:space="preserve"><value>Nøkkel slettet.</value></data>
+</root>

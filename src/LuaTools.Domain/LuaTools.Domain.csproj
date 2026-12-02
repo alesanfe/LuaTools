@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Domain layer (layered split, BACKLOG §7): pure types only — no WPF, HttpClient,
+       System.IO.File, Process, or references to other LuaTools assemblies.
+       Enforced by ArchitectureTests. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>LuaTools.Domain</RootNamespace>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,914 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:schema id="root">
+    <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xs:element name="root" ns1:IsDataSet="true">
+      <xs:complexType>
+        <xs:choice maxOccurs="unbounded">
+          <xs:element name="metadata">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" />
+              </xs:sequence>
+              <xs:attribute name="name" use="required" type="xsd:string" />
+              <xs:attribute name="type" type="xsd:string" />
+              <xs:attribute name="mimetype" type="xsd:string" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="assembly">
+            <xs:complexType>
+              <xs:attribute name="alias" type="xsd:string" />
+              <xs:attribute name="name" type="xsd:string" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="data">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+                <xs:element name="comment" type="xsd:string" minOccurs="0" ns1:Ordinal="2" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" ns1:Ordinal="1" />
+              <xs:attribute name="type" type="xsd:string" ns1:Ordinal="3" />
+              <xs:attribute name="mimetype" type="xsd:string" ns1:Ordinal="4" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="resheader">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" />
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  
+  <data name="Nav_Home" xml:space="preserve"><value>หน้าแรก</value></data>
+  <data name="Nav_Add" xml:space="preserve"><value>เพิ่ม</value></data>
+  <data name="Nav_Manage" xml:space="preserve"><value>จัดการ</value></data>
+  <data name="Nav_Mode" xml:space="preserve"><value>โหมด</value></data>
+  <data name="Nav_Fixes" xml:space="preserve"><value>การแก้ไข</value></data>
+  <data name="Nav_RestartSteam" xml:space="preserve"><value>รีสตาร์ท Steam</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>การตั้งค่า</value></data>
+  <data name="Nav_SignInDiscord" xml:space="preserve"><value>เข้าสู่ระบบด้วย Discord</value></data>
+  <data name="Nav_WaitingForBrowser" xml:space="preserve"><value>กำลังรอเบราว์เซอร์…</value></data>
+  <data name="Nav_Footer_Guest" xml:space="preserve"><value>กำลังเรียกดูแบบผู้เยี่ยมชม</value></data>
+  <data name="Nav_Footer_LoggedIn" xml:space="preserve"><value>เข้าสู่ระบบแล้ว</value></data>
+  <data name="Main_RestartSteam_Ask" xml:space="preserve"><value>รีสตาร์ท Steam ตอนนี้ไหม? การดำเนินการนี้จะปิด Steam และเกมที่กำลังทำงานทั้งหมด แล้วเปิดใหม่อีกครั้ง</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>การตั้งค่า</value></data>
+  <data name="Settings_Section_Account" xml:space="preserve"><value>บัญชี</value></data>
+  <data name="Settings_Section_General" xml:space="preserve"><value>ทั่วไป</value></data>
+  <data name="Settings_Section_Steam" xml:space="preserve"><value>STEAM</value></data>
+  <data name="Settings_Section_Install" xml:space="preserve"><value>การติดตั้ง</value></data>
+  <data name="Settings_Section_Community" xml:space="preserve"><value>ชุมชน</value></data>
+  <data name="Settings_SignOut" xml:space="preserve"><value>ออกจากระบบ</value></data>
+  <data name="Settings_BrowsingAsGuest" xml:space="preserve"><value>กำลังเรียกดูแบบผู้เยี่ยมชม</value></data>
+  <data name="Settings_GuestHint" xml:space="preserve"><value>เข้าสู่ระบบเพื่อดาวน์โหลด manifest และการปลดล็อก DLC</value></data>
+  <data name="Settings_SignInDiscord" xml:space="preserve"><value>เข้าสู่ระบบด้วย Discord</value></data>
+  <data name="Settings_BotCode_Hint" xml:space="preserve"><value>มีรหัสไหม? เรียกใช้ /login ใน Discord แล้วป้อนที่นี่</value></data>
+  <data name="Settings_BotCode_Placeholder" xml:space="preserve"><value>A3X9K2</value></data>
+  <data name="Settings_BotCode_Redeem" xml:space="preserve"><value>แลกรับ</value></data>
+  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>รหัสหมดอายุ — เรียกใช้ /login อีกครั้ง</value></data>
+  <data name="Settings_BotCode_Invalid" xml:space="preserve"><value>รหัสไม่ถูกต้องหรือไม่รู้จัก</value></data>
+  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>เซิร์ฟเวอร์ผิดพลาด — ลองอีกครั้ง</value></data>
+  <data name="Settings_BotLink_Title" xml:space="preserve"><value>เชื่อมโยงบัญชีของคุณให้เสร็จสิ้น</value></data>
+  <data name="Settings_BotLink_Body" xml:space="preserve"><value>คุณลงชื่อเข้าใช้ด้วยบัญชี Discord ชั่วคราว ลงชื่อเข้าใช้ที่ lua.tools แล้วเรียกใช้ /login อีกครั้งและป้อนรหัสเพื่อเชื่อมโยงบัญชีเต็มของคุณ</value></data>
+  <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>ปิด</value></data>
+  <data name="Settings_LoginRequired" xml:space="preserve"><value>จำเป็นต้องเข้าสู่ระบบสำหรับการดำเนินการนี้</value></data>
+  <data name="Settings_Section_Hubcap" xml:space="preserve"><value>HUBCAP</value></data>
+  <data name="Settings_HubcapKey" xml:space="preserve"><value>คีย์ API ของ Hubcap</value></data>
+  <data name="Settings_HubcapKey_Hint" xml:space="preserve"><value>วางคีย์ API ของ Hubcap ส่วนตัวของคุณเพื่อปลดล็อกแมนิเฟสต์ของ Hubcap แอปจะเชื่อมต่อกับ Hubcap โดยตรงด้วยคีย์ของคุณ</value></data>
+  <data name="Settings_HubcapKeyPlaceholder" xml:space="preserve"><value>วางคีย์ API ของคุณ (smm_…)</value></data>
+  <data name="Settings_HubcapValidate" xml:space="preserve"><value>ตรวจสอบและบันทึก</value></data>
+  <data name="Settings_HubcapClear" xml:space="preserve"><value>ล้าง</value></data>
+  <data name="Settings_HubcapGetKey" xml:space="preserve"><value>รับคีย์ได้ที่</value></data>
+  <data name="Settings_HubcapKeyOk" xml:space="preserve"><value>{0}/{1} คำขอวันนี้</value></data>
+  <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>{0}/{1} วันนี้ · หมดอายุ {2}</value></data>
+  <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>นี่ดูเหมือนจะไม่ใช่คีย์ที่ถูกต้อง (smm_…)</value></data>
+  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>ไม่สามารถยืนยันคีย์ได้ — อาจไม่ถูกต้อง หมดอายุ หรือไม่สามารถเข้าถึง Hubcap ได้</value></data>
+  <data name="Settings_HubcapRefresh" xml:space="preserve"><value>รีเฟรช</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>ภาษา</value></data>
+  <data name="Settings_Language_Hint" xml:space="preserve"><value>เลือกภาษาที่แสดงของแอป จะมีผลหลังจากรีสตาร์ท</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>ค่าเริ่มต้นของระบบ</value></data>
+  <data name="Settings_Dns" xml:space="preserve"><value>การแปลงชื่อ DNS</value></data>
+  <data name="Settings_Dns_Hint" xml:space="preserve"><value>หากผู้ให้บริการของคุณบล็อก lua.tools แอปสามารถค้นหาที่อยู่ผ่าน Cloudflare (1.1.1.1) แทนตัวแปลงของระบบได้ โหมด “อัตโนมัติ” จะสลับเมื่อ DNS ปกติล้มเหลวเท่านั้น</value></data>
+  <data name="Settings_Dns_Auto" xml:space="preserve"><value>อัตโนมัติ</value></data>
+  <data name="Settings_Dns_Always" xml:space="preserve"><value>ใช้ Cloudflare เสมอ</value></data>
+  <data name="Settings_Dns_Never" xml:space="preserve"><value>ใช้ DNS ของระบบเท่านั้น</value></data>
+  <data name="Settings_SteamLocation" xml:space="preserve"><value>ตำแหน่ง Steam</value></data>
+  <data name="Settings_Change" xml:space="preserve"><value>เปลี่ยน…</value></data>
+  <data name="Settings_Open" xml:space="preserve"><value>เปิด</value></data>
+  <data name="Settings_ResetToAuto" xml:space="preserve"><value>รีเซ็ตเป็นอัตโนมัติ</value></data>
+  <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>อัปเดตเกมอัตโนมัติ (ไม่ล็อก manifest)</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>ติดตั้งโดยไม่ตรึงเวอร์ชัน เพื่อให้ Steam อัปเดตเกมอยู่เสมอ ปิดเพื่อล็อกเกมไว้ที่เวอร์ชันที่ดาวน์โหลด</value></data>
+  <data name="Settings_DonateKeys" xml:space="preserve"><value>บริจาคคีย์ถอดรหัส</value></data>
+  <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>แบ่งปันคีย์ถอดรหัส depot ของ Steam ที่เหลือเพื่อขยายคลังของชุมชน จะส่งเฉพาะคีย์ที่ตรวจสอบแล้วเท่านั้น — ไม่มีข้อมูลบัญชีหรือข้อมูลส่วนตัว</value></data>
+  <data name="Settings_SteamNotFound" xml:space="preserve"><value>ไม่พบ Steam</value></data>
+  <data name="Settings_SteamSource_Custom" xml:space="preserve"><value>ตำแหน่งที่กำหนดเอง</value></data>
+  <data name="Settings_SteamSource_NotFound" xml:space="preserve"><value>ไม่พบ</value></data>
+  <data name="Settings_SteamSource_Auto" xml:space="preserve"><value>ตรวจพบอัตโนมัติจากรีจิสทรี</value></data>
+  <data name="Settings_SteamWarning_NoExe" xml:space="preserve"><value>ไม่พบ steam.exe ในโฟลเดอร์นี้</value></data>
+  <data name="Settings_ChooseSteamFolder" xml:space="preserve"><value>เลือกโฟลเดอร์ Steam ของคุณ</value></data>
+  <data name="Lang_Changed_Title" xml:space="preserve"><value>เปลี่ยนภาษาแล้ว</value></data>
+  <data name="Lang_Changed_Body" xml:space="preserve"><value>รีสตาร์ทแอปเพื่อใช้ภาษาใหม่</value></data>
+  <data name="Lang_Changed_Restart" xml:space="preserve"><value>รีสตาร์ทเดี๋ยวนี้</value></data>
+  <data name="Home_Welcome" xml:space="preserve"><value>ยินดีต้อนรับสู่ LuaTools</value></data>
+  <data name="Home_LuasOnBoard" xml:space="preserve"><value>Lua ที่มีอยู่</value></data>
+  <data name="Home_PluginStatus" xml:space="preserve"><value>สถานะปลั๊กอิน</value></data>
+  <data name="Home_RecentlyAdded" xml:space="preserve"><value>เพิ่มเมื่อเร็ว ๆ นี้</value></data>
+  <data name="Home_ViewDetails" xml:space="preserve"><value>ดูรายละเอียด</value></data>
+  <data name="Home_CheckingSteam" xml:space="preserve"><value>กำลังตรวจสอบ Steam…</value></data>
+  <data name="Home_SteamDetected" xml:space="preserve"><value>ตรวจพบ Steam · {0}</value></data>
+  <data name="Home_SteamNotFound" xml:space="preserve"><value>ไม่พบ Steam — ตั้งค่าตำแหน่งในการตั้งค่า</value></data>
+  <data name="Home_BrowsingAsGuest" xml:space="preserve"><value>กำลังเรียกดูแบบผู้เยี่ยมชม</value></data>
+  <data name="Home_SignedIn" xml:space="preserve"><value>เข้าสู่ระบบแล้ว</value></data>
+  <data name="Home_SignedInAs" xml:space="preserve"><value>เข้าสู่ระบบเป็น {0}</value></data>
+  <data name="Home_NoModeSelected" xml:space="preserve"><value>ยังไม่ได้เลือกโหมด</value></data>
+  <data name="Home_ModeIs" xml:space="preserve"><value>โหมด · {0}</value></data>
+  <data name="Mode_Title" xml:space="preserve"><value>โหมด</value></data>
+  <data name="Mode_Subtitle" xml:space="preserve"><value>สลับแบ็กเอนด์ที่ใช้ปลดล็อกเกมที่เพิ่มด้วย LuaTools — ใช้งานได้ครั้งละหนึ่งโหมดเท่านั้น</value></data>
+  <data name="Mode_CheckForUpdates" xml:space="preserve"><value>ตรวจหาการอัปเดต</value></data>
+  <data name="Mode_Active" xml:space="preserve"><value>ใช้งานอยู่</value></data>
+  <data name="Mode_Recommended" xml:space="preserve"><value>แนะนำ</value></data>
+  <data name="Mode_Confirm_Body" xml:space="preserve"><value>Steam จะถูกปิดเพื่อให้สามารถเปลี่ยนไฟล์ได้ จากนั้นจะรีสตาร์ทโดยอัตโนมัติ เกมหรือการดาวน์โหลดที่กำลังทำงานทั้งหมดจะหยุดลง</value></data>
+  <data name="Mode_Cancel" xml:space="preserve"><value>ยกเลิก</value></data>
+  <data name="Mode_CloseSteamContinue" xml:space="preserve"><value>ปิด Steam และดำเนินการต่อ</value></data>
+  <data name="Mode_Desc_Bst" xml:space="preserve"><value>ฟอร์กโอเพนซอร์สของ OpenSteamTools ที่ทีม LuaTools ดูแลอย่างต่อเนื่อง พร้อมการแก้ไขและฟีเจอร์ใหม่ ๆ!</value></data>
+  <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>จัดการ</value></data>
+  <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>ไม่สามารถดาวน์โหลดหรือเปิด CloudRedirect ได้</value></data>
+  <data name="Mode_Desc_Ost" xml:space="preserve"><value>บิลด์รายคืนของ OpenSteamTools จากซอร์สล่าสุด มีการแก้ไขล่าสุด แต่อาจเสถียรน้อยกว่า</value></data>
+  <data name="Mode_UserManaged" xml:space="preserve"><value>จากนี้ไปตัวใครตัวมัน</value></data>
+  <data name="Mode_Desc_Custom" xml:space="preserve"><value>ใช้วิธีปลดล็อกของคุณเองได้เลย เราจะไม่ไปยุ่งกับมัน</value></data>
+  <data name="Mode_Name_Custom" xml:space="preserve"><value>ตัวปลดล็อกของคุณเอง</value></data>
+  <data name="Mode_Experimental" xml:space="preserve"><value>ทดลอง</value></data>
+  <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>รองรับ CloudRedirect</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>นำการรองรับ Steam Cloud ในตัวกลับมาผ่านผู้ให้บริการพื้นที่จัดเก็บภายนอก เช่น Google Drive / OneDrive / Cloudflare R2 และอื่น ๆ ขณะนี้ใช้ได้กับ OpenSteamTools / BetterSteamTools เท่านั้น อย่าลืมตั้งค่าด้วยการคลิก "จัดการ" หลังเปิดใช้งาน แล้วรีสตาร์ท Steam!</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>เลือก OpenSteamTools / BetterSteamTools เพื่อใช้ CloudRedirect</value></data>
+  <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>เปิดใช้งาน</value></data>
+  <data name="Mode_CloudRedirect_Disable" xml:space="preserve"><value>ปิดใช้งาน</value></data>
+  <data name="Mode_CloudRedirect_Status_Enabled" xml:space="preserve"><value>เปิดใช้งานอยู่</value></data>
+  <data name="Mode_CloudRedirect_Status_Disabled" xml:space="preserve"><value>ติดตั้งแล้วแต่ปิดใช้งาน</value></data>
+  <data name="Mode_CloudRedirect_Status_NotInstalled" xml:space="preserve"><value>ยังไม่ได้ติดตั้ง</value></data>
+  <data name="Mode_CloudRedirect_Status_UpdateAvailable" xml:space="preserve"><value>มีอัปเดต</value></data>
+  <data name="Mode_CloudRedirect_Toast_Enabled" xml:space="preserve"><value>เปิดใช้งานแล้ว — รีสตาร์ท Steam เพื่อให้มีผล</value></data>
+  <data name="Mode_CloudRedirect_Toast_Disabled" xml:space="preserve"><value>ปิดใช้งานแล้ว — รีสตาร์ท Steam เพื่อให้มีผล</value></data>
+  <data name="Mode_CloudRedirect_Toast_Updated" xml:space="preserve"><value>อัปเดตแล้ว — รีสตาร์ท Steam เพื่อให้มีผล</value></data>
+  <data name="Onboarding_Title" xml:space="preserve"><value>ยินดีต้อนรับสู่แอป LuaTools!</value></data>
+  <data name="Onboarding_SignIn_Blurb" xml:space="preserve"><value>ลงชื่อเข้าใช้เพื่อปลดล็อกการเพิ่มเกมและแพตช์แก้ไข</value></data>
+  <data name="Onboarding_SignedIn" xml:space="preserve"><value>ลงชื่อเข้าใช้แล้ว ✓</value></data>
+  <data name="Onboarding_Recommended_Title" xml:space="preserve"><value>ใช้การตั้งค่าที่แนะนำ</value></data>
+  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>โหมด: BetterSteamTools · เปิด FastFetch</value></data>
+  <data name="Onboarding_Plugin_Title" xml:space="preserve"><value>ติดตั้งปลั๊กอินชื่อดังของเรา</value></data>
+  <data name="Onboarding_Plugin_Detail" xml:space="preserve"><value>เพิ่มปุ่ม "Add via LuaTools" ในหน้าร้านค้า Steam</value></data>
+  <data name="Onboarding_Yes" xml:space="preserve"><value>ตกลง</value></data>
+  <data name="Onboarding_No" xml:space="preserve"><value>ไม่เป็นไร ขอบคุณ</value></data>
+  <data name="Onboarding_Go" xml:space="preserve"><value>ไปกันเลย!</value></data>
+  <data name="Onboarding_Applying" xml:space="preserve"><value>กำลังตั้งค่า…</value></data>
+  <data name="Mode_Checking" xml:space="preserve"><value>กำลังตรวจสอบ…</value></data>
+  <data name="Mode_StatusUnavailable" xml:space="preserve"><value>สถานะไม่พร้อมใช้งาน (ออฟไลน์?)</value></data>
+  <data name="Mode_NotActive" xml:space="preserve"><value>ไม่ได้ใช้งาน</value></data>
+  <data name="Mode_NotInstalled" xml:space="preserve"><value>ยังไม่ได้ติดตั้ง</value></data>
+  <data name="Mode_UpToDate" xml:space="preserve"><value>เป็นเวอร์ชันล่าสุด</value></data>
+  <data name="Mode_UpdateAvailable" xml:space="preserve"><value>มีการอัปเดต</value></data>
+  <data name="Mode_Btn_Reinstall" xml:space="preserve"><value>ติดตั้งใหม่</value></data>
+  <data name="Mode_Btn_Update" xml:space="preserve"><value>อัปเดต</value></data>
+  <data name="Mode_Btn_Install" xml:space="preserve"><value>ติดตั้ง</value></data>
+  <data name="Mode_Btn_Switch" xml:space="preserve"><value>สลับไปใช้อันนี้</value></data>
+  <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>ติดตั้ง {0} ใหม่หรือไม่?</value></data>
+  <data name="Mode_Confirm_Switch" xml:space="preserve"><value>สลับไปใช้ {0} หรือไม่?</value></data>
+  <data name="Mode_Toast_Updated" xml:space="preserve"><value>อัปเดตโหมดแล้ว</value></data>
+  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>ติดตั้ง {0} แล้ว — Steam กำลังรีสตาร์ท</value></data>
+  <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>ติดตั้ง {0} แล้ว เริ่ม Steam เพื่อใช้งาน</value></data>
+  <data name="Mode_Toast_InstallFailed" xml:space="preserve"><value>การติดตั้งล้มเหลว</value></data>
+  <data name="Mode_Toast_InstallFailed_Body" xml:space="preserve"><value>มีบางอย่างผิดพลาด</value></data>
+  <data name="Drop_Title" xml:space="preserve"><value>วางไฟล์ .lua, .manifest หรือ .zip ที่นี่</value></data>
+  <data name="Drop_BrowseFiles" xml:space="preserve"><value>เรียกดูไฟล์…</value></data>
+  <data name="Drop_Picker_Title" xml:space="preserve"><value>เลือกไฟล์ .lua / .manifest / .zip</value></data>
+  <data name="Drop_Picker_Filter" xml:space="preserve"><value>Lua / manifest / zip|*.lua;*.manifest;*.zip|ไฟล์ทั้งหมด|*.*</value></data>
+  <data name="Drop_Nothing" xml:space="preserve"><value>ไม่มีอะไรให้ติดตั้ง — วางไฟล์ .lua, .manifest หรือ .zip</value></data>
+  <data name="Drop_Confirm_Replace" xml:space="preserve"><value>แทนที่ "{0}" หรือไม่?</value></data>
+  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>ไม่มีการเปลี่ยนแปลง depot/DLC — เนื้อหาเหมือนเดิม</value></data>
+  <data name="Drop_NothingInstalled" xml:space="preserve"><value>ไม่ได้ติดตั้งอะไรเลย (ยกเลิกหรือชื่อไฟล์ไม่รู้จัก)</value></data>
+  <data name="Drop_Count_Luas" xml:space="preserve"><value>{0} lua</value></data>
+  <data name="Drop_Count_Manifests" xml:space="preserve"><value>{0} manifest</value></data>
+  <data name="Drop_Result_Installed" xml:space="preserve"><value>ติดตั้ง {0} ลงใน Steam แล้ว</value></data>
+  <data name="Drop_Result_Failed" xml:space="preserve"><value> {0} ไฟล์ล้มเหลว — ปิด Steam แล้วลองอีกครั้ง</value></data>
+  <data name="Common_SearchPlaceholder" xml:space="preserve"><value>ค้นหาด้วยชื่อหรือ App ID...</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>กำลังโหลด…</value></data>
+  <data name="Common_AppId" xml:space="preserve"><value>App ID: {0}</value></data>
+  <data name="Common_AppFallback" xml:space="preserve"><value>แอป {0}</value></data>
+  <data name="Manage_Title" xml:space="preserve"><value>จัดการ</value></data>
+  <data name="Manage_Refresh" xml:space="preserve"><value>รีเฟรช</value></data>
+  <data name="Manage_Filters" xml:space="preserve"><value>ตัวกรอง</value></data>
+  <data name="Manage_Filter_Type" xml:space="preserve"><value>ประเภท</value></data>
+  <data name="Manage_Filter_Genre" xml:space="preserve"><value>แนว</value></data>
+  <data name="Manage_Filter_Year" xml:space="preserve"><value>ปี</value></data>
+  <data name="Manage_Filter_Price" xml:space="preserve"><value>ราคา</value></data>
+  <data name="Manage_Filter_Content" xml:space="preserve"><value>เนื้อหา</value></data>
+  <data name="Manage_Content_HideAdult" xml:space="preserve"><value>ซ่อนเนื้อหาผู้ใหญ่ (18+)</value></data>
+  <data name="Manage_Content_AdultOnly" xml:space="preserve"><value>ผู้ใหญ่เท่านั้น</value></data>
+  <data name="Manage_Filter_SortBy" xml:space="preserve"><value>เรียงตาม</value></data>
+  <data name="Manage_ClearFilters" xml:space="preserve"><value>ล้างตัวกรอง</value></data>
+  <data name="Manage_Select" xml:space="preserve"><value>เลือก</value></data>
+  <data name="Manage_DeleteThisLua" xml:space="preserve"><value>ลบ lua นี้</value></data>
+  <data name="Manage_ResultsPerPage" xml:space="preserve"><value>ผลลัพธ์ต่อหน้า</value></data>
+  <data name="Manage_Action_ViewDetails" xml:space="preserve"><value>ดูรายละเอียด</value></data>
+  <data name="Manage_Action_Update" xml:space="preserve"><value>อัปเดต / ดาวน์โหลดใหม่</value></data>
+  <data name="Manage_Action_OpenStore" xml:space="preserve"><value>เปิดหน้าร้านค้า</value></data>
+  <data name="Manage_Action_OpenInSteam" xml:space="preserve"><value>เปิดใน Steam</value></data>
+  <data name="Manage_Action_Reveal" xml:space="preserve"><value>แสดง .lua</value></data>
+  <data name="Manage_Action_CopyAppId" xml:space="preserve"><value>คัดลอก App ID</value></data>
+  <data name="Manage_Action_RemoveDrm" xml:space="preserve"><value>ลบ DRM ของ Steam</value></data>
+  <data name="Manage_ActionsHeader" xml:space="preserve"><value>การดำเนินการ</value></data>
+  <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>ลบ DRM ของ Steam หรือไม่?</value></data>
+  <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>การดำเนินการนี้จะเรียกใช้ Steamless กับไฟล์เรียกทำงานของเกมเพื่อลบ DRM SteamStub ไฟล์ .exe ต้นฉบับจะถูกสำรองเป็น .bak ก่อน บางเกมอาจต้องตรวจสอบไฟล์ใน Steam ภายหลัง ดำเนินการต่อหรือไม่?</value></data>
+  <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>แก้ไขแล้ว {0} รายการ, ไม่เปลี่ยนแปลง {1} รายการ</value></data>
+  <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>ไม่พบโฟลเดอร์เกม — ติดตั้งไว้หรือไม่?</value></data>
+  <data name="Manage_Steamless_Failed" xml:space="preserve"><value>ไม่สามารถลบ DRM ได้ {0}</value></data>
+  <data name="Manage_CopyAppIdTip" xml:space="preserve"><value>คลิกเพื่อคัดลอก App ID</value></data>
+  <data name="Manage_LoadingDepotInfo" xml:space="preserve"><value>กำลังโหลดข้อมูล depot…</value></data>
+  <data name="Manage_MissingHint" xml:space="preserve"><value>มีใน Steam แต่ไม่มีใน lua ของคุณ (มักเป็น depot ที่ถูกเซ็นเซอร์หรืออยู่ในบัญชีดำ)</value></data>
+  <data name="Manage_UnknownHint" xml:space="preserve"><value>depot ที่เสียหาย ยังไม่เปิดตัว หรือเป็นไฟล์แจกจ่ายร่วม — โดยปกติไม่มีอะไรต้องกังวล</value></data>
+  <data name="Manage_Clear" xml:space="preserve"><value>ล้าง</value></data>
+  <data name="Manage_DeleteSelected" xml:space="preserve"><value>ลบที่เลือก</value></data>
+  <data name="Manage_LoadingGames" xml:space="preserve"><value>กำลังโหลดเกมของคุณ…</value></data>
+  <data name="Manage_Opt_Any" xml:space="preserve"><value>ทั้งหมด</value></data>
+  <data name="Manage_Opt_Free" xml:space="preserve"><value>ฟรี</value></data>
+  <data name="Manage_Opt_Paid" xml:space="preserve"><value>เสียเงิน</value></data>
+  <data name="Manage_Sort_RecentlyAdded" xml:space="preserve"><value>เพิ่มเมื่อเร็ว ๆ นี้</value></data>
+  <data name="Manage_Sort_NameAZ" xml:space="preserve"><value>ชื่อ (A–Z)</value></data>
+  <data name="Manage_Sort_ReleaseNewest" xml:space="preserve"><value>วันที่วางจำหน่าย (ใหม่สุด)</value></data>
+  <data name="Manage_Sort_Metacritic" xml:space="preserve"><value>Metacritic</value></data>
+  <data name="Manage_Sort_MostReviewed" xml:space="preserve"><value>รีวิวมากที่สุด</value></data>
+  <data name="Manage_PageSize_All" xml:space="preserve"><value>ทั้งหมด</value></data>
+  <data name="Manage_PageLabel" xml:space="preserve"><value>หน้า {0} จาก {1}</value></data>
+  <data name="Manage_SelectionLabel" xml:space="preserve"><value>เลือก {0} รายการ</value></data>
+  <data name="Manage_FetchingDetails" xml:space="preserve"><value>กำลังดึงรายละเอียดสำหรับ {0} แอป</value></data>
+  <data name="Manage_Empty_NoMatch" xml:space="preserve"><value>ไม่มีเกมที่ตรงกับตัวกรองของคุณ</value></data>
+  <data name="Manage_Empty_NoLuas" xml:space="preserve"><value>ยังไม่พบไฟล์ lua เพิ่มเกมจากแท็บ เพิ่ม</value></data>
+  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>ไม่พบตำแหน่ง Steam — ตั้งค่าในการตั้งค่า</value></data>
+  <data name="Manage_Toast_NotFound_Title" xml:space="preserve"><value>ไม่พบ</value></data>
+  <data name="Manage_Toast_NotFound_Body" xml:space="preserve"><value>เกมนั้นไม่อยู่ในคลังของคุณแล้ว</value></data>
+  <data name="Manage_Toast_Refreshed_Title" xml:space="preserve"><value>รีเฟรชคลังแล้ว</value></data>
+  <data name="Manage_Toast_Refreshed_Body" xml:space="preserve"><value>{0} เกมในคลัง</value></data>
+  <data name="Manage_DepotError" xml:space="preserve"><value>ไม่สามารถโหลดข้อมูล depot ได้ (ออฟไลน์หรือแอปไม่รู้จัก)</value></data>
+  <data name="Manage_Toggle_InLua" xml:space="preserve"><value>ใน lua</value></data>
+  <data name="Manage_Toggle_Missing" xml:space="preserve"><value>depot / DLC ที่ขาดหายไป</value></data>
+  <data name="Manage_Toggle_Unknown" xml:space="preserve"><value>รายการที่ไม่รู้จัก</value></data>
+  <data name="Manage_Depot" xml:space="preserve"><value>Depot</value></data>
+  <data name="Manage_SharedDepot" xml:space="preserve"><value>depot ที่ใช้ร่วมกัน</value></data>
+  <data name="Manage_DlcName" xml:space="preserve"><value>DLC {0}</value></data>
+  <data name="Manage_Delete_Title" xml:space="preserve"><value>ลบไฟล์ lua</value></data>
+  <data name="Manage_Delete_Body" xml:space="preserve"><value>นำ “{0}” (App ID {1}) ออกหรือไม่?
+
+การทำเช่นนี้จะลบไฟล์ .lua ออกจาก Steam\config\stplug-in</value></data>
+  <data name="Manage_DeleteMany_Title" xml:space="preserve"><value>ลบไฟล์ lua</value></data>
+  <data name="Manage_DeleteMany_Body" xml:space="preserve"><value>นำไฟล์ lua {0} ไฟล์ออกหรือไม่?
+
+การทำเช่นนี้จะลบไฟล์ .lua ออกจาก Steam\config\stplug-in</value></data>
+  <data name="Manage_RemoveFailed_Title" xml:space="preserve"><value>การลบล้มเหลว</value></data>
+  <data name="Manage_RemoveFailed_Named" xml:space="preserve"><value>ไม่สามารถลบ "{0}" ได้:
+{1}</value></data>
+  <data name="Manage_RemoveFailed_Count" xml:space="preserve"><value>ไม่สามารถลบ {0} ไฟล์ได้</value></data>
+  <data name="Manage_RestartSteam_Title" xml:space="preserve"><value>รีสตาร์ท Steam</value></data>
+  <data name="Manage_RestartSteam_Failed" xml:space="preserve"><value>ไม่พบหรือไม่สามารถเปิด Steam ได้ ตั้งค่าตำแหน่งในการตั้งค่า</value></data>
+  <data name="Fixes_Title" xml:space="preserve"><value>การแก้ไข</value></data>
+  <data name="Fixes_Build" xml:space="preserve"><value>บิลด์ {0}</value></data>
+  <data name="Fixes_Manifest" xml:space="preserve"><value>Manifest</value></data>
+  <data name="Fixes_Fix" xml:space="preserve"><value>การแก้ไข</value></data>
+  <data name="Fixes_Count" xml:space="preserve"><value>{0} การแก้ไข</value></data>
+  <data name="Fixes_Err_Load" xml:space="preserve"><value>ไม่สามารถโหลดการแก้ไขได้ — ตรวจสอบการเชื่อมต่อของคุณ</value></data>
+  <data name="Fixes_Empty_None" xml:space="preserve"><value>ยังไม่มีการแก้ไขที่พร้อมใช้งาน</value></data>
+  <data name="Fixes_SignIn" xml:space="preserve"><value>เข้าสู่ระบบด้วย Discord เพื่อดาวน์โหลดการแก้ไข</value></data>
+  <data name="Fixes_SignInRequired" xml:space="preserve"><value>ต้องเข้าสู่ระบบ</value></data>
+  <data name="Fixes_Toast_DownloadFailed" xml:space="preserve"><value>การดาวน์โหลดล้มเหลว</value></data>
+  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>มีบางอย่างผิดพลาด — ลองอีกครั้ง</value></data>
+  <data name="Fixes_Toast_InstallFailed" xml:space="preserve"><value>การติดตั้งล้มเหลว</value></data>
+  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>ไม่สามารถติดตั้งได้ — ปิด Steam (หรือรีสตาร์ท Steam) แล้วลองอีกครั้ง</value></data>
+  <data name="Fixes_Toast_FixInstalled" xml:space="preserve"><value>ติดตั้งการแก้ไขแล้ว</value></data>
+  <data name="Fixes_Toast_FixInstalled_Body" xml:space="preserve"><value>ติดตั้งแมนิเฟสต์ของ {0} แล้ว</value></data>
+  <data name="Fixes_Toast_GameNotFound" xml:space="preserve"><value>ไม่พบเกม</value></data>
+  <data name="Fixes_Toast_GameNotFound_Body" xml:space="preserve"><value>ติดตั้ง {0} ใน Steam ก่อน จากนั้นจึงใช้การแก้ไข</value></data>
+  <data name="Fixes_Toast_PartiallyApplied" xml:space="preserve"><value>ใช้การแก้ไขบางส่วนแล้ว</value></data>
+  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>ไม่สามารถเขียน {0} ไฟล์ได้ — ปิดเกมแล้วลองอีกครั้ง</value></data>
+  <data name="Fixes_Toast_FixApplied" xml:space="preserve"><value>ใช้การแก้ไขแล้ว</value></data>
+  <data name="Fixes_Toast_FixApplied_Body" xml:space="preserve"><value>แตกไฟล์การแก้ไขของ {0} ลงในโฟลเดอร์เกมแล้ว</value></data>
+  <data name="Fixes_Toast_CouldntApply" xml:space="preserve"><value>ไม่สามารถใช้การแก้ไขได้</value></data>
+  <data name="Fixes_Toast_Refreshed_Title" xml:space="preserve"><value>รีเฟรชแล้ว</value></data>
+  <data name="Fixes_Toast_Refreshed_Body" xml:space="preserve"><value>{0} เกมที่มีแพตช์แก้ไข</value></data>
+  <data name="Add_Title" xml:space="preserve"><value>ไปหา Lua กันเถอะ™!</value></data>
+  <data name="Add_Subtitle" xml:space="preserve"><value>ป้อน App ID วางลิงก์ Steam หรือค้นหาด้วยชื่อเกม</value></data>
+  <data name="Add_SearchPlaceholder" xml:space="preserve"><value>ป้อน App ID หรือค้นหาเกม...</value></data>
+  <data name="Add_Featured_TopSellers" xml:space="preserve"><value>สินค้าขายดี</value></data>
+  <data name="Add_Featured_NewReleases" xml:space="preserve"><value>ออกใหม่</value></data>
+  <data name="Add_Released" xml:space="preserve"><value>วางจำหน่าย {0}</value></data>
+  <data name="Add_Fetch" xml:space="preserve"><value>ดึงข้อมูล</value></data>
+  <data name="Add_Checking" xml:space="preserve"><value>กำลังตรวจสอบ…</value></data>
+  <data name="Add_Reveal" xml:space="preserve"><value>แสดง</value></data>
+  <data name="Add_Supporter" xml:space="preserve"><value>Supporter</value></data>
+  <data name="Add_Unlimited" xml:space="preserve"><value>ไม่จำกัด</value></data>
+  <data name="Add_RequiresOwnKey" xml:space="preserve"><value>ต้องใช้คีย์ API ของคุณเอง</value></data>
+  <data name="Add_Discord" xml:space="preserve"><value>Discord</value></data>
+  <data name="Add_JoinDiscord" xml:space="preserve"><value>เข้าร่วม Discord ของแหล่งนี้</value></data>
+  <data name="Add_Download" xml:space="preserve"><value>ดาวน์โหลด</value></data>
+  <data name="Add_NeedsHubcapKey" xml:space="preserve"><value>ต้องใช้คีย์ Hubcap</value></data>
+  <data name="Add_NeedsHubcapKey_Tip" xml:space="preserve"><value>ตั้งค่าคีย์ API ของ Hubcap ในการตั้งค่าเพื่อปลดล็อกแหล่งนี้</value></data>
+  <data name="Add_Depots" xml:space="preserve"><value>DEPOT</value></data>
+  <data name="Add_Available" xml:space="preserve"><value>พร้อมใช้งาน</value></data>
+  <data name="Add_Missing" xml:space="preserve"><value>ขาดหาย</value></data>
+  <data name="Add_NoKey" xml:space="preserve"><value>ไม่มีคีย์</value></data>
+  <data name="Add_DownloadLua" xml:space="preserve"><value>ดาวน์โหลด .lua</value></data>
+  <data name="Add_Generating" xml:space="preserve"><value>กำลังสร้าง…</value></data>
+  <data name="Add_DlcHint" xml:space="preserve"><value>วาง .lua ลงใน steam\config\stplug-in — ตรวจสอบให้แน่ใจว่าได้เพิ่มเกมหลักด้วย นับรวมในขีดจำกัดรายวันของคุณ (25/วัน)</value></data>
+  <data name="Add_AlreadyHaveFiles" xml:space="preserve"><value>มีไฟล์อยู่แล้วใช่ไหม?</value></data>
+  <data name="Add_SignIn_Dlc" xml:space="preserve"><value>เข้าสู่ระบบด้วย Discord เพื่อดูการปลดล็อก DLC</value></data>
+  <data name="Add_SignIn_Download" xml:space="preserve"><value>เข้าสู่ระบบด้วย Discord เพื่อดาวน์โหลด</value></data>
+  <data name="Add_Err_BaseGame" xml:space="preserve"><value>ไม่สามารถระบุเกมหลักของ DLC นี้ได้</value></data>
+  <data name="Add_Err_Generic" xml:space="preserve"><value>มีบางอย่างผิดพลาด — ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</value></data>
+  <data name="Add_Err_Download" xml:space="preserve"><value>การดาวน์โหลดล้มเหลว — เข้าสู่ระบบแอป LuaTools ด้วยปุ่ม "{0}" แล้วลองอีกครั้ง</value></data>
+  <data name="Add_Confirm_Replace" xml:space="preserve"><value>แทนที่ "{0}" หรือไม่?</value></data>
+  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>ไม่มีการเปลี่ยนแปลง depot/DLC — เนื้อหาเหมือนเดิม</value></data>
+  <data name="Add_Status_Cancelled" xml:space="preserve"><value>ยกเลิกการติดตั้งแล้ว — ไฟล์ที่มีอยู่ไม่เปลี่ยนแปลง</value></data>
+  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>ไม่สามารถติดตั้ง {0} ไฟล์ได้ — ปิด Steam (หรือใช้ รีสตาร์ท Steam) แล้วลองอีกครั้ง</value></data>
+  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>เพิ่ม {0} แล้ว: lua + แมนิเฟสต์ {1} รายการ</value></data>
+  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>เพิ่ม {0} แล้ว Steam จะดึงแมนิเฟสต์ให้</value></data>
+  <data name="Confirm_OpenSteamDb" xml:space="preserve"><value>เปิดใน SteamDB</value></data>
+  <data name="Confirm_Shared" xml:space="preserve"><value>ใช้ร่วมกัน</value></data>
+  <data name="Confirm_ReviewChanges" xml:space="preserve"><value>การดำเนินการนี้จะแทนที่ lua ที่ติดตั้งไว้ ตรวจสอบสิ่งที่เปลี่ยนแปลง:</value></data>
+  <data name="Confirm_Adding" xml:space="preserve"><value>กำลังเพิ่ม ({0})</value></data>
+  <data name="Confirm_Removing" xml:space="preserve"><value>กำลังนำออก ({0})</value></data>
+  <data name="Confirm_Skip" xml:space="preserve"><value>ข้าม</value></data>
+  <data name="Confirm_Replace" xml:space="preserve"><value>แทนที่</value></data>
+  <data name="Settings_Section_Startup" xml:space="preserve"><value>การเริ่มต้น</value></data>
+  <data name="Settings_StartWithWindows" xml:space="preserve"><value>เริ่มพร้อม Windows</value></data>
+  <data name="Settings_StartWithWindows_Hint" xml:space="preserve"><value>เปิด LuaTools โดยอัตโนมัติเมื่อ Windows เริ่มทำงาน</value></data>
+  <data name="Settings_MinimizeToTray" xml:space="preserve"><value>ย่อไปที่ถาดระบบ</value></data>
+  <data name="Settings_MinimizeToTray_Hint" xml:space="preserve"><value>เมื่อคุณปิดหน้าต่าง ให้ LuaTools ทำงานต่อในถาดระบบแทนที่จะออกจากโปรแกรม ดับเบิลคลิกที่ไอคอนถาดเพื่อคืนค่า</value></data>
+  <data name="Tray_Open" xml:space="preserve"><value>เปิด LuaTools</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>ออก</value></data>
+
+  <data name="Add_FastFetch" xml:space="preserve"><value>FastFetch™️</value></data>
+  <data name="Add_FastFetch_Hint" xml:space="preserve"><value>ดาวน์โหลดอัตโนมัติจากแหล่งแรกที่พร้อมใช้งาน</value></data>
+  <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>ไม่พบแหล่งที่พร้อมใช้งานสำหรับเกมนี้</value></data>
+  <data name="Add_FastFetch_Via" xml:space="preserve"><value>· ผ่าน {0}</value></data>
+  <data name="Plugin_Title" xml:space="preserve"><value>ปลั๊กอิน LuaTools</value></data>
+  <data name="Plugin_Subtitle" xml:space="preserve"><value>ปลั๊กอิน LuaTools สำหรับ Steam! — ตอนนี้ใช้ LuaLoader แทน Shittenium</value></data>
+  <data name="Plugin_CardTitle" xml:space="preserve"><value>สถานะ</value></data>
+  <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>มีอัปเดต</value></data>
+  <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>เวอร์ชันที่ติดตั้ง</value></data>
+  <data name="Plugin_Row_Frontend" xml:space="preserve"><value>ฟรอนต์เอนด์</value></data>
+  <data name="Plugin_Row_Loader" xml:space="preserve"><value>ตัวโหลด (winmm.dll)</value></data>
+  <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>ตรวจพบ Millennium — LuaTools ทำงานควบคู่กับมัน การติดตั้งจะปิดใช้งานสำเนาปลั๊กอินนี้ของ Millennium เพื่อให้เฉพาะ LuaLoader ทำการฉีดเท่านั้น</value></data>
+  <data name="Plugin_Footer" xml:space="preserve"><value>LuaLoader จะติดตั้งลงในโฟลเดอร์ Steam ของคุณ แอปนี้ทำงานเป็นแบ็กเอนด์ — หากคุณปิดจากถาดระบบ ปลั๊กอินจะไม่ทำงานอีกต่อไป!</value></data>
+  <data name="Plugin_Btn_Install" xml:space="preserve"><value>ติดตั้ง</value></data>
+  <data name="Plugin_Btn_Update" xml:space="preserve"><value>อัปเดต</value></data>
+  <data name="Plugin_Btn_Reinstall" xml:space="preserve"><value>ติดตั้งใหม่</value></data>
+  <data name="Plugin_Btn_Uninstall" xml:space="preserve"><value>ถอนการติดตั้ง</value></data>
+  <data name="Plugin_Btn_CheckForUpdates" xml:space="preserve"><value>ตรวจหาการอัปเดต</value></data>
+  <data name="Plugin_Checking" xml:space="preserve"><value>กำลังตรวจสอบ…</value></data>
+  <data name="Plugin_Status_Installed" xml:space="preserve"><value>ติดตั้งแล้ว</value></data>
+  <data name="Plugin_Status_NotInstalled" xml:space="preserve"><value>ยังไม่ได้ติดตั้ง</value></data>
+  <data name="Plugin_Status_UpToDate" xml:space="preserve"><value>เป็นเวอร์ชันล่าสุด</value></data>
+  <data name="Plugin_Status_OutOfDate" xml:space="preserve"><value>ล้าสมัย</value></data>
+  <data name="Plugin_Version_Unknown" xml:space="preserve"><value>ไม่ทราบ</value></data>
+  <data name="Plugin_Version_Offline" xml:space="preserve"><value>ออฟไลน์</value></data>
+  <data name="Plugin_Status_OfflineCheck" xml:space="preserve"><value>ไม่สามารถเชื่อมต่อ GitHub เพื่อตรวจหาการอัปเดตได้</value></data>
+  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>โปรแกรมอื่นกำลังใช้พอร์ต 8080 อยู่แล้ว — บริดจ์เบราว์เซอร์ของปลั๊กอินอาจทำงานไม่ได้ ปิดโปรแกรมที่ใช้พอร์ตนั้น แล้วติดตั้งใหม่หรือรีสตาร์ท Steam</value></data>
+  <data name="Plugin_Confirm_RestartBody" xml:space="preserve"><value>การดำเนินการนี้จะปิดและรีสตาร์ท Steam เพื่อใช้ตัวโหลด ดำเนินการต่อหรือไม่?</value></data>
+  <data name="Plugin_Confirm_RestartCaption" xml:space="preserve"><value>รีสตาร์ท Steam</value></data>
+  <data name="Plugin_Toast_Title" xml:space="preserve"><value>ปลั๊กอิน</value></data>
+  <data name="Plugin_Toast_Installed" xml:space="preserve"><value>ติดตั้งปลั๊กอินแล้ว Steam กำลังรีสตาร์ทเพื่อโหลด</value></data>
+  <data name="Plugin_Toast_InstallFailed" xml:space="preserve"><value>การติดตั้งล้มเหลว: {0}</value></data>
+  <data name="Plugin_Toast_Removed" xml:space="preserve"><value>ลบปลั๊กอินแล้ว Steam กำลังรีสตาร์ท</value></data>
+  <data name="Plugin_Toast_UninstallFailed" xml:space="preserve"><value>การถอนการติดตั้งล้มเหลว: {0}</value></data>
+  <data name="Plugin_Toast_UpdateAvailable" xml:space="preserve"><value>มีอัปเดตพร้อมใช้งาน</value></data>
+  <data name="Plugin_Toast_UpToDate" xml:space="preserve"><value>คุณใช้เวอร์ชันล่าสุดอยู่แล้ว</value></data>
+  <data name="Plugin_Err_SteamNotFound" xml:space="preserve"><value>ไม่พบการติดตั้ง Steam</value></data>
+  <data name="Plugin_Err_GithubUnreachable" xml:space="preserve"><value>ไม่สามารถเชื่อมต่อ GitHub เพื่อดึงรุ่นล่าสุดได้</value></data>
+  <data name="Plugin_Err_MissingAssets" xml:space="preserve"><value>รุ่น {0} ขาด {1} หรือ {2}</value></data>
+  <data name="Plugin_Err_VerifyFailed" xml:space="preserve"><value>การตรวจสอบแฮชของ {0} ล้มเหลว</value></data>
+  <data name="Plugin_Err_NoLuatoolsJs" xml:space="preserve"><value>plugin.zip ไม่มี public/luatools.js</value></data>
+  <data name="Plugin_About_Header" xml:space="preserve"><value>ฟีเจอร์เด่น</value></data>
+  <data name="Plugin_Feature_StoreButton" xml:space="preserve"><value>เพิ่มปุ่ม “Add via LuaTools” ในหน้าร้านค้า Steam</value></data>
+  <data name="Plugin_Feature_AutoUpdate" xml:space="preserve"><value>อัปเดตตัวเองโดยอัตโนมัติ</value></data>
+  <data name="Plugin_Feature_Millennium" xml:space="preserve"><value>ทำงานได้ทั้งที่มีและไม่มี Millennium</value></data>
+  <data name="Drop_LinkHint" xml:space="preserve"><value>…หรือลากลิงก์ SteamDB / ร้านค้า Steam มาวางเพื่อเพิ่มเกมนั้น</value></data>
+  <data name="Manage_Action_ManageBuild" xml:space="preserve"><value>จัดการดีโป</value></data>
+  <data name="Manage_AboutHeader" xml:space="preserve"><value>เกี่ยวกับ</value></data>
+  <data name="Manage_Info_Developer" xml:space="preserve"><value>ผู้พัฒนา</value></data>
+  <data name="Manage_Info_Publisher" xml:space="preserve"><value>ผู้จัดจำหน่าย</value></data>
+  <data name="Nav_Builds" xml:space="preserve"><value>ดีโป</value></data>
+  <data name="Builds_Title" xml:space="preserve"><value>ดีโป</value></data>
+  <data name="Builds_Subtitle" xml:space="preserve"><value>เก็บไฟล์ lua ของเกมไว้ได้หลายเวอร์ชัน แล้วเลือกว่าจะให้ Steam ใช้อันไหน</value></data>
+  <data name="Builds_NoSelection" xml:space="preserve"><value>เลือกเกมทางด้านซ้ายเพื่อดูพรีเซ็ตของเกมนั้น</value></data>
+  <data name="Builds_ActiveBuild" xml:space="preserve"><value>พรีเซ็ตที่ใช้อยู่</value></data>
+  <data name="Builds_Active" xml:space="preserve"><value>ใช้อยู่</value></data>
+  <data name="Builds_Variant_Default" xml:space="preserve"><value>ค่าเริ่มต้น</value></data>
+  <data name="Builds_Variant_Build" xml:space="preserve"><value>บิลด์ {0}</value></data>
+  <data name="Builds_Variant_Preset" xml:space="preserve"><value>บันทึกแล้ว · {0}</value></data>
+  <data name="Builds_Pinned" xml:space="preserve"><value>ตรึงไว้</value></data>
+  <data name="Builds_AutoUpdating" xml:space="preserve"><value>อัปเดตอัตโนมัติ</value></data>
+  <data name="Builds_LatestBuild" xml:space="preserve"><value>บิลด์ล่าสุดบน Steam: {0}</value></data>
+  <data name="Builds_Manifest" xml:space="preserve"><value>มานิเฟสต์ {0}</value></data>
+  <data name="Builds_ManifestLatest" xml:space="preserve"><value>ล่าสุดคือ {0}</value></data>
+  <data name="Builds_PinDisabled" xml:space="preserve"><value>ปิดการตรึง (อัปเดตอัตโนมัติ)</value></data>
+  <data name="Builds_Meta_Depots" xml:space="preserve"><value>{0} ดีโป · {1} DLC</value></data>
+  <data name="Builds_Meta_Unsaved" xml:space="preserve"><value>ยังไม่บันทึก</value></data>
+  <data name="Builds_Source" xml:space="preserve"><value>จาก {0}</value></data>
+  <data name="Builds_Action_Apply" xml:space="preserve"><value>ใช้งาน</value></data>
+  <data name="Builds_Action_Rename" xml:space="preserve"><value>เปลี่ยนชื่อ</value></data>
+  <data name="Builds_Action_Edit" xml:space="preserve"><value>แก้ไข</value></data>
+  <data name="Builds_Action_Delete" xml:space="preserve"><value>ลบ</value></data>
+  <data name="Builds_Action_Save" xml:space="preserve"><value>บันทึก</value></data>
+  <data name="Builds_Action_SaveAsPreset" xml:space="preserve"><value>บันทึกเป็นพรีเซ็ต</value></data>
+  <data name="Builds_Action_Cancel" xml:space="preserve"><value>ยกเลิก</value></data>
+  <data name="Builds_RenamePlaceholder" xml:space="preserve"><value>ตั้งชื่อพรีเซ็ตนี้…</value></data>
+  <data name="Builds_Editor_Title" xml:space="preserve"><value>กำลังแก้ไขไฟล์ lua ที่ Steam ใช้อยู่</value></data>
+  <data name="Builds_Delete_Title" xml:space="preserve"><value>ลบพรีเซ็ตนี้หรือไม่?</value></data>
+  <data name="Builds_Delete_Body" xml:space="preserve"><value>“{0}” จะถูกลบออกจากพรีเซ็ตที่คุณบันทึกไว้ ซึ่งไม่มีผลต่อตัวเกม</value></data>
+  <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>ไม่สามารถลบพรีเซ็ตที่กำลังใช้งานอยู่</value></data>
+  <data name="Builds_Apply_Done" xml:space="preserve"><value>กำลังใช้ “{0}” แล้ว</value></data>
+  <data name="Builds_Apply_Failed" xml:space="preserve"><value>สลับพรีเซ็ตไม่สำเร็จ — ไฟล์ lua อาจกำลังถูกใช้งานอยู่</value></data>
+  <data name="Builds_Save_Failed" xml:space="preserve"><value>บันทึกไม่สำเร็จ — ไฟล์ lua อาจกำลังถูกใช้งานอยู่</value></data>
+  <data name="Builds_Preset_Saved" xml:space="preserve"><value>บันทึกเป็นพรีเซ็ตแล้ว</value></data>
+  <data name="Builds_Action_SaveTo" xml:space="preserve"><value>บันทึกลงใน “{0}”</value></data>
+  <data name="Builds_Action_SaveAsNew" xml:space="preserve"><value>บันทึกเป็นอันใหม่</value></data>
+  <data name="Builds_Save_Updated" xml:space="preserve"><value>อัปเดต “{0}” แล้ว</value></data>
+  <data name="Builds_Depot_Lock" xml:space="preserve"><value>ล็อก</value></data>
+  <data name="Builds_Depot_LockTip" xml:space="preserve"><value>ล็อก: ดีโปนี้จะคงอยู่ที่มานิเฟสต์ด้านบน ปลดล็อก: Steam จะอัปเดตเป็นเวอร์ชันล่าสุด (คอมเมนต์หรือยกเลิกคอมเมนต์บรรทัด setManifestid)</value></data>
+  <data name="Builds_Depot_EnableTip" xml:space="preserve"><value>เปิด: คีย์ถอดรหัสของดีโปนี้จะถูกใช้ ปิด: ดีโปจะไม่ถูกปลดล็อกเลย (คอมเมนต์หรือยกเลิกคอมเมนต์บรรทัด addappid)</value></data>
+  <data name="Builds_Depot_Search" xml:space="preserve"><value>ค้นหาดีโปตามชื่อ, ID หรือประเภท…</value></data>
+  <data name="Builds_Depot_NoMatch" xml:space="preserve"><value>ไม่มีดีโปที่ตรงกับการค้นหาของคุณ</value></data>
+  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>คุณกำลังแก้ไขพรีเซ็ตที่ยังไม่ได้ใช้งาน — การเปลี่ยนแปลงจะถูกบันทึกลงในพรีเซ็ตนั้นโดยตรง และ Steam จะยังใช้พรีเซ็ตที่ใช้งานอยู่จนกว่าคุณจะกดใช้งาน</value></data>
+  <data name="Manage_Action_LaunchOptions" xml:space="preserve"><value>ตัวเลือกการเปิดเกม…</value></data>
+  <data name="Launch_Title" xml:space="preserve"><value>ตัวเลือกการเปิดเกม</value></data>
+  <data name="Launch_Loading" xml:space="preserve"><value>กำลังอ่านแคชแอปของ Steam…</value></data>
+  <data name="Launch_NotFound" xml:space="preserve"><value>Steam ยังไม่มีข้อมูลแคชของเกมนี้ ลองเปิด Steam สักครั้งแล้วลองใหม่</value></data>
+  <data name="Launch_UnsupportedFormat" xml:space="preserve"><value>แคชแอปของ Steam อยู่ในรูปแบบที่เวอร์ชันนี้ไม่รู้จัก ({0}) กรุณาอัปเดต LuaTools</value></data>
+  <data name="Launch_ReadFailed" xml:space="preserve"><value>อ่านแคชแอปของ Steam ไม่สำเร็จ {0}</value></data>
+  <data name="Launch_ExecutableRequired" xml:space="preserve"><value>ทุกตัวเลือกการเปิดเกมต้องมีไฟล์ปฏิบัติการ</value></data>
+  <data name="Launch_Add" xml:space="preserve"><value>เพิ่ม</value></data>
+  <data name="Launch_Delete" xml:space="preserve"><value>ลบ</value></data>
+  <data name="Launch_Field_Executable" xml:space="preserve"><value>ไฟล์ปฏิบัติการ</value></data>
+  <data name="Launch_Field_Arguments" xml:space="preserve"><value>อาร์กิวเมนต์</value></data>
+  <data name="Launch_Field_WorkingDir" xml:space="preserve"><value>ไดเรกทอรีทำงาน</value></data>
+  <data name="Launch_Field_Description" xml:space="preserve"><value>ป้ายชื่อ (แสดงในเมนูเล่นเกมของ Steam)</value></data>
+  <data name="Launch_Field_Os" xml:space="preserve"><value>ระบบปฏิบัติการ</value></data>
+  <data name="Launch_Field_Type" xml:space="preserve"><value>ประเภท</value></data>
+  <data name="Launch_Field_BetaKey" xml:space="preserve"><value>เฉพาะในสาขา</value></data>
+  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>ชื่อสาขาที่จำกัดตัวเลือกนี้ไว้ — เช่น beta, default, development เว้นว่างไว้เพื่อให้แสดงในทุกสาขา</value></data>
+  <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>เฉพาะเมื่อเป็นเจ้าของ DLC (App ID)</value></data>
+  <data name="Launch_InstallPath" xml:space="preserve"><value>เส้นทางติดตั้ง: {0}</value></data>
+  <data name="Launch_SteamRestartNote" xml:space="preserve"><value>การใช้การเปลี่ยนแปลงจะปิดแล้วเปิด Steam ใหม่</value></data>
+  <data name="Launch_Restore" xml:space="preserve"><value>คืนค่าเดิม</value></data>
+  <data name="Launch_Restore_Tip" xml:space="preserve"><value>คืนค่าตัวเลือกการเปิดเกมที่มากับ Steam ก่อนที่ LuaTools จะเปลี่ยน</value></data>
+  <data name="Launch_Restore_Title" xml:space="preserve"><value>คืนค่าตัวเลือกการเปิดเกมเดิมหรือไม่?</value></data>
+  <data name="Launch_Restore_Body" xml:space="preserve"><value>การทำเช่นนี้จะคืนตัวเลือกการเปิดเกมให้เป็นแบบที่ Steam มีอยู่เดิม และละทิ้งการเปลี่ยนแปลงของคุณ Steam จะถูกปิดแล้วเปิดใหม่ ดำเนินการต่อหรือไม่?</value></data>
+  <data name="Launch_NothingToRestore" xml:space="preserve"><value>เกมนี้ไม่ได้ถูกเปลี่ยนแปลง จึงไม่มีอะไรให้คืนค่า</value></data>
+  <data name="Launch_ApplyNow_Title" xml:space="preserve"><value>ใช้กับ Steam ตอนนี้หรือไม่?</value></data>
+  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>บันทึกการเปลี่ยนแปลงของคุณแล้ว การเขียนลงใน Steam ต้องปิดแล้วเปิด Steam ใหม่ — ทำตอนนี้หรือไม่? เลือกยกเลิกเพื่อใช้ภายหลัง</value></data>
+  <data name="Launch_Staged" xml:space="preserve"><value>บันทึกแล้ว ใช้งานได้จากหน้าต่างนี้เมื่อคุณพร้อมรีสตาร์ท Steam</value></data>
+  <data name="Launch_Applied" xml:space="preserve"><value>ใช้ตัวเลือกการเปิดเกมแล้ว</value></data>
+  <data name="Launch_Applied_Restarted" xml:space="preserve"><value>ใช้ตัวเลือกการเปิดเกมแล้ว Steam ถูกรีสตาร์ท</value></data>
+  <data name="Launch_ApplyFailed" xml:space="preserve"><value>ใช้ตัวเลือกการเปิดเกมไม่สำเร็จ {0}</value></data>
+  <data name="Launch_Drift_Title" xml:space="preserve"><value>ตัวเลือกการเปิดเกมถูกรีเซ็ต</value></data>
+  <data name="Launch_Drift_Body" xml:space="preserve"><value>Steam เขียนทับตัวเลือกการเปิดเกมของคุณสำหรับ {0} เกม การใช้ใหม่จะปิดแล้วเปิด Steam ใหม่</value></data>
+  <data name="Launch_Drift_Action" xml:space="preserve"><value>ใช้อีกครั้ง</value></data>
+  <data name="Err_SteamNotFound" xml:space="preserve"><value>ไม่พบตำแหน่งของ Steam ตั้งค่าได้ในหน้าการตั้งค่า</value></data>
+  <data name="Err_GithubUnreachable" xml:space="preserve"><value>เชื่อมต่อ GitHub ไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองใหม่</value></data>
+  <data name="Err_UpdateServerUnreachable" xml:space="preserve"><value>เชื่อมต่อเซิร์ฟเวอร์อัปเดตไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองใหม่</value></data>
+  <data name="Err_Cancelled" xml:space="preserve"><value>ยกเลิกแล้ว</value></data>
+  <data name="Err_CancelledByUser" xml:space="preserve"><value>ผู้ใช้ยกเลิก</value></data>
+  <data name="Err_ReleaseMissingDownload" xml:space="preserve"><value>รีลีสนี้ไม่มีไฟล์ดาวน์โหลดที่ต้องการ</value></data>
+  <data name="Err_ReleaseMissingFile" xml:space="preserve"><value>รีลีสนี้ไม่มี {0}</value></data>
+  <data name="Err_VerifyFailed" xml:space="preserve"><value>การดาวน์โหลดไม่ผ่านการตรวจสอบ (sha256 ไม่ตรงกัน)</value></data>
+  <data name="Err_VerifyFailedFile" xml:space="preserve"><value>{0} ไม่ผ่านการตรวจสอบ (sha256 ไม่ตรงกัน)</value></data>
+  <data name="Err_DownloadMissingFiles" xml:space="preserve"><value>ไฟล์ที่ขาดในการดาวน์โหลด: {0}</value></data>
+  <data name="Err_WriteFailedCount" xml:space="preserve"><value>เขียนไฟล์ไม่สำเร็จ {0} ไฟล์ ปิด Steam แล้วลองใหม่</value></data>
+  <data name="Err_WriteFailedFile" xml:space="preserve"><value>เขียน {0} ไม่สำเร็จ ปิด Steam แล้วลองใหม่</value></data>
+  <data name="Err_OpenDownloadFailed" xml:space="preserve"><value>เปิดไฟล์ที่ดาวน์โหลดไม่ได้: {0}</value></data>
+  <data name="Err_NoSourceAvailable" xml:space="preserve"><value>ไม่มีแหล่งที่ใช้ได้สำหรับเกมนี้</value></data>
+  <data name="Auth_Err_Timeout" xml:space="preserve"><value>หมดเวลาเข้าสู่ระบบ ไม่มีการตอบกลับจากเบราว์เซอร์</value></data>
+  <data name="Auth_Err_TokenExchangeFailed" xml:space="preserve"><value>แลกเปลี่ยนโทเคนไม่สำเร็จ ({0}): {1}</value></data>
+  <data name="Auth_Err_TokenExchangeEmpty" xml:space="preserve"><value>การแลกเปลี่ยนโทเคนคืนค่าเซสชันว่าง</value></data>
+  <data name="Auth_Err_NotSignedIn" xml:space="preserve"><value>ยังไม่ได้เข้าสู่ระบบ</value></data>
+  <data name="Auth_Err_RefreshFailed" xml:space="preserve"><value>รีเฟรชเซสชันไม่สำเร็จ ({0})</value></data>
+  <data name="Auth_Err_RefreshEmpty" xml:space="preserve"><value>การรีเฟรชเซสชันคืนค่าเซสชันว่าง</value></data>
+  <data name="Api_Err_EmptyDownloadLink" xml:space="preserve"><value>ลิงก์ดาวน์โหลดว่างเปล่า ลองใหม่อีกครั้ง</value></data>
+  <data name="Api_Err_DownloadFailed" xml:space="preserve"><value>ดาวน์โหลดไม่สำเร็จ ({0})</value></data>
+  <data name="Api_Err_RequestFailed" xml:space="preserve"><value>คำขอไม่สำเร็จ ({0})</value></data>
+  <data name="Api_Err_SessionExpired" xml:space="preserve"><value>เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่</value></data>
+  <data name="Hubcap_Err_InvalidKey" xml:space="preserve"><value>คีย์ Hubcap ของคุณไม่ถูกต้องหรือหมดอายุ</value></data>
+  <data name="Hubcap_Err_LimitReached" xml:space="preserve"><value>คุณใช้ Hubcap ครบตามขีดจำกัดรายวันแล้ว</value></data>
+  <data name="Hubcap_Err_NoManifest" xml:space="preserve"><value>ไม่มี manifest ของ Hubcap สำหรับแอปนี้</value></data>
+  <data name="Hubcap_Err_DownloadFailed" xml:space="preserve"><value>ดาวน์โหลดจาก Hubcap ไม่สำเร็จ ({0})</value></data>
+  <data name="Nav_Downloads" xml:space="preserve"><value>การดาวน์โหลด</value></data>
+  <data name="Downloads_Title" xml:space="preserve"><value>การดาวน์โหลด</value></data>
+  <data name="Downloads_Empty" xml:space="preserve"><value>ยังไม่มีการดาวน์โหลด มาเริ่มดาวน์โหลดอะไรสักอย่างกัน!</value></data>
+  <data name="Downloads_Section_Active" xml:space="preserve"><value>คิว</value></data>
+  <data name="Downloads_Section_History" xml:space="preserve"><value>ประวัติ</value></data>
+  <data name="Downloads_Status_Queued" xml:space="preserve"><value>อยู่ในคิว</value></data>
+  <data name="Downloads_Status_Downloading" xml:space="preserve"><value>กำลังดาวน์โหลด</value></data>
+  <data name="Downloads_Status_AwaitingConfirm" xml:space="preserve"><value>รอคุณยืนยัน</value></data>
+  <data name="Downloads_Status_Installing" xml:space="preserve"><value>กำลังติดตั้ง</value></data>
+  <data name="Downloads_Status_Completed" xml:space="preserve"><value>เสร็จแล้ว</value></data>
+  <data name="Downloads_Status_Failed" xml:space="preserve"><value>ล้มเหลว</value></data>
+  <data name="Downloads_Status_Cancelled" xml:space="preserve"><value>ยกเลิกแล้ว</value></data>
+  <data name="Downloads_Action_Cancel" xml:space="preserve"><value>ยกเลิก</value></data>
+  <data name="Downloads_Action_Retry" xml:space="preserve"><value>ลองใหม่</value></data>
+  <data name="Downloads_Action_Remove" xml:space="preserve"><value>นำออก</value></data>
+  <data name="Downloads_Action_MoveUp" xml:space="preserve"><value>เลื่อนขึ้น</value></data>
+  <data name="Downloads_Action_MoveDown" xml:space="preserve"><value>เลื่อนลง</value></data>
+  <data name="Downloads_Action_ClearHistory" xml:space="preserve"><value>ล้างประวัติ</value></data>
+  <data name="Downloads_Action_Review" xml:space="preserve"><value>ตรวจสอบ</value></data>
+  <data name="Downloads_Of" xml:space="preserve"><value>{0} จาก {1}</value></data>
+  <data name="Downloads_Eta" xml:space="preserve"><value>เหลืออีก {0}</value></data>
+  <data name="Downloads_ActionRequired" xml:space="preserve"><value>ต้องดำเนินการ</value></data>
+  <data name="Downloads_Err_Interrupted" xml:space="preserve"><value>ถูกขัดจังหวะเมื่อปิดแอป</value></data>
+  <data name="Downloads_Kind_Dlc" xml:space="preserve"><value>ปลดล็อก DLC</value></data>
+  <data name="Fixes_NotInstalled_Hint" xml:space="preserve"><value>ติดตั้งเกมก่อนจึงจะใช้ฟิกซ์ได้</value></data>
+  <data name="Downloads_Status_Paused" xml:space="preserve"><value>หยุดชั่วคราว</value></data>
+  <data name="Downloads_Status_Verifying" xml:space="preserve"><value>กำลังตรวจสอบ…</value></data>
+  <data name="Downloads_Action_Pause" xml:space="preserve"><value>หยุดชั่วคราว</value></data>
+  <data name="Downloads_Action_Resume" xml:space="preserve"><value>ทำต่อ</value></data>
+  <data name="Downloads_Kind_Depot" xml:space="preserve"><value>ไฟล์ depot</value></data>
+  <data name="Downloads_Depots_Progress" xml:space="preserve"><value>Depot · {0} จาก {1}</value></data>
+  <data name="Depot_Err_Tool" xml:space="preserve"><value>ไม่สามารถดึงตัวดาวน์โหลด depot ได้</value></data>
+  <data name="Depot_Err_NoKeys" xml:space="preserve"><value>ไม่พบคีย์ถอดรหัสสำหรับเกมนี้</value></data>
+  <data name="Depot_Err_Failed" xml:space="preserve"><value>Depot {0} ล้มเหลว: {1}</value></data>
+  <data name="Depot_Status_Done" xml:space="preserve"><value>ดาวน์โหลด {0} depot ไปที่ {1} แล้ว</value></data>
+  <data name="Builds_Action_Download" xml:space="preserve"><value>ดาวน์โหลด</value></data>
+  <data name="Builds_Select_Title" xml:space="preserve"><value>เลือก depot ที่จะดาวน์โหลด</value></data>
+  <data name="Builds_Select_Confirm" xml:space="preserve"><value>ดาวน์โหลด {0} depot ({1})</value></data>
+  <data name="Builds_Select_NoManifest" xml:space="preserve"><value>depot นี้ไม่ได้ระบุเวอร์ชันให้ดาวน์โหลด</value></data>
+  <data name="Builds_Select_All" xml:space="preserve"><value>เลือกทั้งหมด</value></data>
+  <data name="Builds_Select_None" xml:space="preserve"><value>ยังไม่ได้เลือก depot</value></data>
+  <data name="Builds_Select_ChooseFolder" xml:space="preserve"><value>เลือกที่จัดเก็บไฟล์ depot</value></data>
+  <data name="Depot_Err_NoSpace" xml:space="preserve"><value>พื้นที่ดิสก์ไม่พอ: ต้องการ {0} แต่เหลือเพียง {1}</value></data>
+  <data name="Builds_Select_SaveTo" xml:space="preserve"><value>บันทึกไปที่</value></data>
+  <data name="Builds_Select_Space" xml:space="preserve"><value>ต้องการ {0} · เหลือ {1} บน {2}</value></data>
+  <data name="Builds_Select_SignIn" xml:space="preserve"><value>ลงชื่อเข้าใช้เพื่อดาวน์โหลด depot นี้</value></data>
+  <data name="Depot_Err_SignIn" xml:space="preserve"><value>ลงชื่อเข้าใช้เพื่อดาวน์โหลด depot</value></data>
+  <data name="Downloads_Depot_FetchingManifest" xml:space="preserve"><value>กำลังดึง manifest</value></data>
+  <data name="Depot_Err_NoManifest" xml:space="preserve"><value>ไม่สามารถดึง manifest ของ depot นี้ได้</value></data>
+  <data name="Downloads_Depots_Preparing" xml:space="preserve"><value>กำลังเตรียม · {0} จาก {1}</value></data>
+  <data name="Downloads_Depots_GettingTool" xml:space="preserve"><value>กำลังรับตัวดาวน์โหลด</value></data>
+  <data name="Downloads_Kind_Tool" xml:space="preserve"><value>เครื่องมือ</value></data>
+  <data name="Downloads_SteamAutoCrack" xml:space="preserve"><value>SteamAutoCrack</value></data>
+  <data name="Downloads_SAC_GettingRuntime" xml:space="preserve"><value>กำลังตรวจสอบ .NET runtime</value></data>
+  <data name="Downloads_SAC_GettingTool" xml:space="preserve"><value>กำลังรับ SteamAutoCrack</value></data>
+  <data name="Downloads_SAC_Launched" xml:space="preserve"><value>เปิด SteamAutoCrack แล้ว</value></data>
+  <data name="Downloads_SAC_Err_Runtime" xml:space="preserve"><value>ติดตั้ง .NET runtime ที่ SteamAutoCrack ต้องใช้ไม่สำเร็จ</value></data>
+  <data name="Downloads_SAC_Err_Restart" xml:space="preserve"><value>ติดตั้ง .NET runtime แล้ว แต่ต้องรีสตาร์ท Windows ก่อนจึงจะเรียกใช้ SteamAutoCrack ได้</value></data>
+  <data name="Downloads_SAC_Err_Tool" xml:space="preserve"><value>ดาวน์โหลด SteamAutoCrack ไม่สำเร็จ</value></data>
+  <data name="Downloads_SAC_Err_Launch" xml:space="preserve"><value>เริ่ม SteamAutoCrack ไม่สำเร็จ</value></data>
+  <data name="Downloads_SAC_Updated" xml:space="preserve"><value>อัปเดต SteamAutoCrack แล้ว</value></data>
+  <data name="Downloads_Depot_PreAllocating" xml:space="preserve"><value>กำลังจองพื้นที่ไฟล์</value></data>
+  <data name="Downloads_Depot_Validating" xml:space="preserve"><value>กำลังตรวจสอบไฟล์ที่มีอยู่</value></data>
+  <data name="Depot_Cancel_Title" xml:space="preserve"><value>ยกเลิกการดาวน์โหลด</value></data>
+  <data name="Depot_Cancel_Body" xml:space="preserve"><value>เขียนไปแล้ว {0} ที่:
+{1}
+
+ใช่ - หยุดและลบไฟล์เหล่านั้น
+ไม่ - หยุดแต่เก็บไฟล์ไว้
+ยกเลิก - ดาวน์โหลดต่อ</value></data>
+  <data name="Depot_Cancel_DeleteFailed" xml:space="preserve"><value>ลบไฟล์ที่ดาวน์โหลดไม่สำเร็จ ไฟล์ยังอยู่ที่ {0}</value></data>
+  <data name="Common_CopyAppId" xml:space="preserve"><value>คัดลอก App ID</value></data>
+  <data name="Common_ShowInFolder" xml:space="preserve"><value>แสดงในโฟลเดอร์</value></data>
+  <data name="Err_ClipboardBusy" xml:space="preserve"><value>คัดลอกไม่ได้ — แอปอื่นกำลังใช้คลิปบอร์ดอยู่</value></data>
+  <data name="Err_PathMissing" xml:space="preserve"><value>เปิด {0} ไม่ได้ — อาจถูกย้ายหรือลบไปแล้ว</value></data>
+  <data name="Builds_Select_NoKey" xml:space="preserve"><value>ไม่มีคีย์ถอดรหัสใน Lua สำหรับ depot นี้</value></data>
+  <data name="Depot_Err_BadKey" xml:space="preserve"><value>คีย์ถอดรหัสสำหรับ depot {0} ไม่ถูกต้อง</value></data>
+  <data name="Depot_Err_NoKeyFor" xml:space="preserve"><value>ไม่มีคีย์ถอดรหัสใน Lua สำหรับ depot {0}</value></data>
+  <data name="Builds_Select_SharedHint" xml:space="preserve"><value>รันไทม์ที่ใช้ร่วมกัน — ปกติติดตั้งไว้แล้ว ติ๊กเพื่อดาวน์โหลดอยู่ดี</value></data>
+  <data name="Downloads_ClearHistory_Confirm" xml:space="preserve"><value>ต้องการลบรายการทั้งหมด {0} รายการออกจากประวัติการดาวน์โหลดหรือไม่ ไฟล์ที่ดาวน์โหลดแล้วจะไม่ได้รับผลกระทบ</value></data>
+  <data name="Fixes_Applied_Hint" xml:space="preserve"><value>แก้ไขนี้ถูกใช้งานอยู่แล้ว ย้อนกลับก่อนหากต้องการติดตั้งอันอื่น</value></data>
+  <data name="Fixes_MyGames" xml:space="preserve"><value>เกมของฉัน</value></data>
+  <data name="Fixes_MyGames_Count" xml:space="preserve"><value>เกมของคุณ {0} เกมมีตัวแก้ไข เลื่อนรายการเพื่อดูเกมที่เหลือ</value></data>
+  <data name="Fixes_MyGames_NotInstalled" xml:space="preserve"><value>ยังไม่ได้เพิ่ม lua เพิ่ม (หรือติดตั้ง) เกมเพื่อให้แสดงที่นี่</value></data>
+  <data name="Fixes_Revert" xml:space="preserve"><value>ย้อนกลับ</value></data>
+  <data name="Fixes_Revert_Cancel" xml:space="preserve"><value>ยกเลิก</value></data>
+  <data name="Fixes_Revert_Confirm_Body" xml:space="preserve"><value>ย้อนกลับ "{0}" หรือไม่ ไฟล์ที่ถูกแก้ไขจะถูกกู้คืนจากข้อมูลสำรอง และไฟล์ที่ตัวแก้ไขเพิ่มไว้จะถูกลบ</value></data>
+  <data name="Fixes_Revert_Confirm_Title" xml:space="preserve"><value>ย้อนกลับตัวแก้ไขของ {0} หรือไม่</value></data>
+  <data name="Fixes_Revert_Done" xml:space="preserve"><value>ย้อนกลับตัวแก้ไขแล้ว</value></data>
+  <data name="Fixes_Revert_Done_Body" xml:space="preserve"><value>กู้คืน {0} รายการ ลบไฟล์ที่เพิ่ม {1} รายการ</value></data>
+  <data name="Fixes_Revert_Failed" xml:space="preserve"><value>ย้อนกลับตัวแก้ไขไม่สำเร็จ</value></data>
+  <data name="Fixes_Revert_NoRecord" xml:space="preserve"><value>ไม่พบบันทึกว่าเคยใช้ตัวแก้ไขนี้ อาจถูกย้อนกลับไปแล้ว</value></data>
+  <data name="Fixes_Revert_Conflict" xml:space="preserve"><value>ไม่สามารถย้อนกลับแพตช์ได้อย่างปลอดภัย</value></data>
+  <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>{0} มีการเปลี่ยนแปลงหลังจากใช้แพตช์นี้ การกู้คืนจะเขียนทับการเปลี่ยนแปลงนั้น หากคุณใช้แพตช์อื่นทับไว้ ให้ย้อนกลับแพตช์นั้นก่อน มีไฟล์ที่ได้รับผลกระทบ {1} ไฟล์</value></data>
+  <data name="Fixes_Revert_Partial" xml:space="preserve"><value>ย้อนกลับตัวแก้ไขได้บางส่วน</value></data>
+  <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>กู้คืนไฟล์ {0} รายการไม่สำเร็จ กรุณาปิดเกมแล้วลองใหม่</value></data>
+  <data name="Settings_SearchPlaceholder" xml:space="preserve"><value>การตั้งค่าการค้นหา...</value></data>
+  <data name="Settings_SearchEmpty" xml:space="preserve"><value>ไม่มีส่วนการตั้งค่าที่ตรงกัน</value></data>
+  <data name="Settings_OfflineHint" xml:space="preserve"><value>ออฟไลน์ — การลงชื่อเข้าใช้และการตรวจสอบรหัสผู้ให้บริการจำเป็นต้องมีการเชื่อมต่อ</value></data>
+  <data name="Settings_Section_Glossary" xml:space="preserve"><value>อภิธานศัพท์</value></data>
+  <data name="Settings_Group_Account" xml:space="preserve"><value>บัญชีและผู้ให้บริการ</value></data>
+  <data name="Settings_Group_App" xml:space="preserve"><value>ใบสมัคร</value></data>
+  <data name="Settings_Group_Support" xml:space="preserve"><value>การสนับสนุนและการอ้างอิง</value></data>
+  <data name="Glossary_T_Lua" xml:space="preserve"><value>ลัวะ/รายการ</value></data>
+  <data name="Glossary_D_Lua" xml:space="preserve"><value>ไฟล์ .lua ที่บอกผู้ปลดล็อคว่าแอปและดีโปใดบ้างที่จะเปิดใช้งานสำหรับเกม</value></data>
+  <data name="Glossary_T_Depot" xml:space="preserve"><value>ดีโป</value></data>
+  <data name="Glossary_D_Depot" xml:space="preserve"><value>หน่วยเนื้อหาที่ดาวน์โหลดได้ที่ Steam มอบให้; ไฟล์ของเกมอยู่ในดีโปต์หนึ่งหรือหลายแห่ง</value></data>
+  <data name="Glossary_T_Preset" xml:space="preserve"><value>ที่ตั้งไว้ล่วงหน้า / ตัวแปร</value></data>
+  <data name="Glossary_D_Preset" xml:space="preserve"><value>เวอร์ชัน lua ที่บันทึกไว้คุณสามารถสลับไปมาได้โดยไม่ต้องดาวน์โหลดอะไรอีก</value></data>
+  <data name="Glossary_T_Fix" xml:space="preserve"><value>แก้ไข</value></data>
+  <data name="Glossary_D_Fix" xml:space="preserve"><value>แพตช์ความเข้ากันได้ — ไฟล์ Manifest หรือไฟล์พิเศษ — นำไปใช้กับเกม</value></data>
+  <data name="Glossary_T_Plugin" xml:space="preserve"><value>ปลั๊กอิน</value></data>
+  <data name="Glossary_D_Plugin" xml:space="preserve"><value>ส่วนประกอบที่ฉีดเข้าไปใน Steam ซึ่งขับเคลื่อนปุ่ม "เพิ่ม" ในร้านค้า</value></data>
+  <data name="Glossary_T_Loader" xml:space="preserve"><value>รถตักดิน</value></data>
+  <data name="Glossary_D_Loader" xml:space="preserve"><value>DLL ที่วางอยู่ข้าง Steam ซึ่งเริ่มปลั๊กอินเมื่อ Steam เปิดตัว</value></data>  <data name="Downloads_ShowMore" xml:space="preserve"><value>แสดงเพิ่มเติม {0}</value></data>
+  <data name="Settings_ResetPrefs" xml:space="preserve"><value>รีเซ็ตการตั้งค่า</value></data>
+  <data name="Settings_ResetPrefs_Hint" xml:space="preserve"><value>คืนค่าการตั้งค่าเริ่มต้น (อัปเดตอัตโนมัติ ขนาดหน้า พฤติกรรมการเริ่มต้น DNS) เส้นทาง Steam โหมด ภาษา และคีย์ API ของคุณจะถูกเก็บไว้</value></data>
+  <data name="Settings_ResetPrefs_Confirm" xml:space="preserve"><value>คืนค่าการตั้งค่าทั้งหมดกลับเป็นค่าเริ่มต้นหรือไม่ เส้นทาง Steam, โหมด, ภาษา และคีย์ API จะไม่มีการเปลี่ยนแปลง</value></data>
+  <data name="Settings_ResetPrefs_Done" xml:space="preserve"><value>การตั้งค่ากลับคืนสู่ค่าเริ่มต้น</value></data>
+  <data name="Plugin_Chip_Active" xml:space="preserve"><value>ใช้งานอยู่</value></data>
+  <data name="Plugin_Chip_NeedsInstall" xml:space="preserve"><value>จำเป็นต้องติดตั้ง</value></data>
+  <data name="Plugin_Chip_Update" xml:space="preserve"><value>อัปเดตพร้อมใช้งาน</value></data>
+  <data name="Plugin_Chip_UpToDate" xml:space="preserve"><value>ถึงวันที่</value></data>
+  <data name="Plugin_Chip_Detected" xml:space="preserve"><value>ตรวจพบ</value></data>
+  <data name="Plugin_Chip_NotDetected" xml:space="preserve"><value>ตรวจไม่พบ</value></data>
+  <data name="Plugin_ViewGitHub" xml:space="preserve"><value>ดูบน GitHub</value></data>
+  <data name="Settings_Transfer_Title" xml:space="preserve"><value>การตั้งค่าการส่งออก/นำเข้า</value></data>
+  <data name="Settings_Transfer_Hint" xml:space="preserve"><value>ย้ายการตั้งค่าของคุณระหว่างเครื่อง คีย์ API จะไม่รวมอยู่ด้วย — คีย์เหล่านี้จะอยู่ในที่เก็บข้อมูลที่ปลอดภัยบนพีซีเครื่องนี้</value></data>
+  <data name="Settings_Export" xml:space="preserve"><value>ส่งออกการตั้งค่า...</value></data>
+  <data name="Settings_Export_Done" xml:space="preserve"><value>การตั้งค่าส่งออกไปยัง {0}</value></data>
+  <data name="Settings_Import" xml:space="preserve"><value>นำเข้าการตั้งค่า...</value></data>
+  <data name="Settings_Import_Invalid" xml:space="preserve"><value>ไฟล์นั้นไม่ใช่การส่งออกการตั้งค่า LuaTools ที่ถูกต้อง</value></data>
+  <data name="Settings_Import_Confirm" xml:space="preserve"><value>ใช้การตั้งค่า {0} จากไฟล์นี้หรือไม่ การตั้งค่าปัจจุบันจะถูกเขียนทับ คีย์ API จะไม่ถูกนำเข้า</value></data>
+  <data name="Settings_Import_Done" xml:space="preserve"><value>นำเข้าการตั้งค่าแล้ว</value></data>
+  <data name="Common_CopyDetails" xml:space="preserve"><value>คัดลอกรายละเอียด</value></data>
+  <data name="Settings_Key_Paste" xml:space="preserve"><value>วาง</value></data>
+  <data name="Settings_Section_Diagnostics" xml:space="preserve"><value>การวินิจฉัย</value></data>
+  <data name="Settings_Diag_Export" xml:space="preserve"><value>ส่งออกแพ็คเกจการวินิจฉัย...</value></data>
+  <data name="Settings_Diag_Hint" xml:space="preserve"><value>สร้าง ZIP ที่คุณสามารถแชร์กับฝ่ายสนับสนุนได้ เส้นทางจะไม่ระบุชื่อและไม่มีคีย์ โทเค็น หรือคุกกี้รวมอยู่ด้วย</value></data>
+  <data name="Settings_Diag_Title" xml:space="preserve"><value>แพ็คเกจการวินิจฉัย</value></data>
+  <data name="Settings_Diag_Preview" xml:space="preserve"><value>แพ็คเกจจะประกอบด้วย:\n\n{0}\n\nไม่รวมคีย์ API, โทเค็น, คุกกี้ หรือข้อมูลส่วนบุคคล ส่งออกมัน?</value></data>
+  <data name="Settings_Diag_Done" xml:space="preserve"><value>บันทึกไปที่ {0}</value></data>
+  <data name="Settings_Diag_Summary" xml:space="preserve"><value>ดูสรุปการวินิจฉัย</value></data>
+  <data name="Settings_Website" xml:space="preserve"><value>เว็บไซต์โครงการ</value></data>
+  <data name="Settings_Website_Open" xml:space="preserve"><value>เปิด</value></data>
+  <data name="Settings_Diag_Failed" xml:space="preserve"><value>การส่งออกล้มเหลว: {0}</value></data>
+  <data name="Nav_Conn_Offline" xml:space="preserve"><value>ออฟไลน์ — คุณสมบัติเฉพาะในเครื่องเท่านั้น</value></data>
+  <data name="Nav_Conn_BackendDown" xml:space="preserve"><value>แบ็กเอนด์ไม่พร้อมใช้งาน — กำลังลองอีกครั้ง</value></data>
+  <data name="Settings_Vault_Title" xml:space="preserve"><value>ห้องเก็บของหลัว</value></data>
+  <data name="Settings_Vault_Stats" xml:space="preserve"><value>{0} เก็บไว้ · {1} สามารถกู้คืนได้</value></data>
+  <data name="Settings_Vault_Clean" xml:space="preserve"><value>ทำความสะอาดเลย</value></data>
+  <data name="Settings_Vault_Cleaned" xml:space="preserve"><value>ปลดปล่อย {0} เด็กกำพร้าและรายการทุจริตถูกลบออก งานสร้างและค่าที่ตั้งล่วงหน้าที่ใช้งานอยู่ถูกเก็บไว้</value></data>
+  <data name="Settings_Vault_Hint" xml:space="preserve"><value>ห้องนิรภัยถูกต่อยอด (ค่าเริ่มต้น 2 GB) การล้างข้อมูลจะลบเด็กกำพร้าและรายการที่เสียหายออกก่อน จากนั้นจึงลบเวอร์ชันเก่าที่สุดที่ไม่ได้ปักหมุดไว้ — ไม่เคยตั้งค่าล่วงหน้าหรือเวอร์ชันที่ใช้งานอยู่</value></data>
+  <data name="Settings_Cache_Row" xml:space="preserve"><value>{0} รายการ · {1}</value></data>
+  <data name="Settings_Cache_Clear" xml:space="preserve"><value>ชัดเจน</value></data>
+  <data name="Settings_Cache_Cleared" xml:space="preserve"><value>เคลียร์แล้ว</value></data>
+  <data name="Settings_Cache_Notes" xml:space="preserve"><value>แคชสร้างขึ้นใหม่ตามความต้องการ ไม่รวม Lua vault — โดยจะเก็บเวอร์ชันที่คุณบันทึกไว้ ไม่ใช่แคช</value></data>
+  <data name="Home_ViewAll" xml:space="preserve"><value>ดูทั้งหมด</value></data>
+  <data name="Home_DownloadsFailed" xml:space="preserve"><value>ดาวน์โหลดไม่สำเร็จ {0} รายการ — แตะเพื่อตรวจสอบ</value></data>
+  <data name="Home_DownloadsActive" xml:space="preserve"><value>กำลังดาวน์โหลด {0} รายการ</value></data>
+  <data name="Home_UpdatedAt" xml:space="preserve"><value>อัปเดต {0}</value></data>
+  <data name="Mode_Recommended_Tip" xml:space="preserve"><value>ความสมดุลระหว่างความเสถียรและฟีเจอร์ที่ดีที่สุดสำหรับการตั้งค่าส่วนใหญ่</value></data>
+  <data name="Mode_Experimental_Tip" xml:space="preserve"><value>สร้างขึ้นทุกคืน — คุณสมบัติใหม่ล่าสุด แต่มีการทดสอบน้อยและอาจเปลี่ยนแปลงได้โดยไม่ต้องแจ้งให้ทราบ</value></data>
+  <data name="Mode_Cmp_Bst" xml:space="preserve"><value>ช่องทางที่เสถียร · CloudRedirect · อัปเดตอัตโนมัติ</value></data>
+  <data name="Mode_Cmp_Ost" xml:space="preserve"><value>ช่องทุกคืน · CloudRedirect · อัปเดตอัตโนมัติ</value></data>
+  <data name="Mode_Cmp_Custom" xml:space="preserve"><value>จัดการโดยผู้ใช้ · ไม่มีการอัปเดตอัตโนมัติ · การควบคุมเต็มรูปแบบ</value></data>
+  <data name="Mode_CloudRedirect_NotAvailable" xml:space="preserve"><value>ไม่สามารถใช้งานได้กับโหมดนี้</value></data>
+  <data name="Mode_OfflineHint" xml:space="preserve"><value>ออฟไลน์ — การติดตั้งโหมดหรือการตรวจสอบการอัปเดตจำเป็นต้องมีการเชื่อมต่อ</value></data>
+  <data name="Onboarding_OfflineHint" xml:space="preserve"><value>ออฟไลน์ — การลงชื่อเข้าใช้และการดาวน์โหลดจำเป็นต้องมีการเชื่อมต่อ</value></data>
+  <data name="Drop_Busy_Cancel" xml:space="preserve"><value>ยกเลิกที่เหลือ</value></data>
+  <data name="Drop_Busy_Working" xml:space="preserve"><value>กำลังติดตั้งไฟล์ที่ดรอป...</value></data>
+  <data name="Manage_Action_ChooseCover" xml:space="preserve"><value>ตั้งค่าหน้าปกจากไฟล์...</value></data>
+  <data name="Manage_ChooseCover_Title" xml:space="preserve"><value>เลือกภาพหน้าปก</value></data>
+  <data name="Manage_ChooseCover_Filter" xml:space="preserve"><value>รูปภาพ (*.jpg;*.jpeg;*.png;*.webp)|*.jpg;*.jpeg;*.png;*.webp</value></data>
+  <data name="Manage_Action_RefreshCover" xml:space="preserve"><value>รีเฟรชหน้าปก</value></data>
+  <data name="Fixes_OfflineHint" xml:space="preserve"><value>ไม่สามารถเข้าถึงแบ็กเอนด์ — ไม่สามารถดึงรายการการแก้ไขได้ในขณะนี้</value></data>
+  <data name="Fixes_Chip_InLibrary" xml:space="preserve"><value>ในห้องสมุด</value></data>
+  <data name="Add_Retry" xml:space="preserve"><value>ลองอีกครั้ง</value></data>
+  <data name="Add_Searching" xml:space="preserve"><value>กำลังค้นหา...</value></data>
+  <data name="Add_NoResults" xml:space="preserve"><value>ไม่มีผลลัพธ์สำหรับ "{0}"</value></data>
+  <data name="Add_OfflineSearch" xml:space="preserve"><value>การค้นหาเกมจำเป็นต้องมีการเชื่อมต่อ — appid ยังคงทำงานแบบออฟไลน์ได้</value></data>
+  <data name="Add_Featured_Loading" xml:space="preserve"><value>กำลังโหลดเกมเด่น...</value></data>
+  <data name="Add_Featured_Failed" xml:space="preserve"><value>ไม่สามารถโหลดเกมเด่นได้</value></data>
+  <data name="Plugin_OfflineHint" xml:space="preserve"><value>ออฟไลน์ — การตรวจสอบการติดตั้งและอัปเดตจำเป็นต้องมีการเชื่อมต่อ</value></data>
+  <data name="Plugin_Details_Toggle" xml:space="preserve"><value>รายละเอียดทางเทคนิค</value></data>
+  <data name="Plugin_Details_FrontendPath" xml:space="preserve"><value>โฟลเดอร์ปลั๊กอิน</value></data>
+  <data name="Plugin_Details_LoaderPath" xml:space="preserve"><value>รถตักดิน</value></data>
+  <data name="Plugin_OpenFolder" xml:space="preserve"><value>เปิดโฟลเดอร์ปลั๊กอิน</value></data>
+  <data name="Plugin_CopyDiagnostics" xml:space="preserve"><value>คัดลอกการวินิจฉัย</value></data>
+  <data name="Plugin_Confirm_UninstallBody" xml:space="preserve"><value>การดำเนินการนี้จะลบปลั๊กอิน LuaTools และตัวโหลดออกจากการติดตั้ง Steam ของคุณ ส่วนเพิ่มเติมของเกมที่ติดตั้งผ่านแอพจะยังคงอยู่</value></data>
+  <data name="Plugin_Confirm_UninstallCaption" xml:space="preserve"><value>ถอนการติดตั้งปลั๊กอิน LuaTools หรือไม่</value></data>
+  <data name="Builds_NoSelectionSummary" xml:space="preserve"><value>เกม {0} เกม · {1} ค่าที่ตั้งล่วงหน้าที่บันทึกไว้จากทั้งหมด {2} เกม</value></data>
+  <data name="Builds_NoSelectionAction" xml:space="preserve"><value>เรียกดูเกมของคุณ</value></data>
+  <data name="Builds_RecentTitle" xml:space="preserve"><value>เพิ่งจับได้</value></data>
+  <data name="Builds_Action_Duplicate" xml:space="preserve"><value>ทำซ้ำ</value></data>
+  <data name="Builds_Action_Export" xml:space="preserve"><value>ส่งออก</value></data>
+  <data name="Builds_Action_Validate" xml:space="preserve"><value>ตรวจสอบ</value></data>
+  <data name="Builds_Action_Import" xml:space="preserve"><value>นำเข้า .lua...</value></data>
+  <data name="Builds_Import_Title" xml:space="preserve"><value>นำเข้าไฟล์ .lua</value></data>
+  <data name="Builds_Import_Filter" xml:space="preserve"><value>ไฟล์ Lua (*.lua)|*.lua|ไฟล์ทั้งหมด (*.*)|*.*</value></data>
+  <data name="Builds_Import_Done" xml:space="preserve"><value>นำเข้าเป็น {0}</value></data>
+  <data name="Plugin_Activity_Header" xml:space="preserve"><value>กิจกรรมล่าสุด</value></data>
+  <data name="Plugin_Activity_Install" xml:space="preserve"><value>ติดตั้งปลั๊กอิน</value></data>
+  <data name="Plugin_Activity_Uninstall" xml:space="preserve"><value>ถอนการติดตั้งปลั๊กอิน</value></data>
+  <data name="Builds_Duplicate_Label" xml:space="preserve"><value>{0} (สำเนา)</value></data>
+  <data name="Builds_Duplicate_Done" xml:space="preserve"><value>ทำซ้ำ “{0}” เป็นค่าที่ตั้งล่วงหน้าใหม่</value></data>
+  <data name="Builds_Export_Done" xml:space="preserve"><value>ส่งออกไปยัง {0}</value></data>
+  <data name="Builds_Validate_Report" xml:space="preserve"><value>ถูกต้อง: {0} รายการ · ปักหมุด {1} รายการ · ปิดใช้งาน {2}</value></data>
+  <data name="Builds_Validate_Invalid" xml:space="preserve"><value>ลัวะว่างเปล่าหรือจำไม่ได้</value></data>
+  <data name="Downloads_Empty_GoAdd" xml:space="preserve"><value>ไปที่เพิ่ม</value></data>
+  <data name="Downloads_Prov_DepotVerified" xml:space="preserve"><value>ตรวจสอบแฮชของดีโปแล้ว</value></data>
+  <data name="Downloads_Prov_VaultVerified" xml:space="preserve"><value>ตรวจสอบแฮชของห้องนิรภัยแล้ว</value></data>
+  <data name="Downloads_Action_Details" xml:space="preserve"><value>รายละเอียด</value></data>
+  <data name="Downloads_Sort_Newest" xml:space="preserve"><value>ใหม่ล่าสุดก่อน</value></data>
+  <data name="Downloads_Sort_Oldest" xml:space="preserve"><value>เก่าแก่ที่สุดก่อน</value></data>
+  <data name="Downloads_EtaCalculating" xml:space="preserve"><value>กำลังคำนวณ...</value></data>
+  <data name="Downloads_Status_Retrying" xml:space="preserve"><value>กำลังลองอีกครั้ง...</value></data>
+  <data name="Downloads_AutoRetryScheduled" xml:space="preserve"><value>ลองใหม่อัตโนมัติ {0}/{1} ใน {2} วินาที...</value></data>
+  <data name="Err_Unauthorized" xml:space="preserve"><value>จำเป็นต้องลงชื่อเข้าใช้</value></data>
+  <data name="Err_Forbidden" xml:space="preserve"><value>การเข้าถึงถูกปฏิเสธ (403)</value></data>
+  <data name="Err_NotFound" xml:space="preserve"><value>ไม่พบ (404)</value></data>
+  <data name="Err_RateLimited" xml:space="preserve"><value>จำกัดอัตรา — ลองอีกครั้งในภายหลัง</value></data>
+  <data name="Err_ServerError" xml:space="preserve"><value>ข้อผิดพลาดของเซิร์ฟเวอร์ — ลองอีกครั้งในภายหลัง</value></data>
+  <data name="Downloads_Filter_All" xml:space="preserve"><value>ทั้งหมด</value></data>
+  <data name="Downloads_Filter_Active" xml:space="preserve"><value>อยู่ระหว่างดำเนินการ</value></data>
+  <data name="Downloads_Filter_Queued" xml:space="preserve"><value>เข้าคิว</value></data>
+  <data name="Downloads_Filter_Downloading" xml:space="preserve"><value>กำลังดาวน์โหลด</value></data>
+  <data name="Downloads_Filter_Installing" xml:space="preserve"><value>กำลังติดตั้ง</value></data>
+  <data name="Downloads_Filter_Paused" xml:space="preserve"><value>หยุดชั่วคราว</value></data>
+  <data name="Downloads_Filter_Failed" xml:space="preserve"><value>ล้มเหลว</value></data>
+  <data name="Downloads_Action_PauseQueue" xml:space="preserve"><value>หยุดคิวชั่วคราว</value></data>
+  <data name="Downloads_Action_ResumeQueue" xml:space="preserve"><value>ดำเนินการต่อคิว</value></data>
+  <data name="Downloads_Action_RetryFailed" xml:space="preserve"><value>ลองอีกครั้งล้มเหลว</value></data>
+  <data name="Downloads_CopyCorrelationId" xml:space="preserve"><value>คัดลอกรหัสความสัมพันธ์</value></data>
+  <data name="Downloads_Action_ClearFinished" xml:space="preserve"><value>เคลียร์เสร็จแล้ว</value></data>
+  <data name="Nav_Plugin" xml:space="preserve"><value>ปลั๊กอิน</value></data>
+  <data name="Manage_AddedOn" xml:space="preserve"><value>เพิ่มแล้ว {0}</value></data>
+  <data name="Manage_Released" xml:space="preserve"><value>เผยแพร่ {0}</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>ปิด</value></data>
+  <data name="Common_PrevPage" xml:space="preserve"><value>หน้าก่อน</value></data>
+  <data name="Common_NextPage" xml:space="preserve"><value>หน้าถัดไป</value></data>
+  <data name="Common_Page" xml:space="preserve"><value>หน้า {0}</value></data>
+  <data name="Preflight_Title" xml:space="preserve"><value>การตรวจสอบความเข้ากันได้</value></data>
+  <data name="Preflight_Os" xml:space="preserve"><value>Windows build {0} เก่าเกินไป - ต้องใช้ Windows 10 build {1} หรือใหม่กว่า</value></data>
+  <data name="Preflight_Arch" xml:space="preserve"><value>พีซีเครื่องนี้คือ {0} แต่ LuaTools ต้องใช้ {1} Windows</value></data>
+  <data name="Preflight_Runtime" xml:space="preserve"><value>แอปนี้ต้องใช้ .NET {1} Desktop Runtime (พบ: {0})</value></data>
+  <data name="Preflight_Steam" xml:space="preserve"><value>ไม่พบ Steam การดาวน์โหลดและการติดตั้งไม่พร้อมใช้งาน — ห้องนิรภัยและการตั้งค่ายังคงทำงาน</value></data>
+  <data name="Preflight_Disk" xml:space="preserve"><value>เนื้อที่ดิสก์เหลือน้อย: {0} MB ฟรี การดาวน์โหลดอาจล้มเหลว</value></data>
+  <data name="Preflight_Dll" xml:space="preserve"><value>BetterSteamTools {0} เก่ากว่า {1} ที่จำเป็น — อัปเดตแอป</value></data>
+  <data name="Downloads_Err_Dependency" xml:space="preserve"><value>ยกเลิกแล้ว: การดาวน์โหลดขึ้นอยู่กับว่าไม่เสร็จสิ้น</value></data>
+  <data name="Nav_Notifications" xml:space="preserve"><value>การแจ้งเตือน</value></data>
+  <data name="Notif_Empty" xml:space="preserve"><value>ยังไม่มีการแจ้งเตือน — ข้อความอวยพรและการแจ้งเตือนมาถึงที่นี่เพื่อให้คุณอ่านซ้ำได้</value></data>
+  <data name="Notif_ClearAll" xml:space="preserve"><value>เคลียร์ทั้งหมด</value></data>
+  <data name="Dialog_OK" xml:space="preserve"><value>ตกลง</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>ยกเลิก</value></data>
+  <data name="Dialog_Yes" xml:space="preserve"><value>ใช่</value></data>
+  <data name="Dialog_No" xml:space="preserve"><value>ไม่</value></data>
+  <data name="Dialog_Details" xml:space="preserve"><value>รายละเอียดทางเทคนิค</value></data>
+  <data name="Dialog_Copy" xml:space="preserve"><value>คัดลอก</value></data>
+  <data name="Mode_NotDetected_Title" xml:space="preserve"><value>ไม่พบโหมด</value></data>
+  <data name="Mode_NotDetected_Body" xml:space="preserve"><value>ไม่พบ OpenSteamTools และ BetterSteamTools ในการติดตั้ง Steam นี้ เลือกโหมดด้านล่างเพื่อติดตั้ง หรือเรียกใช้การตรวจจับอีกครั้งหากเพิ่งตั้งค่า Steam</value></data>
+  <data name="Mode_DetectAgain" xml:space="preserve"><value>ตรวจพบอีกครั้ง</value></data>
+  <data name="Launch_List" xml:space="preserve"><value>เปิดตัวรายการ</value></data>
+  <data name="Tag_Dlc" xml:space="preserve"><value>เนื้อหาดาวน์โหลด</value></data>
+  <data name="Common_Retry" xml:space="preserve"><value>ลองอีกครั้ง</value></data>
+  <data name="Manage_Loading_Scan" xml:space="preserve"><value>กำลังสแกน luas ที่ติดตั้ง...</value></data>
+  <data name="Manage_Loading_Names" xml:space="preserve"><value>กำลังเรียกชื่อเกม...</value></data>
+  <data name="Manage_Loading_Stalled" xml:space="preserve"><value>ยังคงใช้งานได้ — การดาวน์โหลดรายชื่อเกมครั้งแรกอาจใช้เวลาสักครู่</value></data>
+  <data name="Manage_Loading_Failed" xml:space="preserve"><value>ไม่สามารถโหลดเกมของคุณได้</value></data>
+  <data name="Sources_Err_Fetch" xml:space="preserve"><value>แหล่งนี้ไม่มีเกมนี้ หรือเข้าถึงไม่ได้</value></data>
+  <data name="Settings_Section_Sources" xml:space="preserve"><value>แหล่งแมนิเฟสต์</value></data>
+  <data name="Settings_SourcePacks_Hint" xml:space="preserve"><value>แหล่งเพิ่มเติมที่ประกาศไว้ในไฟล์ .json เป็นข้อมูลล้วน ๆ ไฟล์บอกเพียงว่าจะดึงแมนิเฟสต์จากที่ใด และไม่มีอะไรในไฟล์ถูกรัน</value></data>
+  <data name="Settings_SourcePacks_Open" xml:space="preserve"><value>เปิดโฟลเดอร์</value></data>
+  <data name="Settings_SourcePacks_Count" xml:space="preserve"><value>แหล่ง: {0}</value></data>
+  <data name="Fixes_Import" xml:space="preserve"><value>นำเข้าไฟล์ zip การแก้ไข...</value></data>
+  <data name="Fixes_Import_Title" xml:space="preserve"><value>นำเข้าไฟล์ zip การแก้ไข</value></data>
+  <data name="Fixes_Import_Filter" xml:space="preserve"><value>แก้ไขไฟล์เก็บถาวร (*.zip)|*.zip|ไฟล์ทั้งหมด (*.*)|*.*</value></data>
+  <data name="Fixes_Import_SubTitle" xml:space="preserve"><value>การแก้ไขที่นำเข้า</value></data>
+  <data name="Sources_Err_NeedsKey" xml:space="preserve"><value>{0} ต้องการคีย์ API ของตัวเอง — ตั้งค่าไว้ในการตั้งค่า</value></data>
+  <data name="Ryuu_Err_InvalidKey" xml:space="preserve"><value>คีย์ Ryuu API ถูกปฏิเสธ ตรวจสอบกุญแจในการตั้งค่า</value></data>
+  <data name="Ryuu_Err_LimitReached" xml:space="preserve"><value>Ryuu ถึงขีดจำกัดรายวันสำหรับคีย์ของคุณแล้ว</value></data>
+  <data name="Settings_Section_Ryuu" xml:space="preserve"><value>ริว</value></data>
+  <data name="Settings_RyuuKey" xml:space="preserve"><value>คีย์ Ryuu API</value></data>
+  <data name="Settings_RyuuKey_Hint" xml:space="preserve"><value>วางคีย์การรับรองความถูกต้อง Ryuu ส่วนตัวของคุณเพื่อดึงรายการและแก้ไขจาก Generator.ryuu.lol โดยตรง โดยไม่ต้องใช้บัญชี lua.tools</value></data>
+  <data name="Settings_RyuuPlaceholder" xml:space="preserve"><value>วางรหัสรับรองความถูกต้อง Ryuu ของคุณ</value></data>
+  <data name="Settings_RyuuSave" xml:space="preserve"><value>บันทึก</value></data>
+  <data name="Settings_RyuuClear" xml:space="preserve"><value>ชัดเจน</value></data>
+  <data name="Settings_RyuuKeySaved" xml:space="preserve"><value>บันทึกคีย์ Ryuu แล้ว</value></data>
+  <data name="Settings_Section_ManifestDex" xml:space="preserve"><value>รายการแสดงดัชนี</value></data>
+  <data name="Settings_ManifestDexKey" xml:space="preserve"><value>คีย์ ManifestDeX API</value></data>
+  <data name="Settings_ManifestDexKey_Hint" xml:space="preserve"><value>วางคีย์ ManifestDeX Pro ของคุณเพื่อแสดงรายการและดึงข้อมูลเพย์โหลดบายพาส/แก้ไขออนไลน์จาก api.manifestdex.com โดยตรง โดยไม่ต้องใช้บัญชี lua.tools</value></data>
+  <data name="Settings_ManifestDexPlaceholder" xml:space="preserve"><value>วางคีย์ ManifestDeX ของคุณ</value></data>
+  <data name="Settings_ManifestDexSave" xml:space="preserve"><value>บันทึก</value></data>
+  <data name="Settings_ManifestDexClear" xml:space="preserve"><value>ชัดเจน</value></data>
+  <data name="Settings_ManifestDexKeySaved" xml:space="preserve"><value>บันทึกคีย์ ManifestDeX แล้ว</value></data>
+  <data name="Fixes_Locked_Hint" xml:space="preserve"><value>ต้องการรหัสผู้ให้บริการของคุณ — ตั้งไว้ในการตั้งค่า</value></data>
+  <data name="GameInfo_Title" xml:space="preserve"><value>ข้อมูลเกม</value></data>
+  <data name="GameInfo_Players" xml:space="preserve"><value>{0} กำลังเล่นอยู่</value></data>
+  <data name="GameInfo_News" xml:space="preserve"><value>ข่าวล่าสุด</value></data>
+  <data name="GameInfo_Compat" xml:space="preserve"><value>PCGamingWiki</value></data>
+  <data name="GameInfo_SavePaths" xml:space="preserve"><value>บันทึกสถานที่</value></data>
+  <data name="GameInfo_Backup" xml:space="preserve"><value>สำรองข้อมูลไว้</value></data>
+  <data name="GameInfo_BackupDone" xml:space="preserve"><value>สร้างข้อมูลสำรองแล้ว: {0}</value></data>
+  <data name="GameInfo_NoSaves" xml:space="preserve"><value>ไม่พบโฟลเดอร์บันทึกสำหรับเกมนี้</value></data>
+  <data name="GameInfo_NoInstall" xml:space="preserve"><value>ไม่ได้ติดตั้งเกม — เครื่องมือในเครื่องไม่พร้อมใช้งาน</value></data>
+  <data name="GameInfo_Snapshot" xml:space="preserve"><value>การตรวจสอบความสมบูรณ์</value></data>
+  <data name="GameInfo_SnapshotTaken" xml:space="preserve"><value>สแนปช็อตพื้นฐานที่ถ่าย ({0} ไฟล์) — เรียกใช้อีกครั้งในภายหลังเพื่อแตกต่าง</value></data>
+  <data name="GameInfo_NoChanges" xml:space="preserve"><value>ไม่มีการเปลี่ยนแปลงไฟล์ตั้งแต่สแนปชอต</value></data>
+  <data name="GameInfo_Changes" xml:space="preserve"><value>เปลี่ยนแปลงตั้งแต่สแนปชอต: เพิ่ม +{0}, ลบ -{1}, แก้ไข ~{2}</value></data>
+  <data name="Settings_Providers_Hint" xml:space="preserve"><value>ความสมบูรณ์ของผู้ให้บริการระยะไกลทุกรายที่แอปได้พูดคุยกับเซสชันนี้ โดยแย่ที่สุดก่อน</value></data>
+  <data name="Settings_Providers_None" xml:space="preserve"><value>ยังไม่มีการโทรจากผู้ให้บริการ — ดึงรายการหรือเรียกดูรายการก่อน</value></data>
+  <data name="GameInfo_DiskFree" xml:space="preserve"><value>{0:F1} GB ฟรีบนไดรฟ์นี้</value></data>
+  <data name="GameInfo_Runtimes" xml:space="preserve"><value>รันไทม์</value></data>
+  <data name="GameInfo_Profiles" xml:space="preserve"><value>เปิดตัวโปรไฟล์ตัวเลือก</value></data>
+  <data name="GameInfo_ProfileNameHint" xml:space="preserve"><value>ชื่อโปรไฟล์</value></data>
+  <data name="GameInfo_ProfileOptionsHint" xml:space="preserve"><value>ตัวเลือกการเปิดตัว (เช่น -novid -high)</value></data>
+  <data name="GameInfo_AddProfile" xml:space="preserve"><value>บันทึกโปรไฟล์</value></data>
+  <data name="GameInfo_ProfileSaved" xml:space="preserve"><value>บันทึกโปรไฟล์แล้ว — ใช้คัดลอกเพื่อวางลงในตัวเลือกการเปิดตัวของ Steam</value></data>
+  <data name="GameInfo_ProfileCopied" xml:space="preserve"><value>คัดลอกตัวเลือกการเปิดตัว — วางลงใน Steam → เกม → คุณสมบัติ → ตัวเลือกการเปิดตัว</value></data>
+  <data name="GameInfo_Copy" xml:space="preserve"><value>คัดลอก</value></data>
+  <data name="GameInfo_Delete" xml:space="preserve"><value>ลบ</value></data>  <data name="Settings_Updates_Title" xml:space="preserve"><value>อัปสตรีมรุ่นล่าสุด</value></data>
+  <data name="Settings_Section_SteamGridDb" xml:space="preserve"><value>SteamGridDB</value></data>
+  <data name="Settings_SteamGridDbKey" xml:space="preserve"><value>คีย์ SteamGridDB API</value></data>
+  <data name="Settings_SteamGridDbKey_Hint" xml:space="preserve"><value>ไม่จำเป็น เมื่อใช้คีย์ ภาพหน้าปกจะกลับไปที่ SteamGridDB เมื่อ CDN ของ Steam ไม่มีเลย ใช้สำหรับคลุมเท่านั้น</value></data>
+  <data name="Settings_SteamGridDbPlaceholder" xml:space="preserve"><value>วางคีย์ SteamGridDB API ของคุณ</value></data>
+  <data name="Settings_SteamGridDbSave" xml:space="preserve"><value>บันทึกคีย์</value></data>
+  <data name="Settings_SteamGridDbClear" xml:space="preserve"><value>ลบคีย์ที่บันทึกไว้</value></data>
+  <data name="Settings_SteamGridDbKeySaved" xml:space="preserve"><value>บันทึกคีย์แล้ว — หน้าปกจะลองใช้ SteamGridDB เมื่อ Steam ไม่มี</value></data>
+  <data name="GameInfo_Backups" xml:space="preserve"><value>บันทึกข้อมูลสำรอง</value></data>
+  <data name="GameInfo_Restore" xml:space="preserve"><value>คืนค่า</value></data>
+  <data name="GameInfo_RestoreTitle" xml:space="preserve"><value>คืนค่าการสำรองข้อมูลที่บันทึกไว้หรือไม่</value></data>
+  <data name="GameInfo_RestoreConfirm" xml:space="preserve"><value>คืนค่า "{0}" เป็น {1} หรือไม่ ไฟล์ที่มีอยู่จะถูกเขียนทับ</value></data>
+  <data name="GameInfo_RestoreDone" xml:space="preserve"><value>กู้คืน {0} ไฟล์</value></data>
+  <data name="GameInfo_Open" xml:space="preserve"><value>เปิด</value></data>
+  <data name="GameInfo_Diff_Added" xml:space="preserve"><value>เพิ่ม: {0}</value></data>
+  <data name="GameInfo_Diff_Removed" xml:space="preserve"><value>ลบออก: {0}</value></data>
+  <data name="GameInfo_Diff_Modified" xml:space="preserve"><value>แก้ไขแล้ว: {0}</value></data>
+  <data name="GameInfo_Diff_More" xml:space="preserve"><value>…และอีก {0} รายการ</value></data>
+  <data name="Settings_SourcePacks_ToggleTip" xml:space="preserve"><value>Off ข้ามทุกแหล่งที่มาที่แพ็คนี้ประกาศ — ไฟล์จะยังคงอยู่ในโฟลเดอร์แหล่งที่มา</value></data>
+  <data name="Manage_Action_Emulator" xml:space="preserve"><value>โปรแกรมจำลอง (โกลด์เบิร์ก)</value></data>
+  <data name="Manage_Emulator_Confirm_Title" xml:space="preserve"><value>ใช้โปรแกรมจำลอง?</value></data>
+  <data name="Manage_Emulator_Confirm_Body" xml:space="preserve"><value>การดำเนินการนี้จะสลับ Steam_api DLLs ของเกมสำหรับโปรแกรมจำลอง Goldberg และเพิ่ม steam_appid.txt เพื่อให้สามารถเปิดได้โดยไม่ต้องใช้ Steam (ผู้เล่นเดี่ยว / LAN) ต้นฉบับจะถูกเก็บเป็นไฟล์ .bak ผู้เล่นหลายคนออนไลน์ที่มีผู้เล่นที่ถูกกฎหมายจะไม่ทำงาน ดำเนินการต่อ?</value></data>
+  <data name="Manage_Emulator_NoTool" xml:space="preserve"><value>ไม่สามารถรับไฟล์โปรแกรมจำลองได้ ตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง</value></data>
+  <data name="Manage_Emulator_NoTarget" xml:space="preserve"><value>ไม่พบ Steamworks DLLs — เกมนี้ไม่ได้ใช้ Steam API และไม่มีสิ่งใดให้เลียนแบบ</value></data>
+  <data name="Manage_Emulator_Failed" xml:space="preserve"><value>ไม่สามารถใช้โปรแกรมจำลองได้ {0}</value></data>
+  <data name="Manage_Toast_Emulator_Done" xml:space="preserve"><value>ใช้ {0}, {1} ข้ามไป</value></data>
+  <data name="Sources_Err_ProtectedFix" xml:space="preserve"><value>การแก้ไขนี้เป็นไฟล์เก็บถาวรที่มีการป้องกันด้วยรหัสผ่าน ซึ่ง LuaTools ไม่สามารถเปิดได้</value></data>
+  <data name="Manage_Action_EmulatorRevert" xml:space="preserve"><value>เปลี่ยนกลับโปรแกรมจำลอง</value></data>
+  <data name="Manage_Emulator_Revert_Title" xml:space="preserve"><value>เปลี่ยนกลับโปรแกรมจำลองหรือไม่</value></data>
+  <data name="Manage_Emulator_Revert_Body" xml:space="preserve"><value>วิธีนี้จะกู้คืน DLLs ของ Steam_api ดั้งเดิมจากการสำรองข้อมูล .bak โดยจะเลิกทำการจำลอง ไฟล์ steam_appid.txt ยังคงอยู่ (ไม่เป็นอันตรายหากไม่มีโปรแกรมจำลอง) ดำเนินการต่อ?</value></data>
+  <data name="Manage_Toast_Emulator_Reverted" xml:space="preserve"><value>{0} กู้คืนแล้ว</value></data>
+  <data name="Manage_Toast_Emulator_RevertNone" xml:space="preserve"><value>ไม่พบข้อมูลสำรองของโปรแกรมจำลอง — ไม่มีอะไรที่จะเปลี่ยนกลับ</value></data>
+  <data name="Settings_NativeDepots" xml:space="preserve"><value>ดาวน์โหลดเนทีฟดีโป</value></data>
+  <data name="Settings_NativeDepots_Hint" xml:space="preserve"><value>ดาวน์โหลดไฟล์เกมโดยตรงผ่าน SteamKit2 แทนเครื่องมือ DepotDownloader ภายนอก — ไม่ต้องดาวน์โหลดเพิ่มเติม ไม่มีกระบวนการช่วยเหลือ หากเอ็นจิ้นในตัวไม่สามารถเชื่อมต่อได้ LuaTools จะถอยกลับไปที่เครื่องมือโดยอัตโนมัติ ปิดเพื่อใช้เครื่องมือภายนอกเสมอ</value></data>
+  <data name="Settings_Section_SteamWebApi" xml:space="preserve"><value>API เว็บ Steam</value></data>
+  <data name="Settings_SteamWebApiKey" xml:space="preserve"><value>คีย์ Steam Web API</value></data>
+  <data name="Settings_SteamWebApiKey_Hint" xml:space="preserve"><value>ไม่จำเป็น ด้วยคีย์ การตั้งค่าโปรแกรมจำลองจะดึงความสำเร็จที่แท้จริงของเกม รายการสินค้าคงคลัง และการกำหนดค่าคอนโทรลเลอร์ หากไม่มีสิ่งนี้ การปรับแต่งเหล่านั้นก็จะถูกข้ามไป — โปรแกรมจำลองยังคงทำงานอยู่</value></data>
+  <data name="Settings_SteamWebApiPlaceholder" xml:space="preserve"><value>วางคีย์ Steam Web API ของคุณ</value></data>
+  <data name="Settings_SteamWebApiSave" xml:space="preserve"><value>บันทึกคีย์</value></data>
+  <data name="Settings_SteamWebApiClear" xml:space="preserve"><value>ลบคีย์ที่บันทึกไว้</value></data>
+  <data name="Settings_SteamWebApiKeySaved" xml:space="preserve"><value>บันทึกคีย์แล้ว — การตั้งค่าโปรแกรมจำลองจะดึงข้อมูลเกมจริงเมื่อพร้อมใช้งาน</value></data>
+  <data name="Manage_Action_ImportSchema" xml:space="preserve"><value>นำเข้าสคีมา...</value></data>
+  <data name="Manage_ImportSchema_Title" xml:space="preserve"><value>นำเข้าสคีมา Goldberg</value></data>
+  <data name="Manage_ImportSchema_Invalid" xml:space="preserve"><value>ไฟล์นั้นไม่ใช่สคีมาโปรแกรมจำลองที่ถูกต้อง - มันต้องมีข้อมูลความสำเร็จหรือสถิติ (การตอบกลับ GetSchemaForGame หรือ JSON สคีมาเปล่า)</value></data>
+  <data name="Manage_ImportSchema_Unreadable" xml:space="preserve"><value>ไม่สามารถอ่านไฟล์ที่เลือกได้</value></data>
+  <data name="Manage_Toast_Schema_Imported" xml:space="preserve"><value>บันทึกสคีมาแล้ว — โปรแกรมจำลองถัดไปที่ใช้กับแอป {0} จะใช้มัน</value></data>
+  <data name="ManifestWatch_Title" xml:space="preserve"><value>การเปลี่ยนแปลงคลัง Steam</value></data>
+  <data name="ManifestWatch_Added" xml:space="preserve"><value>เพิ่ม {0} ลงในคลัง Steam ของคุณแล้ว</value></data>
+  <data name="ManifestWatch_Removed" xml:space="preserve"><value>{0} ถูกลบออกจากห้องสมุด Steam ของคุณ</value></data>
+  <data name="ManifestWatch_BuildUpdated" xml:space="preserve"><value>Steam อัปเดตแล้ว {0}</value></data>
+  <data name="ManifestWatch_InstallDirMoved" xml:space="preserve"><value>ย้ายโฟลเดอร์การติดตั้ง {0} แล้ว</value></data>
+  <data name="ManifestWatch_DepotsChanged" xml:space="preserve"><value>เนื้อหาดีโป {0} มีการเปลี่ยนแปลง</value></data>
+  <data name="ManifestWatch_StateChanged" xml:space="preserve"><value>สถานะการติดตั้ง {0} เปลี่ยนไป</value></data>
+  <data name="ManifestWatch_More" xml:space="preserve"><value>…และอีก {0} รายการ</value></data>
+  <data name="Settings_Stores_Title" xml:space="preserve"><value>แหล่งข้อมูล</value></data>
+  <data name="Settings_Stores_Hint" xml:space="preserve"><value>ตรวจสอบไฟล์ JSON ที่ LuaTools ใช้เพื่อจดจำข้อมูลของคุณ (คิว การตั้งค่า การเฝ้าดูห้องสมุด ดัชนีห้องนิรภัย) การซ่อมแซมจะย้ายไฟล์ที่อ่านไม่ออกออกไปเพื่อให้สร้างใหม่หมดจด โดยไม่มีอะไรถูกลบ</value></data>
+  <data name="Settings_Stores_Check" xml:space="preserve"><value>ตรวจสอบร้านค้า</value></data>
+  <data name="Settings_Stores_Repair" xml:space="preserve"><value>ซ่อมแซมไฟล์ที่เสียหาย</value></data>
+  <data name="Settings_Stores_AllOk" xml:space="preserve"><value>ที่เก็บข้อมูลทั้งหมดมีสุขภาพที่ดี</value></data>
+  <data name="Settings_Stores_CorruptFound" xml:space="preserve"><value>พบไฟล์ที่เสียหาย {0} ไฟล์ — ตรวจสอบด้านล่างแล้วทำการซ่อมแซม</value></data>
+  <data name="Settings_Stores_Repaired" xml:space="preserve"><value>ย้ายไฟล์ที่เสียหายไปด้านข้างแล้ว {0} ไฟล์ พวกเขาจะสร้างใหม่ในการบันทึกครั้งถัดไป</value></data>
+  <data name="Settings_Stores_NothingToRepair" xml:space="preserve"><value>ไม่มีอะไรจะซ่อม</value></data>
+  <data name="Settings_Stores_ReadOnly" xml:space="preserve"><value>นี่เป็นอินสแตนซ์ของโปรแกรมดูแบบอ่านอย่างเดียว — หน้าต่างหลักของ LuaTools เป็นเจ้าของการซ่อมแซม</value></data>
+  <data name="Settings_Stores_RepairConfirm_Title" xml:space="preserve"><value>ซ่อมแซมที่เก็บข้อมูล?</value></data>
+  <data name="Settings_Stores_RepairConfirm_Body" xml:space="preserve"><value>ไฟล์ร้านค้าที่อ่านไม่ได้ {0} รายการจะถูกย้ายไปยังสำเนา .corrupt ที่ประทับเวลา ดังนั้น LuaTools จึงเริ่มต้นใหม่ ไบต์ต้นฉบับจะถูกเก็บรักษาไว้เพื่อตรวจสอบ ดำเนินการต่อ?</value></data>
+  <data name="Settings_ProviderKeys_Label" xml:space="preserve"><value>คีย์ API สำหรับแหล่งที่มาเหล่านี้:</value></data>
+  <data name="Settings_ProviderKey_Configured" xml:space="preserve"><value>กำหนดค่าแล้ว</value></data>
+  <data name="Settings_ProviderKey_NotSet" xml:space="preserve"><value>ไม่ได้ตั้งค่า</value></data>
+  <data name="Settings_ProviderKey_Save" xml:space="preserve"><value>บันทึก</value></data>
+  <data name="Settings_ProviderKey_Clear" xml:space="preserve"><value>ชัดเจน</value></data>
+  <data name="Settings_ProviderKey_Saved" xml:space="preserve"><value>บันทึกคีย์แล้ว</value></data>
+  <data name="Settings_ProviderKey_Cleared" xml:space="preserve"><value>เคลียร์คีย์แล้ว</value></data>
+</root>

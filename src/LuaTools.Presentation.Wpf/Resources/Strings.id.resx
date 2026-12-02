@@ -1,0 +1,914 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:schema id="root">
+    <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xs:element name="root" ns1:IsDataSet="true">
+      <xs:complexType>
+        <xs:choice maxOccurs="unbounded">
+          <xs:element name="metadata">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" />
+              </xs:sequence>
+              <xs:attribute name="name" use="required" type="xsd:string" />
+              <xs:attribute name="type" type="xsd:string" />
+              <xs:attribute name="mimetype" type="xsd:string" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="assembly">
+            <xs:complexType>
+              <xs:attribute name="alias" type="xsd:string" />
+              <xs:attribute name="name" type="xsd:string" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="data">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+                <xs:element name="comment" type="xsd:string" minOccurs="0" ns1:Ordinal="2" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" ns1:Ordinal="1" />
+              <xs:attribute name="type" type="xsd:string" ns1:Ordinal="3" />
+              <xs:attribute name="mimetype" type="xsd:string" ns1:Ordinal="4" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="resheader">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" />
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  
+  <data name="Nav_Home" xml:space="preserve"><value>Beranda</value></data>
+  <data name="Nav_Add" xml:space="preserve"><value>Tambah</value></data>
+  <data name="Nav_Manage" xml:space="preserve"><value>Kelola</value></data>
+  <data name="Nav_Mode" xml:space="preserve"><value>Mode</value></data>
+  <data name="Nav_Fixes" xml:space="preserve"><value>Perbaikan</value></data>
+  <data name="Nav_RestartSteam" xml:space="preserve"><value>Mulai Ulang Steam</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Pengaturan</value></data>
+  <data name="Nav_SignInDiscord" xml:space="preserve"><value>Masuk dengan Discord</value></data>
+  <data name="Nav_WaitingForBrowser" xml:space="preserve"><value>Menunggu peramban…</value></data>
+  <data name="Nav_Footer_Guest" xml:space="preserve"><value>Menjelajah sebagai tamu</value></data>
+  <data name="Nav_Footer_LoggedIn" xml:space="preserve"><value>Sudah masuk</value></data>
+  <data name="Main_RestartSteam_Ask" xml:space="preserve"><value>Mulai ulang Steam sekarang? Ini akan menutup Steam dan semua gim yang berjalan, lalu menjalankannya kembali.</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>Pengaturan</value></data>
+  <data name="Settings_Section_Account" xml:space="preserve"><value>AKUN</value></data>
+  <data name="Settings_Section_General" xml:space="preserve"><value>UMUM</value></data>
+  <data name="Settings_Section_Steam" xml:space="preserve"><value>STEAM</value></data>
+  <data name="Settings_Section_Install" xml:space="preserve"><value>PEMASANGAN</value></data>
+  <data name="Settings_Section_Community" xml:space="preserve"><value>KOMUNITAS</value></data>
+  <data name="Settings_SignOut" xml:space="preserve"><value>Keluar</value></data>
+  <data name="Settings_BrowsingAsGuest" xml:space="preserve"><value>Menjelajah sebagai tamu</value></data>
+  <data name="Settings_GuestHint" xml:space="preserve"><value>Masuk untuk mengunduh manifest dan pembukaan kunci DLC</value></data>
+  <data name="Settings_SignInDiscord" xml:space="preserve"><value>Masuk dengan Discord</value></data>
+  <data name="Settings_BotCode_Hint" xml:space="preserve"><value>Punya kode? Jalankan /login di Discord dan masukkan di sini.</value></data>
+  <data name="Settings_BotCode_Placeholder" xml:space="preserve"><value>A3X9K2</value></data>
+  <data name="Settings_BotCode_Redeem" xml:space="preserve"><value>Tukarkan</value></data>
+  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>Kode kedaluwarsa — jalankan /login lagi.</value></data>
+  <data name="Settings_BotCode_Invalid" xml:space="preserve"><value>Kode tidak valid atau tidak dikenal.</value></data>
+  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>Kesalahan server — coba lagi.</value></data>
+  <data name="Settings_BotLink_Title" xml:space="preserve"><value>Selesaikan penautan akun Anda</value></data>
+  <data name="Settings_BotLink_Body" xml:space="preserve"><value>Anda masuk dengan akun Discord sementara. Masuk di lua.tools, lalu jalankan /login lagi dan masukkan kode untuk menautkan akun lengkap Anda.</value></data>
+  <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>Tutup</value></data>
+  <data name="Settings_LoginRequired" xml:space="preserve"><value>Login diperlukan untuk tindakan ini.</value></data>
+  <data name="Settings_Section_Hubcap" xml:space="preserve"><value>HUBCAP</value></data>
+  <data name="Settings_HubcapKey" xml:space="preserve"><value>Kunci API Hubcap</value></data>
+  <data name="Settings_HubcapKey_Hint" xml:space="preserve"><value>Tempel kunci API Hubcap pribadi Anda untuk membuka manifes Hubcap. Aplikasi terhubung ke Hubcap secara langsung dengan kunci Anda.</value></data>
+  <data name="Settings_HubcapKeyPlaceholder" xml:space="preserve"><value>Tempel kunci API Anda (smm_…)</value></data>
+  <data name="Settings_HubcapValidate" xml:space="preserve"><value>Validasi &amp; Simpan</value></data>
+  <data name="Settings_HubcapClear" xml:space="preserve"><value>Hapus</value></data>
+  <data name="Settings_HubcapGetKey" xml:space="preserve"><value>Dapatkan kunci di</value></data>
+  <data name="Settings_HubcapKeyOk" xml:space="preserve"><value>{0}/{1} permintaan hari ini</value></data>
+  <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>{0}/{1} hari ini · kedaluwarsa {2}</value></data>
+  <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>Ini sepertinya bukan kunci yang valid (smm_…).</value></data>
+  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Tidak dapat memverifikasi kunci — mungkin tidak valid, kedaluwarsa, atau Hubcap tidak dapat dijangkau.</value></data>
+  <data name="Settings_HubcapRefresh" xml:space="preserve"><value>Segarkan</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Bahasa</value></data>
+  <data name="Settings_Language_Hint" xml:space="preserve"><value>Pilih bahasa tampilan aplikasi. Diterapkan setelah memulai ulang.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Bawaan sistem</value></data>
+  <data name="Settings_Dns" xml:space="preserve"><value>Resolusi DNS</value></data>
+  <data name="Settings_Dns_Hint" xml:space="preserve"><value>Jika penyedia Anda memblokir lua.tools, aplikasi dapat mencari alamat melalui Cloudflare (1.1.1.1) alih-alih resolver sistem. «Otomatis» hanya beralih setelah DNS biasa gagal.</value></data>
+  <data name="Settings_Dns_Auto" xml:space="preserve"><value>Otomatis</value></data>
+  <data name="Settings_Dns_Always" xml:space="preserve"><value>Selalu gunakan Cloudflare</value></data>
+  <data name="Settings_Dns_Never" xml:space="preserve"><value>Hanya gunakan DNS sistem</value></data>
+  <data name="Settings_SteamLocation" xml:space="preserve"><value>Lokasi Steam</value></data>
+  <data name="Settings_Change" xml:space="preserve"><value>Ubah…</value></data>
+  <data name="Settings_Open" xml:space="preserve"><value>Buka</value></data>
+  <data name="Settings_ResetToAuto" xml:space="preserve"><value>Setel ulang ke otomatis</value></data>
+  <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>Perbarui gim secara otomatis (jangan kunci manifest)</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Memasang tanpa menyematkan versi, sehingga Steam menjaga gim tetap diperbarui. Matikan untuk mengunci gim pada versi yang diunduh.</value></data>
+  <data name="Settings_DonateKeys" xml:space="preserve"><value>Sumbangkan kunci dekripsi</value></data>
+  <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>Bagikan kunci dekripsi depot Steam yang tidak terpakai untuk memperbesar kumpulan komunitas. Hanya kunci tervalidasi yang dikirim — tanpa info akun atau data pribadi.</value></data>
+  <data name="Settings_SteamNotFound" xml:space="preserve"><value>Steam tidak ditemukan</value></data>
+  <data name="Settings_SteamSource_Custom" xml:space="preserve"><value>Lokasi kustom</value></data>
+  <data name="Settings_SteamSource_NotFound" xml:space="preserve"><value>Tidak ditemukan</value></data>
+  <data name="Settings_SteamSource_Auto" xml:space="preserve"><value>Terdeteksi otomatis dari registry</value></data>
+  <data name="Settings_SteamWarning_NoExe" xml:space="preserve"><value>steam.exe tidak ditemukan di folder ini.</value></data>
+  <data name="Settings_ChooseSteamFolder" xml:space="preserve"><value>Pilih folder Steam Anda</value></data>
+  <data name="Lang_Changed_Title" xml:space="preserve"><value>Bahasa diubah</value></data>
+  <data name="Lang_Changed_Body" xml:space="preserve"><value>Mulai ulang aplikasi untuk menerapkan bahasa baru.</value></data>
+  <data name="Lang_Changed_Restart" xml:space="preserve"><value>Mulai ulang sekarang</value></data>
+  <data name="Home_Welcome" xml:space="preserve"><value>Selamat datang di LuaTools</value></data>
+  <data name="Home_LuasOnBoard" xml:space="preserve"><value>Lua yang ada</value></data>
+  <data name="Home_PluginStatus" xml:space="preserve"><value>Status plugin</value></data>
+  <data name="Home_RecentlyAdded" xml:space="preserve"><value>Baru ditambahkan</value></data>
+  <data name="Home_ViewDetails" xml:space="preserve"><value>Lihat detail</value></data>
+  <data name="Home_CheckingSteam" xml:space="preserve"><value>Memeriksa Steam…</value></data>
+  <data name="Home_SteamDetected" xml:space="preserve"><value>Steam terdeteksi · {0}</value></data>
+  <data name="Home_SteamNotFound" xml:space="preserve"><value>Steam tidak ditemukan — atur lokasinya di Pengaturan.</value></data>
+  <data name="Home_BrowsingAsGuest" xml:space="preserve"><value>Menjelajah sebagai tamu</value></data>
+  <data name="Home_SignedIn" xml:space="preserve"><value>Sudah masuk</value></data>
+  <data name="Home_SignedInAs" xml:space="preserve"><value>Masuk sebagai {0}</value></data>
+  <data name="Home_NoModeSelected" xml:space="preserve"><value>Tidak ada mode yang dipilih</value></data>
+  <data name="Home_ModeIs" xml:space="preserve"><value>Mode · {0}</value></data>
+  <data name="Mode_Title" xml:space="preserve"><value>Mode</value></data>
+  <data name="Mode_Subtitle" xml:space="preserve"><value>Alihkan backend yang digunakan untuk membuka kunci gim yang ditambahkan dengan LuaTools — hanya satu yang aktif pada satu waktu.</value></data>
+  <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Periksa pembaruan</value></data>
+  <data name="Mode_Active" xml:space="preserve"><value>AKTIF</value></data>
+  <data name="Mode_Recommended" xml:space="preserve"><value>DIREKOMENDASIKAN</value></data>
+  <data name="Mode_Confirm_Body" xml:space="preserve"><value>Steam akan ditutup agar file-nya dapat diubah, lalu dimulai ulang secara otomatis. Semua gim atau unduhan yang berjalan akan berhenti.</value></data>
+  <data name="Mode_Cancel" xml:space="preserve"><value>Batal</value></data>
+  <data name="Mode_CloseSteamContinue" xml:space="preserve"><value>Tutup Steam dan lanjutkan</value></data>
+  <data name="Mode_Desc_Bst" xml:space="preserve"><value>Fork sumber terbuka dari OpenSteamTools yang dikelola secara aktif oleh tim LuaTools. Menghadirkan perbaikan dan fitur baru!</value></data>
+  <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>Kelola</value></data>
+  <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>Tidak dapat mengunduh atau menjalankan CloudRedirect.</value></data>
+  <data name="Mode_Desc_Ost" xml:space="preserve"><value>Build nightly OpenSteamTools dari sumber terbaru. Perbaikan terbaru, tetapi mungkin kurang stabil.</value></data>
+  <data name="Mode_UserManaged" xml:space="preserve"><value>Selanjutnya urusanmu</value></data>
+  <data name="Mode_Desc_Custom" xml:space="preserve"><value>Pakai solusi unlock milikmu sendiri, kami tidak akan mengutak-atiknya</value></data>
+  <data name="Mode_Name_Custom" xml:space="preserve"><value>Unlocker sendiri</value></data>
+  <data name="Mode_Experimental" xml:space="preserve"><value>EKSPERIMENTAL</value></data>
+  <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>DUKUNGAN CLOUDREDIRECT</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Menghadirkan kembali dukungan Steam Cloud bawaan melalui penyedia penyimpanan pihak ketiga seperti Google Drive / OneDrive / Cloudflare R2 dan lainnya. Saat ini hanya kompatibel dengan OpenSteamTools / BetterSteamTools. Jangan lupa mengonfigurasinya dengan mengeklik "Kelola" setelah mengaktifkan, lalu mulai ulang Steam!</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Pilih OpenSteamTools / BetterSteamTools untuk menggunakan CloudRedirect.</value></data>
+  <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>Aktifkan</value></data>
+  <data name="Mode_CloudRedirect_Disable" xml:space="preserve"><value>Nonaktifkan</value></data>
+  <data name="Mode_CloudRedirect_Status_Enabled" xml:space="preserve"><value>Aktif.</value></data>
+  <data name="Mode_CloudRedirect_Status_Disabled" xml:space="preserve"><value>Terpasang, tetapi nonaktif.</value></data>
+  <data name="Mode_CloudRedirect_Status_NotInstalled" xml:space="preserve"><value>Belum terpasang.</value></data>
+  <data name="Mode_CloudRedirect_Status_UpdateAvailable" xml:space="preserve"><value>Pembaruan tersedia.</value></data>
+  <data name="Mode_CloudRedirect_Toast_Enabled" xml:space="preserve"><value>Diaktifkan — mulai ulang Steam untuk menerapkan.</value></data>
+  <data name="Mode_CloudRedirect_Toast_Disabled" xml:space="preserve"><value>Dinonaktifkan — mulai ulang Steam untuk menerapkan.</value></data>
+  <data name="Mode_CloudRedirect_Toast_Updated" xml:space="preserve"><value>Diperbarui — mulai ulang Steam untuk menerapkan.</value></data>
+  <data name="Onboarding_Title" xml:space="preserve"><value>Selamat datang di aplikasi LuaTools!</value></data>
+  <data name="Onboarding_SignIn_Blurb" xml:space="preserve"><value>Masuk untuk membuka fitur menambahkan game dan perbaikan.</value></data>
+  <data name="Onboarding_SignedIn" xml:space="preserve"><value>Sudah masuk ✓</value></data>
+  <data name="Onboarding_Recommended_Title" xml:space="preserve"><value>Terapkan pengaturan yang disarankan</value></data>
+  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Mode: BetterSteamTools · FastFetch aktif</value></data>
+  <data name="Onboarding_Plugin_Title" xml:space="preserve"><value>Pasang plugin terkenal kami</value></data>
+  <data name="Onboarding_Plugin_Detail" xml:space="preserve"><value>Menambahkan tombol "Add via LuaTools" ke halaman toko Steam.</value></data>
+  <data name="Onboarding_Yes" xml:space="preserve"><value>Ya, silakan</value></data>
+  <data name="Onboarding_No" xml:space="preserve"><value>Tidak, terima kasih</value></data>
+  <data name="Onboarding_Go" xml:space="preserve"><value>Ayo mulai!</value></data>
+  <data name="Onboarding_Applying" xml:space="preserve"><value>Menyiapkan…</value></data>
+  <data name="Mode_Checking" xml:space="preserve"><value>Memeriksa…</value></data>
+  <data name="Mode_StatusUnavailable" xml:space="preserve"><value>Status tidak tersedia (luring?)</value></data>
+  <data name="Mode_NotActive" xml:space="preserve"><value>Tidak aktif</value></data>
+  <data name="Mode_NotInstalled" xml:space="preserve"><value>Belum dipasang</value></data>
+  <data name="Mode_UpToDate" xml:space="preserve"><value>Terbaru</value></data>
+  <data name="Mode_UpdateAvailable" xml:space="preserve"><value>Pembaruan tersedia</value></data>
+  <data name="Mode_Btn_Reinstall" xml:space="preserve"><value>Pasang ulang</value></data>
+  <data name="Mode_Btn_Update" xml:space="preserve"><value>Perbarui</value></data>
+  <data name="Mode_Btn_Install" xml:space="preserve"><value>Pasang</value></data>
+  <data name="Mode_Btn_Switch" xml:space="preserve"><value>Beralih ke ini</value></data>
+  <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>Pasang ulang {0}?</value></data>
+  <data name="Mode_Confirm_Switch" xml:space="preserve"><value>Beralih ke {0}?</value></data>
+  <data name="Mode_Toast_Updated" xml:space="preserve"><value>Mode diperbarui</value></data>
+  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} terpasang — Steam sedang dimulai ulang.</value></data>
+  <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>{0} terpasang. Jalankan Steam untuk menggunakannya.</value></data>
+  <data name="Mode_Toast_InstallFailed" xml:space="preserve"><value>Pemasangan gagal</value></data>
+  <data name="Mode_Toast_InstallFailed_Body" xml:space="preserve"><value>Terjadi kesalahan.</value></data>
+  <data name="Drop_Title" xml:space="preserve"><value>Jatuhkan file .lua, .manifest, atau .zip di sini</value></data>
+  <data name="Drop_BrowseFiles" xml:space="preserve"><value>Telusuri file…</value></data>
+  <data name="Drop_Picker_Title" xml:space="preserve"><value>Pilih file .lua / .manifest / .zip</value></data>
+  <data name="Drop_Picker_Filter" xml:space="preserve"><value>Lua / manifest / zip|*.lua;*.manifest;*.zip|Semua file|*.*</value></data>
+  <data name="Drop_Nothing" xml:space="preserve"><value>Tidak ada yang dipasang — jatuhkan file .lua, .manifest, atau .zip.</value></data>
+  <data name="Drop_Confirm_Replace" xml:space="preserve"><value>Ganti "{0}"?</value></data>
+  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>Tidak ada perubahan depot/DLC — konten sama.</value></data>
+  <data name="Drop_NothingInstalled" xml:space="preserve"><value>Tidak ada yang dipasang (dibatalkan atau nama file tidak dikenali).</value></data>
+  <data name="Drop_Count_Luas" xml:space="preserve"><value>{0} lua</value></data>
+  <data name="Drop_Count_Manifests" xml:space="preserve"><value>{0} manifest</value></data>
+  <data name="Drop_Result_Installed" xml:space="preserve"><value>{0} dipasang ke Steam.</value></data>
+  <data name="Drop_Result_Failed" xml:space="preserve"><value> {0} file gagal — tutup Steam dan coba lagi.</value></data>
+  <data name="Common_SearchPlaceholder" xml:space="preserve"><value>Cari berdasarkan nama atau App ID...</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Memuat…</value></data>
+  <data name="Common_AppId" xml:space="preserve"><value>App ID: {0}</value></data>
+  <data name="Common_AppFallback" xml:space="preserve"><value>Aplikasi {0}</value></data>
+  <data name="Manage_Title" xml:space="preserve"><value>Kelola</value></data>
+  <data name="Manage_Refresh" xml:space="preserve"><value>Segarkan</value></data>
+  <data name="Manage_Filters" xml:space="preserve"><value>Filter</value></data>
+  <data name="Manage_Filter_Type" xml:space="preserve"><value>Tipe</value></data>
+  <data name="Manage_Filter_Genre" xml:space="preserve"><value>Genre</value></data>
+  <data name="Manage_Filter_Year" xml:space="preserve"><value>Tahun</value></data>
+  <data name="Manage_Filter_Price" xml:space="preserve"><value>Harga</value></data>
+  <data name="Manage_Filter_Content" xml:space="preserve"><value>Konten</value></data>
+  <data name="Manage_Content_HideAdult" xml:space="preserve"><value>Sembunyikan konten dewasa (18+)</value></data>
+  <data name="Manage_Content_AdultOnly" xml:space="preserve"><value>Hanya dewasa</value></data>
+  <data name="Manage_Filter_SortBy" xml:space="preserve"><value>Urutkan menurut</value></data>
+  <data name="Manage_ClearFilters" xml:space="preserve"><value>Hapus filter</value></data>
+  <data name="Manage_Select" xml:space="preserve"><value>Pilih</value></data>
+  <data name="Manage_DeleteThisLua" xml:space="preserve"><value>Hapus lua ini</value></data>
+  <data name="Manage_ResultsPerPage" xml:space="preserve"><value>Hasil per halaman</value></data>
+  <data name="Manage_Action_ViewDetails" xml:space="preserve"><value>Lihat detail</value></data>
+  <data name="Manage_Action_Update" xml:space="preserve"><value>Perbarui / unduh ulang</value></data>
+  <data name="Manage_Action_OpenStore" xml:space="preserve"><value>Buka halaman toko</value></data>
+  <data name="Manage_Action_OpenInSteam" xml:space="preserve"><value>Buka di Steam</value></data>
+  <data name="Manage_Action_Reveal" xml:space="preserve"><value>Tampilkan .lua</value></data>
+  <data name="Manage_Action_CopyAppId" xml:space="preserve"><value>Salin App ID</value></data>
+  <data name="Manage_Action_RemoveDrm" xml:space="preserve"><value>Hapus DRM Steam</value></data>
+  <data name="Manage_ActionsHeader" xml:space="preserve"><value>Tindakan</value></data>
+  <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>Hapus DRM Steam?</value></data>
+  <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>Ini menjalankan Steamless pada file eksekusi game untuk menghapus DRM SteamStub. File .exe asli dicadangkan ke .bak terlebih dahulu. Beberapa game mungkin perlu verifikasi file di Steam setelahnya. Lanjutkan?</value></data>
+  <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>{0} diubah, {1} tidak berubah.</value></data>
+  <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Folder game tidak ditemukan — apakah sudah terpasang?</value></data>
+  <data name="Manage_Steamless_Failed" xml:space="preserve"><value>Tidak dapat menghapus DRM. {0}</value></data>
+  <data name="Manage_CopyAppIdTip" xml:space="preserve"><value>Klik untuk menyalin App ID</value></data>
+  <data name="Manage_LoadingDepotInfo" xml:space="preserve"><value>Memuat info depot…</value></data>
+  <data name="Manage_MissingHint" xml:space="preserve"><value>Ada di Steam tetapi tidak ada di lua Anda (sering kali depot yang disensor atau masuk daftar hitam)</value></data>
+  <data name="Manage_UnknownHint" xml:space="preserve"><value>Depot yang rusak, belum dirilis, atau redistributable bersama — biasanya tidak perlu dikhawatirkan</value></data>
+  <data name="Manage_Clear" xml:space="preserve"><value>Hapus</value></data>
+  <data name="Manage_DeleteSelected" xml:space="preserve"><value>Hapus yang dipilih</value></data>
+  <data name="Manage_LoadingGames" xml:space="preserve"><value>Memuat gim Anda…</value></data>
+  <data name="Manage_Opt_Any" xml:space="preserve"><value>Semua</value></data>
+  <data name="Manage_Opt_Free" xml:space="preserve"><value>Gratis</value></data>
+  <data name="Manage_Opt_Paid" xml:space="preserve"><value>Berbayar</value></data>
+  <data name="Manage_Sort_RecentlyAdded" xml:space="preserve"><value>Baru ditambahkan</value></data>
+  <data name="Manage_Sort_NameAZ" xml:space="preserve"><value>Nama (A–Z)</value></data>
+  <data name="Manage_Sort_ReleaseNewest" xml:space="preserve"><value>Tanggal rilis (terbaru)</value></data>
+  <data name="Manage_Sort_Metacritic" xml:space="preserve"><value>Metacritic</value></data>
+  <data name="Manage_Sort_MostReviewed" xml:space="preserve"><value>Paling banyak diulas</value></data>
+  <data name="Manage_PageSize_All" xml:space="preserve"><value>Semua</value></data>
+  <data name="Manage_PageLabel" xml:space="preserve"><value>Halaman {0} dari {1}</value></data>
+  <data name="Manage_SelectionLabel" xml:space="preserve"><value>{0} dipilih</value></data>
+  <data name="Manage_FetchingDetails" xml:space="preserve"><value>Mengambil detail untuk {0} aplikasi</value></data>
+  <data name="Manage_Empty_NoMatch" xml:space="preserve"><value>Tidak ada gim yang cocok dengan filter Anda.</value></data>
+  <data name="Manage_Empty_NoLuas" xml:space="preserve"><value>Belum ada file lua yang ditemukan. Tambahkan gim dari tab Tambah.</value></data>
+  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>Lokasi Steam tidak ditemukan — atur di Pengaturan.</value></data>
+  <data name="Manage_Toast_NotFound_Title" xml:space="preserve"><value>Tidak ditemukan</value></data>
+  <data name="Manage_Toast_NotFound_Body" xml:space="preserve"><value>Gim itu sudah tidak ada di pustaka Anda.</value></data>
+  <data name="Manage_Toast_Refreshed_Title" xml:space="preserve"><value>Pustaka disegarkan</value></data>
+  <data name="Manage_Toast_Refreshed_Body" xml:space="preserve"><value>{0} gim tersedia.</value></data>
+  <data name="Manage_DepotError" xml:space="preserve"><value>Tidak dapat memuat info depot (luring atau aplikasi tidak dikenal).</value></data>
+  <data name="Manage_Toggle_InLua" xml:space="preserve"><value>Di lua</value></data>
+  <data name="Manage_Toggle_Missing" xml:space="preserve"><value>Depot / DLC yang hilang</value></data>
+  <data name="Manage_Toggle_Unknown" xml:space="preserve"><value>Hal yang tidak dikenal</value></data>
+  <data name="Manage_Depot" xml:space="preserve"><value>Depot</value></data>
+  <data name="Manage_SharedDepot" xml:space="preserve"><value>Depot bersama</value></data>
+  <data name="Manage_DlcName" xml:space="preserve"><value>DLC {0}</value></data>
+  <data name="Manage_Delete_Title" xml:space="preserve"><value>Hapus file lua</value></data>
+  <data name="Manage_Delete_Body" xml:space="preserve"><value>Hapus “{0}” (App ID {1})?
+
+Ini menghapus berkas .lua-nya dari Steam\config\stplug-in.</value></data>
+  <data name="Manage_DeleteMany_Title" xml:space="preserve"><value>Hapus file lua</value></data>
+  <data name="Manage_DeleteMany_Body" xml:space="preserve"><value>Hapus {0} berkas lua?
+
+Ini menghapus berkas .lua dari Steam\config\stplug-in.</value></data>
+  <data name="Manage_RemoveFailed_Title" xml:space="preserve"><value>Penghapusan gagal</value></data>
+  <data name="Manage_RemoveFailed_Named" xml:space="preserve"><value>Tidak dapat menghapus "{0}":
+{1}</value></data>
+  <data name="Manage_RemoveFailed_Count" xml:space="preserve"><value>{0} file tidak dapat dihapus.</value></data>
+  <data name="Manage_RestartSteam_Title" xml:space="preserve"><value>Mulai Ulang Steam</value></data>
+  <data name="Manage_RestartSteam_Failed" xml:space="preserve"><value>Tidak dapat menemukan atau menjalankan Steam. Atur lokasinya di Pengaturan.</value></data>
+  <data name="Fixes_Title" xml:space="preserve"><value>Perbaikan</value></data>
+  <data name="Fixes_Build" xml:space="preserve"><value>Build {0}</value></data>
+  <data name="Fixes_Manifest" xml:space="preserve"><value>Manifest</value></data>
+  <data name="Fixes_Fix" xml:space="preserve"><value>Perbaikan</value></data>
+  <data name="Fixes_Count" xml:space="preserve"><value>{0} perbaikan</value></data>
+  <data name="Fixes_Err_Load" xml:space="preserve"><value>Tidak dapat memuat perbaikan — periksa koneksi Anda.</value></data>
+  <data name="Fixes_Empty_None" xml:space="preserve"><value>Belum ada perbaikan yang tersedia.</value></data>
+  <data name="Fixes_SignIn" xml:space="preserve"><value>Masuk dengan Discord untuk mengunduh perbaikan.</value></data>
+  <data name="Fixes_SignInRequired" xml:space="preserve"><value>Perlu masuk</value></data>
+  <data name="Fixes_Toast_DownloadFailed" xml:space="preserve"><value>Unduhan gagal</value></data>
+  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>Terjadi kesalahan — coba lagi.</value></data>
+  <data name="Fixes_Toast_InstallFailed" xml:space="preserve"><value>Pemasangan gagal</value></data>
+  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>Tidak dapat memasang — tutup Steam (atau mulai ulang Steam) dan coba lagi.</value></data>
+  <data name="Fixes_Toast_FixInstalled" xml:space="preserve"><value>Perbaikan terpasang</value></data>
+  <data name="Fixes_Toast_FixInstalled_Body" xml:space="preserve"><value>Manifest {0} terpasang.</value></data>
+  <data name="Fixes_Toast_GameNotFound" xml:space="preserve"><value>Gim tidak ditemukan</value></data>
+  <data name="Fixes_Toast_GameNotFound_Body" xml:space="preserve"><value>Pasang {0} di Steam dahulu, lalu terapkan perbaikan.</value></data>
+  <data name="Fixes_Toast_PartiallyApplied" xml:space="preserve"><value>Perbaikan diterapkan sebagian</value></data>
+  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>{0} file tidak dapat ditulis — tutup gim dan coba lagi.</value></data>
+  <data name="Fixes_Toast_FixApplied" xml:space="preserve"><value>Perbaikan diterapkan</value></data>
+  <data name="Fixes_Toast_FixApplied_Body" xml:space="preserve"><value>Perbaikan {0} diekstrak ke folder gim.</value></data>
+  <data name="Fixes_Toast_CouldntApply" xml:space="preserve"><value>Tidak dapat menerapkan perbaikan</value></data>
+  <data name="Fixes_Toast_Refreshed_Title" xml:space="preserve"><value>Diperbarui</value></data>
+  <data name="Fixes_Toast_Refreshed_Body" xml:space="preserve"><value>{0} game dengan fix.</value></data>
+  <data name="Add_Title" xml:space="preserve"><value>Ayo kumpulkan Lua™!</value></data>
+  <data name="Add_Subtitle" xml:space="preserve"><value>Masukkan App ID, tempel tautan Steam, atau cari berdasarkan nama gim</value></data>
+  <data name="Add_SearchPlaceholder" xml:space="preserve"><value>Masukkan App ID atau cari gim...</value></data>
+  <data name="Add_Featured_TopSellers" xml:space="preserve"><value>Terlaris</value></data>
+  <data name="Add_Featured_NewReleases" xml:space="preserve"><value>Rilis Baru</value></data>
+  <data name="Add_Released" xml:space="preserve"><value>Rilis {0}</value></data>
+  <data name="Add_Fetch" xml:space="preserve"><value>Ambil</value></data>
+  <data name="Add_Checking" xml:space="preserve"><value>Memeriksa…</value></data>
+  <data name="Add_Reveal" xml:space="preserve"><value>Tampilkan</value></data>
+  <data name="Add_Supporter" xml:space="preserve"><value>Supporter</value></data>
+  <data name="Add_Unlimited" xml:space="preserve"><value>Tak terbatas</value></data>
+  <data name="Add_RequiresOwnKey" xml:space="preserve"><value>Memerlukan kunci API Anda sendiri</value></data>
+  <data name="Add_Discord" xml:space="preserve"><value>Discord</value></data>
+  <data name="Add_JoinDiscord" xml:space="preserve"><value>Gabung ke Discord sumber ini</value></data>
+  <data name="Add_Download" xml:space="preserve"><value>Unduh</value></data>
+  <data name="Add_NeedsHubcapKey" xml:space="preserve"><value>Perlu kunci Hubcap</value></data>
+  <data name="Add_NeedsHubcapKey_Tip" xml:space="preserve"><value>Atur kunci API Hubcap Anda di Pengaturan untuk membuka kunci sumber ini</value></data>
+  <data name="Add_Depots" xml:space="preserve"><value>DEPOT</value></data>
+  <data name="Add_Available" xml:space="preserve"><value>TERSEDIA</value></data>
+  <data name="Add_Missing" xml:space="preserve"><value>HILANG</value></data>
+  <data name="Add_NoKey" xml:space="preserve"><value>TANPA KUNCI</value></data>
+  <data name="Add_DownloadLua" xml:space="preserve"><value>Unduh .lua</value></data>
+  <data name="Add_Generating" xml:space="preserve"><value>Membuat…</value></data>
+  <data name="Add_DlcHint" xml:space="preserve"><value>Letakkan .lua ke steam\config\stplug-in — pastikan gim dasar juga ditambahkan. Dihitung ke batas harian Anda (25/hari).</value></data>
+  <data name="Add_AlreadyHaveFiles" xml:space="preserve"><value>Sudah punya file-nya?</value></data>
+  <data name="Add_SignIn_Dlc" xml:space="preserve"><value>Masuk dengan Discord untuk melihat pembukaan kunci DLC.</value></data>
+  <data name="Add_SignIn_Download" xml:space="preserve"><value>Masuk dengan Discord untuk mengunduh.</value></data>
+  <data name="Add_Err_BaseGame" xml:space="preserve"><value>Tidak dapat menentukan gim dasar untuk DLC ini</value></data>
+  <data name="Add_Err_Generic" xml:space="preserve"><value>Terjadi kesalahan — periksa koneksi Anda dan coba lagi.</value></data>
+  <data name="Add_Err_Download" xml:space="preserve"><value>Unduhan gagal — masuk ke aplikasi LuaTools menggunakan tombol "{0}" lalu coba lagi.</value></data>
+  <data name="Add_Confirm_Replace" xml:space="preserve"><value>Ganti "{0}"?</value></data>
+  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>Tidak ada perubahan depot/DLC — konten sama.</value></data>
+  <data name="Add_Status_Cancelled" xml:space="preserve"><value>Pemasangan dibatalkan — file yang ada tidak berubah.</value></data>
+  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>Tidak dapat memasang {0} file — tutup Steam (atau gunakan Mulai Ulang Steam) dan coba lagi.</value></data>
+  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>{0} ditambahkan: lua + {1} manifest.</value></data>
+  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>{0} ditambahkan. Steam akan mengambil manifest.</value></data>
+  <data name="Confirm_OpenSteamDb" xml:space="preserve"><value>Buka di SteamDB</value></data>
+  <data name="Confirm_Shared" xml:space="preserve"><value>BERSAMA</value></data>
+  <data name="Confirm_ReviewChanges" xml:space="preserve"><value>Ini menggantikan lua yang terpasang. Tinjau apa yang berubah:</value></data>
+  <data name="Confirm_Adding" xml:space="preserve"><value>Menambahkan ({0})</value></data>
+  <data name="Confirm_Removing" xml:space="preserve"><value>Menghapus ({0})</value></data>
+  <data name="Confirm_Skip" xml:space="preserve"><value>Lewati</value></data>
+  <data name="Confirm_Replace" xml:space="preserve"><value>Ganti</value></data>
+  <data name="Settings_Section_Startup" xml:space="preserve"><value>MULAI</value></data>
+  <data name="Settings_StartWithWindows" xml:space="preserve"><value>Mulai bersama Windows</value></data>
+  <data name="Settings_StartWithWindows_Hint" xml:space="preserve"><value>Jalankan LuaTools secara otomatis saat Windows dimulai.</value></data>
+  <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Kecilkan ke System Tray</value></data>
+  <data name="Settings_MinimizeToTray_Hint" xml:space="preserve"><value>Saat Anda menutup jendela, biarkan LuaTools tetap berjalan di system tray alih-alih keluar. Klik dua kali ikon tray untuk memulihkan.</value></data>
+  <data name="Tray_Open" xml:space="preserve"><value>Buka LuaTools</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Keluar</value></data>
+
+  <data name="Add_FastFetch" xml:space="preserve"><value>FastFetch™️</value></data>
+  <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Unduh otomatis dari sumber pertama yang tersedia</value></data>
+  <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>Tidak ada sumber tersedia yang ditemukan untuk game ini</value></data>
+  <data name="Add_FastFetch_Via" xml:space="preserve"><value>· melalui {0}</value></data>
+  <data name="Plugin_Title" xml:space="preserve"><value>Plugin LuaTools</value></data>
+  <data name="Plugin_Subtitle" xml:space="preserve"><value>Plugin LuaTools untuk Steam! — Kini memakai LuaLoader alih-alih Shittenium</value></data>
+  <data name="Plugin_CardTitle" xml:space="preserve"><value>Status</value></data>
+  <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Pembaruan tersedia</value></data>
+  <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>Versi terpasang</value></data>
+  <data name="Plugin_Row_Frontend" xml:space="preserve"><value>Frontend</value></data>
+  <data name="Plugin_Row_Loader" xml:space="preserve"><value>Pemuat (winmm.dll)</value></data>
+  <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Millennium terdeteksi — LuaTools berjalan berdampingan dengannya. Pemasangan menonaktifkan salinan plugin ini milik Millennium sehingga hanya LuaLoader yang menyuntikkan.</value></data>
+  <data name="Plugin_Footer" xml:space="preserve"><value>LuaLoader dipasang ke folder Steam Anda. Aplikasi ini berfungsi sebagai backend — jika Anda menutupnya dari tray, plugin tidak akan berfungsi lagi!</value></data>
+  <data name="Plugin_Btn_Install" xml:space="preserve"><value>Pasang</value></data>
+  <data name="Plugin_Btn_Update" xml:space="preserve"><value>Perbarui</value></data>
+  <data name="Plugin_Btn_Reinstall" xml:space="preserve"><value>Pasang ulang</value></data>
+  <data name="Plugin_Btn_Uninstall" xml:space="preserve"><value>Copot pemasangan</value></data>
+  <data name="Plugin_Btn_CheckForUpdates" xml:space="preserve"><value>Periksa pembaruan</value></data>
+  <data name="Plugin_Checking" xml:space="preserve"><value>Memeriksa…</value></data>
+  <data name="Plugin_Status_Installed" xml:space="preserve"><value>Terpasang</value></data>
+  <data name="Plugin_Status_NotInstalled" xml:space="preserve"><value>Belum terpasang</value></data>
+  <data name="Plugin_Status_UpToDate" xml:space="preserve"><value>Terbaru</value></data>
+  <data name="Plugin_Status_OutOfDate" xml:space="preserve"><value>Ketinggalan zaman</value></data>
+  <data name="Plugin_Version_Unknown" xml:space="preserve"><value>tidak diketahui</value></data>
+  <data name="Plugin_Version_Offline" xml:space="preserve"><value>luring</value></data>
+  <data name="Plugin_Status_OfflineCheck" xml:space="preserve"><value>Tidak dapat menghubungi GitHub untuk memeriksa pembaruan.</value></data>
+  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>Program lain sudah menggunakan port 8080 — jembatan browser plugin mungkin tidak berfungsi. Tutup apa pun yang menggunakan port tersebut, lalu instal ulang atau mulai ulang Steam.</value></data>
+  <data name="Plugin_Confirm_RestartBody" xml:space="preserve"><value>Ini akan menutup dan memulai ulang Steam untuk menerapkan pemuat. Lanjutkan?</value></data>
+  <data name="Plugin_Confirm_RestartCaption" xml:space="preserve"><value>Mulai ulang Steam</value></data>
+  <data name="Plugin_Toast_Title" xml:space="preserve"><value>Plugin</value></data>
+  <data name="Plugin_Toast_Installed" xml:space="preserve"><value>Plugin terpasang. Steam sedang dimulai ulang untuk memuatnya.</value></data>
+  <data name="Plugin_Toast_InstallFailed" xml:space="preserve"><value>Pemasangan gagal: {0}</value></data>
+  <data name="Plugin_Toast_Removed" xml:space="preserve"><value>Plugin dihapus. Steam sedang dimulai ulang.</value></data>
+  <data name="Plugin_Toast_UninstallFailed" xml:space="preserve"><value>Pencopotan gagal: {0}</value></data>
+  <data name="Plugin_Toast_UpdateAvailable" xml:space="preserve"><value>Pembaruan tersedia.</value></data>
+  <data name="Plugin_Toast_UpToDate" xml:space="preserve"><value>Anda sudah menggunakan versi terbaru.</value></data>
+  <data name="Plugin_Err_SteamNotFound" xml:space="preserve"><value>Pemasangan Steam tidak ditemukan.</value></data>
+  <data name="Plugin_Err_GithubUnreachable" xml:space="preserve"><value>Tidak dapat menghubungi GitHub untuk mengambil rilis terbaru.</value></data>
+  <data name="Plugin_Err_MissingAssets" xml:space="preserve"><value>Rilis {0} tidak memiliki {1} atau {2}.</value></data>
+  <data name="Plugin_Err_VerifyFailed" xml:space="preserve"><value>Verifikasi hash {0} gagal.</value></data>
+  <data name="Plugin_Err_NoLuatoolsJs" xml:space="preserve"><value>plugin.zip tidak berisi public/luatools.js.</value></data>
+  <data name="Plugin_About_Header" xml:space="preserve"><value>Fitur penting</value></data>
+  <data name="Plugin_Feature_StoreButton" xml:space="preserve"><value>Menambahkan tombol “Add via LuaTools” ke halaman toko Steam</value></data>
+  <data name="Plugin_Feature_AutoUpdate" xml:space="preserve"><value>Memperbarui diri secara otomatis</value></data>
+  <data name="Plugin_Feature_Millennium" xml:space="preserve"><value>Berfungsi dengan atau tanpa Millennium</value></data>
+  <data name="Drop_LinkHint" xml:space="preserve"><value>…atau seret tautan SteamDB / toko Steam untuk menambahkan game itu.</value></data>
+  <data name="Manage_Action_ManageBuild" xml:space="preserve"><value>Kelola depot</value></data>
+  <data name="Manage_AboutHeader" xml:space="preserve"><value>Tentang</value></data>
+  <data name="Manage_Info_Developer" xml:space="preserve"><value>Pengembang</value></data>
+  <data name="Manage_Info_Publisher" xml:space="preserve"><value>Penerbit</value></data>
+  <data name="Nav_Builds" xml:space="preserve"><value>Depot</value></data>
+  <data name="Builds_Title" xml:space="preserve"><value>Depot</value></data>
+  <data name="Builds_Subtitle" xml:space="preserve"><value>Simpan beberapa versi berkas lua sebuah game dan pilih mana yang dipakai Steam.</value></data>
+  <data name="Builds_NoSelection" xml:space="preserve"><value>Pilih game di sebelah kiri untuk melihat praaturnya.</value></data>
+  <data name="Builds_ActiveBuild" xml:space="preserve"><value>Praatur aktif</value></data>
+  <data name="Builds_Active" xml:space="preserve"><value>AKTIF</value></data>
+  <data name="Builds_Variant_Default" xml:space="preserve"><value>Bawaan</value></data>
+  <data name="Builds_Variant_Build" xml:space="preserve"><value>Build {0}</value></data>
+  <data name="Builds_Variant_Preset" xml:space="preserve"><value>Tersimpan · {0}</value></data>
+  <data name="Builds_Pinned" xml:space="preserve"><value>Disematkan</value></data>
+  <data name="Builds_AutoUpdating" xml:space="preserve"><value>Pembaruan otomatis</value></data>
+  <data name="Builds_LatestBuild" xml:space="preserve"><value>Build terbaru di Steam: {0}</value></data>
+  <data name="Builds_Manifest" xml:space="preserve"><value>manifest {0}</value></data>
+  <data name="Builds_ManifestLatest" xml:space="preserve"><value>terbaru adalah {0}</value></data>
+  <data name="Builds_PinDisabled" xml:space="preserve"><value>penyematan mati (pembaruan otomatis)</value></data>
+  <data name="Builds_Meta_Depots" xml:space="preserve"><value>{0} depo · {1} DLC</value></data>
+  <data name="Builds_Meta_Unsaved" xml:space="preserve"><value>belum disimpan</value></data>
+  <data name="Builds_Source" xml:space="preserve"><value>dari {0}</value></data>
+  <data name="Builds_Action_Apply" xml:space="preserve"><value>Terapkan</value></data>
+  <data name="Builds_Action_Rename" xml:space="preserve"><value>Ganti nama</value></data>
+  <data name="Builds_Action_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Builds_Action_Delete" xml:space="preserve"><value>Hapus</value></data>
+  <data name="Builds_Action_Save" xml:space="preserve"><value>Simpan</value></data>
+  <data name="Builds_Action_SaveAsPreset" xml:space="preserve"><value>Simpan sebagai praatur</value></data>
+  <data name="Builds_Action_Cancel" xml:space="preserve"><value>Batal</value></data>
+  <data name="Builds_RenamePlaceholder" xml:space="preserve"><value>Beri nama praatur ini…</value></data>
+  <data name="Builds_Editor_Title" xml:space="preserve"><value>Mengedit berkas lua yang dipakai Steam</value></data>
+  <data name="Builds_Delete_Title" xml:space="preserve"><value>Hapus praatur ini?</value></data>
+  <data name="Builds_Delete_Body" xml:space="preserve"><value>“{0}” akan dihapus dari praatur tersimpan Anda. Ini tidak memengaruhi game itu sendiri.</value></data>
+  <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>Praatur yang sedang dipakai tidak bisa dihapus.</value></data>
+  <data name="Builds_Apply_Done" xml:space="preserve"><value>Sekarang memakai “{0}”.</value></data>
+  <data name="Builds_Apply_Failed" xml:space="preserve"><value>Tidak bisa mengganti praatur — berkas lua mungkin sedang dipakai.</value></data>
+  <data name="Builds_Save_Failed" xml:space="preserve"><value>Tidak bisa menyimpan — berkas lua mungkin sedang dipakai.</value></data>
+  <data name="Builds_Preset_Saved" xml:space="preserve"><value>Disimpan sebagai praatur.</value></data>
+  <data name="Builds_Action_SaveTo" xml:space="preserve"><value>Simpan ke “{0}”</value></data>
+  <data name="Builds_Action_SaveAsNew" xml:space="preserve"><value>Simpan sebagai baru</value></data>
+  <data name="Builds_Save_Updated" xml:space="preserve"><value>“{0}” diperbarui.</value></data>
+  <data name="Builds_Depot_Lock" xml:space="preserve"><value>Kunci</value></data>
+  <data name="Builds_Depot_LockTip" xml:space="preserve"><value>Terkunci: depot ini tetap pada manifest di atas. Tidak terkunci: Steam memperbaruinya ke versi terbaru. (Mengomentari atau membuka komentar baris setManifestid.)</value></data>
+  <data name="Builds_Depot_EnableTip" xml:space="preserve"><value>Nyala: kunci dekripsi depot ini diterapkan. Mati: depot sama sekali tidak dibuka. (Mengomentari atau membuka komentar baris addappid.)</value></data>
+  <data name="Builds_Depot_Search" xml:space="preserve"><value>Cari depot menurut nama, ID, atau tipe…</value></data>
+  <data name="Builds_Depot_NoMatch" xml:space="preserve"><value>Tidak ada depot yang cocok dengan pencarian Anda.</value></data>
+  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>Anda sedang mengedit praatur yang belum diterapkan — perubahan disimpan langsung ke dalamnya, dan Steam tetap memakai praatur yang diterapkan sampai Anda menekan Terapkan.</value></data>
+  <data name="Manage_Action_LaunchOptions" xml:space="preserve"><value>Opsi peluncuran…</value></data>
+  <data name="Launch_Title" xml:space="preserve"><value>Opsi peluncuran</value></data>
+  <data name="Launch_Loading" xml:space="preserve"><value>Membaca cache aplikasi Steam…</value></data>
+  <data name="Launch_NotFound" xml:space="preserve"><value>Steam belum punya informasi cache untuk game ini. Jalankan Steam sekali, lalu coba lagi.</value></data>
+  <data name="Launch_UnsupportedFormat" xml:space="preserve"><value>Cache aplikasi Steam dalam format yang tidak dipahami versi ini ({0}). Perbarui LuaTools.</value></data>
+  <data name="Launch_ReadFailed" xml:space="preserve"><value>Tidak bisa membaca cache aplikasi Steam. {0}</value></data>
+  <data name="Launch_ExecutableRequired" xml:space="preserve"><value>Setiap opsi peluncuran membutuhkan berkas yang dapat dieksekusi.</value></data>
+  <data name="Launch_Add" xml:space="preserve"><value>Tambah</value></data>
+  <data name="Launch_Delete" xml:space="preserve"><value>Hapus</value></data>
+  <data name="Launch_Field_Executable" xml:space="preserve"><value>Berkas eksekusi</value></data>
+  <data name="Launch_Field_Arguments" xml:space="preserve"><value>Argumen</value></data>
+  <data name="Launch_Field_WorkingDir" xml:space="preserve"><value>Direktori kerja</value></data>
+  <data name="Launch_Field_Description" xml:space="preserve"><value>Label (ditampilkan di menu main Steam)</value></data>
+  <data name="Launch_Field_Os" xml:space="preserve"><value>Sistem operasi</value></data>
+  <data name="Launch_Field_Type" xml:space="preserve"><value>Tipe</value></data>
+  <data name="Launch_Field_BetaKey" xml:space="preserve"><value>Hanya di cabang</value></data>
+  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Nama cabang yang membatasi opsi ini — misalnya beta, default, development. Kosongkan agar tampil di semua cabang.</value></data>
+  <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>Hanya jika memiliki DLC (App ID)</value></data>
+  <data name="Launch_InstallPath" xml:space="preserve"><value>Jalur instalasi: {0}</value></data>
+  <data name="Launch_SteamRestartNote" xml:space="preserve"><value>Menerapkan perubahan akan menutup dan membuka Steam kembali.</value></data>
+  <data name="Launch_Restore" xml:space="preserve"><value>Pulihkan asli</value></data>
+  <data name="Launch_Restore_Tip" xml:space="preserve"><value>Mengembalikan opsi peluncuran bawaan Steam, sebelum diubah oleh LuaTools.</value></data>
+  <data name="Launch_Restore_Title" xml:space="preserve"><value>Pulihkan opsi peluncuran asli?</value></data>
+  <data name="Launch_Restore_Body" xml:space="preserve"><value>Ini mengembalikan opsi peluncuran seperti yang dimiliki Steam dan membuang perubahan Anda. Steam akan ditutup dan dibuka kembali. Lanjutkan?</value></data>
+  <data name="Launch_NothingToRestore" xml:space="preserve"><value>Game ini belum pernah diubah, jadi tidak ada yang bisa dipulihkan.</value></data>
+  <data name="Launch_ApplyNow_Title" xml:space="preserve"><value>Terapkan ke Steam sekarang?</value></data>
+  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>Perubahan Anda tersimpan. Menuliskannya ke Steam mengharuskan Steam ditutup dan dibuka kembali — lakukan sekarang? Pilih Batal untuk menerapkan nanti.</value></data>
+  <data name="Launch_Staged" xml:space="preserve"><value>Tersimpan. Terapkan dari jendela ini saat Anda siap memulai ulang Steam.</value></data>
+  <data name="Launch_Applied" xml:space="preserve"><value>Opsi peluncuran diterapkan.</value></data>
+  <data name="Launch_Applied_Restarted" xml:space="preserve"><value>Opsi peluncuran diterapkan. Steam telah dimulai ulang.</value></data>
+  <data name="Launch_ApplyFailed" xml:space="preserve"><value>Tidak bisa menerapkan opsi peluncuran. {0}</value></data>
+  <data name="Launch_Drift_Title" xml:space="preserve"><value>Opsi peluncuran telah disetel ulang</value></data>
+  <data name="Launch_Drift_Body" xml:space="preserve"><value>Steam menimpa opsi peluncuran Anda untuk {0} game. Menerapkannya lagi akan menutup dan membuka Steam kembali.</value></data>
+  <data name="Launch_Drift_Action" xml:space="preserve"><value>Terapkan lagi</value></data>
+  <data name="Err_SteamNotFound" xml:space="preserve"><value>Lokasi Steam tidak ditemukan. Atur di Pengaturan.</value></data>
+  <data name="Err_GithubUnreachable" xml:space="preserve"><value>Tidak dapat menghubungi GitHub. Periksa koneksimu dan coba lagi.</value></data>
+  <data name="Err_UpdateServerUnreachable" xml:space="preserve"><value>Tidak dapat menghubungi server pembaruan. Periksa koneksimu dan coba lagi.</value></data>
+  <data name="Err_Cancelled" xml:space="preserve"><value>Dibatalkan.</value></data>
+  <data name="Err_CancelledByUser" xml:space="preserve"><value>Dibatalkan oleh pengguna</value></data>
+  <data name="Err_ReleaseMissingDownload" xml:space="preserve"><value>Rilis tidak memiliki berkas unduhan yang diharapkan.</value></data>
+  <data name="Err_ReleaseMissingFile" xml:space="preserve"><value>Rilis tidak memiliki {0}.</value></data>
+  <data name="Err_VerifyFailed" xml:space="preserve"><value>Unduhan gagal verifikasi (sha256 tidak cocok).</value></data>
+  <data name="Err_VerifyFailedFile" xml:space="preserve"><value>{0} gagal verifikasi (sha256 tidak cocok).</value></data>
+  <data name="Err_DownloadMissingFiles" xml:space="preserve"><value>Tidak ada dalam unduhan: {0}.</value></data>
+  <data name="Err_WriteFailedCount" xml:space="preserve"><value>Tidak dapat menulis {0} berkas. Tutup Steam dan coba lagi.</value></data>
+  <data name="Err_WriteFailedFile" xml:space="preserve"><value>Tidak dapat menulis {0}. Tutup Steam dan coba lagi.</value></data>
+  <data name="Err_OpenDownloadFailed" xml:space="preserve"><value>Tidak dapat membuka unduhan: {0}</value></data>
+  <data name="Err_NoSourceAvailable" xml:space="preserve"><value>Tidak ada sumber yang tersedia untuk gim ini.</value></data>
+  <data name="Auth_Err_Timeout" xml:space="preserve"><value>Waktu masuk habis. Tidak ada respons dari peramban.</value></data>
+  <data name="Auth_Err_TokenExchangeFailed" xml:space="preserve"><value>Pertukaran token gagal ({0}): {1}</value></data>
+  <data name="Auth_Err_TokenExchangeEmpty" xml:space="preserve"><value>Pertukaran token mengembalikan sesi kosong.</value></data>
+  <data name="Auth_Err_NotSignedIn" xml:space="preserve"><value>Belum masuk.</value></data>
+  <data name="Auth_Err_RefreshFailed" xml:space="preserve"><value>Penyegaran sesi gagal ({0}).</value></data>
+  <data name="Auth_Err_RefreshEmpty" xml:space="preserve"><value>Penyegaran sesi mengembalikan sesi kosong.</value></data>
+  <data name="Api_Err_EmptyDownloadLink" xml:space="preserve"><value>Tautan unduhan kosong. Coba lagi.</value></data>
+  <data name="Api_Err_DownloadFailed" xml:space="preserve"><value>Unduhan gagal ({0}).</value></data>
+  <data name="Api_Err_RequestFailed" xml:space="preserve"><value>Permintaan gagal ({0})</value></data>
+  <data name="Api_Err_SessionExpired" xml:space="preserve"><value>Sesi berakhir. Silakan masuk lagi.</value></data>
+  <data name="Hubcap_Err_InvalidKey" xml:space="preserve"><value>Kunci Hubcap-mu tidak valid atau kedaluwarsa.</value></data>
+  <data name="Hubcap_Err_LimitReached" xml:space="preserve"><value>Kamu sudah mencapai batas harian Hubcap.</value></data>
+  <data name="Hubcap_Err_NoManifest" xml:space="preserve"><value>Tidak ada manifes Hubcap untuk aplikasi ini.</value></data>
+  <data name="Hubcap_Err_DownloadFailed" xml:space="preserve"><value>Unduhan Hubcap gagal ({0}).</value></data>
+  <data name="Nav_Downloads" xml:space="preserve"><value>Unduhan</value></data>
+  <data name="Downloads_Title" xml:space="preserve"><value>Unduhan</value></data>
+  <data name="Downloads_Empty" xml:space="preserve"><value>Tidak ada unduhan saat ini. Ayo, unduh sesuatu!</value></data>
+  <data name="Downloads_Section_Active" xml:space="preserve"><value>Antrean</value></data>
+  <data name="Downloads_Section_History" xml:space="preserve"><value>Riwayat</value></data>
+  <data name="Downloads_Status_Queued" xml:space="preserve"><value>Dalam antrean</value></data>
+  <data name="Downloads_Status_Downloading" xml:space="preserve"><value>Mengunduh</value></data>
+  <data name="Downloads_Status_AwaitingConfirm" xml:space="preserve"><value>Menunggu kamu</value></data>
+  <data name="Downloads_Status_Installing" xml:space="preserve"><value>Memasang</value></data>
+  <data name="Downloads_Status_Completed" xml:space="preserve"><value>Selesai</value></data>
+  <data name="Downloads_Status_Failed" xml:space="preserve"><value>Gagal</value></data>
+  <data name="Downloads_Status_Cancelled" xml:space="preserve"><value>Dibatalkan</value></data>
+  <data name="Downloads_Action_Cancel" xml:space="preserve"><value>Batal</value></data>
+  <data name="Downloads_Action_Retry" xml:space="preserve"><value>Coba lagi</value></data>
+  <data name="Downloads_Action_Remove" xml:space="preserve"><value>Hapus</value></data>
+  <data name="Downloads_Action_MoveUp" xml:space="preserve"><value>Naikkan</value></data>
+  <data name="Downloads_Action_MoveDown" xml:space="preserve"><value>Turunkan</value></data>
+  <data name="Downloads_Action_ClearHistory" xml:space="preserve"><value>Hapus riwayat</value></data>
+  <data name="Downloads_Action_Review" xml:space="preserve"><value>Tinjau</value></data>
+  <data name="Downloads_Of" xml:space="preserve"><value>{0} dari {1}</value></data>
+  <data name="Downloads_Eta" xml:space="preserve"><value>Sisa {0}</value></data>
+  <data name="Downloads_ActionRequired" xml:space="preserve"><value>Perlu tindakan</value></data>
+  <data name="Downloads_Err_Interrupted" xml:space="preserve"><value>Terhenti saat aplikasi ditutup.</value></data>
+  <data name="Downloads_Kind_Dlc" xml:space="preserve"><value>Buka kunci DLC</value></data>
+  <data name="Fixes_NotInstalled_Hint" xml:space="preserve"><value>Pasang gamenya dulu untuk menerapkan fix.</value></data>
+  <data name="Downloads_Status_Paused" xml:space="preserve"><value>Dijeda</value></data>
+  <data name="Downloads_Status_Verifying" xml:space="preserve"><value>Memverifikasi…</value></data>
+  <data name="Downloads_Action_Pause" xml:space="preserve"><value>Jeda</value></data>
+  <data name="Downloads_Action_Resume" xml:space="preserve"><value>Lanjutkan</value></data>
+  <data name="Downloads_Kind_Depot" xml:space="preserve"><value>Berkas depot</value></data>
+  <data name="Downloads_Depots_Progress" xml:space="preserve"><value>Depot · {0} dari {1}</value></data>
+  <data name="Depot_Err_Tool" xml:space="preserve"><value>Tidak bisa mendapatkan pengunduh depot.</value></data>
+  <data name="Depot_Err_NoKeys" xml:space="preserve"><value>Tidak ada kunci dekripsi untuk gim ini.</value></data>
+  <data name="Depot_Err_Failed" xml:space="preserve"><value>Depot {0} gagal: {1}</value></data>
+  <data name="Depot_Status_Done" xml:space="preserve"><value>{0} depot diunduh ke {1}.</value></data>
+  <data name="Builds_Action_Download" xml:space="preserve"><value>Unduh</value></data>
+  <data name="Builds_Select_Title" xml:space="preserve"><value>Pilih depot yang mau diunduh</value></data>
+  <data name="Builds_Select_Confirm" xml:space="preserve"><value>Unduh {0} depot ({1})</value></data>
+  <data name="Builds_Select_NoManifest" xml:space="preserve"><value>Depot ini tidak menyatakan versi untuk diunduh.</value></data>
+  <data name="Builds_Select_All" xml:space="preserve"><value>Pilih semua</value></data>
+  <data name="Builds_Select_None" xml:space="preserve"><value>Tidak ada depot dipilih</value></data>
+  <data name="Builds_Select_ChooseFolder" xml:space="preserve"><value>Pilih tempat menyimpan berkas depot</value></data>
+  <data name="Depot_Err_NoSpace" xml:space="preserve"><value>Ruang disk tidak cukup: butuh {0}, hanya {1} tersisa.</value></data>
+  <data name="Builds_Select_SaveTo" xml:space="preserve"><value>Simpan ke</value></data>
+  <data name="Builds_Select_Space" xml:space="preserve"><value>Butuh {0} · {1} tersisa di {2}</value></data>
+  <data name="Builds_Select_SignIn" xml:space="preserve"><value>Masuk untuk mengunduh depot ini.</value></data>
+  <data name="Depot_Err_SignIn" xml:space="preserve"><value>Masuk untuk mengunduh depot.</value></data>
+  <data name="Downloads_Depot_FetchingManifest" xml:space="preserve"><value>mengambil manifest</value></data>
+  <data name="Depot_Err_NoManifest" xml:space="preserve"><value>Tidak bisa mendapatkan manifest depot ini.</value></data>
+  <data name="Downloads_Depots_Preparing" xml:space="preserve"><value>Menyiapkan · {0} dari {1}</value></data>
+  <data name="Downloads_Depots_GettingTool" xml:space="preserve"><value>Mengambil pengunduh</value></data>
+  <data name="Downloads_Kind_Tool" xml:space="preserve"><value>Alat</value></data>
+  <data name="Downloads_SteamAutoCrack" xml:space="preserve"><value>SteamAutoCrack</value></data>
+  <data name="Downloads_SAC_GettingRuntime" xml:space="preserve"><value>Memeriksa runtime .NET</value></data>
+  <data name="Downloads_SAC_GettingTool" xml:space="preserve"><value>Mengambil SteamAutoCrack</value></data>
+  <data name="Downloads_SAC_Launched" xml:space="preserve"><value>SteamAutoCrack dibuka.</value></data>
+  <data name="Downloads_SAC_Err_Runtime" xml:space="preserve"><value>Tidak dapat memasang runtime .NET yang dibutuhkan SteamAutoCrack.</value></data>
+  <data name="Downloads_SAC_Err_Restart" xml:space="preserve"><value>Runtime .NET terpasang, tetapi Windows perlu dimulai ulang sebelum SteamAutoCrack bisa berjalan.</value></data>
+  <data name="Downloads_SAC_Err_Tool" xml:space="preserve"><value>Tidak dapat mengunduh SteamAutoCrack.</value></data>
+  <data name="Downloads_SAC_Err_Launch" xml:space="preserve"><value>Tidak dapat menjalankan SteamAutoCrack.</value></data>
+  <data name="Downloads_SAC_Updated" xml:space="preserve"><value>SteamAutoCrack diperbarui.</value></data>
+  <data name="Downloads_Depot_PreAllocating" xml:space="preserve"><value>mengalokasikan berkas</value></data>
+  <data name="Downloads_Depot_Validating" xml:space="preserve"><value>memeriksa berkas yang ada</value></data>
+  <data name="Depot_Cancel_Title" xml:space="preserve"><value>Batalkan unduhan</value></data>
+  <data name="Depot_Cancel_Body" xml:space="preserve"><value>Sudah tertulis {0} ke:
+{1}
+
+Ya - hentikan dan hapus berkas tersebut
+Tidak - hentikan tapi simpan
+Batal - lanjutkan mengunduh</value></data>
+  <data name="Depot_Cancel_DeleteFailed" xml:space="preserve"><value>Tidak dapat menghapus berkas yang diunduh. Berkas masih ada di {0}.</value></data>
+  <data name="Common_CopyAppId" xml:space="preserve"><value>Salin App ID</value></data>
+  <data name="Common_ShowInFolder" xml:space="preserve"><value>Tampilkan di folder</value></data>
+  <data name="Err_ClipboardBusy" xml:space="preserve"><value>Tidak bisa menyalin — aplikasi lain sedang memakai papan klip.</value></data>
+  <data name="Err_PathMissing" xml:space="preserve"><value>Tidak dapat membuka {0} — mungkin sudah dipindahkan atau dihapus.</value></data>
+  <data name="Builds_Select_NoKey" xml:space="preserve"><value>Tidak ada kunci dekripsi di Lua untuk depot ini.</value></data>
+  <data name="Depot_Err_BadKey" xml:space="preserve"><value>Kunci dekripsi untuk depot {0} salah.</value></data>
+  <data name="Depot_Err_NoKeyFor" xml:space="preserve"><value>Tidak ada kunci dekripsi di Lua untuk depot {0}.</value></data>
+  <data name="Builds_Select_SharedHint" xml:space="preserve"><value>Runtime bersama — biasanya sudah terpasang. Centang untuk tetap mengunduh.</value></data>
+  <data name="Downloads_ClearHistory_Confirm" xml:space="preserve"><value>Hapus semua {0} entri dari riwayat unduhan? Berkas yang sudah diunduh tidak terpengaruh.</value></data>
+  <data name="Fixes_Applied_Hint" xml:space="preserve"><value>Perbaikan ini sudah diterapkan. Kembalikan dulu jika ingin memasang yang lain.</value></data>
+  <data name="Fixes_MyGames" xml:space="preserve"><value>Game saya</value></data>
+  <data name="Fixes_MyGames_Count" xml:space="preserve"><value>{0} game Anda memiliki perbaikan. Gulir daftar untuk melihat sisanya.</value></data>
+  <data name="Fixes_MyGames_NotInstalled" xml:space="preserve"><value>Belum ada lua yang ditambahkan. Tambahkan (atau pasang) sebuah game agar muncul di sini.</value></data>
+  <data name="Fixes_Revert" xml:space="preserve"><value>Kembalikan</value></data>
+  <data name="Fixes_Revert_Cancel" xml:space="preserve"><value>Batal</value></data>
+  <data name="Fixes_Revert_Confirm_Body" xml:space="preserve"><value>Kembalikan "{0}"? Berkas yang diubah akan dipulihkan dari cadangan dan berkas yang ditambahkan perbaikan akan dihapus.</value></data>
+  <data name="Fixes_Revert_Confirm_Title" xml:space="preserve"><value>Kembalikan perbaikan untuk {0}?</value></data>
+  <data name="Fixes_Revert_Done" xml:space="preserve"><value>Perbaikan dikembalikan</value></data>
+  <data name="Fixes_Revert_Done_Body" xml:space="preserve"><value>{0} dipulihkan, {1} berkas tambahan dihapus.</value></data>
+  <data name="Fixes_Revert_Failed" xml:space="preserve"><value>Tidak dapat mengembalikan perbaikan</value></data>
+  <data name="Fixes_Revert_NoRecord" xml:space="preserve"><value>Tidak ada catatan perbaikan ini pernah diterapkan. Mungkin sudah dikembalikan.</value></data>
+  <data name="Fixes_Revert_Conflict" xml:space="preserve"><value>Fix tidak dapat dikembalikan dengan aman</value></data>
+  <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>{0} telah berubah sejak fix ini diterapkan, jadi memulihkannya akan menimpa perubahan tersebut. Jika Anda menerapkan fix lain di atasnya, kembalikan yang itu dulu. {1} berkas terpengaruh.</value></data>
+  <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Perbaikan dikembalikan sebagian</value></data>
+  <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>{0} berkas tidak dapat dipulihkan. Tutup game lalu coba lagi.</value></data>
+  <data name="Settings_SearchPlaceholder" xml:space="preserve"><value>Setelan penelusuran…</value></data>
+  <data name="Settings_SearchEmpty" xml:space="preserve"><value>Tidak ada bagian pengaturan yang cocok.</value></data>
+  <data name="Settings_OfflineHint" xml:space="preserve"><value>Offline — proses masuk dan pemeriksaan kunci penyedia memerlukan koneksi.</value></data>
+  <data name="Settings_Section_Glossary" xml:space="preserve"><value>DAFTAR ISTILAH</value></data>
+  <data name="Settings_Group_Account" xml:space="preserve"><value>AKUN &amp; PENYEDIA</value></data>
+  <data name="Settings_Group_App" xml:space="preserve"><value>APLIKASI</value></data>
+  <data name="Settings_Group_Support" xml:space="preserve"><value>DUKUNGAN &amp; REFERENSI</value></data>
+  <data name="Glossary_T_Lua" xml:space="preserve"><value>Lua / manifes</value></data>
+  <data name="Glossary_D_Lua" xml:space="preserve"><value>File .lua yang memberi tahu pembuka kunci aplikasi dan depot mana yang harus diaktifkan untuk sebuah game.</value></data>
+  <data name="Glossary_T_Depot" xml:space="preserve"><value>Depo</value></data>
+  <data name="Glossary_D_Depot" xml:space="preserve"><value>Unit konten yang dapat diunduh dikirimkan oleh Steam; file game berada di satu atau lebih depot.</value></data>
+  <data name="Glossary_T_Preset" xml:space="preserve"><value>Preset / varian</value></data>
+  <data name="Glossary_D_Preset" xml:space="preserve"><value>Versi lua tersimpan yang dapat Anda alihkan tanpa mengunduh apa pun lagi.</value></data>
+  <data name="Glossary_T_Fix" xml:space="preserve"><value>Perbaiki</value></data>
+  <data name="Glossary_D_Fix" xml:space="preserve"><value>Patch kompatibilitas — manifes atau file tambahan — diterapkan pada game.</value></data>
+  <data name="Glossary_T_Plugin" xml:space="preserve"><value>Pengaya</value></data>
+  <data name="Glossary_D_Plugin" xml:space="preserve"><value>Komponen disuntikkan ke Steam yang menggerakkan tombol "tambah" di dalam toko.</value></data>
+  <data name="Glossary_T_Loader" xml:space="preserve"><value>Pemuat</value></data>
+  <data name="Glossary_D_Loader" xml:space="preserve"><value>DLL ditempatkan di sebelah Steam yang memulai plugin saat Steam diluncurkan.</value></data>  <data name="Downloads_ShowMore" xml:space="preserve"><value>Tampilkan {0} lainnya</value></data>
+  <data name="Settings_ResetPrefs" xml:space="preserve"><value>Setel ulang preferensi</value></data>
+  <data name="Settings_ResetPrefs_Hint" xml:space="preserve"><value>Mengembalikan preferensi default (pembaruan otomatis, ukuran halaman, perilaku startup, DNS). Jalur Steam, mode, bahasa, dan kunci API Anda disimpan.</value></data>
+  <data name="Settings_ResetPrefs_Confirm" xml:space="preserve"><value>Kembalikan semua preferensi ke defaultnya? Jalur Steam, mode, bahasa, dan kunci API TIDAK akan diubah.</value></data>
+  <data name="Settings_ResetPrefs_Done" xml:space="preserve"><value>Preferensi dikembalikan ke default.</value></data>
+  <data name="Plugin_Chip_Active" xml:space="preserve"><value>Aktif</value></data>
+  <data name="Plugin_Chip_NeedsInstall" xml:space="preserve"><value>Membutuhkan instalasi</value></data>
+  <data name="Plugin_Chip_Update" xml:space="preserve"><value>Pembaruan tersedia</value></data>
+  <data name="Plugin_Chip_UpToDate" xml:space="preserve"><value>Terkini</value></data>
+  <data name="Plugin_Chip_Detected" xml:space="preserve"><value>Terdeteksi</value></data>
+  <data name="Plugin_Chip_NotDetected" xml:space="preserve"><value>Tidak terdeteksi</value></data>
+  <data name="Plugin_ViewGitHub" xml:space="preserve"><value>Lihat di GitHub</value></data>
+  <data name="Settings_Transfer_Title" xml:space="preserve"><value>Pengaturan ekspor / impor</value></data>
+  <data name="Settings_Transfer_Hint" xml:space="preserve"><value>Pindahkan preferensi Anda antar mesin. Kunci API tidak pernah disertakan — kunci tersebut tetap berada di penyimpanan aman di PC ini.</value></data>
+  <data name="Settings_Export" xml:space="preserve"><value>Ekspor pengaturan…</value></data>
+  <data name="Settings_Export_Done" xml:space="preserve"><value>Setelan diekspor ke {0}.</value></data>
+  <data name="Settings_Import" xml:space="preserve"><value>Impor setelan…</value></data>
+  <data name="Settings_Import_Invalid" xml:space="preserve"><value>File tersebut bukan ekspor pengaturan LuaTools yang valid.</value></data>
+  <data name="Settings_Import_Confirm" xml:space="preserve"><value>Terapkan {0} setelan dari file ini? Preferensi saat ini akan ditimpa. Kunci API tidak pernah diimpor.</value></data>
+  <data name="Settings_Import_Done" xml:space="preserve"><value>Pengaturan diimpor.</value></data>
+  <data name="Common_CopyDetails" xml:space="preserve"><value>Salin detailnya</value></data>
+  <data name="Settings_Key_Paste" xml:space="preserve"><value>Tempel</value></data>
+  <data name="Settings_Section_Diagnostics" xml:space="preserve"><value>DIAGNOSA</value></data>
+  <data name="Settings_Diag_Export" xml:space="preserve"><value>Ekspor paket diagnostik…</value></data>
+  <data name="Settings_Diag_Hint" xml:space="preserve"><value>Membuat ZIP yang dapat Anda bagikan dengan dukungan. Jalur dianonimkan dan tidak ada kunci, token, atau cookie yang disertakan.</value></data>
+  <data name="Settings_Diag_Title" xml:space="preserve"><value>Paket diagnostik</value></data>
+  <data name="Settings_Diag_Preview" xml:space="preserve"><value>Paket akan berisi:\n\n{0}\n\nTidak ada kunci API, token, cookie, atau data pribadi yang disertakan. Ekspor?</value></data>
+  <data name="Settings_Diag_Done" xml:space="preserve"><value>Disimpan ke {0}</value></data>
+  <data name="Settings_Diag_Summary" xml:space="preserve"><value>Lihat ringkasan diagnostik</value></data>
+  <data name="Settings_Website" xml:space="preserve"><value>Situs web proyek</value></data>
+  <data name="Settings_Website_Open" xml:space="preserve"><value>Buka</value></data>
+  <data name="Settings_Diag_Failed" xml:space="preserve"><value>Ekspor gagal: {0}</value></data>
+  <data name="Nav_Conn_Offline" xml:space="preserve"><value>Offline — hanya fitur lokal</value></data>
+  <data name="Nav_Conn_BackendDown" xml:space="preserve"><value>Backend tidak tersedia — mencoba lagi</value></data>
+  <data name="Settings_Vault_Title" xml:space="preserve"><value>Penyimpanan brankas Lua</value></data>
+  <data name="Settings_Vault_Stats" xml:space="preserve"><value>{0} disimpan · {1} dapat dipulihkan</value></data>
+  <data name="Settings_Vault_Clean" xml:space="preserve"><value>Bersihkan sekarang</value></data>
+  <data name="Settings_Vault_Cleaned" xml:space="preserve"><value>Dibebaskan {0}. Entri yatim piatu dan korup dihapus; build dan preset aktif dipertahankan.</value></data>
+  <data name="Settings_Vault_Hint" xml:space="preserve"><value>Vault dibatasi (default 2 GB). Pembersihan menghapus entri yatim piatu dan rusak terlebih dahulu, lalu versi terlama yang tidak dipasangi pin — tidak pernah disetel sebelumnya atau versi yang digunakan.</value></data>
+  <data name="Settings_Cache_Row" xml:space="preserve"><value>{0} entri · {1}</value></data>
+  <data name="Settings_Cache_Clear" xml:space="preserve"><value>Jelas</value></data>
+  <data name="Settings_Cache_Cleared" xml:space="preserve"><value>Dibersihkan</value></data>
+  <data name="Settings_Cache_Notes" xml:space="preserve"><value>Cache dibangun kembali sesuai permintaan. Vault Lua tidak termasuk — ini menyimpan versi tersimpan Anda, bukan cache.</value></data>
+  <data name="Home_ViewAll" xml:space="preserve"><value>Lihat semuanya</value></data>
+  <data name="Home_DownloadsFailed" xml:space="preserve"><value>{0} unduhan gagal — ketuk untuk meninjau</value></data>
+  <data name="Home_DownloadsActive" xml:space="preserve"><value>{0} unduhan sedang berlangsung</value></data>
+  <data name="Home_UpdatedAt" xml:space="preserve"><value>Diperbarui {0}</value></data>
+  <data name="Mode_Recommended_Tip" xml:space="preserve"><value>Keseimbangan stabilitas dan fitur terbaik untuk sebagian besar pengaturan</value></data>
+  <data name="Mode_Experimental_Tip" xml:space="preserve"><value>Nightly build — fitur terbaru, namun kurang teruji dan dapat berubah tanpa pemberitahuan</value></data>
+  <data name="Mode_Cmp_Bst" xml:space="preserve"><value>Saluran stabil · CloudRedirect · Pembaruan otomatis</value></data>
+  <data name="Mode_Cmp_Ost" xml:space="preserve"><value>Saluran malam · CloudRedirect · Pembaruan otomatis</value></data>
+  <data name="Mode_Cmp_Custom" xml:space="preserve"><value>Dikelola pengguna · Tidak ada pembaruan otomatis · Kontrol penuh</value></data>
+  <data name="Mode_CloudRedirect_NotAvailable" xml:space="preserve"><value>Tidak tersedia dengan mode ini</value></data>
+  <data name="Mode_OfflineHint" xml:space="preserve"><value>Offline — menginstal mode atau memeriksa pembaruan memerlukan koneksi.</value></data>
+  <data name="Onboarding_OfflineHint" xml:space="preserve"><value>Offline — proses masuk dan pengunduhan memerlukan koneksi.</value></data>
+  <data name="Drop_Busy_Cancel" xml:space="preserve"><value>Batalkan sisanya</value></data>
+  <data name="Drop_Busy_Working" xml:space="preserve"><value>Menginstal file yang terjatuh…</value></data>
+  <data name="Manage_Action_ChooseCover" xml:space="preserve"><value>Atur sampul dari file…</value></data>
+  <data name="Manage_ChooseCover_Title" xml:space="preserve"><value>Pilih gambar sampul</value></data>
+  <data name="Manage_ChooseCover_Filter" xml:space="preserve"><value>Gambar (*.jpg;*.jpeg;*.png;*.webp)|*.jpg;*.jpeg;*.png;*.webp</value></data>
+  <data name="Manage_Action_RefreshCover" xml:space="preserve"><value>Segarkan sampul</value></data>
+  <data name="Fixes_OfflineHint" xml:space="preserve"><value>Backend tidak dapat dijangkau — daftar perbaikan tidak dapat diambil saat ini.</value></data>
+  <data name="Fixes_Chip_InLibrary" xml:space="preserve"><value>Di perpustakaan</value></data>
+  <data name="Add_Retry" xml:space="preserve"><value>Coba lagi</value></data>
+  <data name="Add_Searching" xml:space="preserve"><value>Mencari…</value></data>
+  <data name="Add_NoResults" xml:space="preserve"><value>Tidak ada hasil untuk "{0}".</value></data>
+  <data name="Add_OfflineSearch" xml:space="preserve"><value>Pencarian game memerlukan koneksi — appid masih berfungsi offline.</value></data>
+  <data name="Add_Featured_Loading" xml:space="preserve"><value>Memuat game unggulan…</value></data>
+  <data name="Add_Featured_Failed" xml:space="preserve"><value>Game unggulan tidak dapat dimuat.</value></data>
+  <data name="Plugin_OfflineHint" xml:space="preserve"><value>Offline — menginstal dan memperbarui pemeriksaan memerlukan koneksi.</value></data>
+  <data name="Plugin_Details_Toggle" xml:space="preserve"><value>Detail teknis</value></data>
+  <data name="Plugin_Details_FrontendPath" xml:space="preserve"><value>folder plugin</value></data>
+  <data name="Plugin_Details_LoaderPath" xml:space="preserve"><value>Pemuat</value></data>
+  <data name="Plugin_OpenFolder" xml:space="preserve"><value>Buka folder plugin</value></data>
+  <data name="Plugin_CopyDiagnostics" xml:space="preserve"><value>Salin diagnostik</value></data>
+  <data name="Plugin_Confirm_UninstallBody" xml:space="preserve"><value>Ini menghapus plugin LuaTools dan pemuatnya dari instalasi Steam Anda. Penambahan game yang diinstal melalui aplikasi tetap di tempatnya.</value></data>
+  <data name="Plugin_Confirm_UninstallCaption" xml:space="preserve"><value>Copot pemasangan plugin LuaTools?</value></data>
+  <data name="Builds_NoSelectionSummary" xml:space="preserve"><value>{0} permainan · {1} menyimpan preset di {2} game tersebut</value></data>
+  <data name="Builds_NoSelectionAction" xml:space="preserve"><value>Jelajahi game Anda</value></data>
+  <data name="Builds_RecentTitle" xml:space="preserve"><value>Baru-baru ini ditangkap</value></data>
+  <data name="Builds_Action_Duplicate" xml:space="preserve"><value>Duplikat</value></data>
+  <data name="Builds_Action_Export" xml:space="preserve"><value>Ekspor</value></data>
+  <data name="Builds_Action_Validate" xml:space="preserve"><value>Validasi</value></data>
+  <data name="Builds_Action_Import" xml:space="preserve"><value>Impor .lua…</value></data>
+  <data name="Builds_Import_Title" xml:space="preserve"><value>Impor file .lua</value></data>
+  <data name="Builds_Import_Filter" xml:space="preserve"><value>File Lua (*.lua)|*.lua|Semua file (*.*)|*.*</value></data>
+  <data name="Builds_Import_Done" xml:space="preserve"><value>Diimpor sebagai {0}.</value></data>
+  <data name="Plugin_Activity_Header" xml:space="preserve"><value>Aktivitas terkini</value></data>
+  <data name="Plugin_Activity_Install" xml:space="preserve"><value>Pemasangan plugin</value></data>
+  <data name="Plugin_Activity_Uninstall" xml:space="preserve"><value>Copot pemasangan plugin</value></data>
+  <data name="Builds_Duplicate_Label" xml:space="preserve"><value>{0} (salinan)</value></data>
+  <data name="Builds_Duplicate_Done" xml:space="preserve"><value>Duplikasi “{0}” sebagai preset baru.</value></data>
+  <data name="Builds_Export_Done" xml:space="preserve"><value>Diekspor ke {0}.</value></data>
+  <data name="Builds_Validate_Report" xml:space="preserve"><value>Sah: {0} entri · {1} dipasangi pin · {2} dinonaktifkan.</value></data>
+  <data name="Builds_Validate_Invalid" xml:space="preserve"><value>Lua kosong atau tidak dapat dikenali.</value></data>
+  <data name="Downloads_Empty_GoAdd" xml:space="preserve"><value>Pergi ke Tambah</value></data>
+  <data name="Downloads_Prov_DepotVerified" xml:space="preserve"><value>hash depot diverifikasi</value></data>
+  <data name="Downloads_Prov_VaultVerified" xml:space="preserve"><value>hash brankas terverifikasi</value></data>
+  <data name="Downloads_Action_Details" xml:space="preserve"><value>Detail</value></data>
+  <data name="Downloads_Sort_Newest" xml:space="preserve"><value>Yang terbaru dulu</value></data>
+  <data name="Downloads_Sort_Oldest" xml:space="preserve"><value>Yang tertua terlebih dahulu</value></data>
+  <data name="Downloads_EtaCalculating" xml:space="preserve"><value>Menghitung…</value></data>
+  <data name="Downloads_Status_Retrying" xml:space="preserve"><value>Mencoba lagi…</value></data>
+  <data name="Downloads_AutoRetryScheduled" xml:space="preserve"><value>Coba lagi otomatis {0}/{1} dalam {2} detik…</value></data>
+  <data name="Err_Unauthorized" xml:space="preserve"><value>Diperlukan proses masuk.</value></data>
+  <data name="Err_Forbidden" xml:space="preserve"><value>Akses ditolak (403).</value></data>
+  <data name="Err_NotFound" xml:space="preserve"><value>Tidak ditemukan (404).</value></data>
+  <data name="Err_RateLimited" xml:space="preserve"><value>Tarif terbatas — coba lagi nanti.</value></data>
+  <data name="Err_ServerError" xml:space="preserve"><value>Kesalahan server — coba lagi nanti.</value></data>
+  <data name="Downloads_Filter_All" xml:space="preserve"><value>Semua</value></data>
+  <data name="Downloads_Filter_Active" xml:space="preserve"><value>Sedang berlangsung</value></data>
+  <data name="Downloads_Filter_Queued" xml:space="preserve"><value>Mengantri</value></data>
+  <data name="Downloads_Filter_Downloading" xml:space="preserve"><value>Mengunduh</value></data>
+  <data name="Downloads_Filter_Installing" xml:space="preserve"><value>Menginstal</value></data>
+  <data name="Downloads_Filter_Paused" xml:space="preserve"><value>Dijeda</value></data>
+  <data name="Downloads_Filter_Failed" xml:space="preserve"><value>Gagal</value></data>
+  <data name="Downloads_Action_PauseQueue" xml:space="preserve"><value>Jeda antrian</value></data>
+  <data name="Downloads_Action_ResumeQueue" xml:space="preserve"><value>Lanjutkan antrian</value></data>
+  <data name="Downloads_Action_RetryFailed" xml:space="preserve"><value>Coba lagi gagal</value></data>
+  <data name="Downloads_CopyCorrelationId" xml:space="preserve"><value>Salin ID korelasi</value></data>
+  <data name="Downloads_Action_ClearFinished" xml:space="preserve"><value>Jelas selesai</value></data>
+  <data name="Nav_Plugin" xml:space="preserve"><value>Pengaya</value></data>
+  <data name="Manage_AddedOn" xml:space="preserve"><value>Ditambahkan {0}</value></data>
+  <data name="Manage_Released" xml:space="preserve"><value>Dirilis {0}</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Tutup</value></data>
+  <data name="Common_PrevPage" xml:space="preserve"><value>Halaman sebelumnya</value></data>
+  <data name="Common_NextPage" xml:space="preserve"><value>Halaman berikutnya</value></data>
+  <data name="Common_Page" xml:space="preserve"><value>Halaman {0}</value></data>
+  <data name="Preflight_Title" xml:space="preserve"><value>Pemeriksaan kompatibilitas</value></data>
+  <data name="Preflight_Os" xml:space="preserve"><value>Windows versi {0} terlalu lama — diperlukan Windows 10 versi {1} atau yang lebih baru.</value></data>
+  <data name="Preflight_Arch" xml:space="preserve"><value>PC ini adalah {0}, namun LuaTools memerlukan {1} Windows.</value></data>
+  <data name="Preflight_Runtime" xml:space="preserve"><value>Aplikasi ini memerlukan .NET {1} Desktop Runtime (ditemukan: {0}).</value></data>
+  <data name="Preflight_Steam" xml:space="preserve"><value>Steam tidak terdeteksi. Unduhan dan pemasangan tidak tersedia — brankas dan pengaturan masih berfungsi.</value></data>
+  <data name="Preflight_Disk" xml:space="preserve"><value>Ruang disk rendah: kosong {0} MB. Pengunduhan mungkin gagal.</value></data>
+  <data name="Preflight_Dll" xml:space="preserve"><value>BetterSteamTools {0} lebih lama dari yang diperlukan {1} — perbarui aplikasi.</value></data>
+  <data name="Downloads_Err_Dependency" xml:space="preserve"><value>Dibatalkan: pengunduhan bergantung pada tidak selesai.</value></data>
+  <data name="Nav_Notifications" xml:space="preserve"><value>Pemberitahuan</value></data>
+  <data name="Notif_Empty" xml:space="preserve"><value>Belum ada notifikasi — toast dan peringatan muncul di sini sehingga Anda dapat membacanya kembali.</value></data>
+  <data name="Notif_ClearAll" xml:space="preserve"><value>Hapus semuanya</value></data>
+  <data name="Dialog_OK" xml:space="preserve"><value>Oke</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>Batalkan</value></data>
+  <data name="Dialog_Yes" xml:space="preserve"><value>Ya</value></data>
+  <data name="Dialog_No" xml:space="preserve"><value>Tidak</value></data>
+  <data name="Dialog_Details" xml:space="preserve"><value>Detail teknis</value></data>
+  <data name="Dialog_Copy" xml:space="preserve"><value>Salin</value></data>
+  <data name="Mode_NotDetected_Title" xml:space="preserve"><value>Tidak ada mode yang terdeteksi</value></data>
+  <data name="Mode_NotDetected_Body" xml:space="preserve"><value>Baik OpenSteamTools maupun BetterSteamTools tidak ditemukan dalam instalasi Steam ini. Pilih mode di bawah ini untuk menginstalnya, atau jalankan deteksi lagi jika Steam baru saja disiapkan.</value></data>
+  <data name="Mode_DetectAgain" xml:space="preserve"><value>Deteksi lagi</value></data>
+  <data name="Launch_List" xml:space="preserve"><value>Luncurkan entri</value></data>
+  <data name="Tag_Dlc" xml:space="preserve"><value>DLC</value></data>
+  <data name="Common_Retry" xml:space="preserve"><value>Coba lagi</value></data>
+  <data name="Manage_Loading_Scan" xml:space="preserve"><value>Pemindaian terinstal luas…</value></data>
+  <data name="Manage_Loading_Names" xml:space="preserve"><value>Mengambil nama game…</value></data>
+  <data name="Manage_Loading_Stalled" xml:space="preserve"><value>Masih berfungsi — pengunduhan pertama daftar game mungkin memakan waktu cukup lama.</value></data>
+  <data name="Manage_Loading_Failed" xml:space="preserve"><value>Tidak dapat memuat game Anda.</value></data>
+  <data name="Sources_Err_Fetch" xml:space="preserve"><value>Sumber ini tidak memiliki gim ini, atau tidak dapat dijangkau.</value></data>
+  <data name="Settings_Section_Sources" xml:space="preserve"><value>Sumber manifest</value></data>
+  <data name="Settings_SourcePacks_Hint" xml:space="preserve"><value>Sumber tambahan yang dideklarasikan dalam berkas .json. Hanya data: berkas menyebutkan dari mana manifest diambil, dan tidak ada isinya yang dijalankan.</value></data>
+  <data name="Settings_SourcePacks_Open" xml:space="preserve"><value>Buka folder</value></data>
+  <data name="Settings_SourcePacks_Count" xml:space="preserve"><value>sumber: {0}</value></data>
+  <data name="Fixes_Import" xml:space="preserve"><value>Impor perbaikan zip…</value></data>
+  <data name="Fixes_Import_Title" xml:space="preserve"><value>Impor zip perbaikan</value></data>
+  <data name="Fixes_Import_Filter" xml:space="preserve"><value>Perbaiki arsip (*.zip)|*.zip|Semua file (*.*)|*.*</value></data>
+  <data name="Fixes_Import_SubTitle" xml:space="preserve"><value>Perbaikan yang diimpor</value></data>
+  <data name="Sources_Err_NeedsKey" xml:space="preserve"><value>{0} memerlukan kunci API sendiri — atur di Setelan.</value></data>
+  <data name="Ryuu_Err_InvalidKey" xml:space="preserve"><value>Kunci API Ryuu ditolak. Periksa kunci di Pengaturan.</value></data>
+  <data name="Ryuu_Err_LimitReached" xml:space="preserve"><value>Batas harian Ryuu untuk kunci Anda telah tercapai.</value></data>
+  <data name="Settings_Section_Ryuu" xml:space="preserve"><value>RYUU</value></data>
+  <data name="Settings_RyuuKey" xml:space="preserve"><value>Kunci API Ryuu</value></data>
+  <data name="Settings_RyuuKey_Hint" xml:space="preserve"><value>Tempelkan kunci autentikasi Ryuu pribadi Anda untuk mengambil manifes dan perbaikan dari generator.ryuu.lol secara langsung — tidak perlu akun lua.tools.</value></data>
+  <data name="Settings_RyuuPlaceholder" xml:space="preserve"><value>Rekatkan kunci autentikasi Ryuu Anda</value></data>
+  <data name="Settings_RyuuSave" xml:space="preserve"><value>Menyimpan</value></data>
+  <data name="Settings_RyuuClear" xml:space="preserve"><value>Jernih</value></data>
+  <data name="Settings_RyuuKeySaved" xml:space="preserve"><value>Kunci Ryuu disimpan.</value></data>
+  <data name="Settings_Section_ManifestDex" xml:space="preserve"><value>MANIFESTDEX</value></data>
+  <data name="Settings_ManifestDexKey" xml:space="preserve"><value>Kunci API ManifestDeX</value></data>
+  <data name="Settings_ManifestDexKey_Hint" xml:space="preserve"><value>Tempelkan kunci ManifestDeX Pro Anda ke daftar dan ambil payload bypass / perbaikan online dari api.manifestdex.com secara langsung — tidak diperlukan akun lua.tools.</value></data>
+  <data name="Settings_ManifestDexPlaceholder" xml:space="preserve"><value>Tempelkan kunci ManifestDeX Anda</value></data>
+  <data name="Settings_ManifestDexSave" xml:space="preserve"><value>Simpan</value></data>
+  <data name="Settings_ManifestDexClear" xml:space="preserve"><value>Jelas</value></data>
+  <data name="Settings_ManifestDexKeySaved" xml:space="preserve"><value>Kunci ManifestDeX disimpan.</value></data>
+  <data name="Fixes_Locked_Hint" xml:space="preserve"><value>Membutuhkan kunci penyedia Anda — atur di Pengaturan.</value></data>
+  <data name="GameInfo_Title" xml:space="preserve"><value>Informasi permainan</value></data>
+  <data name="GameInfo_Players" xml:space="preserve"><value>{0} diputar sekarang</value></data>
+  <data name="GameInfo_News" xml:space="preserve"><value>Berita terbaru</value></data>
+  <data name="GameInfo_Compat" xml:space="preserve"><value>PCGamingWiki</value></data>
+  <data name="GameInfo_SavePaths" xml:space="preserve"><value>Simpan lokasi</value></data>
+  <data name="GameInfo_Backup" xml:space="preserve"><value>Cadangan disimpan</value></data>
+  <data name="GameInfo_BackupDone" xml:space="preserve"><value>Cadangan dibuat: {0}</value></data>
+  <data name="GameInfo_NoSaves" xml:space="preserve"><value>Tidak ditemukan folder penyimpanan untuk game ini.</value></data>
+  <data name="GameInfo_NoInstall" xml:space="preserve"><value>Game tidak diinstal — alat lokal tidak tersedia.</value></data>
+  <data name="GameInfo_Snapshot" xml:space="preserve"><value>Pemeriksaan integritas</value></data>
+  <data name="GameInfo_SnapshotTaken" xml:space="preserve"><value>Snapshot dasar yang diambil ({0} file) — dijalankan lagi nanti untuk membedakannya.</value></data>
+  <data name="GameInfo_NoChanges" xml:space="preserve"><value>Tidak ada perubahan file sejak snapshot.</value></data>
+  <data name="GameInfo_Changes" xml:space="preserve"><value>Berubah sejak cuplikan: +{0} ditambahkan, -{1} dihapus, ~{2} diubah.</value></data>
+  <data name="Settings_Providers_Hint" xml:space="preserve"><value>Kesehatan setiap penyedia jarak jauh yang dibicarakan aplikasi pada sesi ini, yang terburuk terlebih dahulu.</value></data>
+  <data name="Settings_Providers_None" xml:space="preserve"><value>Belum ada panggilan penyedia — ambil manifes atau jelajahi daftar terlebih dahulu.</value></data>
+  <data name="GameInfo_DiskFree" xml:space="preserve"><value>{0:F1} GB gratis di drive ini</value></data>
+  <data name="GameInfo_Runtimes" xml:space="preserve"><value>Waktu proses</value></data>
+  <data name="GameInfo_Profiles" xml:space="preserve"><value>Luncurkan profil opsi</value></data>
+  <data name="GameInfo_ProfileNameHint" xml:space="preserve"><value>Nama profil</value></data>
+  <data name="GameInfo_ProfileOptionsHint" xml:space="preserve"><value>Opsi peluncuran (mis. -novid -high)</value></data>
+  <data name="GameInfo_AddProfile" xml:space="preserve"><value>Simpan profil</value></data>
+  <data name="GameInfo_ProfileSaved" xml:space="preserve"><value>Profil disimpan — gunakan Salin untuk menempelkannya ke opsi peluncuran Steam.</value></data>
+  <data name="GameInfo_ProfileCopied" xml:space="preserve"><value>Opsi peluncuran disalin — tempel ke Steam → game → Properti → Opsi peluncuran.</value></data>
+  <data name="GameInfo_Copy" xml:space="preserve"><value>Salin</value></data>
+  <data name="GameInfo_Delete" xml:space="preserve"><value>Hapus</value></data>  <data name="Settings_Updates_Title" xml:space="preserve"><value>Rilis upstream terbaru</value></data>
+  <data name="Settings_Section_SteamGridDb" xml:space="preserve"><value>SteamGridDB</value></data>
+  <data name="Settings_SteamGridDbKey" xml:space="preserve"><value>Kunci API SteamGridDB</value></data>
+  <data name="Settings_SteamGridDbKey_Hint" xml:space="preserve"><value>Opsional. Dengan kunci, sampul seni kembali ke SteamGridDB ketika CDN Steam tidak memilikinya. Hanya digunakan untuk sampul.</value></data>
+  <data name="Settings_SteamGridDbPlaceholder" xml:space="preserve"><value>Tempelkan kunci API SteamGridDB Anda</value></data>
+  <data name="Settings_SteamGridDbSave" xml:space="preserve"><value>Simpan kunci</value></data>
+  <data name="Settings_SteamGridDbClear" xml:space="preserve"><value>Hapus kunci yang disimpan</value></data>
+  <data name="Settings_SteamGridDbKeySaved" xml:space="preserve"><value>Kunci disimpan — sampul akan mencoba SteamGridDB ketika Steam tidak memilikinya.</value></data>
+  <data name="GameInfo_Backups" xml:space="preserve"><value>Simpan cadangan</value></data>
+  <data name="GameInfo_Restore" xml:space="preserve"><value>Pulihkan</value></data>
+  <data name="GameInfo_RestoreTitle" xml:space="preserve"><value>Pulihkan, simpan cadangan?</value></data>
+  <data name="GameInfo_RestoreConfirm" xml:space="preserve"><value>Pulihkan "{0}" ke {1}? File yang ada akan ditimpa.</value></data>
+  <data name="GameInfo_RestoreDone" xml:space="preserve"><value>Memulihkan {0} file.</value></data>
+  <data name="GameInfo_Open" xml:space="preserve"><value>Buka</value></data>
+  <data name="GameInfo_Diff_Added" xml:space="preserve"><value>ditambahkan: {0}</value></data>
+  <data name="GameInfo_Diff_Removed" xml:space="preserve"><value>dihapus: {0}</value></data>
+  <data name="GameInfo_Diff_Modified" xml:space="preserve"><value>diubah: {0}</value></data>
+  <data name="GameInfo_Diff_More" xml:space="preserve"><value>…dan {0} lainnya</value></data>
+  <data name="Settings_SourcePacks_ToggleTip" xml:space="preserve"><value>Off melewatkan setiap sumber yang dideklarasikan oleh paket ini — file tetap berada di folder sumber.</value></data>
+  <data name="Manage_Action_Emulator" xml:space="preserve"><value>Emulator (Goldberg)</value></data>
+  <data name="Manage_Emulator_Confirm_Title" xml:space="preserve"><value>Terapkan emulator?</value></data>
+  <data name="Manage_Emulator_Confirm_Body" xml:space="preserve"><value>Ini menukar DLL steam_api game dengan emulator Goldberg dan menambahkan steam_appid.txt, sehingga dapat diluncurkan tanpa Steam (pemain tunggal/LAN). Dokumen asli disimpan sebagai file .bak. Multiplayer daring dengan pemain resmi tidak akan berfungsi. Melanjutkan?</value></data>
+  <data name="Manage_Emulator_NoTool" xml:space="preserve"><value>Tidak bisa mendapatkan file emulator. Periksa koneksi Anda dan coba lagi.</value></data>
+  <data name="Manage_Emulator_NoTarget" xml:space="preserve"><value>Tidak ada DLL Steamworks yang ditemukan — game ini tidak menggunakan Steam API, tidak ada yang bisa ditiru.</value></data>
+  <data name="Manage_Emulator_Failed" xml:space="preserve"><value>Tidak dapat menerapkan emulator. {0}</value></data>
+  <data name="Manage_Toast_Emulator_Done" xml:space="preserve"><value>{0} diterapkan, {1} dilewati.</value></data>
+  <data name="Sources_Err_ProtectedFix" xml:space="preserve"><value>Perbaikan ini adalah arsip yang dilindungi kata sandi, yang tidak dapat dibuka oleh LuaTools.</value></data>
+  <data name="Manage_Action_EmulatorRevert" xml:space="preserve"><value>Kembalikan emulator</value></data>
+  <data name="Manage_Emulator_Revert_Title" xml:space="preserve"><value>Kembalikan emulatornya?</value></data>
+  <data name="Manage_Emulator_Revert_Body" xml:space="preserve"><value>Ini memulihkan DLL steam_api asli dari cadangan .baknya, sehingga membatalkan emulator. file steam_appid.txt dibiarkan di tempatnya (tidak berbahaya tanpa emulator). Melanjutkan?</value></data>
+  <data name="Manage_Toast_Emulator_Reverted" xml:space="preserve"><value>{0} dipulihkan.</value></data>
+  <data name="Manage_Toast_Emulator_RevertNone" xml:space="preserve"><value>Tidak ada cadangan emulator yang ditemukan — tidak ada yang perlu dikembalikan.</value></data>
+  <data name="Settings_NativeDepots" xml:space="preserve"><value>Unduhan depot asli</value></data>
+  <data name="Settings_NativeDepots_Hint" xml:space="preserve"><value>Unduh file game langsung melalui SteamKit2 alih-alih alat DepotDownloader eksternal — tanpa pengunduhan tambahan, tanpa proses pembantu. Jika mesin internal tidak dapat terhubung, LuaTools kembali ke alat secara otomatis. Matikan untuk selalu menggunakan alat eksternal.</value></data>
+  <data name="Settings_Section_SteamWebApi" xml:space="preserve"><value>Steam Web API</value></data>
+  <data name="Settings_SteamWebApiKey" xml:space="preserve"><value>Kunci Steam Web API</value></data>
+  <data name="Settings_SteamWebApiKey_Hint" xml:space="preserve"><value>Opsional. Dengan kunci, penyiapan emulator mengambil pencapaian nyata game, item inventaris, dan konfigurasi pengontrol. Tanpanya, pengayaan tersebut akan dilewati — emulator masih berfungsi.</value></data>
+  <data name="Settings_SteamWebApiPlaceholder" xml:space="preserve"><value>Tempelkan kunci Steam Web API Anda</value></data>
+  <data name="Settings_SteamWebApiSave" xml:space="preserve"><value>Simpan kunci</value></data>
+  <data name="Settings_SteamWebApiClear" xml:space="preserve"><value>Hapus kunci yang disimpan</value></data>
+  <data name="Settings_SteamWebApiKeySaved" xml:space="preserve"><value>Kunci disimpan — pengaturan emulator akan mengambil data game sebenarnya jika tersedia.</value></data>
+  <data name="Manage_Action_ImportSchema" xml:space="preserve"><value>Impor skema…</value></data>
+  <data name="Manage_ImportSchema_Title" xml:space="preserve"><value>Impor skema Goldberg</value></data>
+  <data name="Manage_ImportSchema_Invalid" xml:space="preserve"><value>File tersebut bukan skema emulator yang valid — file tersebut memerlukan data pencapaian atau statistik (respons GetSchemaForGame atau skema kosong JSON).</value></data>
+  <data name="Manage_ImportSchema_Unreadable" xml:space="preserve"><value>Tidak dapat membaca file yang dipilih.</value></data>
+  <data name="Manage_Toast_Schema_Imported" xml:space="preserve"><value>Skema disimpan — emulator berikutnya yang mengajukan aplikasi {0} akan menggunakannya.</value></data>
+  <data name="ManifestWatch_Title" xml:space="preserve"><value>Perpustakaan Steam berubah</value></data>
+  <data name="ManifestWatch_Added" xml:space="preserve"><value>{0} telah ditambahkan ke perpustakaan Steam Anda</value></data>
+  <data name="ManifestWatch_Removed" xml:space="preserve"><value>{0} telah dihapus dari perpustakaan Steam Anda</value></data>
+  <data name="ManifestWatch_BuildUpdated" xml:space="preserve"><value>Steam diperbarui {0}</value></data>
+  <data name="ManifestWatch_InstallDirMoved" xml:space="preserve"><value>{0} folder pemasangan dipindahkan</value></data>
+  <data name="ManifestWatch_DepotsChanged" xml:space="preserve"><value>{0} isi depo berubah</value></data>
+  <data name="ManifestWatch_StateChanged" xml:space="preserve"><value>{0} status pemasangan berubah</value></data>
+  <data name="ManifestWatch_More" xml:space="preserve"><value>…dan {0} lainnya</value></data>
+  <data name="Settings_Stores_Title" xml:space="preserve"><value>Penyimpanan data</value></data>
+  <data name="Settings_Stores_Hint" xml:space="preserve"><value>Memeriksa file JSON yang digunakan LuaTools untuk mengingat data Anda (antrian, pengaturan, jam perpustakaan, indeks vault). Perbaikan memindahkan file yang tidak dapat dibaca ke samping sehingga dapat dibangun kembali dengan rapi — tidak ada yang terhapus.</value></data>
+  <data name="Settings_Stores_Check" xml:space="preserve"><value>Periksa toko</value></data>
+  <data name="Settings_Stores_Repair" xml:space="preserve"><value>Perbaiki file yang rusak</value></data>
+  <data name="Settings_Stores_AllOk" xml:space="preserve"><value>Semua penyimpanan data sehat.</value></data>
+  <data name="Settings_Stores_CorruptFound" xml:space="preserve"><value>{0} file yang rusak ditemukan — tinjau di bawah, lalu perbaiki.</value></data>
+  <data name="Settings_Stores_Repaired" xml:space="preserve"><value>Memindahkan {0} file yang rusak ke samping. Mereka akan membangun kembali pada penyelamatan berikutnya.</value></data>
+  <data name="Settings_Stores_NothingToRepair" xml:space="preserve"><value>Tidak ada yang perlu diperbaiki.</value></data>
+  <data name="Settings_Stores_ReadOnly" xml:space="preserve"><value>Ini adalah instance penampil read-only — jendela utama LuaTools memiliki perbaikan.</value></data>
+  <data name="Settings_Stores_RepairConfirm_Title" xml:space="preserve"><value>Perbaiki penyimpanan data?</value></data>
+  <data name="Settings_Stores_RepairConfirm_Body" xml:space="preserve"><value>{0} file penyimpanan yang tidak dapat dibaca akan dipindahkan ke salinan .corrupt yang diberi stempel waktu sehingga LuaTools memulai dari awal. Byte asli disimpan untuk diperiksa. Melanjutkan?</value></data>
+  <data name="Settings_ProviderKeys_Label" xml:space="preserve"><value>Kunci API untuk sumber berikut:</value></data>
+  <data name="Settings_ProviderKey_Configured" xml:space="preserve"><value>dikonfigurasi</value></data>
+  <data name="Settings_ProviderKey_NotSet" xml:space="preserve"><value>tidak disetel</value></data>
+  <data name="Settings_ProviderKey_Save" xml:space="preserve"><value>Simpan</value></data>
+  <data name="Settings_ProviderKey_Clear" xml:space="preserve"><value>Jelas</value></data>
+  <data name="Settings_ProviderKey_Saved" xml:space="preserve"><value>Kunci disimpan.</value></data>
+  <data name="Settings_ProviderKey_Cleared" xml:space="preserve"><value>Kunci dibersihkan.</value></data>
+</root>

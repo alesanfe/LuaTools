@@ -44,3 +44,14 @@ build-release.ps1
 *.p12
 *.pem
 *.snk
+
+# coverage artifacts (TEST-005)
+coverage/
+sbom/bom.json
+
+# Python tooling cache
+__pycache__/
+
+# E2E screenshot outputs — only the reviewed baseline/ is versioned
+artifacts/e2e-screenshots/current/
+artifacts/e2e-screenshots/diff/

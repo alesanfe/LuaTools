@@ -1,0 +1,65 @@
+{
+  "comment": "SUP-002: non-NuGet components merged into the CycloneDX SBOM by gen-sbom.py. These are fetched at RUNTIME from upstream release feeds; 'version' here names the resolution rule, not a frozen number — the exact tag/hash is recorded in the install-time provenance metadata (UX-001) and download history.",
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/madoiscool/BetterSteamTools",
+      "name": "BetterSteamTools (winmm.dll + plugin.zip)",
+      "version": "release-tag-at-install",
+      "supplier": { "name": "madoiscool" },
+      "purl": "pkg:github/madoiscool/BetterSteamTools",
+      "description": "Steam unlocker DLL + frontend. Resolved from the latest.toml update feed; version is the release tag installed.",
+      "externalReferences": [
+        { "type": "distribution", "url": "https://raw.githubusercontent.com/madoiscool/BetterSteamTools/refs/heads/updates/opensteamtool/latest.toml", "comment": "Update feed publishing the expected sha256 per release — the hash is checked against this manifest at install, not frozen here." }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/madoiscool/OpenSteamTools",
+      "name": "OpenSteamTools",
+      "version": "release-tag-at-install",
+      "supplier": { "name": "madoiscool" },
+      "purl": "pkg:github/madoiscool/OpenSteamTools",
+      "description": "Alternative unlocker backend (CloudRedirect-based).",
+      "externalReferences": [
+        { "type": "distribution", "url": "https://raw.githubusercontent.com/madoiscool/BetterSteamTools/refs/heads/updates/opensteamtool/latest.toml", "comment": "Shared update feed — the OST mode's manifest carries its own sha256 field." }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "pkg:github/SteamRE/DepotDownloader",
+      "name": "DepotDownloaderMod.exe",
+      "version": "release-tag-at-install",
+      "supplier": { "name": "SteamRE" },
+      "purl": "pkg:github/SteamRE/DepotDownloader",
+      "description": "Depot content downloader (modded build). Fetched from its own release feed; SHA-256 verified at install.",
+      "externalReferences": [
+        { "type": "distribution", "url": "https://github.com/SteamRE/DepotDownloader/releases", "comment": "Release feed; installed tag + sha256 recorded in tool provenance." }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "pkg:generic/steamcmd",
+      "name": "steamcmd.exe",
+      "version": "user-installed-or-latest",
+      "supplier": { "name": "Valve Corporation" },
+      "purl": "pkg:generic/steamcmd",
+      "description": "Valve SteamCMD — optional Workshop fallback provider. Located on PATH or installed under the tools dir; anonymous login only.",
+      "externalReferences": [
+        { "type": "distribution", "url": "https://steamcdn-a.akamaihd.net/client/installer/steamcmd.zip", "comment": "Valve CDN — publishes no hash or signature to pin against (SUP-003 known limitation)." }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/Selectively11/CloudRedirect",
+      "name": "CloudRedirect add-on",
+      "version": "release-tag-at-install",
+      "supplier": { "name": "Selectively11 (+ fallback forks)" },
+      "purl": "pkg:github/Selectively11/CloudRedirect",
+      "description": "Optional redirect layer for OpenSteamTools. Candidate list with fallbacks (RES-002); the installed fork is recorded in provenance.",
+      "externalReferences": [
+        { "type": "distribution", "url": "https://github.com/Selectively11/CloudRedirect/releases", "comment": "Release feed (plus fallback forks listed in code)." }
+      ]
+    }
+  ]
+}

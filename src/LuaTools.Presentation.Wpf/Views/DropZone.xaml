@@ -1,0 +1,110 @@
+<UserControl
+    x:Class="LuaTools.Presentation.Views.DropZone"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:res="clr-namespace:LuaTools.Presentation.Resources"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:vm="clr-namespace:LuaTools.Presentation.ViewModels"
+    d:DataContext="{d:DesignInstance Type=vm:DropInstallViewModel}"
+    AllowDrop="True"
+    DragEnter="OnDragEnter"
+    DragLeave="OnDragLeave"
+    DragOver="OnDragOver"
+    Drop="OnDrop"
+    mc:Ignorable="d">
+
+    <Grid>
+        <!-- The drop box -->
+        <Border
+            MinHeight="92"
+            Padding="16,14"
+            CornerRadius="{StaticResource RadiusPill}"
+            SnapsToDevicePixels="True">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Background" Value="{StaticResource SubtleBgBrush}" />
+                    <Setter Property="BorderBrush" Value="{StaticResource WhiteTint28Brush}" />
+                    <Setter Property="BorderThickness" Value="1.4" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsDragOver}" Value="True">
+                            <Setter Property="Background" Value="{StaticResource AccentWashBrush}" />
+                            <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+
+            <StackPanel
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Orientation="Horizontal">
+                <ui:SymbolIcon
+                    VerticalAlignment="Center"
+                    FontSize="{StaticResource FontDisplay}"
+                    Foreground="{StaticResource AccentBrush}"
+                    Symbol="ArrowDownload24" />
+                <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                    <TextBlock
+                        Style="{StaticResource CardTitle}"
+                        Foreground="{StaticResource HeadingTextBrush}"
+                        Text="{x:Static res:Strings.Drop_Title}" />
+                    <!-- The box also takes a dragged SteamDB / Steam store link (installs that appid)                         a separate line because Drop_Title is already translated into 29 languages and
+                         rewording it would leave every one of them describing the old behaviour. -->
+                    <TextBlock
+                        Margin="0,2,0,0"
+                        Style="{StaticResource CaptionText}"
+                        Text="{x:Static res:Strings.Drop_LinkHint}" />
+
+                    <!-- Alternative to dragging: pick files from a dialog. Reuses the same install path. -->
+                    <ui:Button
+                        Margin="0,8,0,0"
+                        Padding="10,5"
+                        HorizontalAlignment="Left"
+                        Click="OnBrowseClick"
+                        Content="{x:Static res:Strings.Drop_BrowseFiles}"
+                        FontSize="{StaticResource FontSmall}"
+                        Icon="{ui:SymbolIcon FolderOpen24}" />
+
+                    <!-- HOME-002: progress + cancel while a batch runs. -->
+                    <StackPanel
+                        Margin="0,8,0,0"
+                        Orientation="Horizontal"
+                        Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}">
+                        <ui:ProgressRing Width="18" Height="18" IsIndeterminate="True" />
+                        <TextBlock
+                            Margin="8,0,0,0"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource CaptionText}"
+                            Text="{x:Static res:Strings.Drop_Busy_Working}" />
+                        <ui:HyperlinkButton
+                            Margin="10,0,0,0"
+                            VerticalAlignment="Center"
+                            Command="{Binding CancelBatchCommand}"
+                            Content="{x:Static res:Strings.Drop_Busy_Cancel}" />
+                    </StackPanel>
+
+                    <!-- Result banner (inline under the hint) -->
+                    <TextBlock
+                        Margin="0,8,0,0"
+                        FontSize="{StaticResource FontBody}"
+                        Text="{Binding ResultText}"
+                        TextWrapping="Wrap"
+                        Visibility="{Binding HasResult, Converter={StaticResource BoolToVis}}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{StaticResource SuccessBrush}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ResultFailed}" Value="True">
+                                        <Setter Property="Foreground" Value="{StaticResource WarningBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

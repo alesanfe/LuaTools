@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "minWindowsBuild": 17763,
+  "requiredArch": "x64",
+  "dotNetMajor": 8,
+  "minFreeDiskBytes": 536870912,
+  "bstMinVersion": null,
+  "notes": "PORT-003 matrix — versioned with each release. minWindowsBuild 17763 = Windows 10 1809 (lowest Windows supported by .NET 8 desktop). bstMinVersion pins the BetterSteamTools DLL when a release requires a minimum; null = any loaded build."
+}

@@ -1,9 +1,9 @@
 using System.IO;
 using System.Text.Json;
-using LuaToolsGui.Models;
+using LuaTools.Domain;
 using Microsoft.Extensions.Logging;
 
-namespace LuaToolsGui.Services;
+namespace LuaTools.Infrastructure.FileSystem;
 
 /// <summary>
 /// One flat list of every applied fix, so "what is applied right now?" is a single small file read
@@ -26,10 +26,11 @@ namespace LuaToolsGui.Services;
 /// strand backups with nothing pointing at them.
 /// </para>
 /// </remarks>
-public class AppliedFixIndexService(SteamLibraryService library, ILogger<AppliedFixIndexService> log)
+public class AppliedFixIndexService(SteamLibraryService library, ILogger<AppliedFixIndexService> log,
+    IFileSystem? fs = null)
 {
     private static readonly string Dir =
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "LuaToolsGui");
+        Path.Combine(Platform.AppData.Dir);
 
     private static readonly string FilePath = Path.Combine(Dir, "applied-fixes.json");
 
@@ -37,6 +38,7 @@ public class AppliedFixIndexService(SteamLibraryService library, ILogger<Applied
         new() { PropertyNameCaseInsensitive = true, WriteIndented = true };
 
     private readonly SemaphoreSlim _gate = new(1, 1);
+    private readonly IFileSystem _fs = fs ?? PhysicalFileSystem.Instance;
 
     // ── Reading ──────────────────────────────────────────────────────
 
@@ -46,7 +48,7 @@ public class AppliedFixIndexService(SteamLibraryService library, ILogger<Applied
     /// </summary>
     public async Task<IReadOnlyList<AppliedFixIndexEntry>> ListAsync(CancellationToken ct = default)
     {
-        await _gate.WaitAsync(ct);
+        await _gate.WaitAsync(ct).ConfigureAwait(false);
         try
         {
             var index = Load();
@@ -79,9 +81,9 @@ public class AppliedFixIndexService(SteamLibraryService library, ILogger<Applied
     /// </remarks>
     public async Task<IReadOnlyList<AppliedFixIndexEntry>> RebuildAsync(CancellationToken ct = default)
     {
-        var found = await Task.Run(() => Scan(ct), ct);
+        var found = await Task.Run(() => Scan(ct), ct).ConfigureAwait(false);
 
-        await _gate.WaitAsync(ct);
+        await _gate.WaitAsync(ct).ConfigureAwait(false);
         try { Save(new AppliedFixIndex { Entries = found }); }
         finally { _gate.Release(); }
 
@@ -96,7 +98,7 @@ public class AppliedFixIndexService(SteamLibraryService library, ILogger<Applied
     {
         Mutate(entries =>
         {
-            entries.RemoveAll(e => e.AppId == appId && e.FixId == fixId);
+            entries.RemoveAll(e => e.AppId == appId && string.Equals(e.FixId, fixId));
             entries.Add(new AppliedFixIndexEntry
             {
                 AppId = appId,
@@ -111,7 +113,7 @@ public class AppliedFixIndexService(SteamLibraryService library, ILogger<Applied
 
     /// <summary>Drop a fix from the index. Safe to call when it was never in there.</summary>
     public void Remove(long appId, string fixId) =>
-        Mutate(entries => entries.RemoveAll(e => e.AppId == appId && e.FixId == fixId));
+        Mutate(entries => entries.RemoveAll(e => e.AppId == appId && string.Equals(e.FixId, fixId)));
 
     // ── Internals ────────────────────────────────────────────────────
 
@@ -132,34 +134,34 @@ public class AppliedFixIndexService(SteamLibraryService library, ILogger<Applied
         finally { _gate.Release(); }
     }
 
-    private static AppliedFixIndex Load()
+    private AppliedFixIndex Load()
     {
         try
         {
-            if (!File.Exists(FilePath)) return new AppliedFixIndex();
-            return JsonSerializer.Deserialize<AppliedFixIndex>(File.ReadAllText(FilePath), JsonOpts)
+            if (!_fs.FileExists(FilePath)) return new AppliedFixIndex();
+            return JsonSerializer.Deserialize<AppliedFixIndex>(_fs.ReadAllText(FilePath), JsonOpts)
                    ?? new AppliedFixIndex();
         }
         catch { return new AppliedFixIndex(); } // corrupt or half-written: start clean, a rebuild restores it
     }
 
-    private static void Save(AppliedFixIndex index)
+    private void Save(AppliedFixIndex index)
     {
         try
         {
-            Directory.CreateDirectory(Dir);
-            File.WriteAllText(FilePath, JsonSerializer.Serialize(index, JsonOpts));
+            _fs.CreateDirectory(Dir);
+            _fs.WriteAllText(FilePath, JsonSerializer.Serialize(index, JsonOpts));
         }
         catch { /* best effort: this is a cache */ }
     }
 
     /// <summary>Confirm an index entry against the record that actually governs the fix.</summary>
-    private static bool RecordExists(AppliedFixIndexEntry e)
+    private bool RecordExists(AppliedFixIndexEntry e)
     {
         try
         {
             return !string.IsNullOrEmpty(e.InstallDir)
-                && File.Exists(Downloads.ManifestJobFactory.GetFixRecordPath(e.InstallDir, e.FixId));
+                && _fs.FileExists(FixRecordStore.GetRecordPath(e.InstallDir, e.FixId));
         }
         catch { return false; }
     }
@@ -174,18 +176,18 @@ public class AppliedFixIndexService(SteamLibraryService library, ILogger<Applied
             if (ct.IsCancellationRequested) break;
 
             string installDir = game.InstallDir;
-            string fixDir = Path.Combine(installDir, Downloads.ManifestJobFactory.FixRecordDir);
+            string fixDir = Path.Combine(installDir, FixRecordStore.DirName);
             string[] records;
             try
             {
-                if (!Directory.Exists(fixDir)) continue;
-                records = Directory.GetFiles(fixDir, "*.json");
+                if (!_fs.DirectoryExists(fixDir)) continue;
+                records = _fs.EnumerateFiles(fixDir, "*.json").ToArray();
             }
             catch { continue; }
 
             foreach (string path in records)
             {
-                var record = Downloads.ManifestJobFactory.ReadFixRecord(path);
+                var record = FixRecordStore.TryRead(path);
                 if (record is null || string.IsNullOrEmpty(record.FixId)) continue;
 
                 found.Add(new AppliedFixIndexEntry

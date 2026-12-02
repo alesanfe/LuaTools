@@ -12,7 +12,7 @@
 | LT-ACF-001 | Modelo tipado `appmanifest_*.acf` + parser/serializer VDF-texto con round-trip | [x] `TextVdf`+`SteamAppManifest` (Domain/AppInfo): ordenado, duplicados, casing, desconocidos, strict+lenient |
 | LT-ACF-002 | Escritor ACF transaccional (temp→validar→backup→replace atómico→rollback) | [x] `AppManifestStore.UpdateAsync`: lock exclusivo → validar → diff/dry-run → TOCTOU hash → backup versionado → `AtomicFileWriter` → re-validación → rollback |
 | LT-ACF-003 | Actualización post-descarga depot (buildid/manifests/SizeOnDisk) | [x] `ReconcileManifestAsync`: gids+size de `InstalledDepots` y `SizeOnDisk` = Σ sizes reales (`SumDepotSizes`) — solo cuando outDir == installdir real; buildid/StateFlags/LastOwner intactos por diseño |
-| LT-ACF-004 | Reconciliación con Steam (detectar cambios externos) | [x] `SteamLibraryService.EnumerateManifests` + `ManifestReconciler` (snapshot persistido `manifest-watch.json`; Added/Removed/BuildUpdated/InstallDirMoved/DepotsChanged/StateChanged; baseline silenciosa; manifest corrupto conserva baseline — no falso Removed) |
+| LT-ACF-004 | Reconciliación con Steam (detectar cambios externos) | [x] `SteamLibraryService.EnumerateManifests` + `ManifestReconciler` (snapshot persistido `manifest-watch.json`; Added/Removed/BuildUpdated/InstallDirMoved/DepotsChanged/StateChanged; baseline silenciosa; manifest corrupto conserva baseline — no falso Removed). Cableado: scan al arranque + cada 15 min desde App.StartBackgroundWork → NotificationCenter (una notificación por batch, cap 8 líneas); ReadOnlySession lo salta |
 | LT-KEYS-001 | Proveedor local `config.vdf` (consentimiento, provenance, toggle) | [x] `ConfigVdfDepotKeyProvider` (prioridad 20): consentimiento vía `Settings.LocalDepotKeys` (default ON, OFF→Disabled), provenance en `DepotKeySourceNote` |
 | LT-KEYS-002 | Cadena `IDepotKeyProvider` tipada con prioridades | [x] `IDepotKeyProvider`+`DepotKeyResolver`: prioridades (lua 10 > config-vdf 20), first-wins por depot, validación 64-char, estados Ok/Unavailable/Malformed/Disabled, provenance sin secretos; `DepotDownloaderService.ResolveKeys(Detailed)` delega |
 | LT-KEYS-003 | Auditoría de exposición de secretos (canarios en tests) | [x] `LogRedactor` cubre `depotkey|decryptionkey|manifestkey`; canarios en `AtomicFileWriterTests` |
@@ -56,7 +56,9 @@ decisión de producto, no pendiente. Los tickets que lo cubrían
 LT-MODS-*, LT-INSTALL-*, LT-SAVES-*, LT-LAUNCH-*, LT-COMPAT-*) quedan anulados;
 la eliminación está registrada en CONTEXT.md §5 (~100 archivos + DI +
 navegación + tests). Lo que queda del concepto "mod" en el producto actual:
-`LaunchMod`/`LaunchModStore` (snapshots de launch options) y
+`LaunchOptionEdit`/`LaunchOptionEditStore` (snapshots de launch options,
+ex-`LaunchMod`/`LaunchModStore` — renombrados al retirarse el feature de mods)
+y
 `SaveGameManager` (backups de partidas con rotación) — features independientes
 del gestor eliminado. `ModConflictScanner` (el diff de carpetas de Game Info)
 también se retiró después por la misma decisión.

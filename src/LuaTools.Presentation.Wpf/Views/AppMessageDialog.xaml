@@ -1,0 +1,104 @@
+<ui:FluentWindow
+    x:Class="LuaTools.Presentation.Views.AppMessageDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:res="clr-namespace:LuaTools.Presentation.Resources"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    MinWidth="380"
+    MaxWidth="560"
+    MaxHeight="640"
+    SizeToContent="WidthAndHeight"
+    WindowStartupLocation="CenterOwner"
+    ExtendsContentIntoTitleBar="False"
+    WindowBackdropType="None"
+    ResizeMode="NoResize"
+    AutomationProperties.AutomationId="AppMessageDialog">
+    <Grid Margin="24" MaxWidth="512">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal">
+            <ui:SymbolIcon
+                x:Name="KindIcon"
+                Margin="0,2,10,0"
+                FontSize="20"
+                Symbol="Info24" />
+            <TextBlock
+                x:Name="TitleText"
+                AutomationProperties.AutomationId="AppDialog_Title"
+                Style="{StaticResource DialogTitle}"
+                TextWrapping="Wrap" />
+        </StackPanel>
+
+        <ScrollViewer
+            Grid.Row="1"
+            MaxHeight="340"
+            Margin="0,12,0,0"
+            VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock
+                    x:Name="MessageText"
+                    AutomationProperties.AutomationId="AppDialog_Message"
+                    FontSize="{StaticResource FontBody}"
+                    TextWrapping="Wrap" />
+                <Expander
+                    x:Name="DetailsExpander"
+                    Margin="0,10,0,0"
+                    AutomationProperties.AutomationId="AppDialog_Details"
+                    Visibility="Collapsed">
+                    <Expander.Header>
+                        <TextBlock FontSize="{StaticResource FontSmall}" Text="{x:Static res:Strings.Dialog_Details}" />
+                    </Expander.Header>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <ScrollViewer MaxHeight="140" VerticalScrollBarVisibility="Auto">
+                            <TextBlock
+                                x:Name="DetailsText"
+                                FontFamily="Consolas"
+                                Style="{StaticResource MetaText}"
+                                TextWrapping="Wrap" />
+                        </ScrollViewer>
+                        <ui:Button
+                            Grid.Row="1"
+                            Margin="0,6,0,0"
+                            Padding="8,2"
+                            HorizontalAlignment="Left"
+                            AutomationProperties.AutomationId="AppDialog_CopyDetails"
+                            AutomationProperties.Name="{x:Static res:Strings.Dialog_Copy}"
+                            Click="CopyDetails_Click"
+                            Content="{x:Static res:Strings.Dialog_Copy}"
+                            Icon="{ui:SymbolIcon Copy24}" />
+                    </Grid>
+                </Expander>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Grid Grid.Row="2" Margin="{StaticResource SectionTopMargin}">
+            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                <ui:Button
+                    x:Name="PrimaryButton"
+                    Appearance="Primary"
+                    AutomationProperties.AutomationId="AppDialog_Primary"
+                    Click="Primary_Click" />
+                <ui:Button
+                    x:Name="SecondaryButton"
+                    Margin="8,0,0,0"
+                    AutomationProperties.AutomationId="AppDialog_Secondary"
+                    Click="Secondary_Click"
+                    Visibility="Collapsed" />
+                <ui:Button
+                    x:Name="CancelButton"
+                    Margin="8,0,0,0"
+                    AutomationProperties.AutomationId="AppDialog_Cancel"
+                    Click="Cancel_Click" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</ui:FluentWindow>

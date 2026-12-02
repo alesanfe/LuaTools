@@ -15,7 +15,7 @@ import glob
 import os
 import xml.etree.ElementTree as ET
 
-RES_DIR = os.path.join("src", "LuaToolsGui", "Resources")
+RES_DIR = os.path.join("src", "LuaTools.Presentation.Wpf", "Resources")
 ENGLISH = os.path.join(RES_DIR, "Strings.resx")
 
 DATA_RE = re.compile(r'<data name="([^"]+)" xml:space="preserve"><value>(.*?)</value></data>', re.S)
@@ -28,11 +28,61 @@ PLACEHOLDER_RE = re.compile(r'\{(\d+)\}')
 # This list IS the handoff to the translation pass. When a feature's UI is final: translate its keys
 # across every Strings.<tag>.resx, clear them from here, and this check goes back to demanding full
 # parity. Anything left here is untranslated in all 29 languages.
+# 2026-11: set cleared — all 815 keys are translated in every locale
+# (scripts/fill-translations.py). Keep entries here only while a feature's
+# UI is still moving; the parity check tolerates exactly what is listed.
 PENDING_TRANSLATION: set[str] = set()
-# Empty on purpose: every key is translated in all 29 languages, so the parity check above is
-# unconditional. Add a key here ONLY while its feature's UI is still moving, and clear it again
+
+# Add a key here ONLY while its feature's UI is still moving, and clear it again
 # as soon as the translations land. Anything listed is English-only for every user.
 
+# ── UX-004: hardcoded user-visible strings in XAML ───────────────────────────
+# These attributes must be bound or res:-localized; a literal Latin-alphabet value
+# here is a bug the parity check can't see. Whitelisted values are proper nouns /
+# acronyms that are identical in every language.
+VISIBLE_ATTR_RE = re.compile(
+    r'\b(?:Text|Content|Header|PlaceholderText|ToolTip|Title|Watermark)\s*=\s*"([^"{<]+)"')
+HARDCODED_WHITELIST = {"DLC", "CloudRedirect", "LuaTools"}
+
+SRC_DIR = os.path.join("src", "LuaTools.Presentation.Wpf")
+KEY_USE_RE = re.compile(r'[A-Za-z_][A-Za-z0-9_]+')
+
+
+def scan_hardcoded():
+    """User-visible XAML attributes with a hardcoded literal value → violations."""
+    violations = []
+    for path in glob.glob(os.path.join(SRC_DIR, "**", "*.xaml"), recursive=True):
+        text = open(path, encoding="utf-8").read()
+        for m in VISIBLE_ATTR_RE.finditer(text):
+            value = m.group(1).strip()
+            if not value or value in HARDCODED_WHITELIST:
+                continue
+            if not re.search(r"[A-Za-z]", value):   # numbers, glyphs, arrows
+                continue
+            violations.append(f"{os.path.basename(path)}: hardcoded visible string '{value[:40]}'")
+    return violations
+
+
+def scan_unused_keys(base_keys):
+    """Keys never referenced by name in any .cs/.xaml — dead-resource candidates.
+
+    Report-only: keys looked up dynamically (Strings.Get(k), nameof chains) still
+    contain the literal name in source, so anything reported here is truly cold.
+    The corpus is ALL of src/ — Application/Infrastructure resolve IAppStrings via
+    StringKey members defined in LuaTools.Domain, not in the Presentation project."""
+    corpus = []
+    for ext in ("*.cs", "*.xaml"):
+        for path in glob.glob(os.path.join("src", "**", ext), recursive=True):
+            if "Resources" in path and "Designer" in path:
+                continue
+            if os.path.basename(path) == "StringKey.cs":
+                # Generated 1:1 from Strings.resx — it would mark every key "used" vacuously.
+                # What counts is StringKey.X *references* in other files, not the enum's members.
+                continue
+            corpus.append(open(path, encoding="utf-8", errors="replace").read())
+    blob = "\n".join(corpus)
+    used = set(KEY_USE_RE.findall(blob))
+    return sorted(base_keys - used)
 
 
 def parse(path):
@@ -77,6 +127,23 @@ def main():
                     f"{name}: key '{k}' placeholder mismatch "
                     f"(en={sorted(placeholders(en[k]))} vs {sorted(placeholders(tr[k]))})")
 
+            # Brand/technical terms must survive translation — machine translation renders
+            # "Steam" as water vapor ("Dampf", "vapeur", "buhrar"...) and collapses "appid"
+            # to "app", both of which actually shipped once (fill-translations.py).
+            # qps-ploc is exempt: pseudolocalization mangles every token by design.
+            if "qps-ploc" not in name:
+                norm_tr = re.sub(r"[^a-z0-9]", "", tr[k].lower())
+                norm_en = re.sub(r"[^a-z0-9]", "", en[k].lower())
+                for term in ("steam", "appid"):
+                    # substring match on the normalized source too — covers
+                    # SteamCMD/SteamDB/addappid, where a word-boundary check would not.
+                    if term in norm_en and term not in norm_tr:
+                        problems.append(
+                            f"{name}: key '{k}' lost brand term '{term}' in translation")
+
+    # UX-004: hardcoded visible strings are failures — they're untranslatable at runtime.
+    problems.extend(scan_hardcoded())
+
     count = len(glob.glob(os.path.join(RES_DIR, "Strings.*.resx")))
     if problems:
         print(f"i18n check FAILED ({len(problems)} problem(s) across {count} language files):")
@@ -97,6 +164,15 @@ def main():
     if stale:
         print(f"\nNOTE: {len(stale)} PENDING_TRANSLATION entr(ies) no longer exist in Strings.resx. "
               f"Drop them from the list: {', '.join(sorted(stale))}")
+
+    unused = scan_unused_keys(base_keys)
+    if unused:
+        print(f"\nNOTE: {len(unused)} key(s) not referenced anywhere in src/ — dead-resource "
+              f"candidates (verify dynamic lookups before deleting):")
+        for k in unused[:20]:
+            print("  -", k)
+        if len(unused) > 20:
+            print(f"  … and {len(unused) - 20} more")
     return 0
 
 

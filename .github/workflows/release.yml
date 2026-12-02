@@ -1,0 +1,167 @@
+name: release
+
+# SUP-002: when a release is published, regenerate the CycloneDX SBOM against the
+# tagged tree and attach it to the release alongside whatever binaries the
+# maintainer uploaded. The CI job only stores it as a build artifact — this is the
+# step that actually ships it with the release.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write # required to attach assets to the release
+
+jobs:
+  sbom:
+    runs-on: windows-latest # gen-sbom invokes `dotnet list package` on the WPF csproj
+    steps:
+      - name: Checkout (tagged ref)
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore
+        run: dotnet restore LuaTools.sln
+
+      - name: Generate SBOM
+        run: python scripts/gen-sbom.py sbom/bom.json
+
+      - name: Attach SBOM to the release
+        run: gh release upload "$env:GITHUB_REF_NAME" sbom/bom.json --clobber
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # SUP-004: Authenticode signing — the PIPELINE is ready today; it stays dormant
+  # until the maintainer sets repo variable SIGNING_ENABLED=true and secrets
+  # SIGNING_CERT_B64 (base64 .pfx) + SIGNING_CERT_PASSWORD. Optional var
+  # TIMESTAMP_URL overrides the default DigiCert timestamp server.
+  # Cert options when the time comes: Azure Trusted Signing (~$10/mo), or
+  # SignPath Foundation (free for approved OSS projects).
+  sign:
+    runs-on: windows-latest
+    if: vars.SIGNING_ENABLED == 'true'
+    steps:
+      - name: Download release binaries
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $assets = @()
+          for ($i = 0; $i -lt 30 -and $assets.Count -eq 0; $i++) {
+              Start-Sleep -Seconds 10
+              $assets = gh release view $tag --json assets --jq '.assets[].name' | Where-Object { $_ -match '\.(exe|msi|dll)$' }
+          }
+          if ($assets.Count -eq 0) { Write-Host 'No signable assets on the release yet.'; exit 0 }
+          gh release download $tag --dir signed --clobber --pattern ($assets -join ',')
+
+      - name: Materialize certificate
+        shell: pwsh
+        env:
+          SIGNING_CERT_B64: ${{ secrets.SIGNING_CERT_B64 }}
+        run: |
+          [IO.File]::WriteAllBytes('signing.pfx', [Convert]::FromBase64String($env:SIGNING_CERT_B64))
+
+      - name: Sign binaries
+        shell: pwsh
+        env:
+          SIGNING_CERT_PASSWORD: ${{ secrets.SIGNING_CERT_PASSWORD }}
+        run: |
+          $signtool = (Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin" -Recurse -Filter signtool.exe |
+              Sort-Object FullName -Descending | Select-Object -First 1).FullName
+          $tsa = "${{ vars.TIMESTAMP_URL }}"; if (-not $tsa) { $tsa = 'http://timestamp.digicert.com' }
+          foreach ($f in Get-ChildItem signed -File) {
+              & $signtool sign /fd sha256 /td sha256 /tr $tsa /f signing.pfx /p $env:SIGNING_CERT_PASSWORD $f.FullName
+              if ($LASTEXITCODE -ne 0) { throw "signtool failed on $($f.Name)" }
+          }
+
+      - name: Re-upload signed binaries
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          foreach ($f in Get-ChildItem signed -File) {
+              gh release upload $env:GITHUB_REF_NAME $f.FullName --clobber
+          }
+
+  # SUP-004 alternative: SignPath Foundation (free OV signing for approved OSS).
+  # Dormant until the maintainer: registers the repo at signpath.io, adds the
+  # artifact-configuration from signing/artifact-configuration.xml, and sets
+  # secrets SIGNPATH_API_TOKEN + vars SIGNPATH_ORGANIZATION_ID /
+  # SIGNPATH_ENABLED=true. Their service signs — no pfx in our secrets.
+  signpath:
+    runs-on: windows-latest
+    if: vars.SIGNPATH_ENABLED == 'true'
+    steps:
+      - name: Download release binaries
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $assets = @()
+          for ($i = 0; $i -lt 30 -and $assets.Count -eq 0; $i++) {
+              Start-Sleep -Seconds 10
+              $assets = gh release view $tag --json assets --jq '.assets[].name' | Where-Object { $_ -match '\.(exe|msi|dll)$' }
+          }
+          if ($assets.Count -eq 0) { throw 'No signable assets on the release yet.' }
+          gh release download $tag --dir to-sign --clobber --pattern ($assets -join ',')
+          Compress-Archive to-sign\* to-sign.zip -Force
+
+      - name: Upload artifact for SignPath
+        uses: actions/upload-artifact@v4
+        with:
+          name: to-sign
+          path: to-sign.zip
+
+      - name: Submit signing request
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: 'LuaTools'
+          signing-policy-slug: 'release-signing'
+          github-artifact-name: 'to-sign'
+          wait-for-completion: true
+          output-artifact-directory: 'signed'
+
+      - name: Re-upload signed binaries
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          foreach ($f in Get-ChildItem signed -Recurse -File -Include *.exe,*.dll,*.msi) {
+              gh release upload $env:GITHUB_REF_NAME $f.FullName --clobber
+          }
+
+  # SUP-004: integrity without signing — a SHA256SUMS.txt next to the binaries lets
+  # users verify the download matches what CI saw. Maintainer-uploaded assets can lag
+  # the `published` event, so the job polls briefly before hashing whatever exists.
+  # When signing is enabled it runs FIRST — the sums must cover the signed bytes.
+  checksums:
+    runs-on: windows-latest
+    needs: [sign, signpath]
+    if: ${{ !cancelled() && needs.sign.result != 'failure' && needs.signpath.result != 'failure' }}
+    steps:
+      - name: Wait for release assets and hash them
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $assets = @()
+          for ($i = 0; $i -lt 30 -and $assets.Count -eq 0; $i++) {
+              Start-Sleep -Seconds 10
+              $assets = gh release view $tag --json assets --jq '.assets[].name' | Where-Object { $_ -and $_ -ne 'SHA256SUMS.txt' }
+          }
+          if ($assets.Count -eq 0) { Write-Host 'No assets on the release yet — nothing to hash.'; exit 0 }
+          gh release download $tag --dir assets --clobber --pattern ($assets -join ',')
+          $sums = foreach ($f in Get-ChildItem assets) {
+              if ($f.Name -eq 'SHA256SUMS.txt') { continue }
+              "$((Get-FileHash $f.FullName -Algorithm SHA256).Hash.ToLower())  $($f.Name)"
+          }
+          $sums | Set-Content -Path SHA256SUMS.txt -Encoding utf8
+          gh release upload $tag SHA256SUMS.txt --clobber

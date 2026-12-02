@@ -1,0 +1,62 @@
+<UserControl
+    x:Class="LuaTools.Presentation.Views.PageHeader"
+    x:Name="Root"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    mc:Ignorable="d">
+    <!-- The single page chrome: every tab used to hand-roll "title (+subtitle) + right
+         actions" — five different grids, margins and font literals. Now: one control.
+         Actions sit in a * column (right-aligned) so a WrapPanel there can wrap under
+         extreme text zoom (the Builds 5-button overflow was the original UIA finding);
+         the subtitle takes the full row below so it always wraps at real width. -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <ContentPresenter
+                x:Name="LeadingHost"
+                Margin="0,0,10,0"
+                VerticalAlignment="Center"
+                Content="{Binding LeadingContent, ElementName=Root}" />
+            <StackPanel
+                Grid.Column="1"
+                VerticalAlignment="Center"
+                Orientation="Horizontal">
+                <TextBlock
+                    VerticalAlignment="Center"
+                    FontSize="{StaticResource FontDisplay}"
+                    FontWeight="Bold"
+                    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                    Text="{Binding Title, ElementName=Root}" />
+                <ContentPresenter
+                    x:Name="SuffixHost"
+                    Margin="10,0,0,0"
+                    VerticalAlignment="Center"
+                    Content="{Binding TitleSuffix, ElementName=Root}" />
+            </StackPanel>
+            <ContentPresenter
+                x:Name="ActionsHost"
+                Grid.Column="2"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Content="{Binding ActionsContent, ElementName=Root}" />
+        </Grid>
+        <TextBlock
+            x:Name="SubtitleText"
+            Grid.Row="1"
+            Margin="0,4,0,0"
+            Style="{StaticResource SubtitleText}"
+            Text="{Binding Subtitle, ElementName=Root}"
+            TextWrapping="Wrap"/>
+    </Grid>
+</UserControl>

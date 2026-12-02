@@ -1,0 +1,17 @@
+# BannedApiAnalyzers — APIs prohibidas en LuaTools. Formato:
+# <doc-id>;<mensaje opcional>
+# Doc-IDs: https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/Microsoft.CodeAnalysis.BannedApiAnalyzers/BannedApiAnalyzers.Help.md
+# Razón por símbolo en comentario — mantener la lista corta y con motivo claro.
+
+# Bloqueo síncrono sobre Task: deadlock real en el hilo de UI de WPF (VSTHRD002 lo refuerza).
+M:System.Threading.Tasks.Task.Wait;Use await — Task.Wait bloquea el hilo de UI (deadlock risk)
+M:System.Threading.Tasks.Task.Wait(System.TimeSpan);Use await — Task.Wait bloquea el hilo de UI
+P:System.Threading.Tasks.Task`1.Result;Use await — .Result bloquea el hilo de UI (deadlock risk)
+
+# WebClient está obsoleto y sin soporte de cancelación moderno; AppHttp centraliza HttpClient.
+T:System.Net.WebClient;Use HttpClient via Services/AppHttp
+
+# GC.Collect manual enchufa pausas de UI; el recolector ya se autogestiona en desktop .NET 8.
+M:System.GC.Collect;No trigger a full GC manually from app code
+M:System.GC.Collect(System.Int32);No trigger a full GC manually from app code
+M:System.GC.Collect(System.Int32,System.GCCollectionMode);No trigger a full GC manually from app code

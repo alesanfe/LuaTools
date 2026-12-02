@@ -1,0 +1,28 @@
+<UserControl
+    x:Class="LuaTools.Presentation.Views.StatusBadge"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    mc:Ignorable="d">
+    <!-- UI-001: the shared "pill of colored status text (+ optional glyph)" recipe that
+         Plugin/Home/Mode chips used to inline as ad-hoc Border+TextBlock. -->
+    <Border
+        x:Name="Root"
+        Padding="6,1"
+        Background="{StaticResource WhiteTint20Brush}"
+        CornerRadius="{StaticResource RadiusBadge}">
+        <StackPanel Orientation="Horizontal">
+            <ui:SymbolIcon
+                x:Name="GlyphElement"
+                Margin="0,0,4,0"
+                FontSize="{StaticResource FontCaption}"
+                Visibility="Collapsed" />
+            <TextBlock
+                x:Name="TextElement"
+                FontSize="{StaticResource FontCaption}"
+                FontWeight="SemiBold" />
+        </StackPanel>
+    </Border>
+</UserControl>

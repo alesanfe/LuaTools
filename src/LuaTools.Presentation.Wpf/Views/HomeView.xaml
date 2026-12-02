@@ -1,0 +1,317 @@
+<UserControl
+    x:Class="LuaTools.Presentation.Views.HomeView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:res="clr-namespace:LuaTools.Presentation.Resources"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:local="clr-namespace:LuaTools.Presentation"
+    xmlns:views="clr-namespace:LuaTools.Presentation.Views"
+    xmlns:vm="clr-namespace:LuaTools.Presentation.ViewModels"
+    d:DataContext="{d:DesignInstance Type=vm:HomeViewModel}"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <!-- Clickable stat tile: the card look, with a hover brighten (same idiom as the recent cards). -->
+        <Style x:Key="CardTileButton" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="B" Padding="16,14" Style="{StaticResource TileCard}">
+                            <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="B" Property="Background" Value="{StaticResource WhiteTint18Brush}" />
+                                <Setter TargetName="B" Property="BorderBrush" Value="{StaticResource WhiteTint33Brush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- Clickable status row: shared RowButton recipe + this list's padding. -->
+        <Style x:Key="StatusRowButton" BasedOn="{StaticResource RowButton}" TargetType="Button">
+            <Setter Property="Padding" Value="6,5" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+    <ScrollViewer x:Name="Root" VerticalScrollBarVisibility="Auto">
+        <StackPanel Style="{StaticResource FormPageColumn}">
+
+            <!-- Greeting -->
+            <views:PageHeader Title="{x:Static res:Strings.Home_Welcome}" />
+
+            <!-- Stat tiles (clickable) -->
+            <UniformGrid Margin="{StaticResource SectionTopMargin}" Columns="2" Rows="1">
+                <!-- Luas on board → Manage -->
+                <Button Margin="0,0,6,0" Command="{Binding OpenManageCommand}" Style="{StaticResource CardTileButton}" AutomationProperties.LabeledBy="{Binding ElementName=lblLuasTile}">
+                    <StackPanel>
+                        <TextBlock
+                            FontSize="28"
+                            FontWeight="Bold"
+                            Foreground="{StaticResource AccentBrush}"
+                            Text="{Binding GameCount}" />
+                        <TextBlock x:Name="lblLuasTile"
+                            Margin="0,2,0,0"
+                            Style="{StaticResource MutedBodyText}"
+                            Text="{x:Static res:Strings.Home_LuasOnBoard}" />
+                    </StackPanel>
+                </Button>
+                <!-- Plugin status → Plugin page (+ inline Install when not installed) -->
+                <Button Margin="6,0,0,0" Command="{Binding OpenPluginCommand}" Style="{StaticResource CardTileButton}" AutomationProperties.LabeledBy="{Binding ElementName=lblPluginTile}">
+                    <StackPanel>
+                        <TextBlock x:Name="lblPluginTile"
+                            Style="{StaticResource MutedBodyText}"
+                            Text="{x:Static res:Strings.Home_PluginStatus}" />
+                        <TextBlock
+                            Margin="0,4,0,0"
+                            Style="{StaticResource DialogTitle}"
+                            Foreground="{Binding PluginStatusColor}"
+                            Text="{Binding PluginStatusText}"
+                            local:TrimmedTooltip.Enabled="True"
+                            TextTrimming="CharacterEllipsis" />
+                        <ui:Button
+                            Margin="0,10,0,0"
+                            Padding="10,4"
+                            Appearance="Primary"
+                            Command="{Binding InstallPluginCommand}"
+                            Content="{x:Static res:Strings.Plugin_Btn_Install}"
+                            IsEnabled="{Binding CanInstallPluginNow}"
+                            Visibility="{Binding ShowPluginInstall, Converter={StaticResource BoolToVis}}" />
+                        <TextBlock
+                            Margin="0,4,0,0"
+                            Style="{StaticResource MutedBodyText}"
+                            Text="{Binding PluginOfflineHint}"
+                            TextWrapping="Wrap"
+                            Visibility="{Binding PluginOfflineHint, Converter={StaticResource NullToCollapsed}}" />
+                    </StackPanel>
+                </Button>
+            </UniformGrid>
+            <!-- HOME-003: when the stats were last refreshed. -->
+            <TextBlock
+                Margin="0,4,2,0"
+                HorizontalAlignment="Right"
+                FontSize="{StaticResource FontCaption}"
+                Foreground="{StaticResource FaintTextBrush}"
+                Text="{Binding UpdatedLabel}"
+                Visibility="{Binding UpdatedLabel, Converter={StaticResource NullToCollapsed}}" />
+
+            <!-- Status: Steam + account -->
+            <Border
+                Margin="0,12,0,0"
+                Padding="10,8"
+                Style="{StaticResource TileCard}">
+                <StackPanel>
+                    <!-- Steam → Settings (Steam install section) -->
+                    <Button Command="{Binding OpenSteamSettingsCommand}" Style="{StaticResource StatusRowButton}" AutomationProperties.LabeledBy="{Binding ElementName=lblSteamStatus}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="22" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <ui:SymbolIcon
+                                Margin="0,1,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="{StaticResource FontTitle}"
+                                Symbol="Games24">
+                                <ui:SymbolIcon.Style>
+                                    <Style TargetType="ui:SymbolIcon">
+                                        <Setter Property="Foreground" Value="{StaticResource DangerBrush}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding SteamFound}" Value="True">
+                                                <Setter Property="Foreground" Value="{StaticResource SuccessBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ui:SymbolIcon.Style>
+                            </ui:SymbolIcon>
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="10,0,0,0"
+                                VerticalAlignment="Center"
+                                Style="{StaticResource BodyText}"
+                                x:Name="lblSteamStatus"
+                                Text="{Binding SteamStatus}"
+                                local:TrimmedTooltip.Enabled="True"
+                                TextTrimming="CharacterEllipsis" />
+                        </Grid>
+                    </Button>
+
+                    <Separator Margin="0,10" Background="{StaticResource HoverBgBrush}" />
+
+                    <!-- Account → Settings -->
+                    <Button Command="{Binding OpenSettingsCommand}" Style="{StaticResource StatusRowButton}" AutomationProperties.LabeledBy="{Binding ElementName=lblAccountStatus}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="22" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <ui:SymbolIcon
+                                Margin="0,1,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="{StaticResource FontTitle}"
+                                Foreground="{StaticResource AccentBrush}"
+                                Symbol="Person24" />
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="10,0,0,0"
+                                VerticalAlignment="Center"
+                                Style="{StaticResource BodyText}"
+                                x:Name="lblAccountStatus"
+                                Text="{Binding AccountStatus}" />
+                        </Grid>
+                    </Button>
+
+                    <Separator Margin="0,10" Background="{StaticResource HoverBgBrush}" />
+
+                    <!-- Active mode → Mode -->
+                    <Button Command="{Binding OpenModeCommand}" Style="{StaticResource StatusRowButton}" AutomationProperties.LabeledBy="{Binding ElementName=lblModeStatus}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="22" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <ui:SymbolIcon
+                                Margin="0,1,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="{StaticResource FontTitle}"
+                                Foreground="{Binding ModeColor}"
+                                Symbol="{Binding ModeGlyph}" />
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="10,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="{StaticResource FontBody}"
+                                Foreground="{Binding ModeColor}"
+                                x:Name="lblModeStatus"
+                                Text="{Binding ModeStatus}"
+                                local:TrimmedTooltip.Enabled="True"
+                                TextTrimming="CharacterEllipsis" />
+                        </Grid>
+                    </Button>
+
+                    <!-- HOME-001/005: downloads alert → Downloads. Only renders when there's
+                         something actionable (failed count first, then in-flight count). -->
+                    <StackPanel Visibility="{Binding HasDownloadAlert, Converter={StaticResource BoolToVis}}">
+                        <Separator Margin="0,10" Background="{StaticResource HoverBgBrush}" />
+                        <Button Command="{Binding OpenDownloadsCommand}" Style="{StaticResource StatusRowButton}" AutomationProperties.LabeledBy="{Binding ElementName=lblDlAlert}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="22" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <ui:SymbolIcon
+                                    Margin="0,1,0,0"
+                                    VerticalAlignment="Center"
+                                    FontSize="{StaticResource FontTitle}"
+                                    Foreground="{Binding DownloadAlertColor}"
+                                    Symbol="{Binding DownloadAlertGlyph}" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    Margin="10,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource BodyText}"
+                                    x:Name="lblDlAlert"
+                                Text="{Binding DownloadAlertText}"
+                                    local:TrimmedTooltip.Enabled="True"
+                                    TextTrimming="CharacterEllipsis" />
+                                <ui:SymbolIcon
+                                    Grid.Column="2"
+                                    VerticalAlignment="Center"
+                                    FontSize="{StaticResource FontSmall}"
+                                    Foreground="{StaticResource MutedTextBrush}"
+                                    Symbol="ChevronRight24" />
+                            </Grid>
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Drag-and-drop install -->
+            <views:DropZone Margin="0,12,0,0" DataContext="{Binding Drop}" />
+
+            <!-- Recently added -->
+            <StackPanel Margin="0,22,0,0" Visibility="{Binding HasRecent, Converter={StaticResource BoolToVis}}">
+                <Grid>
+                    <TextBlock
+                        Style="{StaticResource DialogTitle}"
+                        Text="{x:Static res:Strings.Home_RecentlyAdded}" />
+                    <!-- HOME-004: the strip caps at 4 — the link opens the full library. -->
+                    <ui:HyperlinkButton
+                        HorizontalAlignment="Right"
+                        Command="{Binding OpenManageCommand}"
+                        Content="{x:Static res:Strings.Home_ViewAll}" />
+                </Grid>
+                <ItemsControl Margin="0,12,0,0" ItemsSource="{Binding Recent}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button
+                                Margin="0,0,12,12"
+                                Padding="0"
+                                AutomationProperties.Name="{Binding Name}"
+                                Command="{Binding DataContext.OpenGameCommand, ElementName=Root}"
+                                CommandParameter="{Binding}"
+                                Cursor="Hand"
+                                ToolTip="{x:Static res:Strings.Home_ViewDetails}">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border
+                                            x:Name="Card"
+                                            Width="170"
+                                            Style="{StaticResource TileCard}">
+                                            <StackPanel>
+                                                <Border
+                                                    Height="80"
+                                                    Style="{StaticResource MediaSlot}"
+                                                    CornerRadius="{StaticResource RadiusMediaTop}">
+                                                    <Image Source="{Binding Cover}" Stretch="UniformToFill"  AutomationProperties.Name="{Binding Name}" />
+                                                </Border>
+                                                <StackPanel Margin="10,8,10,10">
+                                                    <TextBlock
+                                                        Style="{StaticResource RowTitle}"
+                                                        local:TrimmedTooltip.Enabled="True"
+                                                        Text="{Binding Name}"
+                                                        TextTrimming="CharacterEllipsis" />
+                                                    <!--  HOME-004: when it was added — the "recent"
+                                                          qualifier the cover alone can't carry.  -->
+                                                    <TextBlock
+                                                        Margin="0,2,0,0"
+                                                        Style="{StaticResource MetaText}"
+                                                        Text="{Binding AddedLabel}"
+                                                        local:TrimmedTooltip.Enabled="True"
+                                                        TextTrimming="CharacterEllipsis" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Card" Property="Background" Value="{StaticResource WhiteTint18Brush}" />
+                                                <Setter TargetName="Card" Property="BorderBrush" Value="{StaticResource WhiteTint33Brush}" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+
+    <!-- Drag-and-drop overwrite confirm (the DropZone's own flow), page-spanning. -->
+    <views:ConfirmOverlay DataContext="{Binding Drop}" />
+    </Grid>
+</UserControl>

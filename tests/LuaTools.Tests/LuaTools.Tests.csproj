@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Must match the app's TFM (net8.0-windows) to reference the WPF WinExe assembly. The tests
+       themselves only touch System.Globalization logic (Program.MatchOsLanguage), no WPF. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <!-- Native UIA COM interop — the managed System.Windows.Automation API predates
+         LiveRegionChanged (event 20224); the A11Y-NARRATOR test subscribes through this. -->
+    <PackageReference Include="Interop.UIAutomationClient" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NetArchTest.Rules" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.analyzers">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\LuaTools.Presentation.Wpf\LuaTools.Presentation.Wpf.csproj" />
+    <ProjectReference Include="..\..\src\LuaTools.Application\LuaTools.Application.csproj" />
+    <ProjectReference Include="..\..\src\LuaTools.Domain\LuaTools.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

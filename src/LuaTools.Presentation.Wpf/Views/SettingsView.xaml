@@ -1,0 +1,1383 @@
+<UserControl
+    x:Class="LuaTools.Presentation.Views.SettingsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:res="clr-namespace:LuaTools.Presentation.Resources"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:vm="clr-namespace:LuaTools.Presentation.ViewModels"
+    xmlns:local="clr-namespace:LuaTools.Presentation"
+    xmlns:views="clr-namespace:LuaTools.Presentation.Views"
+    d:DataContext="{d:DesignInstance Type=vm:SettingsViewModel}"
+        mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <!-- Thin divider between rows inside a card. -->
+        <Style x:Key="RowDivider" TargetType="Border">
+            <Setter Property="Height" Value="1" />
+            <Setter Property="Background" Value="{StaticResource WhiteTint10Brush}" />
+            <Setter Property="Margin" Value="14,0" />
+        </Style>
+        <!-- Group label above each nav-link cluster in the section index. -->
+        <Style x:Key="GroupLabel" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,0,0,2" />
+            <Setter Property="FontSize" Value="{StaticResource FontCaption}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource FaintTextBrush}" />
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Style="{StaticResource FormPageColumn}">
+            <views:PageHeader Title="{x:Static res:Strings.Settings_Title}" />
+
+            <!--  SET-005: settings search — filters the section pills below by title + keywords.  -->
+            <ui:TextBox Style="{StaticResource PageSearchBox}"
+                AutomationProperties.Name="{x:Static res:Strings.Settings_SearchPlaceholder}"
+                PlaceholderText="{x:Static res:Strings.Settings_SearchPlaceholder}"
+                TextChanged="SettingsSearch_TextChanged" />
+
+            <!--  Section index: grouped jump links that scroll to each card (SET-002).
+                  11 flat pills were hard to scan — three labeled groups instead.  -->
+            <UniformGrid x:Name="SectionGroups" Margin="0,8,0,0" Columns="2">
+                <StackPanel Margin="0,2,20,8">
+                    <TextBlock
+                        Style="{StaticResource GroupLabel}"
+                        Text="{x:Static res:Strings.Settings_Group_Account}" />
+                    <WrapPanel>
+                        <ui:HyperlinkButton Content="{x:Static res:Strings.Settings_Section_Account}" Click="SectionNav_Click" Tag="account" />
+                        <ui:HyperlinkButton Content="{x:Static res:Strings.Settings_Section_Hubcap}" Click="SectionNav_Click" Tag="hubcap" />
+                        <ui:HyperlinkButton Content="{x:Static res:Strings.Settings_Section_Ryuu}" Click="SectionNav_Click" Tag="ryuu" />
+                    </WrapPanel>
+                </StackPanel>
+                <StackPanel Margin="0,2,0,8">
+                    <TextBlock
+                        Style="{StaticResource GroupLabel}"
+                        Text="{x:Static res:Strings.Settings_Group_App}" />
+                    <WrapPanel>
+                        <ui:HyperlinkButton Content="{x:Static res:Strings.Settings_Section_Install}" Click="SectionNav_Click" Tag="install" />
+                        <ui:HyperlinkButton Content="{x:Static res:Strings.Settings_Section_General}" Click="SectionNav_Click" Tag="general" />
+                        <ui:HyperlinkButton Content="{x:Static res:Strings.Settings_Section_Steam}" Click="SectionNav_Click" Tag="steam" />
+                        <ui:HyperlinkButton Content="{x:Static res:Strings.Settings_Section_Startup}" Click="SectionNav_Click" Tag="startup" />
+                        <ui:HyperlinkButton Content="{x:Static res:Strings.Settings_Section_Sources}" Click="SectionNav_Click" Tag="sources" />
+                    </WrapPanel>
+                </StackPanel>
+                <StackPanel Margin="0,2,0,4">
+                    <TextBlock
+                        Style="{StaticResource GroupLabel}"
+                        Text="{x:Static res:Strings.Settings_Group_Support}" />
+                    <WrapPanel>
+                        <ui:HyperlinkButton Content="{x:Static res:Strings.Settings_Section_Community}" Click="SectionNav_Click" Tag="community" />
+                        <ui:HyperlinkButton Content="{x:Static res:Strings.Settings_Section_Diagnostics}" Click="SectionNav_Click" Tag="diagnostics" />
+                        <ui:HyperlinkButton Content="{x:Static res:Strings.Settings_Section_Glossary}" Click="SectionNav_Click" Tag="glossary" />
+                    </WrapPanel>
+                </StackPanel>
+            </UniformGrid>
+            <TextBlock
+                x:Name="SettingsSearchEmpty"
+                Margin="0,6,0,0"
+                Style="{StaticResource CaptionText}"
+                Text="{x:Static res:Strings.Settings_SearchEmpty}"
+                Visibility="Collapsed" />
+
+            <!-- Account -->
+            <TextBlock
+                x:Name="Section_Account"
+                Margin="0,20,0,8"
+                Style="{StaticResource SectionHeader}"
+                Text="{x:Static res:Strings.Settings_Section_Account}" />
+            <!-- One card holds the account row(s) + the lua.tools hint. -->
+            <Border Style="{StaticResource SubtleCard}">
+                <StackPanel>
+                    <!-- RES-004: marks sign-in + provider key checks as connection-gated. -->
+                    <TextBlock
+                        Margin="14,10,14,0"
+                        Style="{StaticResource WarningText}"
+                        Text="{Binding ConnectivityHint}"
+                        TextWrapping="Wrap"
+                        Visibility="{Binding ConnectivityHint, Converter={StaticResource NullToCollapsed}}"/>
+                    <!-- Signed-in account -->
+                    <StackPanel
+                        Margin="14,12"
+                        Visibility="{Binding IsRealUser, Converter={StaticResource BoolToVis}}">
+                    <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Border
+                        Width="40"
+                        Height="40"
+                        CornerRadius="{StaticResource RadiusCircle}">
+                        <Border.Background>
+                            <ImageBrush ImageSource="{Binding AvatarUrl}" Stretch="UniformToFill" />
+                        </Border.Background>
+                    </Border>
+                    <StackPanel
+                        Grid.Column="1"
+                        Margin="12,0"
+                        VerticalAlignment="Center">
+                        <TextBlock
+                            Style="{StaticResource CardTitle}"
+                            local:TrimmedTooltip.Enabled="True"
+                            Text="{Binding DisplayName}"
+                            TextTrimming="CharacterEllipsis" />
+                        <TextBlock
+                            Style="{StaticResource MutedBodyText}"
+                            local:TrimmedTooltip.Enabled="True"
+                            Text="{Binding Email}"
+                            TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                        <ui:Button
+                            Grid.Column="2"
+                            Command="{Binding SignOutCommand}"
+                            Content="{x:Static res:Strings.Settings_SignOut}"
+                            Icon="{ui:SymbolIcon SignOut24}" />
+                    </Grid>
+
+                    <!-- Bot-provisioned: prompt to re-link the full lua.tools account. -->
+                    <Border
+                        Margin="0,10,0,0"
+                        Padding="12"
+                        Background="{StaticResource YellowTint1ABrush}"
+                        BorderBrush="{StaticResource YellowTint33Brush}"
+                        BorderThickness="1"
+                        CornerRadius="{StaticResource RadiusCard}"
+                        Visibility="{Binding ShowBotLinkBanner, Converter={StaticResource BoolToVis}}">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock
+                                        FontWeight="SemiBold"
+                                        Text="{x:Static res:Strings.Settings_BotLink_Title}" />
+                                    <TextBlock
+                                        Margin="0,2,0,0"
+                                        Style="{StaticResource MutedBodyText}"
+                                        Text="{x:Static res:Strings.Settings_BotLink_Body}"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+                                <ui:Button
+                                    Grid.Column="1"
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Top"
+                                    Command="{Binding DismissBotBannerCommand}"
+                                    Content="{x:Static res:Strings.Settings_BotLink_Dismiss}" />
+                            </Grid>
+                            <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
+                                <ui:TextBox
+                                    Width="120"
+                                    CharacterCasing="Upper"
+                                    MaxLength="6"
+                                    AutomationProperties.Name="{x:Static res:Strings.Settings_BotCode_Placeholder}"
+                                    PlaceholderText="{x:Static res:Strings.Settings_BotCode_Placeholder}"
+                                    Text="{Binding CodeInput, UpdateSourceTrigger=PropertyChanged}" />
+                                <ui:Button
+                                    Margin="8,0,0,0"
+                                    Command="{Binding SignInWithCodeCommand}"
+                                    Content="{x:Static res:Strings.Settings_BotCode_Redeem}"
+                                    Icon="{ui:SymbolIcon Link24}"
+                                    IsEnabled="{Binding CanRedeemCode}" />
+                            </StackPanel>
+                            <TextBlock
+                                Margin="0,8,0,0"
+                                FontSize="{StaticResource FontSmall}"
+                                Foreground="{StaticResource DangerBrush}"
+                                Text="{Binding CodeError}"
+                                TextWrapping="Wrap"
+                                Visibility="{Binding CodeError, Converter={StaticResource NullToCollapsed}}" />
+                        </StackPanel>
+                    </Border>
+                    </StackPanel>
+
+                    <!-- Guest -->
+                    <StackPanel
+                        Margin="14,12"
+                        Visibility="{Binding IsGuest, Converter={StaticResource BoolToVis}}">
+
+                        <!-- Login-required banner: shown when redirected from a protected action. -->
+                        <Border
+                            Margin="0,0,0,10"
+                            Padding="12"
+                            Background="{StaticResource InfoTint1ABrush}"
+                            BorderBrush="{StaticResource InfoTint33Brush}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource RadiusCard}"
+                            Visibility="{Binding LoginRequiredMessage, Converter={StaticResource NullToCollapsed}}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <ui:SymbolIcon
+                                        Margin="0,0,8,0"
+                                        FontSize="{StaticResource FontTitle}"
+                                        Foreground="{StaticResource InfoBrush}"
+                                        Symbol="Info24" />
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        FontSize="{StaticResource FontEmphasis}"
+                                        Text="{Binding LoginRequiredMessage}"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+                                <ui:Button
+                                    Grid.Column="1"
+                                    Margin="8,0,0,0"
+                                    Appearance="Secondary"
+                                    Command="{Binding DismissLoginRequiredCommand}"
+                                    Content="✕" />
+                            </Grid>
+                        </Border>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock
+                                    Style="{StaticResource CardTitle}"
+                                    Text="{x:Static res:Strings.Settings_BrowsingAsGuest}" />
+                                <TextBlock
+                                    Style="{StaticResource MutedBodyText}"
+                                    Text="{x:Static res:Strings.Settings_GuestHint}" />
+                            </StackPanel>
+                            <ui:Button
+                                Grid.Column="1"
+                                Appearance="Primary"
+                                Command="{Binding SignInCommand}"
+                                Content="{x:Static res:Strings.Settings_SignInDiscord}"
+                                Icon="{ui:SymbolIcon Person24}" />
+                        </Grid>
+
+                        <!-- Discord bot code: redeem a /login code without the browser flow. -->
+                        <Border Style="{StaticResource RowDivider}" Margin="0,12,0,0" />
+                        <TextBlock
+                            Margin="0,12,0,0"
+                            Style="{StaticResource MutedBodyText}"
+                            Text="{x:Static res:Strings.Settings_BotCode_Hint}" />
+                        <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
+                            <ui:TextBox
+                                Width="120"
+                                CharacterCasing="Upper"
+                                MaxLength="6"
+                                AutomationProperties.Name="{x:Static res:Strings.Settings_BotCode_Placeholder}"
+                                PlaceholderText="{x:Static res:Strings.Settings_BotCode_Placeholder}"
+                                Text="{Binding CodeInput, UpdateSourceTrigger=PropertyChanged}" />
+                            <ui:Button
+                                Margin="8,0,0,0"
+                                Command="{Binding SignInWithCodeCommand}"
+                                Content="{x:Static res:Strings.Settings_BotCode_Redeem}"
+                                Icon="{ui:SymbolIcon Key24}"
+                                IsEnabled="{Binding CanRedeemCode}" />
+                        </StackPanel>
+                        <TextBlock
+                            Margin="0,8,0,0"
+                            FontSize="{StaticResource FontSmall}"
+                            Foreground="{StaticResource DangerBrush}"
+                            Text="{Binding CodeError}"
+                            TextWrapping="Wrap"
+                            Visibility="{Binding CodeError, Converter={StaticResource NullToCollapsed}}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Hubcap API key -->
+            <TextBlock x:Name="Section_Hubcap" Style="{StaticResource SectionHeader}" Text="{x:Static res:Strings.Settings_Section_Hubcap}" />
+            <Border Style="{StaticResource SubtleCard}">
+                <StackPanel Margin="14,12">
+                    <!-- Active key: stats card -->
+                    <StackPanel Visibility="{Binding HubcapIsKeyConfigured, Converter={StaticResource BoolToVis}}">
+                        <!-- Active badge + Refresh -->
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ui:Button
+                                HorizontalAlignment="Left"
+                                Appearance="Secondary"
+                                Command="{Binding RefreshHubcapStatsCommand}"
+                                Content="{x:Static res:Strings.Settings_HubcapRefresh}"
+                                Icon="{ui:SymbolIcon ArrowSync24}"
+                                IsEnabled="{Binding IsRefreshingHubcapStats, Converter={StaticResource InverseBool}}" />
+                            <ui:Button
+                                Grid.Column="1"
+                                Command="{Binding ClearHubcapKeyCommand}"
+                                Content="{x:Static res:Strings.Settings_HubcapClear}"
+                                Icon="{ui:SymbolIcon Dismiss24}" />
+                        </Grid>
+                        <!-- Usage progress card -->
+                        <Border Margin="0,0,0,10" Padding="12" Style="{StaticResource SubtleCard}" CornerRadius="{StaticResource RadiusChip}"
+                                Visibility="{Binding ShowHubcapStats, Converter={StaticResource BoolToVis}}">
+                            <StackPanel>
+                                <!-- Real ProgressBar (Fluent-styled, same as PluginView/ModeView/FixesView).
+                                     HubcapUsagePercent is 0.0–1.0, so Maximum="1"; ProgressBar clamps past it.
+                                     Indeterminate (animated) until stats load, so the card is never blank. -->
+                                <ProgressBar
+                                    Height="6"
+                                    IsIndeterminate="{Binding HubcapStatsPending}"
+                                    Maximum="1"
+                                    Minimum="0"
+                                    Value="{Binding HubcapUsagePercent, Mode=OneWay}" />
+                                <TextBlock Margin="0,8,0,0" FontSize="{StaticResource FontEmphasis}"
+                                           Text="{Binding HubcapStatsText}"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Key input: only while NO key is saved. Once configured, the Refresh/Clear buttons +
+                         usage card above are the whole story; "Clear" is how you swap keys (it resets
+                         HubcapIsKeyConfigured, bringing this block back). The onboarding copy below reads
+                         wrong when a key already exists, hence the collapse. -->
+                    <StackPanel Visibility="{Binding HubcapIsKeyConfigured, Converter={StaticResource InverseBoolToVis}}">
+                        <TextBlock
+                            Style="{StaticResource FieldLabel}"
+                            Text="{x:Static res:Strings.Settings_HubcapKey}" />
+                        <TextBlock
+                            Margin="0,4,0,0"
+                            Style="{StaticResource MutedBodyText}"
+                            Text="{x:Static res:Strings.Settings_HubcapKey_Hint}"
+                            TextWrapping="Wrap" />
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <!-- SET-003: masked entry like the other API-key cards — key never
+                                 sits in the clear; built-in reveal toggle. -->
+                            <ui:PasswordBox
+                                FontFamily="Consolas"
+                                Password="{Binding HubcapKeyInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                AutomationProperties.Name="{x:Static res:Strings.Settings_HubcapKeyPlaceholder}"
+                                RevealButtonEnabled="True"
+                                ToolTip="{x:Static res:Strings.Settings_HubcapKeyPlaceholder}" />
+                            <ui:Button
+                                Grid.Column="1"
+                                Margin="8,0,0,0"
+                                Appearance="Secondary"
+                                Command="{Binding PasteHubcapKeyCommand}"
+                                Content="{x:Static res:Strings.Settings_Key_Paste}"
+                                IsEnabled="{Binding CanEditHubcapKey}" />
+                            <ui:Button
+                                Grid.Column="2"
+                                Margin="8,0,0,0"
+                                Appearance="Primary"
+                                Command="{Binding ValidateAndSaveHubcapKeyCommand}"
+                                Content="{x:Static res:Strings.Settings_HubcapValidate}"
+                                IsEnabled="{Binding CanEditHubcapKey}" />
+                        </Grid>
+                        <!-- Error text (only ever set by the two ValidateAndSaveHubcapKeyAsync failure paths,
+                             so it can never be orphaned by this collapse). -->
+                        <TextBlock
+                            Margin="0,8,0,0"
+                            FontSize="{StaticResource FontBody}"
+                            Foreground="{Binding HubcapKeyStatusColor}"
+                            Text="{Binding HubcapKeyStatus}"
+                            TextWrapping="Wrap"
+                            Visibility="{Binding HubcapKeyStatus, Converter={StaticResource NullToCollapsed}}" />
+                        <!-- "Get a key" link -->
+                        <TextBlock
+                            Margin="0,8,0,0"
+                            Style="{StaticResource MutedBodyText}"
+>
+                            <Run Text="{x:Static res:Strings.Settings_HubcapGetKey}" />
+                            <Hyperlink Command="{Binding OpenHubcapCommand}" Foreground="{StaticResource AccentBrush}">hubcapmanifest.com</Hyperlink>
+                        </TextBlock>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Ryuu auth key — same pattern as Hubcap, minus validation/stats (no endpoint for them) -->
+            <TextBlock x:Name="Section_Ryuu" Style="{StaticResource SectionHeader}" Text="{x:Static res:Strings.Settings_Section_Ryuu}" />
+            <Border Style="{StaticResource SubtleCard}">
+                <StackPanel Margin="14,12">
+                    <!-- Configured state: just a Clear button — nothing else to show. -->
+                    <StackPanel Visibility="{Binding RyuuIsKeyConfigured, Converter={StaticResource BoolToVis}}">
+                        <ui:Button
+                            Padding="14,7"
+                            HorizontalAlignment="Left"
+                            Command="{Binding ClearRyuuKeyCommand}"
+                            Content="{x:Static res:Strings.Settings_RyuuClear}"
+                            Icon="{ui:SymbolIcon Delete24}" />
+                        <TextBlock
+                            Margin="0,8,0,0"
+                            FontSize="{StaticResource FontBody}"
+                            Foreground="{StaticResource SuccessBrush}"
+                            Text="{Binding RyuuKeyStatus}"
+                            TextWrapping="Wrap"
+                            Visibility="{Binding RyuuKeyStatus, Converter={StaticResource NullToCollapsed}}" />
+                    </StackPanel>
+
+                    <StackPanel Visibility="{Binding RyuuIsKeyConfigured, Converter={StaticResource InverseBoolToVis}}">
+                        <TextBlock
+                            Style="{StaticResource FieldLabel}"
+                            Text="{x:Static res:Strings.Settings_RyuuKey}" />
+                        <TextBlock
+                            Margin="0,4,0,0"
+                            Style="{StaticResource MutedBodyText}"
+                            Text="{x:Static res:Strings.Settings_RyuuKey_Hint}"
+                            TextWrapping="Wrap" />
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ui:PasswordBox
+                                FontFamily="Consolas"
+                                Password="{Binding RyuuKeyInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                AutomationProperties.Name="{x:Static res:Strings.Settings_RyuuPlaceholder}"
+                                RevealButtonEnabled="True"
+                                ToolTip="{x:Static res:Strings.Settings_RyuuPlaceholder}" />
+                            <ui:Button
+                                Grid.Column="1"
+                                Margin="8,0,0,0"
+                                Appearance="Secondary"
+                                Command="{Binding PasteRyuuKeyCommand}"
+                                Content="{x:Static res:Strings.Settings_Key_Paste}" />
+                            <ui:Button
+                                Grid.Column="2"
+                                Margin="8,0,0,0"
+                                Appearance="Primary"
+                                Command="{Binding SaveRyuuKeyCommand}"
+                                Content="{x:Static res:Strings.Settings_RyuuSave}" />
+                        </Grid>
+                        <TextBlock
+                            Margin="0,8,0,0"
+                            Style="{StaticResource MutedBodyText}">
+                            <Run Text="{x:Static res:Strings.Settings_HubcapGetKey}" />
+                            <Hyperlink Command="{Binding OpenRyuuCommand}" Foreground="{StaticResource AccentBrush}">generator.ryuu.lol</Hyperlink>
+                        </TextBlock>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- ManifestDeX Pro key — same pattern as Ryuu: stored verbatim, no validation endpoint -->
+            <TextBlock x:Name="Section_ManifestDex" Style="{StaticResource SectionHeader}" Text="{x:Static res:Strings.Settings_Section_ManifestDex}" />
+            <Border Style="{StaticResource SubtleCard}">
+                <StackPanel Margin="14,12">
+                    <!-- Configured state: just a Clear button — nothing else to show. -->
+                    <StackPanel Visibility="{Binding ManifestDexIsKeyConfigured, Converter={StaticResource BoolToVis}}">
+                        <ui:Button
+                            Padding="14,7"
+                            HorizontalAlignment="Left"
+                            Command="{Binding ClearManifestDexKeyCommand}"
+                            Content="{x:Static res:Strings.Settings_ManifestDexClear}"
+                            Icon="{ui:SymbolIcon Delete24}" />
+                        <TextBlock
+                            Margin="0,8,0,0"
+                            FontSize="{StaticResource FontBody}"
+                            Foreground="{StaticResource SuccessBrush}"
+                            Text="{Binding ManifestDexKeyStatus}"
+                            TextWrapping="Wrap"
+                            Visibility="{Binding ManifestDexKeyStatus, Converter={StaticResource NullToCollapsed}}" />
+                    </StackPanel>
+
+                    <StackPanel Visibility="{Binding ManifestDexIsKeyConfigured, Converter={StaticResource InverseBoolToVis}}">
+                        <TextBlock
+                            Style="{StaticResource FieldLabel}"
+                            Text="{x:Static res:Strings.Settings_ManifestDexKey}" />
+                        <TextBlock
+                            Margin="0,4,0,0"
+                            Style="{StaticResource MutedBodyText}"
+                            Text="{x:Static res:Strings.Settings_ManifestDexKey_Hint}"
+                            TextWrapping="Wrap" />
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ui:PasswordBox
+                                FontFamily="Consolas"
+                                Password="{Binding ManifestDexKeyInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                AutomationProperties.Name="{x:Static res:Strings.Settings_ManifestDexPlaceholder}"
+                                RevealButtonEnabled="True"
+                                ToolTip="{x:Static res:Strings.Settings_ManifestDexPlaceholder}" />
+                            <ui:Button
+                                Grid.Column="1"
+                                Margin="8,0,0,0"
+                                Appearance="Secondary"
+                                Command="{Binding PasteManifestDexKeyCommand}"
+                                Content="{x:Static res:Strings.Settings_Key_Paste}" />
+                            <ui:Button
+                                Grid.Column="2"
+                                Margin="8,0,0,0"
+                                Appearance="Primary"
+                                Command="{Binding SaveManifestDexKeyCommand}"
+                                Content="{x:Static res:Strings.Settings_ManifestDexSave}" />
+                        </Grid>
+                        <TextBlock
+                            Margin="0,8,0,0"
+                            Style="{StaticResource MutedBodyText}">
+                            <Run Text="{x:Static res:Strings.Settings_HubcapGetKey}" />
+                            <Hyperlink Command="{Binding OpenManifestDexCommand}" Foreground="{StaticResource AccentBrush}">manifestdex.com</Hyperlink>
+                        </TextBlock>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- SteamGridDB key — optional cover-art fallback; same pattern as ManifestDeX -->
+            <TextBlock x:Name="Section_SteamGridDb" Style="{StaticResource SectionHeader}" Text="{x:Static res:Strings.Settings_Section_SteamGridDb}" />
+            <Border Style="{StaticResource SubtleCard}">
+                <StackPanel Margin="14,12">
+                    <StackPanel Visibility="{Binding SteamGridDbIsKeyConfigured, Converter={StaticResource BoolToVis}}">
+                        <ui:Button
+                            Padding="14,7"
+                            HorizontalAlignment="Left"
+                            Command="{Binding ClearSteamGridDbKeyCommand}"
+                            Content="{x:Static res:Strings.Settings_SteamGridDbClear}"
+                            Icon="{ui:SymbolIcon Delete24}" />
+                        <TextBlock
+                            Margin="0,8,0,0"
+                            FontSize="{StaticResource FontBody}"
+                            Foreground="{StaticResource SuccessBrush}"
+                            Text="{Binding SteamGridDbKeyStatus}"
+                            TextWrapping="Wrap"
+                            Visibility="{Binding SteamGridDbKeyStatus, Converter={StaticResource NullToCollapsed}}" />
+                    </StackPanel>
+
+                    <StackPanel Visibility="{Binding SteamGridDbIsKeyConfigured, Converter={StaticResource InverseBoolToVis}}">
+                        <TextBlock
+                            Style="{StaticResource FieldLabel}"
+                            Text="{x:Static res:Strings.Settings_SteamGridDbKey}" />
+                        <TextBlock
+                            Margin="0,4,0,0"
+                            Style="{StaticResource MutedBodyText}"
+                            Text="{x:Static res:Strings.Settings_SteamGridDbKey_Hint}"
+                            TextWrapping="Wrap" />
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ui:PasswordBox
+                                FontFamily="Consolas"
+                                Password="{Binding SteamGridDbKeyInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                AutomationProperties.Name="{x:Static res:Strings.Settings_SteamGridDbPlaceholder}"
+                                RevealButtonEnabled="True"
+                                ToolTip="{x:Static res:Strings.Settings_SteamGridDbPlaceholder}" />
+                            <ui:Button
+                                Grid.Column="1"
+                                Margin="8,0,0,0"
+                                Appearance="Secondary"
+                                Command="{Binding PasteSteamGridDbKeyCommand}"
+                                Content="{x:Static res:Strings.Settings_Key_Paste}" />
+                            <ui:Button
+                                Grid.Column="2"
+                                Margin="8,0,0,0"
+                                Appearance="Primary"
+                                Command="{Binding SaveSteamGridDbKeyCommand}"
+                                Content="{x:Static res:Strings.Settings_SteamGridDbSave}" />
+                        </Grid>
+                        <TextBlock
+                            Margin="0,8,0,0"
+                            Style="{StaticResource MutedBodyText}">
+                            <Run Text="{x:Static res:Strings.Settings_HubcapGetKey}" />
+                            <Hyperlink Command="{Binding OpenSteamGridDbCommand}" Foreground="{StaticResource AccentBrush}">steamgriddb.com</Hyperlink>
+                        </TextBlock>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Steam Web API key — optional enrichment for emulator applies; same pattern as SteamGridDB -->
+            <TextBlock x:Name="Section_SteamWebApi" Style="{StaticResource SectionHeader}" Text="{x:Static res:Strings.Settings_Section_SteamWebApi}" />
+            <Border Style="{StaticResource SubtleCard}">
+                <StackPanel Margin="14,12">
+                    <StackPanel Visibility="{Binding SteamWebApiIsKeyConfigured, Converter={StaticResource BoolToVis}}">
+                        <ui:Button
+                            Padding="14,7"
+                            HorizontalAlignment="Left"
+                            Command="{Binding ClearSteamWebApiKeyCommand}"
+                            Content="{x:Static res:Strings.Settings_SteamWebApiClear}"
+                            Icon="{ui:SymbolIcon Delete24}" />
+                        <TextBlock
+                            Margin="0,8,0,0"
+                            FontSize="{StaticResource FontBody}"
+                            Foreground="{StaticResource SuccessBrush}"
+                            Text="{Binding SteamWebApiKeyStatus}"
+                            TextWrapping="Wrap"
+                            Visibility="{Binding SteamWebApiKeyStatus, Converter={StaticResource NullToCollapsed}}" />
+                    </StackPanel>
+
+                    <StackPanel Visibility="{Binding SteamWebApiIsKeyConfigured, Converter={StaticResource InverseBoolToVis}}">
+                        <TextBlock
+                            Style="{StaticResource FieldLabel}"
+                            Text="{x:Static res:Strings.Settings_SteamWebApiKey}" />
+                        <TextBlock
+                            Margin="0,4,0,0"
+                            Style="{StaticResource MutedBodyText}"
+                            Text="{x:Static res:Strings.Settings_SteamWebApiKey_Hint}"
+                            TextWrapping="Wrap" />
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ui:PasswordBox
+                                FontFamily="Consolas"
+                                Password="{Binding SteamWebApiKeyInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                AutomationProperties.Name="{x:Static res:Strings.Settings_SteamWebApiPlaceholder}"
+                                RevealButtonEnabled="True"
+                                ToolTip="{x:Static res:Strings.Settings_SteamWebApiPlaceholder}" />
+                            <ui:Button
+                                Grid.Column="1"
+                                Margin="8,0,0,0"
+                                Appearance="Secondary"
+                                Command="{Binding PasteSteamWebApiKeyCommand}"
+                                Content="{x:Static res:Strings.Settings_Key_Paste}" />
+                            <ui:Button
+                                Grid.Column="2"
+                                Margin="8,0,0,0"
+                                Appearance="Primary"
+                                Command="{Binding SaveSteamWebApiKeyCommand}"
+                                Content="{x:Static res:Strings.Settings_SteamWebApiSave}" />
+                        </Grid>
+                        <TextBlock
+                            Margin="0,8,0,0"
+                            Style="{StaticResource MutedBodyText}">
+                            <Run Text="{x:Static res:Strings.Settings_HubcapGetKey}" />
+                            <Hyperlink Command="{Binding OpenSteamWebApiCommand}" Foreground="{StaticResource AccentBrush}">steamcommunity.com/dev/apikey</Hyperlink>
+                        </TextBlock>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Install behavior (Auto Update Apps + FastFetch) -->
+            <TextBlock x:Name="Section_Install" Style="{StaticResource SectionHeader}" Text="{x:Static res:Strings.Settings_Section_Install}" />
+            <Border Style="{StaticResource SubtleCard}">
+                <StackPanel>
+                    <!-- Auto Update Apps -->
+                    <Grid Margin="14,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock
+                                Style="{StaticResource FieldLabel}"
+                                Text="{x:Static res:Strings.Settings_AutoUpdateApps}" />
+                            <TextBlock
+                                Margin="0,4,0,0"
+                                Style="{StaticResource MutedBodyText}"
+                                Text="{x:Static res:Strings.Settings_AutoUpdateApps_Hint}"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ui:ToggleSwitch
+                            Grid.Column="1"
+                            Margin="12,0,0,0"
+                            VerticalAlignment="Center"
+                            AutomationProperties.Name="{x:Static res:Strings.Settings_AutoUpdateApps}"
+                            IsChecked="{Binding AutoUpdateApps, Mode=TwoWay}" />
+                    </Grid>
+                    <Border Style="{StaticResource RowDivider}" />
+                    <!-- FastFetch (same persisted setting as the Add screen's toggle) -->
+                    <Grid Margin="14,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock
+                                Style="{StaticResource FieldLabel}"
+                                Text="{x:Static res:Strings.Add_FastFetch}" />
+                            <TextBlock
+                                Margin="0,4,0,0"
+                                Style="{StaticResource MutedBodyText}"
+                                Text="{x:Static res:Strings.Add_FastFetch_Hint}"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ui:ToggleSwitch
+                            Grid.Column="1"
+                            Margin="12,0,0,0"
+                            VerticalAlignment="Center"
+                            AutomationProperties.Name="{x:Static res:Strings.Add_FastFetch}"
+                            IsChecked="{Binding FastFetch, Mode=TwoWay}" />
+                    </Grid>
+                    <Border Style="{StaticResource RowDivider}" />
+                    <!-- Native depot downloads (SteamKit2 in-process; falls back to the external tool) -->
+                    <Grid Margin="14,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock
+                                Style="{StaticResource FieldLabel}"
+                                Text="{x:Static res:Strings.Settings_NativeDepots}" />
+                            <TextBlock
+                                Margin="0,4,0,0"
+                                Style="{StaticResource MutedBodyText}"
+                                Text="{x:Static res:Strings.Settings_NativeDepots_Hint}"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ui:ToggleSwitch
+                            Grid.Column="1"
+                            Margin="12,0,0,0"
+                            VerticalAlignment="Center"
+                            AutomationProperties.Name="{x:Static res:Strings.Settings_NativeDepots}"
+                            IsChecked="{Binding UseSteamKitDepots, Mode=TwoWay}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- General (language) -->
+            <TextBlock x:Name="Section_General" Style="{StaticResource SectionHeader}" Text="{x:Static res:Strings.Settings_Section_General}" />
+            <Border Style="{StaticResource SubtleCard}">
+                <StackPanel>
+                    <!-- Language -->
+                    <StackPanel Margin="14,12">
+                        <TextBlock
+                            Style="{StaticResource FieldLabel}"
+                            Text="{x:Static res:Strings.Settings_Language}" />
+                        <ComboBox
+                            Margin="0,8,0,0"
+                            MinWidth="220"
+                            AutomationProperties.Name="{x:Static res:Strings.Settings_Language}"
+                            HorizontalAlignment="Left"
+                            DisplayMemberPath="Display"
+                            ItemsSource="{Binding LanguageOptions}"
+                            SelectedItem="{Binding SelectedLanguage}" />
+                        <TextBlock
+                            Margin="0,8,0,0"
+                            Style="{StaticResource MutedBodyText}"
+                            Text="{x:Static res:Strings.Settings_Language_Hint}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                    <Border Style="{StaticResource RowDivider}" />
+                    <!-- DNS resolution. Defaults to Automatic; see AppHttp for what each mode does. -->
+                    <StackPanel Margin="14,12">
+                        <TextBlock
+                            Style="{StaticResource FieldLabel}"
+                            Text="{x:Static res:Strings.Settings_Dns}" />
+                        <ComboBox
+                            Margin="0,8,0,0"
+                            MinWidth="220"
+                            AutomationProperties.Name="{x:Static res:Strings.Settings_Dns}"
+                            HorizontalAlignment="Left"
+                            DisplayMemberPath="Display"
+                            ItemsSource="{Binding DnsModeOptions}"
+                            SelectedItem="{Binding SelectedDnsMode}" />
+                        <TextBlock
+                            Margin="0,8,0,0"
+                            Style="{StaticResource MutedBodyText}"
+                            Text="{x:Static res:Strings.Settings_Dns_Hint}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Steam -->
+            <TextBlock x:Name="Section_Steam" Style="{StaticResource SectionHeader}" Text="{x:Static res:Strings.Settings_Section_Steam}" />
+            <Border Style="{StaticResource SubtleCard}">
+                <StackPanel Margin="14,12">
+                    <TextBlock
+                        Style="{StaticResource FieldLabel}"
+                        Text="{x:Static res:Strings.Settings_SteamLocation}" />
+                    <Grid Margin="0,8,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <ui:TextBox
+                            IsReadOnly="True"
+                            AutomationProperties.Name="{x:Static res:Strings.Settings_SteamLocation}"
+                            Text="{Binding SteamPath, Mode=OneWay}" />
+                        <ui:Button
+                            Grid.Column="1"
+                            Margin="8,0,0,0"
+                            Command="{Binding OverrideSteamFolderCommand}"
+                            Content="{x:Static res:Strings.Settings_Change}" />
+                        <ui:Button
+                            Grid.Column="2"
+                            Margin="8,0,0,0"
+                            Command="{Binding OpenSteamFolderCommand}"
+                            Content="{x:Static res:Strings.Settings_Open}"
+                            Icon="{ui:SymbolIcon FolderOpen24}" />
+                        <ui:Button
+                            Grid.Column="3"
+                            Margin="8,0,0,0"
+                            Command="{Binding ClearSteamOverrideCommand}"
+                            Content="{x:Static res:Strings.Settings_ResetToAuto}"
+                            Visibility="{Binding IsSteamOverridden, Converter={StaticResource BoolToVis}}" />
+                    </Grid>
+                    <TextBlock
+                        Margin="0,8,0,0"
+                        Style="{StaticResource MutedBodyText}"
+                        Text="{Binding SteamSource}" />
+                    <TextBlock
+                        Margin="0,6,0,0"
+                        Style="{StaticResource DangerText}"
+                        Text="{Binding SteamWarning}"
+                        TextWrapping="Wrap"
+                        Visibility="{Binding SteamWarning, Converter={StaticResource NullToCollapsed}}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Startup -->
+            <TextBlock x:Name="Section_Startup" Style="{StaticResource SectionHeader}" Text="{x:Static res:Strings.Settings_Section_Startup}" />
+            <Border Style="{StaticResource SubtleCard}">
+                <StackPanel>
+                    <!-- Start with Windows -->
+                    <Grid Margin="14,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock
+                                Style="{StaticResource FieldLabel}"
+                                Text="{x:Static res:Strings.Settings_StartWithWindows}" />
+                            <TextBlock
+                                Margin="0,4,0,0"
+                                Style="{StaticResource MutedBodyText}"
+                                Text="{x:Static res:Strings.Settings_StartWithWindows_Hint}"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ui:ToggleSwitch
+                            Grid.Column="1"
+                            Margin="12,0,0,0"
+                            VerticalAlignment="Center"
+                            AutomationProperties.Name="{x:Static res:Strings.Settings_StartWithWindows}"
+                            IsChecked="{Binding StartWithWindows, Mode=TwoWay}" />
+                    </Grid>
+                    <Border Style="{StaticResource RowDivider}" />
+                    <!-- Minimize to System Tray -->
+                    <Grid Margin="14,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock
+                                Style="{StaticResource FieldLabel}"
+                                Text="{x:Static res:Strings.Settings_MinimizeToTray}" />
+                            <TextBlock
+                                Margin="0,4,0,0"
+                                Style="{StaticResource MutedBodyText}"
+                                Text="{x:Static res:Strings.Settings_MinimizeToTray_Hint}"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ui:ToggleSwitch
+                            Grid.Column="1"
+                            Margin="12,0,0,0"
+                            VerticalAlignment="Center"
+                            AutomationProperties.Name="{x:Static res:Strings.Settings_MinimizeToTray}"
+                            IsChecked="{Binding MinimizeToTray, Mode=TwoWay}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Community -->
+            <TextBlock x:Name="Section_Community" Style="{StaticResource SectionHeader}" Text="{x:Static res:Strings.Settings_Section_Community}" />
+            <Border Style="{StaticResource SubtleCard}">
+                <Grid Margin="14,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock
+                            Style="{StaticResource FieldLabel}"
+                            Text="{x:Static res:Strings.Settings_DonateKeys}" />
+                        <TextBlock
+                            Margin="0,4,0,0"
+                            Style="{StaticResource MutedBodyText}"
+                            Text="{x:Static res:Strings.Settings_DonateKeys_Hint}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                    <ui:ToggleSwitch
+                        Grid.Column="1"
+                        Margin="12,0,0,0"
+                        VerticalAlignment="Center"
+                        AutomationProperties.Name="{x:Static res:Strings.Settings_DonateKeys}"
+                            IsChecked="{Binding DonateKeys, Mode=TwoWay}" />
+                </Grid>
+            </Border>
+            <Border Style="{StaticResource SubtleCard}">
+                <Grid Margin="14,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        Style="{StaticResource FieldLabel}"
+                        Text="{x:Static res:Strings.Settings_Website}" />
+                    <ui:Button
+                        Grid.Column="1"
+                        Appearance="Secondary"
+                        Command="{Binding OpenWebsiteCommand}"
+                        Icon="{ui:SymbolIcon Open24}"
+                        Content="{x:Static res:Strings.Settings_Website_Open}" />
+                </Grid>
+            </Border>
+
+            <!-- Diagnostics (OBS-002) -->
+            <TextBlock x:Name="Section_Diagnostics" Style="{StaticResource SectionHeader}" Text="{x:Static res:Strings.Settings_Section_Diagnostics}" />
+            <Border Style="{StaticResource SubtleCard}">
+                <StackPanel Margin="14,12">
+                    <TextBlock
+                        Style="{StaticResource FieldLabel}"
+                        Text="{x:Static res:Strings.Settings_Diag_Export}" />
+                    <TextBlock
+                        Margin="0,4,0,0"
+                        Style="{StaticResource MutedBodyText}"
+                        Text="{x:Static res:Strings.Settings_Diag_Hint}"
+                        TextWrapping="Wrap" />
+                    <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
+                        <ui:Button
+                            Appearance="Secondary"
+                            Command="{Binding ExportDiagnosticsCommand}"
+                            Content="{x:Static res:Strings.Settings_Diag_Export}"
+                            IsEnabled="{Binding IsExportingDiagnostics, Converter={StaticResource InverseBool}}" />
+                        <ui:Button
+                            Margin="8,0,0,0"
+                            Appearance="Secondary"
+                            Command="{Binding ToggleDiagnosticsSummaryCommand}"
+                            Icon="{ui:SymbolIcon Document24}"
+                            Content="{x:Static res:Strings.Settings_Diag_Summary}"
+                            IsEnabled="{Binding IsCollectingSummary, Converter={StaticResource InverseBool}}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
+                        <TextBlock
+                            Style="{StaticResource MutedBodyText}"
+                            Text="{Binding DiagnosticsStatus}"
+                            TextWrapping="Wrap"
+                            Visibility="{Binding DiagnosticsStatus, Converter={StaticResource NullToCollapsed}}" />
+                        <ui:Button
+                            Margin="8,0,0,0"
+                            Appearance="Secondary"
+                            Command="{Binding RevealDiagnosticsExportCommand}"
+                            Icon="{ui:SymbolIcon FolderOpen24}"
+                            AutomationProperties.Name="{x:Static res:Strings.Common_ShowInFolder}" ToolTip="{x:Static res:Strings.Common_ShowInFolder}"
+                            Visibility="{Binding HasExportedZip, Converter={StaticResource BoolToVis}}" />
+                    </StackPanel>
+                    <!-- In-app summary: environment, service health, queue, metrics, preflight. -->
+                    <Border
+                        Margin="0,10,0,0"
+                        Padding="10"
+                        BorderBrush="{StaticResource CardBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="{StaticResource RadiusChip}"
+                        Visibility="{Binding DiagnosticsSummary, Converter={StaticResource NullToCollapsed}}">
+                        <ScrollViewer MaxHeight="220" VerticalScrollBarVisibility="Auto">
+                            <TextBlock
+                                FontFamily="Consolas"
+                                Style="{StaticResource CaptionText}"
+                                Text="{Binding DiagnosticsSummary}"
+                                TextWrapping="Wrap" />
+                        </ScrollViewer>
+                    </Border>
+
+                    <!-- Data stores health (LT-DATA-002/003) — same audit as the `stores` CLI verb -->
+                    <Separator Margin="0,14" />
+                    <TextBlock
+                        Style="{StaticResource FieldLabel}"
+                        Text="{x:Static res:Strings.Settings_Stores_Title}" />
+                    <TextBlock
+                        Margin="0,4,0,0"
+                        Style="{StaticResource MutedBodyText}"
+                        Text="{x:Static res:Strings.Settings_Stores_Hint}"
+                        TextWrapping="Wrap" />
+                    <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
+                        <ui:Button
+                            Appearance="Secondary"
+                            Command="{Binding CheckStoresCommand}"
+                            Content="{x:Static res:Strings.Settings_Stores_Check}"
+                            IsEnabled="{Binding IsCheckingStores, Converter={StaticResource InverseBool}}" />
+                        <ui:Button
+                            Margin="8,0,0,0"
+                            Appearance="Secondary"
+                            Command="{Binding RepairStoresCommand}"
+                            Content="{x:Static res:Strings.Settings_Stores_Repair}"
+                            Visibility="{Binding HasCorruptStores, Converter={StaticResource BoolToVis}}" />
+                    </StackPanel>
+                    <TextBlock
+                        Margin="0,8,0,0"
+                        Style="{StaticResource MutedBodyText}"
+                        Text="{Binding StoresStatus}"
+                        TextWrapping="Wrap"
+                        AutomationProperties.LiveSetting="Polite"
+                        Visibility="{Binding StoresStatus, Converter={StaticResource NullToCollapsed}}" />
+                    <Border
+                        Margin="0,10,0,0"
+                        Padding="10"
+                        BorderBrush="{StaticResource CardBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="{StaticResource RadiusChip}"
+                        Visibility="{Binding StoresSummary, Converter={StaticResource NullToCollapsed}}">
+                        <ScrollViewer MaxHeight="220" VerticalScrollBarVisibility="Auto">
+                            <TextBlock
+                                FontFamily="Consolas"
+                                Style="{StaticResource CaptionText}"
+                                Text="{Binding StoresSummary}"
+                                TextWrapping="Wrap" />
+                        </ScrollViewer>
+                    </Border>
+
+                    <Separator Margin="0,14" />
+
+                    <!-- LuaVault storage (CACHE-002) -->
+                    <TextBlock
+                        Style="{StaticResource FieldLabel}"
+                        Text="{x:Static res:Strings.Settings_Vault_Title}" />
+                    <TextBlock
+                        Margin="0,4,0,0"
+                        Style="{StaticResource MutedBodyText}"
+                        Text="{x:Static res:Strings.Settings_Vault_Hint}"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        Margin="0,8,0,0"
+                        FontSize="{StaticResource FontBody}"
+                        Text="{Binding VaultStatsText}"
+                        Visibility="{Binding VaultStatsText, Converter={StaticResource NullToCollapsed}}" />
+                    <ui:Button
+                        Margin="0,10,0,0"
+                        HorizontalAlignment="Left"
+                        Appearance="Secondary"
+                        Command="{Binding CleanupVaultCommand}"
+                        Content="{x:Static res:Strings.Settings_Vault_Clean}"
+                        IsEnabled="{Binding IsCleaningVault, Converter={StaticResource InverseBool}}" />
+                    <TextBlock
+                        Margin="0,8,0,0"
+                        Style="{StaticResource SuccessText}"
+                        Text="{Binding VaultCleanupStatus}"
+                        TextWrapping="Wrap"
+                        Visibility="{Binding VaultCleanupStatus, Converter={StaticResource NullToCollapsed}}"/>
+
+                    <Separator Margin="0,14" />
+
+                    <!-- Per-cache management (CACHE-001) -->
+                    <ItemsControl ItemsSource="{Binding CacheRows}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="160" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock FontSize="{StaticResource FontEmphasis}" Text="{Binding Cache.DisplayName}" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Style="{StaticResource MutedBodyText}" 
+                                        Text="{Binding StatsText}" VerticalAlignment="Center" />
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock FontSize="{StaticResource FontSmall}" Foreground="{StaticResource SuccessBrush}" Margin="0,0,8,0"
+                                                   Text="{Binding ClearedNote}" VerticalAlignment="Center"
+                                                   Visibility="{Binding ClearedNote, Converter={StaticResource NullToCollapsed}}" />
+                                        <ui:Button Appearance="Secondary" FontSize="{StaticResource FontSmall}" Padding="10,3"
+                                                   Command="{Binding DataContext.ClearCacheCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                   CommandParameter="{Binding}"
+                                                   Content="{x:Static res:Strings.Settings_Cache_Clear}"
+                                                   IsEnabled="{Binding Cache.CanClear}" />
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock
+                        Margin="0,6,0,0"
+                        Style="{StaticResource CaptionText}"
+                        Text="{x:Static res:Strings.Settings_Cache_Notes}"
+                        TextWrapping="Wrap" />
+
+                    <Separator Margin="0,14" />
+
+                    <!-- SET-004: reset preferences — keeps Steam path, mode, language and API keys. -->
+                    <TextBlock
+                        Style="{StaticResource FieldLabel}"
+                        Text="{x:Static res:Strings.Settings_ResetPrefs}" />
+                    <TextBlock
+                        Margin="0,4,0,0"
+                        Style="{StaticResource MutedBodyText}"
+                        Text="{x:Static res:Strings.Settings_ResetPrefs_Hint}"
+                        TextWrapping="Wrap" />
+                    <ui:Button
+                        Margin="0,10,0,0"
+                        HorizontalAlignment="Left"
+                        Appearance="Secondary"
+                        Command="{Binding ResetPreferencesCommand}"
+                        Content="{x:Static res:Strings.Settings_ResetPrefs}" />
+
+                    <Separator Margin="0,14" />
+
+                    <!-- SET-006: export/import — secrets never travel; import shows a preview confirm. -->
+                    <TextBlock
+                        Style="{StaticResource FieldLabel}"
+                        Text="{x:Static res:Strings.Settings_Transfer_Title}" />
+                    <TextBlock
+                        Margin="0,4,0,0"
+                        Style="{StaticResource MutedBodyText}"
+                        Text="{x:Static res:Strings.Settings_Transfer_Hint}"
+                        TextWrapping="Wrap" />
+                    <StackPanel Margin="0,10,0,0" Orientation="Horizontal">
+                        <ui:Button
+                            Appearance="Secondary"
+                            Command="{Binding ExportSettingsCommand}"
+                            Content="{x:Static res:Strings.Settings_Export}" />
+                        <ui:Button
+                            Margin="8,0,0,0"
+                            Appearance="Secondary"
+                            Command="{Binding ImportSettingsCommand}"
+                            Content="{x:Static res:Strings.Settings_Import}" />
+                    </StackPanel>
+                    <TextBlock
+                        Margin="0,8,0,0"
+                        Style="{StaticResource SuccessText}"
+                        Text="{Binding TransferStatus}"
+                        TextWrapping="Wrap"
+                        Visibility="{Binding TransferStatus, Converter={StaticResource NullToCollapsed}}"/>
+                    <TextBlock
+                        Margin="0,8,0,0"
+                        Style="{StaticResource SuccessText}"
+                        Text="{Binding ResetPrefsStatus}"
+                        TextWrapping="Wrap"
+                        Visibility="{Binding ResetPrefsStatus, Converter={StaticResource NullToCollapsed}}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- COPY-002: glossary — the jargon the rest of the app uses, in one place. -->
+            <TextBlock x:Name="Section_Glossary" Style="{StaticResource SectionHeader}" Text="{x:Static res:Strings.Settings_Section_Glossary}" />
+            <Border Style="{StaticResource SubtleCard}">
+                <StackPanel Margin="14,12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="130" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <StackPanel.Resources>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontSize" Value="{StaticResource FontBody}" />
+                                    <Setter Property="FontWeight" Value="SemiBold" />
+                                    <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+                                </Style>
+                            </StackPanel.Resources>
+                            <TextBlock Text="{x:Static res:Strings.Glossary_T_Lua}" />
+                            <TextBlock Margin="0,10,0,0" Text="{x:Static res:Strings.Glossary_T_Depot}" />
+                            <TextBlock Margin="0,10,0,0" Text="{x:Static res:Strings.Glossary_T_Preset}" />
+                            <TextBlock Margin="0,10,0,0" Text="{x:Static res:Strings.Glossary_T_Fix}" />
+                            <TextBlock Margin="0,10,0,0" Text="{x:Static res:Strings.Glossary_T_Plugin}" />
+                            <TextBlock Margin="0,10,0,0" Text="{x:Static res:Strings.Glossary_T_Loader}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <StackPanel.Resources>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontSize" Value="{StaticResource FontBody}" />
+                                    <Setter Property="Foreground" Value="{StaticResource MutedTextBrush}" />
+                                    <Setter Property="TextWrapping" Value="Wrap" />
+                                </Style>
+                            </StackPanel.Resources>
+                            <TextBlock Text="{x:Static res:Strings.Glossary_D_Lua}" />
+                            <TextBlock Margin="0,10,0,0" Text="{x:Static res:Strings.Glossary_D_Depot}" />
+                            <TextBlock Margin="0,10,0,0" Text="{x:Static res:Strings.Glossary_D_Preset}" />
+                            <TextBlock Margin="0,10,0,0" Text="{x:Static res:Strings.Glossary_D_Fix}" />
+                            <TextBlock Margin="0,10,0,0" Text="{x:Static res:Strings.Glossary_D_Plugin}" />
+                            <TextBlock Margin="0,10,0,0" Text="{x:Static res:Strings.Glossary_D_Loader}" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Manifest sources -->
+            <TextBlock x:Name="Section_Sources" Style="{StaticResource SectionHeader}" Text="{x:Static res:Strings.Settings_Section_Sources}" />
+            <Border Style="{StaticResource SubtleCard}">
+                <StackPanel Margin="14,12">
+                    <TextBlock
+                        Style="{StaticResource MutedBodyText}"
+                        Text="{x:Static res:Strings.Settings_SourcePacks_Hint}"
+                        TextWrapping="Wrap" />
+
+                    <!-- One row per pack. The switch writes through to the registry's disabled.json:
+                         off removes every source the pack declares from all fetch paths without
+                         touching the file — the built-in pack's switch is disabled (no file to
+                         switch off). No inner scroller: a nested one traps the wheel for the page. -->
+                    <ItemsControl Margin="0,10,0,0" ItemsSource="{Binding SourcePacks}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,0,0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        Style="{StaticResource MutedBodyText}"
+                                        Text="{Binding Label}"
+                                        TextWrapping="Wrap" />
+                                    <ui:ToggleSwitch
+                                        Grid.Column="1"
+                                        VerticalAlignment="Center"
+                                        IsEnabled="{Binding CanToggle}"
+                                        ToolTip="{x:Static res:Strings.Settings_SourcePacks_ToggleTip}"
+                                        AutomationProperties.Name="{Binding Label}"
+                                        IsChecked="{Binding IsEnabled, Mode=TwoWay}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <ui:Button
+                        Margin="0,12,0,0"
+                        HorizontalAlignment="Left"
+                        Command="{Binding OpenSourcesFolderCommand}"
+                        Content="{x:Static res:Strings.Settings_SourcePacks_Open}"
+                        Icon="{ui:SymbolIcon FolderOpen24}" />
+
+                    <!-- API keys declared by pack sources (auth.keyId). One row per credential
+                         slot — the write path for SettingsService.SetProviderKey. -->
+                    <TextBlock
+                        Margin="0,14,0,0"
+                        Style="{StaticResource FieldLabel}"
+                        Text="{x:Static res:Strings.Settings_ProviderKeys_Label}"
+                        Visibility="{Binding HasProviderKeys, Converter={StaticResource BoolToVis}}" />
+                    <ItemsControl Margin="0,8,0,0" ItemsSource="{Binding ProviderKeys}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="0,0,0,10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock
+                                            VerticalAlignment="Center"
+                                            FontWeight="SemiBold"
+                                            Style="{StaticResource MutedBodyText}"
+                                            Text="{Binding KeyId}" />
+                                        <TextBlock
+                                            Grid.Column="1"
+                                            VerticalAlignment="Center"
+                                            Style="{StaticResource CaptionText}"
+                                            Text="{Binding StateText}" />
+                                    </Grid>
+                                    <Grid Margin="0,6,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <ui:PasswordBox
+                                            FontFamily="Consolas"
+                                            Password="{Binding KeyInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                            AutomationProperties.Name="{Binding KeyId}"
+                                            RevealButtonEnabled="True" />
+                                        <ui:Button
+                                            Grid.Column="1"
+                                            Margin="8,0,0,0"
+                                            Appearance="Secondary"
+                                            Command="{Binding PasteProviderKeyCommand}"
+                                            Content="{x:Static res:Strings.Settings_Key_Paste}" />
+                                        <ui:Button
+                                            Grid.Column="2"
+                                            Margin="8,0,0,0"
+                                            Appearance="Secondary"
+                                            Command="{Binding SaveProviderKeyCommand}"
+                                            Content="{x:Static res:Strings.Settings_ProviderKey_Save}" />
+                                        <ui:Button
+                                            Grid.Column="3"
+                                            Margin="8,0,0,0"
+                                            Appearance="Secondary"
+                                            Command="{Binding ClearProviderKeyCommand}"
+                                            Content="{x:Static res:Strings.Settings_ProviderKey_Clear}"
+                                            Visibility="{Binding IsConfigured, Converter={StaticResource BoolToVis}}" />
+                                    </Grid>
+                                    <TextBlock
+                                        Margin="0,4,0,0"
+                                        Style="{StaticResource MutedBodyText}"
+                                        Text="{Binding Status}"
+                                        TextWrapping="Wrap"
+                                        AutomationProperties.LiveSetting="Polite"
+                                        Visibility="{Binding Status, Converter={StaticResource NullToCollapsed}}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Provider health: state + score per source, worst-first. Fed by ProviderRegistry —
+                 a provider with no reports yet simply doesn't appear. -->
+            <Border Style="{StaticResource SubtleCard}" Margin="0,14,0,0">
+                <StackPanel Margin="14,12">
+                    <TextBlock
+                        Style="{StaticResource MutedBodyText}"
+                        Text="{x:Static res:Strings.Settings_Providers_Hint}"
+                        TextWrapping="Wrap" />
+
+                    <ItemsControl Margin="0,10,0,0" ItemsSource="{Binding Providers}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="0,0,0,4">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock
+                                            Style="{StaticResource MutedBodyText}"
+                                            Text="{Binding Name}" />
+                                        <TextBlock
+                                            Grid.Column="1"
+                                            Margin="10,0,0,0"
+                                            Style="{StaticResource CaptionText}"
+                                            Text="{Binding LastLatencyMs, StringFormat='{}{0:0} ms'}"
+                                            Visibility="{Binding LastLatencyMs, Converter={StaticResource NullToCollapsed}}" />
+                                        <TextBlock
+                                            Grid.Column="2"
+                                            Margin="10,0,0,0"
+                                            Style="{StaticResource CaptionText}"
+                                            Text="{Binding State}" />
+                                    </Grid>
+                                    <TextBlock
+                                        Style="{StaticResource CaptionText}"
+                                        Text="{Binding LastError}"
+                                        TextTrimming="CharacterEllipsis"
+                                        Visibility="{Binding LastError, Converter={StaticResource NullToCollapsed}}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock
+                        Style="{StaticResource MutedBodyText}"
+                        Text="{x:Static res:Strings.Settings_Providers_None}"
+                        Visibility="{Binding HasProviders, Converter={StaticResource InverseBoolToVis}}" />
+
+                    <!-- Upstream releases for the tools/datasets the app consumes (Atom feeds). -->
+                    <TextBlock
+                        Margin="0,10,0,0"
+                        Style="{StaticResource MutedBodyText}"
+                        Text="{x:Static res:Strings.Settings_Updates_Title}"
+                        Visibility="{Binding HasSourceUpdates, Converter={StaticResource BoolToVis}}" />
+                    <ItemsControl Margin="0,4,0,0" ItemsSource="{Binding SourceUpdates}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <ui:HyperlinkButton
+                                    Margin="0,2,0,0"
+                                    Command="{Binding DataContext.OpenSourceUpdateLinkCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                    CommandParameter="{Binding}"
+                                    Content="{Binding Display}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

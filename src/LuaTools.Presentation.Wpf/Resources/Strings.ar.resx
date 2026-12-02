@@ -1,0 +1,940 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:schema id="root">
+    <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xs:element name="root" ns1:IsDataSet="true">
+      <xs:complexType>
+        <xs:choice maxOccurs="unbounded">
+          <xs:element name="metadata">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" />
+              </xs:sequence>
+              <xs:attribute name="name" use="required" type="xsd:string" />
+              <xs:attribute name="type" type="xsd:string" />
+              <xs:attribute name="mimetype" type="xsd:string" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="assembly">
+            <xs:complexType>
+              <xs:attribute name="alias" type="xsd:string" />
+              <xs:attribute name="name" type="xsd:string" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="data">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+                <xs:element name="comment" type="xsd:string" minOccurs="0" ns1:Ordinal="2" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" ns1:Ordinal="1" />
+              <xs:attribute name="type" type="xsd:string" ns1:Ordinal="3" />
+              <xs:attribute name="mimetype" type="xsd:string" ns1:Ordinal="4" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="resheader">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" />
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  
+  <data name="Nav_Home" xml:space="preserve"><value>الرئيسية</value></data>
+  <data name="Nav_Add" xml:space="preserve"><value>إضافة</value></data>
+  <data name="Nav_Manage" xml:space="preserve"><value>إدارة</value></data>
+  <data name="Nav_Mode" xml:space="preserve"><value>الوضع</value></data>
+  <data name="Nav_Fixes" xml:space="preserve"><value>الإصلاحات</value></data>
+  <data name="Nav_RestartSteam" xml:space="preserve"><value>إعادة تشغيل Steam</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>الإعدادات</value></data>
+  <data name="Nav_SignInDiscord" xml:space="preserve"><value>تسجيل الدخول عبر Discord</value></data>
+  <data name="Nav_WaitingForBrowser" xml:space="preserve"><value>في انتظار المتصفح…</value></data>
+  <data name="Nav_Footer_Guest" xml:space="preserve"><value>تتصفح كضيف</value></data>
+  <data name="Nav_Footer_LoggedIn" xml:space="preserve"><value>تم تسجيل الدخول</value></data>
+  <data name="Main_RestartSteam_Ask" xml:space="preserve"><value>إعادة تشغيل Steam الآن؟ سيؤدي ذلك إلى إغلاق Steam وأي ألعاب قيد التشغيل ثم إعادة تشغيله.</value></data>
+
+  
+  <data name="Settings_Title" xml:space="preserve"><value>الإعدادات</value></data>
+  <data name="Settings_Section_Account" xml:space="preserve"><value>الحساب</value></data>
+  <data name="Settings_Section_General" xml:space="preserve"><value>عام</value></data>
+  <data name="Settings_Section_Steam" xml:space="preserve"><value>STEAM</value></data>
+  <data name="Settings_Section_Install" xml:space="preserve"><value>التثبيت</value></data>
+  <data name="Settings_Section_Community" xml:space="preserve"><value>المجتمع</value></data>
+  <data name="Settings_SignOut" xml:space="preserve"><value>تسجيل الخروج</value></data>
+  <data name="Settings_BrowsingAsGuest" xml:space="preserve"><value>تتصفح كضيف</value></data>
+  <data name="Settings_GuestHint" xml:space="preserve"><value>سجّل الدخول لتنزيل الملفات وفتح محتوى DLC</value></data>
+  <data name="Settings_SignInDiscord" xml:space="preserve"><value>تسجيل الدخول عبر Discord</value></data>
+  <data name="Settings_BotCode_Hint" xml:space="preserve"><value>لديك رمز؟ شغّل /login في ديسكورد وأدخله هنا.</value></data>
+  <data name="Settings_BotCode_Placeholder" xml:space="preserve"><value>A3X9K2</value></data>
+  <data name="Settings_BotCode_Redeem" xml:space="preserve"><value>استبدال</value></data>
+  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>انتهت صلاحية الرمز — شغّل /login مرة أخرى.</value></data>
+  <data name="Settings_BotCode_Invalid" xml:space="preserve"><value>رمز غير صالح أو غير معروف.</value></data>
+  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>خطأ في الخادم — حاول مرة أخرى.</value></data>
+  <data name="Settings_BotLink_Title" xml:space="preserve"><value>أكمل ربط حسابك</value></data>
+  <data name="Settings_BotLink_Body" xml:space="preserve"><value>لقد سجّلت الدخول بحساب ديسكورد مؤقت. سجّل الدخول في lua.tools، ثم شغّل /login مرة أخرى وأدخل الرمز لربط حسابك الكامل.</value></data>
+  <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>تجاهل</value></data>
+  <data name="Settings_LoginRequired" xml:space="preserve"><value>تسجيل الدخول مطلوب لهذا الإجراء.</value></data>
+  <data name="Settings_Section_Hubcap" xml:space="preserve"><value>HUBCAP</value></data>
+  <data name="Settings_HubcapKey" xml:space="preserve"><value>مفتاح Hubcap API</value></data>
+  <data name="Settings_HubcapKey_Hint" xml:space="preserve"><value>الصق مفتاح Hubcap API الخاص بك لفتح ملفات Hubcap. يتصل التطبيق بـ Hubcap مباشرةً باستخدام مفتاحك.</value></data>
+  <data name="Settings_HubcapKeyPlaceholder" xml:space="preserve"><value>الصق مفتاح API الخاص بك (smm_…)</value></data>
+  <data name="Settings_HubcapValidate" xml:space="preserve"><value>تحقق واحفظ</value></data>
+  <data name="Settings_HubcapClear" xml:space="preserve"><value>مسح</value></data>
+  <data name="Settings_HubcapGetKey" xml:space="preserve"><value>احصل على مفتاح من</value></data>
+  <data name="Settings_HubcapKeyOk" xml:space="preserve"><value>{0}/{1} طلبات اليوم</value></data>
+  <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>{0}/{1} اليوم · تنتهي في {2}</value></data>
+  <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>لا يبدو أن هذا مفتاح صالح (smm_…).</value></data>
+  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>تعذّر التحقق من المفتاح — قد يكون غير صالح أو منتهي الصلاحية أو يتعذّر الوصول إلى Hubcap.</value></data>
+  <data name="Settings_HubcapRefresh" xml:space="preserve"><value>تحديث</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>اللغة</value></data>
+  <data name="Settings_Language_Hint" xml:space="preserve"><value>اختر لغة عرض التطبيق. تُطبَّق بعد إعادة التشغيل.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>افتراضي النظام</value></data>
+  <data name="Settings_Dns" xml:space="preserve"><value>تحليل DNS</value></data>
+  <data name="Settings_Dns_Hint" xml:space="preserve"><value>إذا كان مزوّد خدمتك يحجب lua.tools، يمكن للتطبيق تحليل العناوين عبر Cloudflare (1.1.1.1) بدلاً من محلّل النظام. الوضع «تلقائي» لا ينتقل إلا بعد فشل DNS المعتاد.</value></data>
+  <data name="Settings_Dns_Auto" xml:space="preserve"><value>تلقائي</value></data>
+  <data name="Settings_Dns_Always" xml:space="preserve"><value>استخدم Cloudflare دائمًا</value></data>
+  <data name="Settings_Dns_Never" xml:space="preserve"><value>استخدم DNS النظام فقط</value></data>
+  <data name="Settings_SteamLocation" xml:space="preserve"><value>موقع Steam</value></data>
+  <data name="Settings_Change" xml:space="preserve"><value>تغيير…</value></data>
+  <data name="Settings_Open" xml:space="preserve"><value>فتح</value></data>
+  <data name="Settings_ResetToAuto" xml:space="preserve"><value>إعادة التعيين إلى التلقائي</value></data>
+  <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>تحديث الألعاب تلقائيًا (عدم تثبيت الملفات)</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>يثبّت دون تثبيت إصدار محدد، فيُبقي Steam الألعاب محدّثة. أوقفه لتثبيت الألعاب على الإصدار الذي نُزّل.</value></data>
+  <data name="Settings_DonateKeys" xml:space="preserve"><value>التبرع بمفاتيح فك التشفير</value></data>
+  <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>شارك مفاتيح فك تشفير مستودعات Steam الفائضة لتوسيع مجمّع المجتمع. تُرسَل المفاتيح المُتحقَّق منها فقط — دون أي معلومات حساب أو بيانات شخصية.</value></data>
+  <data name="Settings_SteamNotFound" xml:space="preserve"><value>لم يُعثر على Steam</value></data>
+  <data name="Settings_SteamSource_Custom" xml:space="preserve"><value>موقع مخصص</value></data>
+  <data name="Settings_SteamSource_NotFound" xml:space="preserve"><value>غير موجود</value></data>
+  <data name="Settings_SteamSource_Auto" xml:space="preserve"><value>تم اكتشافه تلقائيًا من السجل</value></data>
+  <data name="Settings_SteamWarning_NoExe" xml:space="preserve"><value>لم يُعثر على steam.exe في هذا المجلد.</value></data>
+  <data name="Settings_ChooseSteamFolder" xml:space="preserve"><value>اختر مجلد Steam الخاص بك</value></data>
+
+  
+  <data name="Lang_Changed_Title" xml:space="preserve"><value>تم تغيير اللغة</value></data>
+  <data name="Lang_Changed_Body" xml:space="preserve"><value>أعد تشغيل التطبيق لتطبيق اللغة الجديدة.</value></data>
+  <data name="Lang_Changed_Restart" xml:space="preserve"><value>أعد التشغيل الآن</value></data>
+
+  
+  <data name="Home_Welcome" xml:space="preserve"><value>مرحبًا بك في LuaTools</value></data>
+  <data name="Home_LuasOnBoard" xml:space="preserve"><value>ملفات Lua المتوفرة</value></data>
+  <data name="Home_PluginStatus" xml:space="preserve"><value>حالة الإضافة</value></data>
+  <data name="Home_RecentlyAdded" xml:space="preserve"><value>أُضيفت مؤخرًا</value></data>
+  <data name="Home_ViewDetails" xml:space="preserve"><value>عرض التفاصيل</value></data>
+  <data name="Home_CheckingSteam" xml:space="preserve"><value>جارٍ التحقق من Steam…</value></data>
+  <data name="Home_SteamDetected" xml:space="preserve"><value>تم اكتشاف Steam · {0}</value></data>
+  <data name="Home_SteamNotFound" xml:space="preserve"><value>لم يُعثر على Steam — حدّد موقعه في الإعدادات.</value></data>
+  <data name="Home_BrowsingAsGuest" xml:space="preserve"><value>تتصفح كضيف</value></data>
+  <data name="Home_SignedIn" xml:space="preserve"><value>تم تسجيل الدخول</value></data>
+  <data name="Home_SignedInAs" xml:space="preserve"><value>تم تسجيل الدخول باسم {0}</value></data>
+  <data name="Home_NoModeSelected" xml:space="preserve"><value>لم يُحدَّد أي وضع</value></data>
+  <data name="Home_ModeIs" xml:space="preserve"><value>الوضع · {0}</value></data>
+
+  
+  <data name="Mode_Title" xml:space="preserve"><value>الوضع</value></data>
+  <data name="Mode_Subtitle" xml:space="preserve"><value>بدّل الواجهة الخلفية المستخدمة لفتح الألعاب المُضافة عبر LuaTools — وضع واحد نشط في كل مرة.</value></data>
+  <data name="Mode_CheckForUpdates" xml:space="preserve"><value>التحقق من التحديثات</value></data>
+  <data name="Mode_Active" xml:space="preserve"><value>نشط</value></data>
+  <data name="Mode_Recommended" xml:space="preserve"><value>موصى به</value></data>
+  <data name="Mode_Confirm_Body" xml:space="preserve"><value>سيُغلَق Steam ليتسنى تغيير ملفاته، ثم يُعاد تشغيله تلقائيًا. ستتوقف أي ألعاب أو تنزيلات قيد التشغيل.</value></data>
+  <data name="Mode_Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Mode_CloseSteamContinue" xml:space="preserve"><value>إغلاق Steam والمتابعة</value></data>
+  
+  <data name="Mode_Desc_Bst" xml:space="preserve"><value>نسخة مفتوحة المصدر من OpenSteamTools يطوّرها فريق LuaTools باستمرار. مع إصلاحات وميزات جديدة!</value></data>
+  <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>إدارة</value></data>
+  <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>تعذّر تنزيل CloudRedirect أو تشغيله.</value></data>
+  <data name="Mode_Desc_Ost" xml:space="preserve"><value>إصدار ليلي من OpenSteamTools مبني من أحدث المصادر. أحدث الإصلاحات، لكنه قد يكون أقل استقرارًا.</value></data>
+  <data name="Mode_UserManaged" xml:space="preserve"><value>الأمر متروك لك الآن</value></data>
+  <data name="Mode_Desc_Custom" xml:space="preserve"><value>استخدم حل فتح القفل الخاص بك، لن نتدخل فيه</value></data>
+  <data name="Mode_Name_Custom" xml:space="preserve"><value>أداة فتح مخصصة</value></data>
+  <data name="Mode_Experimental" xml:space="preserve"><value>تجريبي</value></data>
+  <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>دعم CloudRedirect</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>يعيد دعم Steam Cloud الأصلي عبر مزوّدي تخزين خارجيين مثل Google Drive / OneDrive / Cloudflare R2 وغيرها. متوافق حاليًا مع OpenSteamTools / BetterSteamTools فقط. لا تنسَ إعداده بالضغط على "إدارة" بعد التفعيل، ثم أعد تشغيل Steam!</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>اختر OpenSteamTools / BetterSteamTools لاستخدام CloudRedirect.</value></data>
+  <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>تفعيل</value></data>
+  <data name="Mode_CloudRedirect_Disable" xml:space="preserve"><value>تعطيل</value></data>
+  <data name="Mode_CloudRedirect_Status_Enabled" xml:space="preserve"><value>مُفعَّل.</value></data>
+  <data name="Mode_CloudRedirect_Status_Disabled" xml:space="preserve"><value>مثبّت لكنه معطّل.</value></data>
+  <data name="Mode_CloudRedirect_Status_NotInstalled" xml:space="preserve"><value>غير مثبّت بعد.</value></data>
+  <data name="Mode_CloudRedirect_Status_UpdateAvailable" xml:space="preserve"><value>يتوفّر تحديث.</value></data>
+  <data name="Mode_CloudRedirect_Toast_Enabled" xml:space="preserve"><value>تم التفعيل — أعد تشغيل Steam للتطبيق.</value></data>
+  <data name="Mode_CloudRedirect_Toast_Disabled" xml:space="preserve"><value>تم التعطيل — أعد تشغيل Steam للتطبيق.</value></data>
+  <data name="Mode_CloudRedirect_Toast_Updated" xml:space="preserve"><value>تم التحديث — أعد تشغيل Steam للتطبيق.</value></data>
+  <data name="Onboarding_Title" xml:space="preserve"><value>مرحبًا بك في تطبيق LuaTools!</value></data>
+  <data name="Onboarding_SignIn_Blurb" xml:space="preserve"><value>سجّل الدخول لفتح إضافة الألعاب والإصلاحات.</value></data>
+  <data name="Onboarding_SignedIn" xml:space="preserve"><value>تم تسجيل الدخول ✓</value></data>
+  <data name="Onboarding_Recommended_Title" xml:space="preserve"><value>تطبيق الإعدادات الموصى بها</value></data>
+  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>الوضع: BetterSteamTools · تشغيل FastFetch</value></data>
+  <data name="Onboarding_Plugin_Title" xml:space="preserve"><value>تثبيت إضافتنا الشهيرة</value></data>
+  <data name="Onboarding_Plugin_Detail" xml:space="preserve"><value>يضيف زر "Add via LuaTools" إلى صفحات متجر Steam.</value></data>
+  <data name="Onboarding_Yes" xml:space="preserve"><value>نعم من فضلك</value></data>
+  <data name="Onboarding_No" xml:space="preserve"><value>لا شكرًا</value></data>
+  <data name="Onboarding_Go" xml:space="preserve"><value>هيا بنا!</value></data>
+  <data name="Onboarding_Applying" xml:space="preserve"><value>جارٍ الإعداد…</value></data>
+  <data name="Mode_Checking" xml:space="preserve"><value>جارٍ التحقق…</value></data>
+  <data name="Mode_StatusUnavailable" xml:space="preserve"><value>الحالة غير متاحة (غير متصل؟)</value></data>
+  <data name="Mode_NotActive" xml:space="preserve"><value>غير نشط</value></data>
+  <data name="Mode_NotInstalled" xml:space="preserve"><value>غير مثبَّت</value></data>
+  <data name="Mode_UpToDate" xml:space="preserve"><value>محدَّث</value></data>
+  <data name="Mode_UpdateAvailable" xml:space="preserve"><value>يتوفر تحديث</value></data>
+  <data name="Mode_Btn_Reinstall" xml:space="preserve"><value>إعادة التثبيت</value></data>
+  <data name="Mode_Btn_Update" xml:space="preserve"><value>تحديث</value></data>
+  <data name="Mode_Btn_Install" xml:space="preserve"><value>تثبيت</value></data>
+  <data name="Mode_Btn_Switch" xml:space="preserve"><value>التبديل إلى هذا</value></data>
+  <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>إعادة تثبيت {0}؟</value></data>
+  <data name="Mode_Confirm_Switch" xml:space="preserve"><value>التبديل إلى {0}؟</value></data>
+  <data name="Mode_Toast_Updated" xml:space="preserve"><value>تم تحديث الوضع</value></data>
+  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>تم تثبيت {0} — يُعاد تشغيل Steam.</value></data>
+  <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>تم تثبيت {0}. شغّل Steam لاستخدامه.</value></data>
+  <data name="Mode_Toast_InstallFailed" xml:space="preserve"><value>فشل التثبيت</value></data>
+  <data name="Mode_Toast_InstallFailed_Body" xml:space="preserve"><value>حدث خطأ ما.</value></data>
+
+  
+  <data name="Drop_Title" xml:space="preserve"><value>أفلِت ملفات ‎.lua أو ‎.manifest أو ‎.zip هنا</value></data>
+  <data name="Drop_BrowseFiles" xml:space="preserve"><value>تصفّح الملفات…</value></data>
+  <data name="Drop_Picker_Title" xml:space="preserve"><value>اختر ملفات ‎.lua / ‎.manifest / ‎.zip</value></data>
+  <data name="Drop_Picker_Filter" xml:space="preserve"><value>Lua / manifest / zip|*.lua;*.manifest;*.zip|All files|*.*</value></data>
+  
+  <data name="Drop_Nothing" xml:space="preserve"><value>لا شيء لتثبيته — أفلِت ملفات ‎.lua أو ‎.manifest أو ‎.zip.</value></data>
+  <data name="Drop_Confirm_Replace" xml:space="preserve"><value>استبدال "{0}"؟</value></data>
+  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>لا تغييرات في المستودع/DLC — المحتوى نفسه.</value></data>
+  <data name="Drop_NothingInstalled" xml:space="preserve"><value>لم يُثبَّت شيء (أُلغيت العملية أو أسماء ملفات غير معروفة).</value></data>
+  <data name="Drop_Count_Luas" xml:space="preserve"><value>{0} ملف lua</value></data>
+  <data name="Drop_Count_Manifests" xml:space="preserve"><value>{0} ملف manifest</value></data>
+  <data name="Drop_Result_Installed" xml:space="preserve"><value>تم تثبيت {0} في Steam.</value></data>
+  <data name="Drop_Result_Failed" xml:space="preserve"><value> فشل {0} من الملفات — أغلِق Steam وأعِد المحاولة.</value></data>
+
+  
+  <data name="Common_SearchPlaceholder" xml:space="preserve"><value>ابحث بالاسم أو App ID...</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>جارٍ التحميل…</value></data>
+  <data name="Common_AppId" xml:space="preserve"><value>App ID: {0}</value></data>
+  <data name="Common_AppFallback" xml:space="preserve"><value>التطبيق {0}</value></data>
+
+  
+  <data name="Manage_Title" xml:space="preserve"><value>إدارة</value></data>
+  <data name="Manage_Refresh" xml:space="preserve"><value>تحديث</value></data>
+  <data name="Manage_Filters" xml:space="preserve"><value>عوامل التصفية</value></data>
+  <data name="Manage_Filter_Type" xml:space="preserve"><value>النوع</value></data>
+  <data name="Manage_Filter_Genre" xml:space="preserve"><value>التصنيف</value></data>
+  <data name="Manage_Filter_Year" xml:space="preserve"><value>السنة</value></data>
+  <data name="Manage_Filter_Price" xml:space="preserve"><value>السعر</value></data>
+  <data name="Manage_Filter_Content" xml:space="preserve"><value>المحتوى</value></data>
+  <data name="Manage_Content_HideAdult" xml:space="preserve"><value>إخفاء محتوى البالغين (18+)</value></data>
+  <data name="Manage_Content_AdultOnly" xml:space="preserve"><value>للبالغين فقط</value></data>
+  <data name="Manage_Filter_SortBy" xml:space="preserve"><value>ترتيب حسب</value></data>
+  <data name="Manage_ClearFilters" xml:space="preserve"><value>مسح عوامل التصفية</value></data>
+  <data name="Manage_Select" xml:space="preserve"><value>تحديد</value></data>
+  <data name="Manage_DeleteThisLua" xml:space="preserve"><value>حذف ملف lua هذا</value></data>
+  <data name="Manage_ResultsPerPage" xml:space="preserve"><value>النتائج لكل صفحة</value></data>
+  <data name="Manage_Action_ViewDetails" xml:space="preserve"><value>عرض التفاصيل</value></data>
+  <data name="Manage_Action_Update" xml:space="preserve"><value>تحديث / إعادة التنزيل</value></data>
+  <data name="Manage_Action_OpenStore" xml:space="preserve"><value>فتح صفحة المتجر</value></data>
+  <data name="Manage_Action_OpenInSteam" xml:space="preserve"><value>فتح في Steam</value></data>
+  <data name="Manage_Action_Reveal" xml:space="preserve"><value>إظهار ملف .lua</value></data>
+  <data name="Manage_Action_CopyAppId" xml:space="preserve"><value>نسخ App ID</value></data>
+  <data name="Manage_Action_RemoveDrm" xml:space="preserve"><value>إزالة حماية Steam DRM</value></data>
+  <data name="Manage_ActionsHeader" xml:space="preserve"><value>الإجراءات</value></data>
+  <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>إزالة حماية Steam DRM؟</value></data>
+  <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>سيؤدي ذلك إلى تشغيل Steamless على ملف اللعبة التنفيذي لإزالة حماية SteamStub. يُنسخ ملف .exe الأصلي احتياطيًا إلى .bak أولًا. قد تحتاج بعض الألعاب إلى التحقق من الملفات في Steam بعد ذلك. هل تريد المتابعة؟</value></data>
+  <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>تمت معالجة {0}، و{1} دون تغيير.</value></data>
+  <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>لم يُعثر على مجلد اللعبة — هل هي مثبَتة؟</value></data>
+  <data name="Manage_Steamless_Failed" xml:space="preserve"><value>تعذّرت إزالة الحماية. {0}</value></data>
+  <data name="Manage_CopyAppIdTip" xml:space="preserve"><value>انقر لنسخ App ID</value></data>
+  <data name="Manage_LoadingDepotInfo" xml:space="preserve"><value>جارٍ تحميل معلومات المستودع…</value></data>
+  <data name="Manage_MissingHint" xml:space="preserve"><value>موجودة على Steam لكن ليست في ملف lua الخاص بك (غالبًا مستودعات خاضعة للرقابة أو محظورة)</value></data>
+  <data name="Manage_UnknownHint" xml:space="preserve"><value>مستودعات معطّلة أو غير منشورة أو مشتركة قابلة لإعادة التوزيع — عادةً لا داعي للقلق</value></data>
+  <data name="Manage_Clear" xml:space="preserve"><value>مسح</value></data>
+  <data name="Manage_DeleteSelected" xml:space="preserve"><value>حذف المحدد</value></data>
+  <data name="Manage_LoadingGames" xml:space="preserve"><value>جارٍ تحميل ألعابك…</value></data>
+  
+  <data name="Manage_Opt_Any" xml:space="preserve"><value>الكل</value></data>
+  <data name="Manage_Opt_Free" xml:space="preserve"><value>مجاني</value></data>
+  <data name="Manage_Opt_Paid" xml:space="preserve"><value>مدفوع</value></data>
+  <data name="Manage_Sort_RecentlyAdded" xml:space="preserve"><value>أُضيفت مؤخرًا</value></data>
+  <data name="Manage_Sort_NameAZ" xml:space="preserve"><value>الاسم (أ–ي)</value></data>
+  <data name="Manage_Sort_ReleaseNewest" xml:space="preserve"><value>تاريخ الإصدار (الأحدث)</value></data>
+  <data name="Manage_Sort_Metacritic" xml:space="preserve"><value>Metacritic</value></data>
+  <data name="Manage_Sort_MostReviewed" xml:space="preserve"><value>الأكثر مراجعةً</value></data>
+  <data name="Manage_PageSize_All" xml:space="preserve"><value>الكل</value></data>
+  
+  <data name="Manage_PageLabel" xml:space="preserve"><value>الصفحة {0} من {1}</value></data>
+  <data name="Manage_SelectionLabel" xml:space="preserve"><value>{0} محدد</value></data>
+  <data name="Manage_FetchingDetails" xml:space="preserve"><value>جارٍ جلب تفاصيل {0} تطبيق</value></data>
+  <data name="Manage_Empty_NoMatch" xml:space="preserve"><value>لا توجد ألعاب تطابق عوامل التصفية.</value></data>
+  <data name="Manage_Empty_NoLuas" xml:space="preserve"><value>لم يُعثر على ملفات lua بعد. أضف لعبة من تبويب الإضافة.</value></data>
+  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>لم يُعثر على موقع Steam — حدّده في الإعدادات.</value></data>
+  <data name="Manage_Toast_NotFound_Title" xml:space="preserve"><value>غير موجود</value></data>
+  <data name="Manage_Toast_NotFound_Body" xml:space="preserve"><value>لم تعد هذه اللعبة في مكتبتك.</value></data>
+  <data name="Manage_Toast_Refreshed_Title" xml:space="preserve"><value>تم تحديث المكتبة</value></data>
+  <data name="Manage_Toast_Refreshed_Body" xml:space="preserve"><value>{0} لعبة متوفرة.</value></data>
+  <data name="Manage_DepotError" xml:space="preserve"><value>تعذّر تحميل معلومات المستودع (غير متصل أو تطبيق غير معروف).</value></data>
+  <data name="Manage_Toggle_InLua" xml:space="preserve"><value>في lua</value></data>
+  <data name="Manage_Toggle_Missing" xml:space="preserve"><value>المستودعات / DLC المفقودة</value></data>
+  <data name="Manage_Toggle_Unknown" xml:space="preserve"><value>أمور غير معروفة</value></data>
+  <data name="Manage_Depot" xml:space="preserve"><value>المستودع</value></data>
+  <data name="Manage_SharedDepot" xml:space="preserve"><value>مستودع مشترك</value></data>
+  <data name="Manage_DlcName" xml:space="preserve"><value>DLC {0}</value></data>
+  <data name="Manage_Delete_Title" xml:space="preserve"><value>إزالة ملف lua</value></data>
+  <data name="Manage_Delete_Body" xml:space="preserve"><value>إزالة ‏«{0}» ‏(App ID {1})؟
+
+سيؤدي هذا إلى حذف ملف ‎.lua الخاص به من Steam\config\stplug-in.</value></data>
+  <data name="Manage_DeleteMany_Title" xml:space="preserve"><value>إزالة ملفات lua</value></data>
+  <data name="Manage_DeleteMany_Body" xml:space="preserve"><value>إزالة {0} من ملفات lua؟
+
+سيؤدي هذا إلى حذف ملفات ‎.lua من Steam\config\stplug-in.</value></data>
+  <data name="Manage_RemoveFailed_Title" xml:space="preserve"><value>فشلت الإزالة</value></data>
+  <data name="Manage_RemoveFailed_Named" xml:space="preserve"><value>تعذّر حذف "{0}":
+{1}</value></data>
+  <data name="Manage_RemoveFailed_Count" xml:space="preserve"><value>تعذّر حذف {0} من الملفات.</value></data>
+  <data name="Manage_RestartSteam_Title" xml:space="preserve"><value>إعادة تشغيل Steam</value></data>
+  <data name="Manage_RestartSteam_Failed" xml:space="preserve"><value>تعذّر العثور على Steam أو تشغيله. حدّد موقعه في الإعدادات.</value></data>
+
+  
+  <data name="Fixes_Title" xml:space="preserve"><value>الإصلاحات</value></data>
+  <data name="Fixes_Build" xml:space="preserve"><value>الإصدار {0}</value></data>
+  <data name="Fixes_Manifest" xml:space="preserve"><value>Manifest</value></data>
+  <data name="Fixes_Fix" xml:space="preserve"><value>إصلاح</value></data>
+  
+  <data name="Fixes_Count" xml:space="preserve"><value>{0} إصلاح</value></data>
+  <data name="Fixes_Err_Load" xml:space="preserve"><value>تعذّر تحميل الإصلاحات — تحقق من اتصالك.</value></data>
+  <data name="Fixes_Empty_None" xml:space="preserve"><value>لا تتوفر إصلاحات بعد.</value></data>
+  <data name="Fixes_SignIn" xml:space="preserve"><value>سجّل الدخول عبر Discord لتنزيل الإصلاحات.</value></data>
+  <data name="Fixes_SignInRequired" xml:space="preserve"><value>تسجيل الدخول مطلوب</value></data>
+  <data name="Fixes_Toast_DownloadFailed" xml:space="preserve"><value>فشل التنزيل</value></data>
+  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>حدث خطأ ما — حاول مجددًا.</value></data>
+  <data name="Fixes_Toast_InstallFailed" xml:space="preserve"><value>فشل التثبيت</value></data>
+  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>تعذّر التثبيت — أغلِق Steam (أو أعد تشغيله) وحاول مجددًا.</value></data>
+  <data name="Fixes_Toast_FixInstalled" xml:space="preserve"><value>تم تثبيت الإصلاح</value></data>
+  <data name="Fixes_Toast_FixInstalled_Body" xml:space="preserve"><value>تم تثبيت ملف بيان {0}.</value></data>
+  <data name="Fixes_Toast_GameNotFound" xml:space="preserve"><value>اللعبة غير موجودة</value></data>
+  <data name="Fixes_Toast_GameNotFound_Body" xml:space="preserve"><value>ثبّت {0} في Steam أولًا، ثم طبّق الإصلاح.</value></data>
+  <data name="Fixes_Toast_PartiallyApplied" xml:space="preserve"><value>طُبِّق الإصلاح جزئيًا</value></data>
+  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>تعذّر كتابة {0} من الملفات — أغلِق اللعبة وحاول مجددًا.</value></data>
+  <data name="Fixes_Toast_FixApplied" xml:space="preserve"><value>تم تطبيق الإصلاح</value></data>
+  <data name="Fixes_Toast_FixApplied_Body" xml:space="preserve"><value>استُخرج إصلاح {0} إلى مجلد اللعبة.</value></data>
+  <data name="Fixes_Toast_CouldntApply" xml:space="preserve"><value>تعذّر تطبيق الإصلاح</value></data>
+  <data name="Fixes_Toast_Refreshed_Title" xml:space="preserve"><value>تم التحديث</value></data>
+  <data name="Fixes_Toast_Refreshed_Body" xml:space="preserve"><value>{0} لعبة تحتوي على إصلاحات.</value></data>
+
+  
+  <data name="Add_Title" xml:space="preserve"><value>هيا نبدأ اللْوَنة™!</value></data>
+  <data name="Add_Subtitle" xml:space="preserve"><value>أدخِل App ID، أو الصِق رابط Steam، أو ابحث باسم اللعبة</value></data>
+  <data name="Add_SearchPlaceholder" xml:space="preserve"><value>أدخِل App ID أو ابحث عن الألعاب...</value></data>
+  <data name="Add_Featured_TopSellers" xml:space="preserve"><value>الأكثر مبيعًا</value></data>
+  <data name="Add_Featured_NewReleases" xml:space="preserve"><value>إصدارات جديدة</value></data>
+  <data name="Add_Released" xml:space="preserve"><value>صدرت في {0}</value></data>
+  <data name="Add_Fetch" xml:space="preserve"><value>جلب</value></data>
+  <data name="Add_Checking" xml:space="preserve"><value>جارٍ التحقق…</value></data>
+  <data name="Add_Reveal" xml:space="preserve"><value>إظهار</value></data>
+  <data name="Add_Supporter" xml:space="preserve"><value>Supporter</value></data>
+  <data name="Add_Unlimited" xml:space="preserve"><value>غير محدود</value></data>
+  <data name="Add_RequiresOwnKey" xml:space="preserve"><value>يتطلب مفتاح API خاصًا بك</value></data>
+  <data name="Add_Discord" xml:space="preserve"><value>Discord</value></data>
+  <data name="Add_JoinDiscord" xml:space="preserve"><value>انضم إلى Discord الخاص بهذا المصدر</value></data>
+  <data name="Add_Download" xml:space="preserve"><value>تنزيل</value></data>
+  <data name="Add_NeedsHubcapKey" xml:space="preserve"><value>يتطلب مفتاح Hubcap</value></data>
+  <data name="Add_NeedsHubcapKey_Tip" xml:space="preserve"><value>اضبط مفتاح Hubcap API في الإعدادات لفتح هذا المصدر</value></data>
+  <data name="Add_Depots" xml:space="preserve"><value>المستودعات</value></data>
+  <data name="Add_Available" xml:space="preserve"><value>متاح</value></data>
+  <data name="Add_Missing" xml:space="preserve"><value>مفقود</value></data>
+  <data name="Add_NoKey" xml:space="preserve"><value>لا مفتاح</value></data>
+  <data name="Add_DownloadLua" xml:space="preserve"><value>تنزيل ‎.lua</value></data>
+  <data name="Add_Generating" xml:space="preserve"><value>جارٍ الإنشاء…</value></data>
+  <data name="Add_DlcHint" xml:space="preserve"><value>ضع ملف ‎.lua في steam\config\stplug-in — تأكّد من إضافة اللعبة الأساسية أيضًا. يُحتسب ضمن حدّك اليومي (25/يوم).</value></data>
+  <data name="Add_AlreadyHaveFiles" xml:space="preserve"><value>تمتلك الملفات بالفعل؟</value></data>
+  
+  <data name="Add_SignIn_Dlc" xml:space="preserve"><value>سجّل الدخول عبر Discord لعرض فتوحات DLC.</value></data>
+  <data name="Add_SignIn_Download" xml:space="preserve"><value>سجّل الدخول عبر Discord للتنزيل.</value></data>
+  <data name="Add_Err_BaseGame" xml:space="preserve"><value>تعذّر تحديد اللعبة الأساسية لمحتوى DLC هذا</value></data>
+  <data name="Add_Err_Generic" xml:space="preserve"><value>حدث خطأ ما — تحقق من اتصالك وحاول مجددًا.</value></data>
+  <data name="Add_Err_Download" xml:space="preserve"><value>فشل التنزيل — سجّل الدخول إلى تطبيق LuaTools باستخدام زر "{0}" وحاول مجددًا.</value></data>
+  <data name="Add_Confirm_Replace" xml:space="preserve"><value>استبدال "{0}"؟</value></data>
+  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>لا تغييرات في المستودع/DLC — المحتوى نفسه.</value></data>
+  <data name="Add_Status_Cancelled" xml:space="preserve"><value>أُلغي التثبيت — تُركت الملفات الحالية دون تغيير.</value></data>
+  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>تعذّر تثبيت {0} من الملفات — أغلِق Steam (أو استخدم إعادة تشغيل Steam) وحاول مجددًا.</value></data>
+  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>تمت إضافة {0}: lua + {1} ملف بيان.</value></data>
+  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>تمت إضافة {0}. سيجلب Steam ملفات البيان.</value></data>
+
+  
+  <data name="Confirm_OpenSteamDb" xml:space="preserve"><value>فتح في SteamDB</value></data>
+  <data name="Confirm_Shared" xml:space="preserve"><value>مشترك</value></data>
+  <data name="Confirm_ReviewChanges" xml:space="preserve"><value>سيؤدي ذلك إلى استبدال ملف lua المثبَّت. راجع ما سيتغيّر:</value></data>
+  <data name="Confirm_Adding" xml:space="preserve"><value>إضافة ({0})</value></data>
+  <data name="Confirm_Removing" xml:space="preserve"><value>إزالة ({0})</value></data>
+  <data name="Confirm_Skip" xml:space="preserve"><value>تخطٍّ</value></data>
+  <data name="Confirm_Replace" xml:space="preserve"><value>استبدال</value></data>
+  <data name="Settings_Section_Startup" xml:space="preserve"><value>بدء التشغيل</value></data>
+  <data name="Settings_StartWithWindows" xml:space="preserve"><value>التشغيل مع بدء Windows</value></data>
+  <data name="Settings_StartWithWindows_Hint" xml:space="preserve"><value>تشغيل LuaTools تلقائيًا عند بدء تشغيل Windows.</value></data>
+  <data name="Settings_MinimizeToTray" xml:space="preserve"><value>التصغير إلى علبة النظام</value></data>
+  <data name="Settings_MinimizeToTray_Hint" xml:space="preserve"><value>عند إغلاق النافذة، أبقِ LuaTools قيد التشغيل في علبة النظام بدلاً من الخروج. انقر نقرًا مزدوجًا على الأيقونة للاستعادة.</value></data>
+  <data name="Tray_Open" xml:space="preserve"><value>فتح LuaTools</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>خروج</value></data>
+
+  <data name="Add_FastFetch" xml:space="preserve"><value>FastFetch™️</value></data>
+  <data name="Add_FastFetch_Hint" xml:space="preserve"><value>التنزيل التلقائي من أول مصدر متاح</value></data>
+  <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>لم يتم العثور على مصادر متاحة لهذه اللعبة</value></data>
+  <data name="Add_FastFetch_Via" xml:space="preserve"><value>· عبر {0}</value></data>
+  <data name="Plugin_Title" xml:space="preserve"><value>إضافة LuaTools</value></data>
+  <data name="Plugin_Subtitle" xml:space="preserve"><value>إضافة LuaTools لمتجر Steam! — تستخدم الآن LuaLoader بدلًا من Shittenium</value></data>
+  <data name="Plugin_CardTitle" xml:space="preserve"><value>الحالة</value></data>
+  <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>تحديث متاح</value></data>
+  <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>الإصدار المثبَّت</value></data>
+  <data name="Plugin_Row_Frontend" xml:space="preserve"><value>الواجهة</value></data>
+  <data name="Plugin_Row_Loader" xml:space="preserve"><value>المُحمِّل (winmm.dll)</value></data>
+  <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>تم اكتشاف Millennium — يعمل LuaTools جنبًا إلى جنب معه. سيؤدي التثبيت إلى تعطيل نسخة Millennium من هذه الإضافة حتى يقوم LuaLoader وحده بالحقن.</value></data>
+  <data name="Plugin_Footer" xml:space="preserve"><value>يُثبَّت LuaLoader في مجلد Steam. يعمل هذا التطبيق كخلفية — إذا أغلقته من شريط النظام، فلن تعمل الإضافة بعد الآن!</value></data>
+  <data name="Plugin_Btn_Install" xml:space="preserve"><value>تثبيت</value></data>
+  <data name="Plugin_Btn_Update" xml:space="preserve"><value>تحديث</value></data>
+  <data name="Plugin_Btn_Reinstall" xml:space="preserve"><value>إعادة التثبيت</value></data>
+  <data name="Plugin_Btn_Uninstall" xml:space="preserve"><value>إلغاء التثبيت</value></data>
+  <data name="Plugin_Btn_CheckForUpdates" xml:space="preserve"><value>التحقق من التحديثات</value></data>
+  <data name="Plugin_Checking" xml:space="preserve"><value>جارٍ التحقق…</value></data>
+  <data name="Plugin_Status_Installed" xml:space="preserve"><value>مثبَّت</value></data>
+  <data name="Plugin_Status_NotInstalled" xml:space="preserve"><value>غير مثبَّت</value></data>
+  <data name="Plugin_Status_UpToDate" xml:space="preserve"><value>محدَّث</value></data>
+  <data name="Plugin_Status_OutOfDate" xml:space="preserve"><value>قديم</value></data>
+  <data name="Plugin_Version_Unknown" xml:space="preserve"><value>غير معروف</value></data>
+  <data name="Plugin_Version_Offline" xml:space="preserve"><value>غير متصل</value></data>
+  <data name="Plugin_Status_OfflineCheck" xml:space="preserve"><value>تعذّر الوصول إلى GitHub للتحقق من التحديثات.</value></data>
+  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>برنامج آخر يستخدم المنفذ 8080 بالفعل — قد لا يعمل جسر المتصفح الخاص بالإضافة. أغلق أي برنامج يستخدم هذا المنفذ ثم أعد التثبيت أو أعد تشغيل Steam.</value></data>
+  <data name="Plugin_Confirm_RestartBody" xml:space="preserve"><value>سيؤدي هذا إلى إغلاق Steam وإعادة تشغيله لتطبيق المُحمِّل. هل تريد المتابعة؟</value></data>
+  <data name="Plugin_Confirm_RestartCaption" xml:space="preserve"><value>إعادة تشغيل Steam</value></data>
+  <data name="Plugin_Toast_Title" xml:space="preserve"><value>الإضافة</value></data>
+  <data name="Plugin_Toast_Installed" xml:space="preserve"><value>تم تثبيت الإضافة. تتم إعادة تشغيل Steam لتحميلها.</value></data>
+  <data name="Plugin_Toast_InstallFailed" xml:space="preserve"><value>فشل التثبيت: {0}</value></data>
+  <data name="Plugin_Toast_Removed" xml:space="preserve"><value>تمت إزالة الإضافة. تتم إعادة تشغيل Steam.</value></data>
+  <data name="Plugin_Toast_UninstallFailed" xml:space="preserve"><value>فشل إلغاء التثبيت: {0}</value></data>
+  <data name="Plugin_Toast_UpdateAvailable" xml:space="preserve"><value>يتوفّر تحديث.</value></data>
+  <data name="Plugin_Toast_UpToDate" xml:space="preserve"><value>أنت على أحدث إصدار.</value></data>
+  <data name="Plugin_Err_SteamNotFound" xml:space="preserve"><value>لم يتم العثور على تثبيت Steam.</value></data>
+  <data name="Plugin_Err_GithubUnreachable" xml:space="preserve"><value>تعذّر الوصول إلى GitHub لجلب أحدث إصدار.</value></data>
+  <data name="Plugin_Err_MissingAssets" xml:space="preserve"><value>الإصدار {0} تنقصه {1} أو {2}.</value></data>
+  <data name="Plugin_Err_VerifyFailed" xml:space="preserve"><value>فشل التحقق من تجزئة {0}.</value></data>
+  <data name="Plugin_Err_NoLuatoolsJs" xml:space="preserve"><value>لا يحتوي plugin.zip على public/luatools.js.</value></data>
+  <data name="Plugin_About_Header" xml:space="preserve"><value>الميزات البارزة</value></data>
+  <data name="Plugin_Feature_StoreButton" xml:space="preserve"><value>يضيف زر «Add via LuaTools» إلى صفحات متجر Steam</value></data>
+  <data name="Plugin_Feature_AutoUpdate" xml:space="preserve"><value>يُحدِّث نفسه تلقائيًا</value></data>
+  <data name="Plugin_Feature_Millennium" xml:space="preserve"><value>يعمل مع Millennium أو بدونه</value></data>
+  <data name="Drop_LinkHint" xml:space="preserve"><value>…أو اسحب رابط SteamDB / متجر Steam لإضافة تلك اللعبة.</value></data>
+  <data name="Manage_Action_ManageBuild" xml:space="preserve"><value>إدارة المستودعات</value></data>
+  <data name="Manage_AboutHeader" xml:space="preserve"><value>حول</value></data>
+  <data name="Manage_Info_Developer" xml:space="preserve"><value>المطوّر</value></data>
+  <data name="Manage_Info_Publisher" xml:space="preserve"><value>الناشر</value></data>
+  <data name="Nav_Builds" xml:space="preserve"><value>المستودعات</value></data>
+  <data name="Builds_Title" xml:space="preserve"><value>المستودعات</value></data>
+  <data name="Builds_Subtitle" xml:space="preserve"><value>احتفظ بعدة نسخ من ملف lua الخاص باللعبة واختر أيها يستخدمه Steam.</value></data>
+  <data name="Builds_NoSelection" xml:space="preserve"><value>اختر لعبة من اليسار لعرض إعداداتها المسبقة.</value></data>
+  <data name="Builds_ActiveBuild" xml:space="preserve"><value>الإعداد المسبق النشط</value></data>
+  <data name="Builds_Active" xml:space="preserve"><value>نشط</value></data>
+  <data name="Builds_Variant_Default" xml:space="preserve"><value>افتراضي</value></data>
+  <data name="Builds_Variant_Build" xml:space="preserve"><value>الإصدار {0}</value></data>
+  <data name="Builds_Variant_Preset" xml:space="preserve"><value>محفوظ · {0}</value></data>
+  <data name="Builds_Pinned" xml:space="preserve"><value>مثبّت</value></data>
+  <data name="Builds_AutoUpdating" xml:space="preserve"><value>تحديث تلقائي</value></data>
+  <data name="Builds_LatestBuild" xml:space="preserve"><value>أحدث إصدار على Steam: {0}</value></data>
+  <data name="Builds_Manifest" xml:space="preserve"><value>بيان {0}</value></data>
+  <data name="Builds_ManifestLatest" xml:space="preserve"><value>الأحدث هو {0}</value></data>
+  <data name="Builds_PinDisabled" xml:space="preserve"><value>التثبيت متوقف (تحديث تلقائي)</value></data>
+  <data name="Builds_Meta_Depots" xml:space="preserve"><value>{0} مستودعات · {1} DLC</value></data>
+  <data name="Builds_Meta_Unsaved" xml:space="preserve"><value>غير محفوظ</value></data>
+  <data name="Builds_Source" xml:space="preserve"><value>من {0}</value></data>
+  <data name="Builds_Action_Apply" xml:space="preserve"><value>تطبيق</value></data>
+  <data name="Builds_Action_Rename" xml:space="preserve"><value>إعادة تسمية</value></data>
+  <data name="Builds_Action_Edit" xml:space="preserve"><value>تحرير</value></data>
+  <data name="Builds_Action_Delete" xml:space="preserve"><value>حذف</value></data>
+  <data name="Builds_Action_Save" xml:space="preserve"><value>حفظ</value></data>
+  <data name="Builds_Action_SaveAsPreset" xml:space="preserve"><value>حفظ كإعداد مسبق</value></data>
+  <data name="Builds_Action_Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Builds_RenamePlaceholder" xml:space="preserve"><value>سمِّ هذا الإعداد المسبق…</value></data>
+  <data name="Builds_Editor_Title" xml:space="preserve"><value>تحرير ملف lua الذي يستخدمه Steam</value></data>
+  <data name="Builds_Delete_Title" xml:space="preserve"><value>حذف هذا الإعداد المسبق؟</value></data>
+  <data name="Builds_Delete_Body" xml:space="preserve"><value>ستتم إزالة «{0}» من إعداداتك المسبقة المحفوظة. هذا لا يؤثر على اللعبة نفسها.</value></data>
+  <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>لا يمكن حذف الإعداد المسبق المستخدم حاليًا.</value></data>
+  <data name="Builds_Apply_Done" xml:space="preserve"><value>يتم الآن استخدام ‏«{0}».</value></data>
+  <data name="Builds_Apply_Failed" xml:space="preserve"><value>تعذّر تبديل الإعداد المسبق — قد يكون ملف lua قيد الاستخدام.</value></data>
+  <data name="Builds_Save_Failed" xml:space="preserve"><value>تعذّر الحفظ — قد يكون ملف lua قيد الاستخدام.</value></data>
+  <data name="Builds_Preset_Saved" xml:space="preserve"><value>تم الحفظ كإعداد مسبق.</value></data>
+  <data name="Builds_Action_SaveTo" xml:space="preserve"><value>حفظ في «{0}»</value></data>
+  <data name="Builds_Action_SaveAsNew" xml:space="preserve"><value>حفظ كإصدار جديد</value></data>
+  <data name="Builds_Save_Updated" xml:space="preserve"><value>تم تحديث «{0}».</value></data>
+  <data name="Builds_Depot_Lock" xml:space="preserve"><value>قفل</value></data>
+  <data name="Builds_Depot_LockTip" xml:space="preserve"><value>مقفل: يبقى هذا المستودع على البيان أعلاه. غير مقفل: يحدّثه Steam إلى أحدث إصدار. (يضع سطر setManifestid كتعليق أو يزيله.)</value></data>
+  <data name="Builds_Depot_EnableTip" xml:space="preserve"><value>تشغيل: يُطبَّق مفتاح فك تشفير هذا المستودع. إيقاف: لا يُفتح المستودع إطلاقًا. (يضع سطر addappid كتعليق أو يزيله.)</value></data>
+  <data name="Builds_Depot_Search" xml:space="preserve"><value>ابحث في المستودعات بالاسم أو المعرّف أو النوع…</value></data>
+  <data name="Builds_Depot_NoMatch" xml:space="preserve"><value>لا توجد مستودعات مطابقة لبحثك.</value></data>
+  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>أنت تحرّر إعدادًا مسبقًا غير مطبَّق — تُحفظ التغييرات فيه مباشرة، ويستمر Steam في استخدام الإعداد المسبق المطبَّق حتى تضغط على تطبيق.</value></data>
+  <data name="Manage_Action_LaunchOptions" xml:space="preserve"><value>خيارات التشغيل…</value></data>
+  <data name="Launch_Title" xml:space="preserve"><value>خيارات التشغيل</value></data>
+  <data name="Launch_Loading" xml:space="preserve"><value>جارٍ قراءة ذاكرة تطبيقات Steam المؤقتة…</value></data>
+  <data name="Launch_NotFound" xml:space="preserve"><value>لا توجد لدى Steam معلومات مخزَّنة عن هذه اللعبة بعد. شغّل Steam مرة واحدة ثم أعد المحاولة.</value></data>
+  <data name="Launch_UnsupportedFormat" xml:space="preserve"><value>ذاكرة تطبيقات Steam المؤقتة بتنسيق لا تفهمه هذه النسخة ({0}). حدّث LuaTools.</value></data>
+  <data name="Launch_ReadFailed" xml:space="preserve"><value>تعذّرت قراءة ذاكرة تطبيقات Steam المؤقتة. {0}</value></data>
+  <data name="Launch_ExecutableRequired" xml:space="preserve"><value>كل خيار تشغيل يحتاج إلى ملف تنفيذي.</value></data>
+  <data name="Launch_Add" xml:space="preserve"><value>إضافة</value></data>
+  <data name="Launch_Delete" xml:space="preserve"><value>حذف</value></data>
+  <data name="Launch_Field_Executable" xml:space="preserve"><value>الملف التنفيذي</value></data>
+  <data name="Launch_Field_Arguments" xml:space="preserve"><value>المعاملات</value></data>
+  <data name="Launch_Field_WorkingDir" xml:space="preserve"><value>مجلد العمل</value></data>
+  <data name="Launch_Field_Description" xml:space="preserve"><value>التسمية (تظهر في قائمة اللعب في Steam)</value></data>
+  <data name="Launch_Field_Os" xml:space="preserve"><value>نظام التشغيل</value></data>
+  <data name="Launch_Field_Type" xml:space="preserve"><value>النوع</value></data>
+  <data name="Launch_Field_BetaKey" xml:space="preserve"><value>في الفرع فقط</value></data>
+  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>اسم الفرع الذي يقتصر عليه هذا الخيار — مثل beta أو default أو development. اتركه فارغًا لعرضه في كل الفروع.</value></data>
+  <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>فقط عند امتلاك الـ DLC (App ID)</value></data>
+  <data name="Launch_InstallPath" xml:space="preserve"><value>مسار التثبيت: {0}</value></data>
+  <data name="Launch_SteamRestartNote" xml:space="preserve"><value>تطبيق التغييرات يُغلق Steam ثم يعيد فتحه.</value></data>
+  <data name="Launch_Restore" xml:space="preserve"><value>استعادة الأصلي</value></data>
+  <data name="Launch_Restore_Tip" xml:space="preserve"><value>يعيد خيارات التشغيل التي جاء بها Steam، قبل أن يغيّرها LuaTools.</value></data>
+  <data name="Launch_Restore_Title" xml:space="preserve"><value>استعادة خيارات التشغيل الأصلية؟</value></data>
+  <data name="Launch_Restore_Body" xml:space="preserve"><value>سيؤدي هذا إلى إعادة خيارات التشغيل كما كانت في Steam وتجاهل تغييراتك. سيتم إغلاق Steam وإعادة فتحه. هل تريد المتابعة؟</value></data>
+  <data name="Launch_NothingToRestore" xml:space="preserve"><value>لم يتم تغيير هذه اللعبة، لذا لا يوجد ما يمكن استعادته.</value></data>
+  <data name="Launch_ApplyNow_Title" xml:space="preserve"><value>التطبيق على Steam الآن؟</value></data>
+  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>تم حفظ تغييراتك. كتابتها في Steam تتطلب إغلاقه وإعادة فتحه — هل نفعل ذلك الآن؟ اختر إلغاء للتطبيق لاحقًا.</value></data>
+  <data name="Launch_Staged" xml:space="preserve"><value>تم الحفظ. طبّقها من هذه النافذة عندما تكون مستعدًا لإعادة تشغيل Steam.</value></data>
+  <data name="Launch_Applied" xml:space="preserve"><value>تم تطبيق خيارات التشغيل.</value></data>
+  <data name="Launch_Applied_Restarted" xml:space="preserve"><value>تم تطبيق خيارات التشغيل. أُعيد تشغيل Steam.</value></data>
+  <data name="Launch_ApplyFailed" xml:space="preserve"><value>تعذّر تطبيق خيارات التشغيل. {0}</value></data>
+  <data name="Launch_Drift_Title" xml:space="preserve"><value>أُعيد ضبط خيارات التشغيل</value></data>
+  <data name="Launch_Drift_Body" xml:space="preserve"><value>استبدل Steam خيارات التشغيل الخاصة بك لـ {0} لعبة. إعادة التطبيق تُغلق Steam ثم تعيد فتحه.</value></data>
+  <data name="Launch_Drift_Action" xml:space="preserve"><value>إعادة التطبيق</value></data>
+  <data name="Err_SteamNotFound" xml:space="preserve"><value>لم يتم العثور على موقع Steam. حدّده من الإعدادات.</value></data>
+  <data name="Err_GithubUnreachable" xml:space="preserve"><value>تعذّر الوصول إلى GitHub. تحقّق من اتصالك وحاول مجددًا.</value></data>
+  <data name="Err_UpdateServerUnreachable" xml:space="preserve"><value>تعذّر الوصول إلى خادم التحديثات. تحقّق من اتصالك وحاول مجددًا.</value></data>
+  <data name="Err_Cancelled" xml:space="preserve"><value>تم الإلغاء.</value></data>
+  <data name="Err_CancelledByUser" xml:space="preserve"><value>ألغاه المستخدم</value></data>
+  <data name="Err_ReleaseMissingDownload" xml:space="preserve"><value>الإصدار ينقصه ملف التنزيل المطلوب.</value></data>
+  <data name="Err_ReleaseMissingFile" xml:space="preserve"><value>الإصدار ينقصه {0}.</value></data>
+  <data name="Err_VerifyFailed" xml:space="preserve"><value>فشل التحقق من التنزيل (عدم تطابق sha256).</value></data>
+  <data name="Err_VerifyFailedFile" xml:space="preserve"><value>فشل التحقق من {0} (عدم تطابق sha256).</value></data>
+  <data name="Err_DownloadMissingFiles" xml:space="preserve"><value>ناقص من التنزيل: {0}.</value></data>
+  <data name="Err_WriteFailedCount" xml:space="preserve"><value>تعذّرت كتابة {0} من الملفات. أغلق Steam وحاول مجددًا.</value></data>
+  <data name="Err_WriteFailedFile" xml:space="preserve"><value>تعذّرت كتابة {0}. أغلق Steam وحاول مجددًا.</value></data>
+  <data name="Err_OpenDownloadFailed" xml:space="preserve"><value>تعذّر فتح الملف الذي تم تنزيله: {0}</value></data>
+  <data name="Err_NoSourceAvailable" xml:space="preserve"><value>لا يوجد مصدر متاح لهذه اللعبة.</value></data>
+  <data name="Auth_Err_Timeout" xml:space="preserve"><value>انتهت مهلة تسجيل الدخول. لا استجابة من المتصفح.</value></data>
+  <data name="Auth_Err_TokenExchangeFailed" xml:space="preserve"><value>فشل تبادل الرمز ({0}): {1}</value></data>
+  <data name="Auth_Err_TokenExchangeEmpty" xml:space="preserve"><value>أعاد تبادل الرمز جلسة فارغة.</value></data>
+  <data name="Auth_Err_NotSignedIn" xml:space="preserve"><value>لم تسجّل الدخول.</value></data>
+  <data name="Auth_Err_RefreshFailed" xml:space="preserve"><value>فشل تحديث الجلسة ({0}).</value></data>
+  <data name="Auth_Err_RefreshEmpty" xml:space="preserve"><value>أعاد تحديث الجلسة جلسة فارغة.</value></data>
+  <data name="Api_Err_EmptyDownloadLink" xml:space="preserve"><value>كان رابط التنزيل فارغًا. حاول مجددًا.</value></data>
+  <data name="Api_Err_DownloadFailed" xml:space="preserve"><value>فشل التنزيل ({0}).</value></data>
+  <data name="Api_Err_RequestFailed" xml:space="preserve"><value>فشل الطلب ({0})</value></data>
+  <data name="Api_Err_SessionExpired" xml:space="preserve"><value>انتهت صلاحية الجلسة. يرجى تسجيل الدخول مجددًا.</value></data>
+  <data name="Hubcap_Err_InvalidKey" xml:space="preserve"><value>مفتاح Hubcap الخاص بك غير صالح أو منتهي الصلاحية.</value></data>
+  <data name="Hubcap_Err_LimitReached" xml:space="preserve"><value>لقد بلغت حدّك اليومي في Hubcap.</value></data>
+  <data name="Hubcap_Err_NoManifest" xml:space="preserve"><value>لا يوجد بيان Hubcap متاح لهذا التطبيق.</value></data>
+  <data name="Hubcap_Err_DownloadFailed" xml:space="preserve"><value>فشل التنزيل من Hubcap ({0}).</value></data>
+  <data name="Nav_Downloads" xml:space="preserve"><value>التنزيلات</value></data>
+  <data name="Downloads_Title" xml:space="preserve"><value>التنزيلات</value></data>
+  <data name="Downloads_Empty" xml:space="preserve"><value>لا توجد تنزيلات الآن. ابدأ بتنزيل شيء ما!</value></data>
+  <data name="Downloads_Section_Active" xml:space="preserve"><value>قائمة الانتظار</value></data>
+  <data name="Downloads_Section_History" xml:space="preserve"><value>السجل</value></data>
+  <data name="Downloads_Status_Queued" xml:space="preserve"><value>في الانتظار</value></data>
+  <data name="Downloads_Status_Downloading" xml:space="preserve"><value>جارٍ التنزيل</value></data>
+  <data name="Downloads_Status_AwaitingConfirm" xml:space="preserve"><value>بانتظارك</value></data>
+  <data name="Downloads_Status_Installing" xml:space="preserve"><value>جارٍ التثبيت</value></data>
+  <data name="Downloads_Status_Completed" xml:space="preserve"><value>تم</value></data>
+  <data name="Downloads_Status_Failed" xml:space="preserve"><value>فشل</value></data>
+  <data name="Downloads_Status_Cancelled" xml:space="preserve"><value>أُلغي</value></data>
+  <data name="Downloads_Action_Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Downloads_Action_Retry" xml:space="preserve"><value>إعادة المحاولة</value></data>
+  <data name="Downloads_Action_Remove" xml:space="preserve"><value>إزالة</value></data>
+  <data name="Downloads_Action_MoveUp" xml:space="preserve"><value>تحريك لأعلى</value></data>
+  <data name="Downloads_Action_MoveDown" xml:space="preserve"><value>تحريك لأسفل</value></data>
+  <data name="Downloads_Action_ClearHistory" xml:space="preserve"><value>مسح السجل</value></data>
+  <data name="Downloads_Action_Review" xml:space="preserve"><value>مراجعة</value></data>
+  <data name="Downloads_Of" xml:space="preserve"><value>{0} من {1}</value></data>
+  <data name="Downloads_Eta" xml:space="preserve"><value>يتبقى {0}</value></data>
+  <data name="Downloads_ActionRequired" xml:space="preserve"><value>مطلوب إجراء</value></data>
+  <data name="Downloads_Err_Interrupted" xml:space="preserve"><value>توقّف عند إغلاق التطبيق.</value></data>
+  <data name="Downloads_Kind_Dlc" xml:space="preserve"><value>فتح DLC</value></data>
+  <data name="Fixes_NotInstalled_Hint" xml:space="preserve"><value>ثبّت اللعبة أولاً لتطبيق الإصلاح.</value></data>
+  <data name="Downloads_Status_Paused" xml:space="preserve"><value>متوقف مؤقتًا</value></data>
+  <data name="Downloads_Status_Verifying" xml:space="preserve"><value>جارٍ التحقق…</value></data>
+  <data name="Downloads_Action_Pause" xml:space="preserve"><value>إيقاف مؤقت</value></data>
+  <data name="Downloads_Action_Resume" xml:space="preserve"><value>استئناف</value></data>
+  <data name="Downloads_Kind_Depot" xml:space="preserve"><value>ملفات المستودع</value></data>
+  <data name="Downloads_Depots_Progress" xml:space="preserve"><value>المستودعات · {0} من {1}</value></data>
+  <data name="Depot_Err_Tool" xml:space="preserve"><value>تعذّر الحصول على أداة تنزيل المستودعات.</value></data>
+  <data name="Depot_Err_NoKeys" xml:space="preserve"><value>لم يتم العثور على مفاتيح فك تشفير لهذه اللعبة.</value></data>
+  <data name="Depot_Err_Failed" xml:space="preserve"><value>فشل المستودع {0}: {1}</value></data>
+  <data name="Depot_Status_Done" xml:space="preserve"><value>تم تنزيل {0} مستودع إلى {1}.</value></data>
+  <data name="Builds_Action_Download" xml:space="preserve"><value>تنزيل</value></data>
+  <data name="Builds_Select_Title" xml:space="preserve"><value>اختر المستودعات المراد تنزيلها</value></data>
+  <data name="Builds_Select_Confirm" xml:space="preserve"><value>تنزيل {0} مستودع ({1})</value></data>
+  <data name="Builds_Select_NoManifest" xml:space="preserve"><value>هذا المستودع لا يعلن عن أي إصدار للتنزيل.</value></data>
+  <data name="Builds_Select_All" xml:space="preserve"><value>تحديد الكل</value></data>
+  <data name="Builds_Select_None" xml:space="preserve"><value>لم يتم اختيار أي مستودع</value></data>
+  <data name="Builds_Select_ChooseFolder" xml:space="preserve"><value>اختر مكان حفظ ملفات المستودع</value></data>
+  <data name="Depot_Err_NoSpace" xml:space="preserve"><value>لا توجد مساحة كافية على القرص: يحتاج {0}، والمتاح {1} فقط.</value></data>
+  <data name="Builds_Select_SaveTo" xml:space="preserve"><value>حفظ في</value></data>
+  <data name="Builds_Select_Space" xml:space="preserve"><value>يحتاج {0} · متاح {1} على {2}</value></data>
+  <data name="Builds_Select_SignIn" xml:space="preserve"><value>سجّل الدخول لتنزيل هذا المستودع.</value></data>
+  <data name="Depot_Err_SignIn" xml:space="preserve"><value>سجّل الدخول لتنزيل المستودعات.</value></data>
+  <data name="Downloads_Depot_FetchingManifest" xml:space="preserve"><value>جارٍ جلب الملف</value></data>
+  <data name="Depot_Err_NoManifest" xml:space="preserve"><value>تعذّر الحصول على ملف manifest لهذا المستودع.</value></data>
+  <data name="Downloads_Depots_Preparing" xml:space="preserve"><value>جارٍ التحضير · {0} من {1}</value></data>
+  <data name="Downloads_Depots_GettingTool" xml:space="preserve"><value>جارٍ إحضار أداة التنزيل</value></data>
+  <data name="Downloads_Kind_Tool" xml:space="preserve"><value>أداة</value></data>
+  <data name="Downloads_SteamAutoCrack" xml:space="preserve"><value>SteamAutoCrack</value></data>
+  <data name="Downloads_SAC_GettingRuntime" xml:space="preserve"><value>جارٍ فحص بيئة تشغيل ‎.NET</value></data>
+  <data name="Downloads_SAC_GettingTool" xml:space="preserve"><value>جارٍ إحضار SteamAutoCrack</value></data>
+  <data name="Downloads_SAC_Launched" xml:space="preserve"><value>تم فتح SteamAutoCrack.</value></data>
+  <data name="Downloads_SAC_Err_Runtime" xml:space="preserve"><value>تعذّر تثبيت بيئة تشغيل ‎.NET التي يحتاجها SteamAutoCrack.</value></data>
+  <data name="Downloads_SAC_Err_Restart" xml:space="preserve"><value>تم تثبيت بيئة تشغيل ‎.NET، لكن يجب إعادة تشغيل Windows قبل أن يعمل SteamAutoCrack.</value></data>
+  <data name="Downloads_SAC_Err_Tool" xml:space="preserve"><value>تعذّر تنزيل SteamAutoCrack.</value></data>
+  <data name="Downloads_SAC_Err_Launch" xml:space="preserve"><value>تعذّر تشغيل SteamAutoCrack.</value></data>
+  <data name="Downloads_SAC_Updated" xml:space="preserve"><value>تم تحديث SteamAutoCrack.</value></data>
+  <data name="Downloads_Depot_PreAllocating" xml:space="preserve"><value>تخصيص الملفات</value></data>
+  <data name="Downloads_Depot_Validating" xml:space="preserve"><value>فحص الملفات الموجودة</value></data>
+  <data name="Depot_Cancel_Title" xml:space="preserve"><value>إلغاء التنزيل</value></data>
+  <data name="Depot_Cancel_Body" xml:space="preserve"><value>تمت كتابة {0} بالفعل إلى:
+{1}
+
+نعم - إيقاف وحذف تلك الملفات
+لا - إيقاف مع الاحتفاظ بها
+إلغاء - متابعة التنزيل</value></data>
+  <data name="Depot_Cancel_DeleteFailed" xml:space="preserve"><value>تعذّر حذف الملفات التي تم تنزيلها. لا تزال في {0}.</value></data>
+  <data name="Common_CopyAppId" xml:space="preserve"><value>نسخ App ID</value></data>
+  <data name="Common_ShowInFolder" xml:space="preserve"><value>إظهار في المجلد</value></data>
+  <data name="Err_ClipboardBusy" xml:space="preserve"><value>تعذّر النسخ — تطبيق آخر يستخدم الحافظة.</value></data>
+  <data name="Err_PathMissing" xml:space="preserve"><value>تعذّر فتح {0} — ربما تم نقله أو حذفه.</value></data>
+  <data name="Builds_Select_NoKey" xml:space="preserve"><value>لا يوجد مفتاح فك تشفير في ملف Lua لهذا الـ depot.</value></data>
+  <data name="Depot_Err_BadKey" xml:space="preserve"><value>مفتاح فك التشفير الخاص بالـ depot ‏{0} غير صحيح.</value></data>
+  <data name="Depot_Err_NoKeyFor" xml:space="preserve"><value>لا يوجد مفتاح فك تشفير في ملف Lua للـ depot ‏{0}.</value></data>
+  <data name="Builds_Select_SharedHint" xml:space="preserve"><value>بيئة تشغيل مشتركة — مثبّتة غالبًا بالفعل. حدّدها للتنزيل على أي حال.</value></data>
+  <data name="Downloads_ClearHistory_Confirm" xml:space="preserve"><value>هل تريد إزالة كل الإدخالات ({0}) من سجل التنزيلات؟ لن تتأثر الملفات التي تم تنزيلها.</value></data>
+  <data name="Fixes_Applied_Hint" xml:space="preserve"><value>تم تطبيق هذا الإصلاح بالفعل. تراجع عنه إذا أردت تثبيت إصلاح آخر.</value></data>
+  <data name="Fixes_MyGames" xml:space="preserve"><value>ألعابي</value></data>
+  <data name="Fixes_MyGames_Count" xml:space="preserve"><value>{0} من ألعابك لديها إصلاحات. مرّر القائمة لعرض الباقي.</value></data>
+  <data name="Fixes_MyGames_NotInstalled" xml:space="preserve"><value>لم تتم إضافة أي ملفات lua بعد. أضف (أو ثبّت) لعبة لتظهر هنا.</value></data>
+  <data name="Fixes_Revert" xml:space="preserve"><value>تراجع</value></data>
+  <data name="Fixes_Revert_Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Fixes_Revert_Confirm_Body" xml:space="preserve"><value>هل تريد التراجع عن "{0}"؟ ستتم استعادة الملفات المعدّلة من النسخة الاحتياطية وحذف الملفات التي أضافها الإصلاح.</value></data>
+  <data name="Fixes_Revert_Confirm_Title" xml:space="preserve"><value>هل تريد التراجع عن إصلاح {0}؟</value></data>
+  <data name="Fixes_Revert_Done" xml:space="preserve"><value>تم التراجع عن الإصلاح</value></data>
+  <data name="Fixes_Revert_Done_Body" xml:space="preserve"><value>تمت استعادة {0} وإزالة {1} من الملفات المضافة.</value></data>
+  <data name="Fixes_Revert_Failed" xml:space="preserve"><value>تعذّر التراجع عن الإصلاح</value></data>
+  <data name="Fixes_Revert_NoRecord" xml:space="preserve"><value>لا يوجد سجل لتطبيق هذا الإصلاح. ربما تم التراجع عنه بالفعل.</value></data>
+  <data name="Fixes_Revert_Conflict" xml:space="preserve"><value>لا يمكن التراجع عن الإصلاح بأمان</value></data>
+  <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>تغيّر {0} منذ تطبيق هذا الإصلاح، لذا فإن استعادته ستستبدل تلك التغييرات. إذا طبّقت إصلاحًا آخر فوقه، فتراجع عنه أولاً. الملفات المتأثرة: {1}.</value></data>
+  <data name="Fixes_Revert_Partial" xml:space="preserve"><value>تم التراجع عن الإصلاح جزئيًا</value></data>
+  <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>تعذّرت استعادة {0} من الملفات. أغلق اللعبة وحاول مرة أخرى.</value></data>
+  <data name="Settings_SearchPlaceholder" xml:space="preserve"><value>إعدادات البحث...</value></data>
+  <data name="Settings_SearchEmpty" xml:space="preserve"><value>لا يوجد قسم إعدادات متطابق.</value></data>
+  <data name="Settings_OfflineHint" xml:space="preserve"><value>غير متصل - يحتاج تسجيل الدخول والتحقق من مفتاح الموفر إلى اتصال.</value></data>
+  <data name="Settings_Section_Glossary" xml:space="preserve"><value>مسرد</value></data>
+  <data name="Settings_Group_Account" xml:space="preserve"><value>الحساب ومقدمو الخدمات</value></data>
+  <data name="Settings_Group_App" xml:space="preserve"><value>التطبيق</value></data>
+  <data name="Settings_Group_Support" xml:space="preserve"><value>الدعم والمرجع</value></data>
+  <data name="Glossary_T_Lua" xml:space="preserve"><value>لوا / بيان</value></data>
+  <data name="Glossary_D_Lua" xml:space="preserve"><value>ملف .lua الذي يخبر أداة إلغاء القفل بالتطبيقات والمستودعات التي سيتم تنشيطها للعبة.</value></data>
+  <data name="Glossary_T_Depot" xml:space="preserve"><value>مستودع</value></data>
+  <data name="Glossary_D_Depot" xml:space="preserve"><value>وحدة محتوى قابلة للتنزيل يقدمها Steam؛ توجد ملفات اللعبة في مستودع واحد أو أكثر.</value></data>
+  <data name="Glossary_T_Preset" xml:space="preserve"><value>مسبقا / البديل</value></data>
+  <data name="Glossary_D_Preset" xml:space="preserve"><value>نسخة Lua محفوظة يمكنك التبديل بينها دون تنزيل أي شيء مرة أخرى.</value></data>
+  <data name="Glossary_T_Fix" xml:space="preserve"><value>إصلاح</value></data>
+  <data name="Glossary_D_Fix" xml:space="preserve"><value>تصحيح التوافق - بيان أو ملفات إضافية - يتم تطبيقه على اللعبة.</value></data>
+  <data name="Glossary_T_Plugin" xml:space="preserve"><value>البرنامج المساعد</value></data>
+  <data name="Glossary_D_Plugin" xml:space="preserve"><value>المكون الذي يتم حقنه في Steam والذي يعمل على تشغيل زر "الإضافة" الموجود في المتجر.</value></data>
+  <data name="Glossary_T_Loader" xml:space="preserve"><value>محمل</value></data>
+  <data name="Glossary_D_Loader" xml:space="preserve"><value>ملف DLL الموجود بجوار Steam والذي يبدأ تشغيل البرنامج الإضافي عند تشغيل Steam.</value></data>  <data name="Downloads_ShowMore" xml:space="preserve"><value>عرض {0} المزيد</value></data>
+  <data name="Settings_ResetPrefs" xml:space="preserve"><value>إعادة تعيين التفضيلات</value></data>
+  <data name="Settings_ResetPrefs_Hint" xml:space="preserve"><value>استعادة التفضيلات الافتراضية (التحديث التلقائي، أحجام الصفحات، سلوك بدء التشغيل، DNS). يتم الاحتفاظ بمفاتيح مسار Steam والوضع واللغة وواجهة برمجة التطبيقات (API).</value></data>
+  <data name="Settings_ResetPrefs_Confirm" xml:space="preserve"><value>هل ترغب في استعادة كافة التفضيلات إلى إعداداتها الافتراضية؟ لن يتم تغيير مسار Steam والوضع واللغة ومفاتيح واجهة برمجة التطبيقات.</value></data>
+  <data name="Settings_ResetPrefs_Done" xml:space="preserve"><value>تمت استعادة التفضيلات إلى الإعدادات الافتراضية.</value></data>
+  <data name="Plugin_Chip_Active" xml:space="preserve"><value>نشط</value></data>
+  <data name="Plugin_Chip_NeedsInstall" xml:space="preserve"><value>يتطلب التثبيت</value></data>
+  <data name="Plugin_Chip_Update" xml:space="preserve"><value>التحديث متاح</value></data>
+  <data name="Plugin_Chip_UpToDate" xml:space="preserve"><value>حتى الآن</value></data>
+  <data name="Plugin_Chip_Detected" xml:space="preserve"><value>تم الكشف عنها</value></data>
+  <data name="Plugin_Chip_NotDetected" xml:space="preserve"><value>لم يتم الكشف عنها</value></data>
+  <data name="Plugin_ViewGitHub" xml:space="preserve"><value>عرض على جيثب</value></data>
+  <data name="Settings_Transfer_Title" xml:space="preserve"><value>إعدادات التصدير / الاستيراد</value></data>
+  <data name="Settings_Transfer_Hint" xml:space="preserve"><value>انقل تفضيلاتك بين الأجهزة. لا يتم تضمين مفاتيح واجهة برمجة التطبيقات (API) مطلقًا — فهي تظل مخزنة بشكل آمن على هذا الكمبيوتر.</value></data>
+  <data name="Settings_Export" xml:space="preserve"><value>إعدادات التصدير...</value></data>
+  <data name="Settings_Export_Done" xml:space="preserve"><value>تم تصدير الإعدادات إلى {0}.</value></data>
+  <data name="Settings_Import" xml:space="preserve"><value>إعدادات الاستيراد...</value></data>
+  <data name="Settings_Import_Invalid" xml:space="preserve"><value>هذا الملف ليس تصديرًا صالحًا لإعدادات LuaTools.</value></data>
+  <data name="Settings_Import_Confirm" xml:space="preserve"><value>هل تريد تطبيق إعدادات {0} من هذا الملف؟ سيتم الكتابة فوق التفضيلات الحالية. لا يتم استيراد مفاتيح API مطلقًا.</value></data>
+  <data name="Settings_Import_Done" xml:space="preserve"><value>تم استيراد الإعدادات.</value></data>
+  <data name="Common_CopyDetails" xml:space="preserve"><value>نسخ التفاصيل</value></data>
+  <data name="Settings_Key_Paste" xml:space="preserve"><value>لصق</value></data>
+  <data name="Settings_Section_Diagnostics" xml:space="preserve"><value>التشخيص</value></data>
+  <data name="Settings_Diag_Export" xml:space="preserve"><value>تصدير حزمة التشخيص...</value></data>
+  <data name="Settings_Diag_Hint" xml:space="preserve"><value>ينشئ ملف ZIP يمكنك مشاركته مع الدعم. المسارات مجهولة المصدر ولا يتم تضمين أي مفاتيح أو رموز مميزة أو ملفات تعريف الارتباط.</value></data>
+  <data name="Settings_Diag_Title" xml:space="preserve"><value>الحزمة التشخيصية</value></data>
+  <data name="Settings_Diag_Preview" xml:space="preserve"><value>ستحتوي الحزمة على:\n\n{0}\n\nلا يتم تضمين مفاتيح API أو الرموز المميزة أو ملفات تعريف الارتباط أو البيانات الشخصية. تصديره؟</value></data>
+  <data name="Settings_Diag_Done" xml:space="preserve"><value>تم الحفظ في {0}</value></data>
+  <data name="Settings_Diag_Summary" xml:space="preserve"><value>عرض ملخص التشخيص</value></data>
+  <data name="Settings_Website" xml:space="preserve"><value>موقع المشروع</value></data>
+  <data name="Settings_Website_Open" xml:space="preserve"><value>مفتوح</value></data>
+  <data name="Settings_Diag_Failed" xml:space="preserve"><value>فشل التصدير: {0}</value></data>
+  <data name="Nav_Conn_Offline" xml:space="preserve"><value>غير متصل - الميزات المحلية فقط</value></data>
+  <data name="Nav_Conn_BackendDown" xml:space="preserve"><value>الواجهة الخلفية غير متاحة - إعادة المحاولة</value></data>
+  <data name="Settings_Vault_Title" xml:space="preserve"><value>تخزين قبو لوا</value></data>
+  <data name="Settings_Vault_Stats" xml:space="preserve"><value>{0} مخزّن · {1} قابل للاسترداد</value></data>
+  <data name="Settings_Vault_Clean" xml:space="preserve"><value>تنظيف الآن</value></data>
+  <data name="Settings_Vault_Cleaned" xml:space="preserve"><value>تم تحريره {0}. إزالة الأيتام والمدخلات الفاسدة. تم الاحتفاظ بالبنيات النشطة والإعدادات المسبقة.</value></data>
+  <data name="Settings_Vault_Hint" xml:space="preserve"><value>الحد الأقصى للقبو (افتراضي 2 جيجابايت). تقوم عملية التنظيف بإزالة الإدخالات المعزولة والتالفة أولاً، ثم الإصدارات الأقدم غير المثبتة - ولا يتم مطلقًا الإعدادات المسبقة أو الإصدار قيد الاستخدام.</value></data>
+  <data name="Settings_Cache_Row" xml:space="preserve"><value>{0} إدخالات · {1}</value></data>
+  <data name="Settings_Cache_Clear" xml:space="preserve"><value>واضح</value></data>
+  <data name="Settings_Cache_Cleared" xml:space="preserve"><value>مسح</value></data>
+  <data name="Settings_Cache_Notes" xml:space="preserve"><value>يتم إعادة بناء المخابئ عند الطلب. تم استبعاد مخزن Lua — فهو يحتفظ بإصداراتك المحفوظة، وليس ذاكرة التخزين المؤقت.</value></data>
+  <data name="Home_ViewAll" xml:space="preserve"><value>عرض الكل</value></data>
+  <data name="Home_DownloadsFailed" xml:space="preserve"><value>{0} عملية تنزيل (عمليات) فاشلة — انقر للمراجعة</value></data>
+  <data name="Home_DownloadsActive" xml:space="preserve"><value>{0} التنزيلات قيد التقدم</value></data>
+  <data name="Home_UpdatedAt" xml:space="preserve"><value>تم التحديث {0}</value></data>
+  <data name="Mode_Recommended_Tip" xml:space="preserve"><value>أفضل توازن بين الاستقرار والميزات لمعظم الإعدادات</value></data>
+  <data name="Mode_Experimental_Tip" xml:space="preserve"><value>الإصدار الليلي — أحدث الميزات، ولكنه أقل اختبارًا وقد يتغير دون سابق إنذار</value></data>
+  <data name="Mode_Cmp_Bst" xml:space="preserve"><value>قناة مستقرة · CloudRedirect · التحديث التلقائي</value></data>
+  <data name="Mode_Cmp_Ost" xml:space="preserve"><value>قناة ليلية · CloudRedirect · التحديث التلقائي</value></data>
+  <data name="Mode_Cmp_Custom" xml:space="preserve"><value>يديرها المستخدم · لا يوجد تحديث تلقائي · التحكم الكامل</value></data>
+  <data name="Mode_CloudRedirect_NotAvailable" xml:space="preserve"><value>غير متوفر مع هذا الوضع</value></data>
+  <data name="Mode_OfflineHint" xml:space="preserve"><value>غير متصل - يتطلب تثبيت الوضع أو البحث عن التحديثات اتصالاً.</value></data>
+  <data name="Onboarding_OfflineHint" xml:space="preserve"><value>غير متصل - يحتاج تسجيل الدخول والتنزيلات إلى اتصال.</value></data>
+  <data name="Drop_Busy_Cancel" xml:space="preserve"><value>إلغاء المتبقية</value></data>
+  <data name="Drop_Busy_Working" xml:space="preserve"><value>جارٍ تثبيت الملفات المسقطة...</value></data>
+  <data name="Manage_Action_ChooseCover" xml:space="preserve"><value>تعيين الغلاف من الملف...</value></data>
+  <data name="Manage_ChooseCover_Title" xml:space="preserve"><value>اختر صورة الغلاف</value></data>
+  <data name="Manage_ChooseCover_Filter" xml:space="preserve"><value>الصور (*.jpg;*.jpeg;*.png;*.webp)|*.jpg;*.jpeg;*.png;*.webp</value></data>
+  <data name="Manage_Action_RefreshCover" xml:space="preserve"><value>تحديث الغطاء</value></data>
+  <data name="Fixes_OfflineHint" xml:space="preserve"><value>لا يمكن الوصول إلى الواجهة الخلفية — لا يمكن جلب قائمة الإصلاحات الآن.</value></data>
+  <data name="Fixes_Chip_InLibrary" xml:space="preserve"><value>في المكتبة</value></data>
+  <data name="Add_Retry" xml:space="preserve"><value>أعد المحاولة</value></data>
+  <data name="Add_Searching" xml:space="preserve"><value>البحث…</value></data>
+  <data name="Add_NoResults" xml:space="preserve"><value>لا توجد نتائج لـ "{0}".</value></data>
+  <data name="Add_OfflineSearch" xml:space="preserve"><value>يحتاج البحث عن اللعبة إلى اتصال — لا يزال إدخال appid يعمل دون اتصال.</value></data>
+  <data name="Add_Featured_Loading" xml:space="preserve"><value>جارٍ تحميل الألعاب المميزة…</value></data>
+  <data name="Add_Featured_Failed" xml:space="preserve"><value>لا يمكن تحميل الألعاب المميزة.</value></data>
+  <data name="Plugin_OfflineHint" xml:space="preserve"><value>غير متصل بالإنترنت - تحتاج عمليات التحقق من التثبيت والتحديث إلى اتصال.</value></data>
+  <data name="Plugin_Details_Toggle" xml:space="preserve"><value>التفاصيل الفنية</value></data>
+  <data name="Plugin_Details_FrontendPath" xml:space="preserve"><value>مجلد البرنامج المساعد</value></data>
+  <data name="Plugin_Details_LoaderPath" xml:space="preserve"><value>محمل</value></data>
+  <data name="Plugin_OpenFolder" xml:space="preserve"><value>افتح مجلد البرنامج المساعد</value></data>
+  <data name="Plugin_CopyDiagnostics" xml:space="preserve"><value>نسخ التشخيص</value></data>
+  <data name="Plugin_Confirm_UninstallBody" xml:space="preserve"><value>يؤدي هذا إلى إزالة المكون الإضافي LuaTools والمحمل الخاص به من تثبيت Steam لديك. تبقى إضافات اللعبة المثبتة من خلال التطبيق في مكانها.</value></data>
+  <data name="Plugin_Confirm_UninstallCaption" xml:space="preserve"><value>إلغاء تثبيت البرنامج المساعد LuaTools؟</value></data>
+  <data name="Builds_NoSelectionSummary" xml:space="preserve"><value>{0} لعبة · {1} الإعدادات المسبقة المحفوظة عبر {2} منها</value></data>
+  <data name="Builds_NoSelectionAction" xml:space="preserve"><value>تصفح ألعابك</value></data>
+  <data name="Builds_RecentTitle" xml:space="preserve"><value>تم التقاطها مؤخرًا</value></data>
+  <data name="Builds_Action_Duplicate" xml:space="preserve"><value>مكررة</value></data>
+  <data name="Builds_Action_Export" xml:space="preserve"><value>تصدير</value></data>
+  <data name="Builds_Action_Validate" xml:space="preserve"><value>التحقق من صحة</value></data>
+  <data name="Builds_Action_Import" xml:space="preserve"><value>استيراد .lua...</value></data>
+  <data name="Builds_Import_Title" xml:space="preserve"><value>قم باستيراد ملف .lua</value></data>
+  <data name="Builds_Import_Filter" xml:space="preserve"><value>ملفات Lua (*.lua)|*.lua|كافة الملفات (*.*)|*.*</value></data>
+  <data name="Builds_Import_Done" xml:space="preserve"><value>تم الاستيراد كـ {0}.</value></data>
+  <data name="Plugin_Activity_Header" xml:space="preserve"><value>النشاط الأخير</value></data>
+  <data name="Plugin_Activity_Install" xml:space="preserve"><value>تثبيت البرنامج المساعد</value></data>
+  <data name="Plugin_Activity_Uninstall" xml:space="preserve"><value>إلغاء تثبيت البرنامج المساعد</value></data>
+  <data name="Builds_Duplicate_Label" xml:space="preserve"><value>{0} (نسخة)</value></data>
+  <data name="Builds_Duplicate_Done" xml:space="preserve"><value>تم تكرار "{0}" كإعداد مسبق جديد.</value></data>
+  <data name="Builds_Export_Done" xml:space="preserve"><value>تم التصدير إلى {0}.</value></data>
+  <data name="Builds_Validate_Report" xml:space="preserve"><value>صالح: {0} إدخالات · {1} مثبت · {2} معطل.</value></data>
+  <data name="Builds_Validate_Invalid" xml:space="preserve"><value>لوا فارغة أو لا يمكن التعرف عليها.</value></data>
+  <data name="Downloads_Empty_GoAdd" xml:space="preserve"><value>اذهب إلى إضافة</value></data>
+  <data name="Downloads_Prov_DepotVerified" xml:space="preserve"><value>تم التحقق من تجزئة المستودع</value></data>
+  <data name="Downloads_Prov_VaultVerified" xml:space="preserve"><value>تم التحقق من تجزئة القبو</value></data>
+  <data name="Downloads_Action_Details" xml:space="preserve"><value>التفاصيل</value></data>
+  <data name="Downloads_Sort_Newest" xml:space="preserve"><value>الأحدث أولاً</value></data>
+  <data name="Downloads_Sort_Oldest" xml:space="preserve"><value>الأقدم أولاً</value></data>
+  <data name="Downloads_EtaCalculating" xml:space="preserve"><value>جارٍ الحساب…</value></data>
+  <data name="Downloads_Status_Retrying" xml:space="preserve"><value>جارٍ إعادة المحاولة...</value></data>
+  <data name="Downloads_AutoRetryScheduled" xml:space="preserve"><value>إعادة المحاولة تلقائيًا {0}/{1} خلال {2} ثانية...</value></data>
+  <data name="Err_Unauthorized" xml:space="preserve"><value>تسجيل الدخول مطلوب.</value></data>
+  <data name="Err_Forbidden" xml:space="preserve"><value>تم رفض الوصول (403).</value></data>
+  <data name="Err_NotFound" xml:space="preserve"><value>لم يتم العثور عليه (404).</value></data>
+  <data name="Err_RateLimited" xml:space="preserve"><value>السعر محدود - حاول مرة أخرى لاحقًا.</value></data>
+  <data name="Err_ServerError" xml:space="preserve"><value>خطأ في الخادم — حاول مرة أخرى لاحقًا.</value></data>
+  <data name="Downloads_Filter_All" xml:space="preserve"><value>الكل</value></data>
+  <data name="Downloads_Filter_Active" xml:space="preserve"><value>قيد التقدم</value></data>
+  <data name="Downloads_Filter_Queued" xml:space="preserve"><value>في قائمة الانتظار</value></data>
+  <data name="Downloads_Filter_Downloading" xml:space="preserve"><value>جارٍ التنزيل</value></data>
+  <data name="Downloads_Filter_Installing" xml:space="preserve"><value>التثبيت</value></data>
+  <data name="Downloads_Filter_Paused" xml:space="preserve"><value>متوقف مؤقتًا</value></data>
+  <data name="Downloads_Filter_Failed" xml:space="preserve"><value>فشل</value></data>
+  <data name="Downloads_Action_PauseQueue" xml:space="preserve"><value>قائمة الانتظار مؤقتا</value></data>
+  <data name="Downloads_Action_ResumeQueue" xml:space="preserve"><value>استئناف قائمة الانتظار</value></data>
+  <data name="Downloads_Action_RetryFailed" xml:space="preserve"><value>فشلت إعادة المحاولة</value></data>
+  <data name="Downloads_CopyCorrelationId" xml:space="preserve"><value>نسخ معرف الارتباط</value></data>
+  <data name="Downloads_Action_ClearFinished" xml:space="preserve"><value>واضح الانتهاء</value></data>
+  <data name="Nav_Plugin" xml:space="preserve"><value>البرنامج المساعد</value></data>
+  <data name="Manage_AddedOn" xml:space="preserve"><value>تمت الإضافة {0}</value></data>
+  <data name="Manage_Released" xml:space="preserve"><value>تم الإصدار {0}</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>إغلاق</value></data>
+  <data name="Common_PrevPage" xml:space="preserve"><value>الصفحة السابقة</value></data>
+  <data name="Common_NextPage" xml:space="preserve"><value>الصفحة التالية</value></data>
+  <data name="Common_Page" xml:space="preserve"><value>الصفحة {0}</value></data>
+  <data name="Preflight_Title" xml:space="preserve"><value>التحقق من التوافق</value></data>
+  <data name="Preflight_Os" xml:space="preserve"><value>إصدار Windows {0} قديم جدًا — يلزم إصدار Windows 10 {1} أو إصدار أحدث.</value></data>
+  <data name="Preflight_Arch" xml:space="preserve"><value>هذا الكمبيوتر هو {0}، لكن LuaTools يتطلب نظام التشغيل {1} Windows.</value></data>
+  <data name="Preflight_Runtime" xml:space="preserve"><value>يتطلب هذا التطبيق وقت تشغيل سطح المكتب .NET {1} (تم العثور عليه: {0}).</value></data>
+  <data name="Preflight_Steam" xml:space="preserve"><value>لم يتم اكتشاف Steam. التنزيلات والتثبيتات غير متاحة — القبو والإعدادات لا تزال تعمل.</value></data>
+  <data name="Preflight_Disk" xml:space="preserve"><value>مساحة القرص منخفضة: {0} ميجابايت مجانًا. قد تفشل التنزيلات.</value></data>
+  <data name="Preflight_Dll" xml:space="preserve"><value>BetterSteamTools {0} أقدم من {1} المطلوب - قم بتحديث التطبيق.</value></data>
+  <data name="Downloads_Err_Dependency" xml:space="preserve"><value>تم الإلغاء: لم يكتمل التنزيل الذي يعتمد عليه.</value></data>
+  <data name="Nav_Notifications" xml:space="preserve"><value>الإخطارات</value></data>
+  <data name="Notif_Empty" xml:space="preserve"><value>لا توجد إشعارات حتى الآن - يتم إرسال الخبز المحمص والتنبيهات هنا حتى تتمكن من إعادة قراءتها.</value></data>
+  <data name="Notif_ClearAll" xml:space="preserve"><value>مسح الكل</value></data>
+  <data name="Dialog_OK" xml:space="preserve"><value>حسنًا</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Dialog_Yes" xml:space="preserve"><value>نعم</value></data>
+  <data name="Dialog_No" xml:space="preserve"><value>لا</value></data>
+  <data name="Dialog_Details" xml:space="preserve"><value>التفاصيل الفنية</value></data>
+  <data name="Dialog_Copy" xml:space="preserve"><value>نسخ</value></data>
+  <data name="Mode_NotDetected_Title" xml:space="preserve"><value>لم يتم اكتشاف أي وضع</value></data>
+  <data name="Mode_NotDetected_Body" xml:space="preserve"><value>لم يتم العثور على OpenSteamTools ولا BetterSteamTools في تثبيت Steam هذا. اختر الوضع أدناه لتثبيته، أو قم بتشغيل الاكتشاف مرة أخرى إذا تم إعداد Steam للتو.</value></data>
+  <data name="Mode_DetectAgain" xml:space="preserve"><value>كشف مرة أخرى</value></data>
+  <data name="Launch_List" xml:space="preserve"><value>إطلاق الإدخالات</value></data>
+  <data name="Tag_Dlc" xml:space="preserve"><value>محتوى قابل للتنزيل</value></data>
+  <data name="Common_Retry" xml:space="preserve"><value>أعد المحاولة</value></data>
+  <data name="Manage_Loading_Scan" xml:space="preserve"><value>جارٍ فحص Luas المثبتة…</value></data>
+  <data name="Manage_Loading_Names" xml:space="preserve"><value>جارٍ جلب أسماء الألعاب…</value></data>
+  <data name="Manage_Loading_Stalled" xml:space="preserve"><value>لا يزال العمل مستمرًا - قد يستغرق التنزيل الأول لقائمة الألعاب بعض الوقت.</value></data>
+  <data name="Manage_Loading_Failed" xml:space="preserve"><value>تعذر تحميل ألعابك.</value></data>
+  <data name="Sources_Err_Fetch" xml:space="preserve"><value>هذا المصدر لا يحتوي على هذه اللعبة، أو تعذّر الوصول إليه.</value></data>
+  <data name="Settings_Section_Sources" xml:space="preserve"><value>مصادر المانيفست</value></data>
+  <data name="Settings_SourcePacks_Hint" xml:space="preserve"><value>مصادر إضافية معرَّفة في ملفات ‎.json. بيانات فقط: الملف يحدّد من أين تُجلب المانيفستات، ولا يُنفَّذ منه أي شيء.</value></data>
+  <data name="Settings_SourcePacks_Open" xml:space="preserve"><value>فتح المجلد</value></data>
+  <data name="Settings_SourcePacks_Count" xml:space="preserve"><value>المصادر: {0}</value></data>
+  <data name="Fixes_Import" xml:space="preserve"><value>استيراد إصلاح الرمز البريدي ...</value></data>
+  <data name="Fixes_Import_Title" xml:space="preserve"><value>استيراد الرمز البريدي الإصلاح</value></data>
+  <data name="Fixes_Import_Filter" xml:space="preserve"><value>إصلاح الأرشيفات (*.zip)|*.zip|كافة الملفات (*.*)|*.*</value></data>
+  <data name="Fixes_Import_SubTitle" xml:space="preserve"><value>الإصلاح المستوردة</value></data>
+  <data name="Sources_Err_NeedsKey" xml:space="preserve"><value>يحتاج {0} إلى مفتاح واجهة برمجة التطبيقات (API) الخاص به — قم بتعيينه في الإعدادات.</value></data>
+  <data name="Ryuu_Err_InvalidKey" xml:space="preserve"><value>تم رفض مفتاح Ryuu API. تحقق من المفتاح في الإعدادات.</value></data>
+  <data name="Ryuu_Err_LimitReached" xml:space="preserve"><value>تم الوصول إلى الحد اليومي لمفتاح Ryuu.</value></data>
+  <data name="Settings_Section_Ryuu" xml:space="preserve"><value>ريوو</value></data>
+  <data name="Settings_RyuuKey" xml:space="preserve"><value>مفتاح Ryuu API</value></data>
+  <data name="Settings_RyuuKey_Hint" xml:space="preserve"><value>الصق مفتاح مصادقة Ryuu الشخصي الخاص بك لجلب البيانات والإصلاحات من generator.ryuu.lol مباشرة - لا حاجة إلى حساب lua.tools.</value></data>
+  <data name="Settings_RyuuPlaceholder" xml:space="preserve"><value>الصق مفتاح مصادقة Ryuu الخاص بك</value></data>
+  <data name="Settings_RyuuSave" xml:space="preserve"><value>حفظ</value></data>
+  <data name="Settings_RyuuClear" xml:space="preserve"><value>واضح</value></data>
+  <data name="Settings_RyuuKeySaved" xml:space="preserve"><value>تم حفظ مفتاح Ryuu.</value></data>
+  <data name="Settings_Section_ManifestDex" xml:space="preserve"><value>البيان</value></data>
+  <data name="Settings_ManifestDexKey" xml:space="preserve"><value>مفتاح ManifestDeX API</value></data>
+  <data name="Settings_ManifestDexKey_Hint" xml:space="preserve"><value>الصق مفتاح ManifestDeX Pro الخاص بك لإدراج حمولات التجاوز/الإصلاح عبر الإنترنت وإحضارها من api.manifestdex.com مباشرة - لا حاجة إلى حساب lua.tools.</value></data>
+  <data name="Settings_ManifestDexPlaceholder" xml:space="preserve"><value>الصق مفتاح ManifestDeX الخاص بك</value></data>
+  <data name="Settings_ManifestDexSave" xml:space="preserve"><value>حفظ</value></data>
+  <data name="Settings_ManifestDexClear" xml:space="preserve"><value>واضح</value></data>
+  <data name="Settings_ManifestDexKeySaved" xml:space="preserve"><value>تم حفظ مفتاح ManifestDeX.</value></data>
+  <data name="Fixes_Locked_Hint" xml:space="preserve"><value>يحتاج إلى مفتاح الموفر الخاص بك - قم بتعيينه في الإعدادات.</value></data>
+  <data name="GameInfo_Title" xml:space="preserve"><value>معلومات اللعبة</value></data>
+  <data name="GameInfo_Players" xml:space="preserve"><value>{0} يلعب الآن</value></data>
+  <data name="GameInfo_News" xml:space="preserve"><value>آخر الأخبار</value></data>
+  <data name="GameInfo_Compat" xml:space="preserve"><value>PCGamingWiki</value></data>
+  <data name="GameInfo_SavePaths" xml:space="preserve"><value>حفظ المواقع</value></data>
+  <data name="GameInfo_Backup" xml:space="preserve"><value>النسخ الاحتياطي يحفظ</value></data>
+  <data name="GameInfo_BackupDone" xml:space="preserve"><value>تم إنشاء النسخة الاحتياطية: {0}</value></data>
+  <data name="GameInfo_NoSaves" xml:space="preserve"><value>لم يتم العثور على مجلدات حفظ لهذه اللعبة.</value></data>
+  <data name="GameInfo_NoInstall" xml:space="preserve"><value>لم يتم تثبيت اللعبة - الأدوات المحلية غير متوفرة.</value></data>
+  <data name="GameInfo_Snapshot" xml:space="preserve"><value>التحقق من النزاهة</value></data>
+  <data name="GameInfo_SnapshotTaken" xml:space="preserve"><value>تم التقاط لقطة أساسية (ملفات {0}) - قم بتشغيلها مرة أخرى لاحقًا للاختلاف.</value></data>
+  <data name="GameInfo_NoChanges" xml:space="preserve"><value>لم يتغير الملف منذ اللقطة.</value></data>
+  <data name="GameInfo_Changes" xml:space="preserve"><value>تم التغيير منذ اللقطة: تمت إضافة +{0}، -{1} تمت إزالته، وتعديل ~{2}.</value></data>
+  <data name="Settings_Providers_Hint" xml:space="preserve"><value>صحة كل مزود خدمة بعيد تحدث إليه التطبيق في هذه الجلسة، الأسوأ أولاً.</value></data>
+  <data name="Settings_Providers_None" xml:space="preserve"><value>لم يتم الاتصال بمزود الخدمة حتى الآن — قم بإحضار بيان أو تصفح القائمة أولاً.</value></data>
+  <data name="GameInfo_DiskFree" xml:space="preserve"><value>{0:F1} غيغابايت مجاني على محرك الأقراص هذا</value></data>
+  <data name="GameInfo_Runtimes" xml:space="preserve"><value>أوقات التشغيل</value></data>
+  <data name="GameInfo_Profiles" xml:space="preserve"><value>إطلاق ملفات تعريف الخيار</value></data>
+  <data name="GameInfo_ProfileNameHint" xml:space="preserve"><value>اسم الملف الشخصي</value></data>
+  <data name="GameInfo_ProfileOptionsHint" xml:space="preserve"><value>خيارات التشغيل (على سبيل المثال -novid -high)</value></data>
+  <data name="GameInfo_AddProfile" xml:space="preserve"><value>حفظ الملف الشخصي</value></data>
+  <data name="GameInfo_ProfileSaved" xml:space="preserve"><value>تم حفظ الملف الشخصي - استخدم "نسخ" للصقه في خيارات تشغيل Steam.</value></data>
+  <data name="GameInfo_ProfileCopied" xml:space="preserve"><value>تم نسخ خيارات التشغيل - الصقه في Steam → اللعبة → الخصائص → خيارات التشغيل.</value></data>
+  <data name="GameInfo_Copy" xml:space="preserve"><value>نسخ</value></data>
+  <data name="GameInfo_Delete" xml:space="preserve"><value>حذف</value></data>  <data name="Settings_Updates_Title" xml:space="preserve"><value>أحدث الإصدارات المنبع</value></data>
+  <data name="Settings_Section_SteamGridDb" xml:space="preserve"><value>SteamGridDB</value></data>
+  <data name="Settings_SteamGridDbKey" xml:space="preserve"><value>مفتاح واجهة برمجة تطبيقات SteamGridDB</value></data>
+  <data name="Settings_SteamGridDbKey_Hint" xml:space="preserve"><value>اختياري. باستخدام المفتاح، يعود الغلاف الفني إلى SteamGridDB عندما لا يكون لدى CDN الخاص بـ Steam أي شيء. تستخدم فقط للأغطية.</value></data>
+  <data name="Settings_SteamGridDbPlaceholder" xml:space="preserve"><value>الصق مفتاح SteamGridDB API الخاص بك</value></data>
+  <data name="Settings_SteamGridDbSave" xml:space="preserve"><value>حفظ المفتاح</value></data>
+  <data name="Settings_SteamGridDbClear" xml:space="preserve"><value>إزالة المفتاح المحفوظ</value></data>
+  <data name="Settings_SteamGridDbKeySaved" xml:space="preserve"><value>تم حفظ المفتاح - ستحاول الأغطية استخدام SteamGridDB عندما لا يكون لدى Steam أي شيء.</value></data>
+  <data name="GameInfo_Backups" xml:space="preserve"><value>حفظ النسخ الاحتياطية</value></data>
+  <data name="GameInfo_Restore" xml:space="preserve"><value>استعادة</value></data>
+  <data name="GameInfo_RestoreTitle" xml:space="preserve"><value>استعادة حفظ النسخة الاحتياطية؟</value></data>
+  <data name="GameInfo_RestoreConfirm" xml:space="preserve"><value>هل تريد استعادة "{0}" إلى {1}؟ سيتم الكتابة فوق الملفات الموجودة.</value></data>
+  <data name="GameInfo_RestoreDone" xml:space="preserve"><value>تمت استعادة {0} ملف (ملفات).</value></data>
+  <data name="GameInfo_Open" xml:space="preserve"><value>مفتوح</value></data>
+  <data name="GameInfo_Diff_Added" xml:space="preserve"><value>تمت الإضافة: {0}</value></data>
+  <data name="GameInfo_Diff_Removed" xml:space="preserve"><value>تمت الإزالة: {0}</value></data>
+  <data name="GameInfo_Diff_Modified" xml:space="preserve"><value>تم التعديل: {0}</value></data>
+  <data name="GameInfo_Diff_More" xml:space="preserve"><value>...و{0} أكثر</value></data>
+  <data name="Settings_SourcePacks_ToggleTip" xml:space="preserve"><value>يتخطى Off كل مصدر تعلنه هذه الحزمة — ويظل الملف في مجلد المصادر.</value></data>
+  <data name="Manage_Action_Emulator" xml:space="preserve"><value>المحاكي (غولدبيرغ)</value></data>
+  <data name="Manage_Emulator_Confirm_Title" xml:space="preserve"><value>تطبيق المحاكي؟</value></data>
+  <data name="Manage_Emulator_Confirm_Body" xml:space="preserve"><value>يؤدي هذا إلى تبديل ملفات Steam_api DLL الخاصة باللعبة لمحاكي Goldberg وإضافة steam_appid.txt، بحيث يمكن تشغيلها بدون Steam (لاعب واحد / LAN). يتم الاحتفاظ بالأصول كملفات .bak. لن يعمل اللعب الجماعي عبر الإنترنت مع لاعبين شرعيين. يكمل؟</value></data>
+  <data name="Manage_Emulator_NoTool" xml:space="preserve"><value>تعذر الحصول على ملفات المحاكي. تحقق من اتصالك وحاول مرة أخرى.</value></data>
+  <data name="Manage_Emulator_NoTarget" xml:space="preserve"><value>لم يتم العثور على ملفات DLL الخاصة بـ Steamworks - هذه اللعبة لا تستخدم واجهة برمجة تطبيقات Steam، ولا يوجد شيء يمكن محاكاته.</value></data>
+  <data name="Manage_Emulator_Failed" xml:space="preserve"><value>لا يمكن تطبيق المحاكي. {0}</value></data>
+  <data name="Manage_Toast_Emulator_Done" xml:space="preserve"><value>تم تطبيق {0}، وتم تخطي {1}.</value></data>
+  <data name="Sources_Err_ProtectedFix" xml:space="preserve"><value>هذا الإصلاح عبارة عن أرشيف محمي بكلمة مرور، ولا يمكن لـ LuaTools فتحه.</value></data>
+  <data name="Manage_Action_EmulatorRevert" xml:space="preserve"><value>ارجع المحاكي</value></data>
+  <data name="Manage_Emulator_Revert_Title" xml:space="preserve"><value>إرجاع المحاكي؟</value></data>
+  <data name="Manage_Emulator_Revert_Body" xml:space="preserve"><value>يؤدي هذا إلى استعادة ملفات Steam_api DLL الأصلية من النسخ الاحتياطية .bak الخاصة بها، مما يؤدي إلى التراجع عن المحاكي. يتم ترك ملفات steam_appid.txt في مكانها (غير ضارة بدون المحاكي). يكمل؟</value></data>
+  <data name="Manage_Toast_Emulator_Reverted" xml:space="preserve"><value>تمت استعادة {0}.</value></data>
+  <data name="Manage_Toast_Emulator_RevertNone" xml:space="preserve"><value>لم يتم العثور على نسخ احتياطية للمضاهاة — لا شيء للرجوع إليه.</value></data>
+  <data name="Settings_NativeDepots" xml:space="preserve"><value>تنزيلات المستودع الأصلي</value></data>
+  <data name="Settings_NativeDepots_Hint" xml:space="preserve"><value>قم بتنزيل ملفات اللعبة مباشرة من خلال SteamKit2 بدلاً من أداة DepotDownloader الخارجية - لا يوجد تنزيل إضافي، ولا توجد عملية مساعدة. إذا لم يتمكن المحرك المدمج من الاتصال، يعود LuaTools إلى الأداة تلقائيًا. قم بإيقاف التشغيل لاستخدام الأداة الخارجية دائمًا.</value></data>
+  <data name="Settings_Section_SteamWebApi" xml:space="preserve"><value>واجهة Steam API</value></data>
+  <data name="Settings_SteamWebApiKey" xml:space="preserve"><value>مفتاح Steam Web API</value></data>
+  <data name="Settings_SteamWebApiKey_Hint" xml:space="preserve"><value>اختياري. باستخدام المفتاح، تجلب إعدادات المحاكي الإنجازات الحقيقية للعبة وعناصر المخزون وتكوينات وحدة التحكم. وبدونها يتم تخطي هذه التعزيزات، ولا يزال المحاكي يعمل.</value></data>
+  <data name="Settings_SteamWebApiPlaceholder" xml:space="preserve"><value>الصق مفتاح Steam Web API الخاص بك</value></data>
+  <data name="Settings_SteamWebApiSave" xml:space="preserve"><value>حفظ المفتاح</value></data>
+  <data name="Settings_SteamWebApiClear" xml:space="preserve"><value>إزالة المفتاح المحفوظ</value></data>
+  <data name="Settings_SteamWebApiKeySaved" xml:space="preserve"><value>تم حفظ المفتاح - ستقوم إعدادات المحاكي بجلب بيانات اللعبة الحقيقية عندما تكون متاحة.</value></data>
+  <data name="Manage_Action_ImportSchema" xml:space="preserve"><value>استيراد المخطط...</value></data>
+  <data name="Manage_ImportSchema_Title" xml:space="preserve"><value>استيراد مخطط غولدبرغ</value></data>
+  <data name="Manage_ImportSchema_Invalid" xml:space="preserve"><value>هذا الملف ليس مخطط محاكي صالحًا - فهو يحتاج إلى إنجازات أو بيانات إحصائيات (استجابة GetSchemaForGame أو مخطط JSON مجرد).</value></data>
+  <data name="Manage_ImportSchema_Unreadable" xml:space="preserve"><value>تعذرت قراءة الملف المحدد.</value></data>
+  <data name="Manage_Toast_Schema_Imported" xml:space="preserve"><value>تم حفظ المخطط - سيستخدمه المحاكي التالي المطبق على التطبيق {0}.</value></data>
+  <data name="ManifestWatch_Title" xml:space="preserve"><value>تغييرات مكتبة Steam</value></data>
+  <data name="ManifestWatch_Added" xml:space="preserve"><value>تمت إضافة {0} إلى مكتبة Steam الخاصة بك</value></data>
+  <data name="ManifestWatch_Removed" xml:space="preserve"><value>تمت إزالة {0} من مكتبة Steam الخاصة بك</value></data>
+  <data name="ManifestWatch_BuildUpdated" xml:space="preserve"><value>تم تحديث Steam {0}</value></data>
+  <data name="ManifestWatch_InstallDirMoved" xml:space="preserve"><value>تم نقل مجلد التثبيت {0}.</value></data>
+  <data name="ManifestWatch_DepotsChanged" xml:space="preserve"><value>تم تغيير محتويات المستودع {0}.</value></data>
+  <data name="ManifestWatch_StateChanged" xml:space="preserve"><value>تم تغيير حالة التثبيت {0}.</value></data>
+  <data name="ManifestWatch_More" xml:space="preserve"><value>...و{0} أكثر</value></data>
+  <data name="Settings_Stores_Title" xml:space="preserve"><value>مخازن البيانات</value></data>
+  <data name="Settings_Stores_Hint" xml:space="preserve"><value>التحقق من ملفات JSON التي يستخدمها LuaTools لتذكر بياناتك (قائمة الانتظار، والإعدادات، ومراقبة المكتبة، وفهرس المخزن). يعمل الإصلاح على نقل الملفات غير القابلة للقراءة جانبًا حتى تتم إعادة بنائها بشكل نظيف - ولا يتم حذف أي شيء.</value></data>
+  <data name="Settings_Stores_Check" xml:space="preserve"><value>تحقق من المتاجر</value></data>
+  <data name="Settings_Stores_Repair" xml:space="preserve"><value>إصلاح الملفات الفاسدة</value></data>
+  <data name="Settings_Stores_AllOk" xml:space="preserve"><value>جميع مخازن البيانات سليمة.</value></data>
+  <data name="Settings_Stores_CorruptFound" xml:space="preserve"><value>تم العثور على {0} ملف (ملفات) تالفة - قم بمراجعتها أدناه، ثم قم بإصلاحها.</value></data>
+  <data name="Settings_Stores_Repaired" xml:space="preserve"><value>تم نقل {0} من الملفات الفاسدة جانبًا. سيتم إعادة البناء في عملية الحفظ التالية.</value></data>
+  <data name="Settings_Stores_NothingToRepair" xml:space="preserve"><value>لا شيء لإصلاحه.</value></data>
+  <data name="Settings_Stores_ReadOnly" xml:space="preserve"><value>هذا هو مثيل عارض للقراءة فقط - تمتلك نافذة LuaTools الرئيسية إصلاحات.</value></data>
+  <data name="Settings_Stores_RepairConfirm_Title" xml:space="preserve"><value>إصلاح مخازن البيانات؟</value></data>
+  <data name="Settings_Stores_RepairConfirm_Body" xml:space="preserve"><value>{0} سيتم نقل ملف (ملفات) المتجر غير القابلة للقراءة إلى نسخة تالفة ذات طابع زمني حتى يبدأ LuaTools من جديد. يتم الاحتفاظ بالبايتات الأصلية للفحص. يكمل؟</value></data>
+  <data name="Settings_ProviderKeys_Label" xml:space="preserve"><value>مفاتيح API لهذه المصادر:</value></data>
+  <data name="Settings_ProviderKey_Configured" xml:space="preserve"><value>تم تكوينه</value></data>
+  <data name="Settings_ProviderKey_NotSet" xml:space="preserve"><value>لم يتم ضبطه</value></data>
+  <data name="Settings_ProviderKey_Save" xml:space="preserve"><value>حفظ</value></data>
+  <data name="Settings_ProviderKey_Clear" xml:space="preserve"><value>واضح</value></data>
+  <data name="Settings_ProviderKey_Saved" xml:space="preserve"><value>تم حفظ المفتاح.</value></data>
+  <data name="Settings_ProviderKey_Cleared" xml:space="preserve"><value>تم مسح المفتاح.</value></data>
+</root>

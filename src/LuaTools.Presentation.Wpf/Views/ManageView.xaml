@@ -1,0 +1,734 @@
+<UserControl
+    x:Class="LuaTools.Presentation.Views.ManageView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:res="clr-namespace:LuaTools.Presentation.Resources"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:vm="clr-namespace:LuaTools.Presentation.ViewModels"
+    xmlns:local="clr-namespace:LuaTools.Presentation"
+    xmlns:views="clr-namespace:LuaTools.Presentation.Views"
+    xmlns:vwp="clr-namespace:WpfToolkit.Controls;assembly=VirtualizingWrapPanel"
+    d:DataContext="{d:DesignInstance Type=vm:ManageViewModel}"
+    local:DismissOnEscape.Command="{Binding CloseDetailCommand}"
+    local:DismissOnEscape.IsOpen="{Binding IsDetailOpen}"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <!-- Filter/sort ComboBox item display: shows the localized label while the bound value stays the
+             English key (so ManageViewModel's switch/equality logic is untouched). -->
+
+        <!-- The depot/DLC breakdown (RowButtonStyle + DepotRowTemplate) moved to BuildsView, which shows
+             it per build along with each depot's manifest pin. -->
+    </UserControl.Resources>
+
+    <Grid x:Name="Root" Margin="{StaticResource PageMargin}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <views:PageHeader Grid.Row="0" Title="{x:Static res:Strings.Manage_Title}">
+            <views:PageHeader.ActionsContent>
+                <ui:Button
+                    VerticalAlignment="Top"
+                    AutomationProperties.AutomationId="Manage_Refresh"
+                    Command="{Binding RefreshCommand}"
+                    Content="{x:Static res:Strings.Manage_Refresh}"
+                    Icon="{ui:SymbolIcon ArrowSync24}" />
+            </views:PageHeader.ActionsContent>
+        </views:PageHeader>
+
+        <!-- Search + Filters toggle -->
+        <Grid Grid.Row="1" Margin="{StaticResource PageContentTopMargin}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <ui:TextBox Style="{StaticResource PageSearchBox}" Margin="0"
+                AutomationProperties.Name="{x:Static res:Strings.Common_SearchPlaceholder}"
+                PlaceholderText="{x:Static res:Strings.Common_SearchPlaceholder}"
+                Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+            <ui:Button
+                Grid.Column="1"
+                Margin="8,0,0,0"
+                Command="{Binding ToggleFilterPanelCommand}"
+                Content="{x:Static res:Strings.Manage_Filters}"
+                Icon="{ui:SymbolIcon Filter24}" />
+        </Grid>
+
+        <!-- Collapsible filter panel -->
+        <Border
+            Grid.Row="2"
+            Margin="0,10,0,0"
+            Padding="14"
+            Style="{StaticResource PanelCard}"
+            Visibility="{Binding IsFilterPanelOpen, Converter={StaticResource BoolToVis}}">
+            <StackPanel>
+                <!-- Dropdown row (left) + Clear button (right) -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <WrapPanel Orientation="Horizontal">
+                        <StackPanel Margin="0,0,16,8">
+                            <TextBlock Style="{StaticResource CaptionText}" Text="{x:Static res:Strings.Manage_Filter_Type}" />
+                            <ComboBox MinWidth="120" ItemTemplate="{StaticResource FilterOptionTemplate}" AutomationProperties.Name="{x:Static res:Strings.Manage_Filter_Type}" ItemsSource="{Binding TypeOptions}" SelectedItem="{Binding SelectedType}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8">
+                            <TextBlock Style="{StaticResource CaptionText}" Text="{x:Static res:Strings.Manage_Filter_Genre}" />
+                            <ComboBox MinWidth="140" ItemTemplate="{StaticResource FilterOptionTemplate}" AutomationProperties.Name="{x:Static res:Strings.Manage_Filter_Genre}" ItemsSource="{Binding GenreOptions}" SelectedItem="{Binding SelectedGenre}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8">
+                            <TextBlock Style="{StaticResource CaptionText}" Text="{x:Static res:Strings.Manage_Filter_Year}" />
+                            <ComboBox MinWidth="90" ItemTemplate="{StaticResource FilterOptionTemplate}" AutomationProperties.Name="{x:Static res:Strings.Manage_Filter_Year}" ItemsSource="{Binding YearOptions}" SelectedItem="{Binding SelectedYear}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8">
+                            <TextBlock Style="{StaticResource CaptionText}" Text="{x:Static res:Strings.Manage_Filter_Price}" />
+                            <ComboBox MinWidth="90" ItemTemplate="{StaticResource FilterOptionTemplate}" AutomationProperties.Name="{x:Static res:Strings.Manage_Filter_Price}" ItemsSource="{Binding PriceOptions}" SelectedItem="{Binding SelectedPrice}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8">
+                            <TextBlock Style="{StaticResource CaptionText}" Text="{x:Static res:Strings.Manage_Filter_Content}" />
+                            <ComboBox MinWidth="120" ItemTemplate="{StaticResource FilterOptionTemplate}" AutomationProperties.Name="{x:Static res:Strings.Manage_Filter_Content}" ItemsSource="{Binding ContentOptions}" SelectedItem="{Binding SelectedContent}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,8">
+                            <TextBlock Style="{StaticResource CaptionText}" Text="{x:Static res:Strings.Manage_Filter_SortBy}" />
+                            <ComboBox MinWidth="150" ItemTemplate="{StaticResource FilterOptionTemplate}" AutomationProperties.Name="{x:Static res:Strings.Manage_Filter_SortBy}" ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSort}" />
+                        </StackPanel>
+                    </WrapPanel>
+
+                    <!-- Clear filters: right-aligned, vertically centered in the row. -->
+                    <ui:Button
+                        Grid.Column="1"
+                        Margin="12,0,0,0"
+                        VerticalAlignment="Center"
+                        Command="{Binding ClearFiltersCommand}"
+                        Content="{x:Static res:Strings.Manage_ClearFilters}"
+                        FontSize="{StaticResource FontSmall}"
+                        Icon="{ui:SymbolIcon Dismiss24}"
+                        Visibility="{Binding HasActiveFilters, Converter={StaticResource BoolToVis}}" />
+                </Grid>
+
+                <!-- "Still fetching details" notice -->
+                <views:BusyHint
+                    VerticalAlignment="Center"
+                    Busy="{Binding HasPendingDetails}"
+                    Hint="{Binding FilterPendingText}"
+                    HintSize="11.5"
+                    RingSize="14" />
+            </StackPanel>
+        </Border>
+
+        <!-- Virtualized scrolling grid of all tiles -->
+        <vwp:VirtualizingItemsControl
+            x:Name="TileScroller"
+            Grid.Row="3"
+            Margin="0,14,0,0"
+            AutomationProperties.AutomationId="Manage_TileGrid"
+            ItemsSource="{Binding Items}"
+            KeyboardNavigation.TabNavigation="Once"
+            PreviewKeyDown="TileGrid_PreviewKeyDown"
+            ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+            ScrollViewer.VerticalScrollBarVisibility="Auto"
+            Visibility="{Binding ShowItems, Converter={StaticResource BoolToVis}}"
+            VirtualizingPanel.CacheLengthUnit="Page"
+            VirtualizingPanel.ScrollUnit="Pixel"
+            VirtualizingPanel.VirtualizationMode="Standard">
+            <vwp:VirtualizingItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <vwp:VirtualizingWrapPanel
+                        Orientation="Horizontal"
+                        SpacingMode="StartAndEndOnly"
+                        StretchItems="False" />
+                </ItemsPanelTemplate>
+            </vwp:VirtualizingItemsControl.ItemsPanel>
+            <vwp:VirtualizingItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border
+                        x:Name="TileRoot"
+                        Width="248"
+                        Height="208"
+                        Margin="0,0,12,12"
+                        Style="{StaticResource TileCard}"
+                        Cursor="Hand"
+                        DataContextChanged="Tile_DataContextChanged"
+                        Focusable="True"
+                        GotFocus="Tile_GotFocus"
+                        LostFocus="Tile_LostFocus"
+                        Loaded="Tile_Loaded"
+                        MouseLeftButtonUp="Tile_Click">
+                        <Border.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem
+                                    Command="{Binding PlacementTarget.Tag.OpenDetailCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding}"
+                                    Header="{x:Static res:Strings.Manage_Action_ViewDetails}"
+                                    Icon="{ui:SymbolIcon Info24}" />
+                                <MenuItem
+                                    Command="{Binding PlacementTarget.Tag.ManageBuildCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding}"
+                                    Header="{x:Static res:Strings.Manage_Action_ManageBuild}"
+                                    Icon="{ui:SymbolIcon BranchFork24}" />
+                                <Separator />
+                                <MenuItem
+                                    Command="{Binding PlacementTarget.Tag.UpdateCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding}"
+                                    Header="{x:Static res:Strings.Manage_Action_Update}"
+                                    Icon="{ui:SymbolIcon ArrowDownload24}" />
+                                <MenuItem
+                                    Command="{Binding PlacementTarget.Tag.RemoveDrmCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding}"
+                                    Header="{x:Static res:Strings.Manage_Action_RemoveDrm}"
+                                    Icon="{ui:SymbolIcon WrenchScrewdriver24}" />
+                                <MenuItem
+                                    Command="{Binding PlacementTarget.Tag.ApplyEmulatorCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding}"
+                                    Header="{x:Static res:Strings.Manage_Action_Emulator}"
+                                    Icon="{ui:SymbolIcon Games24}" />
+                                <MenuItem
+                                    Command="{Binding PlacementTarget.Tag.RevertEmulatorCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding}"
+                                    Header="{x:Static res:Strings.Manage_Action_EmulatorRevert}"
+                                    Icon="{ui:SymbolIcon ArrowUndo24}" />
+                                <MenuItem
+                                    Command="{Binding PlacementTarget.Tag.ImportSchemaCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding}"
+                                    Header="{x:Static res:Strings.Manage_Action_ImportSchema}"
+                                    Icon="{ui:SymbolIcon ArrowDownload24}" />
+                                <Separator />
+                                <MenuItem
+                                    Command="{Binding PlacementTarget.Tag.OpenStorePageCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding}"
+                                    Header="{x:Static res:Strings.Manage_Action_OpenStore}"
+                                    Icon="{ui:SymbolIcon Globe24}" />
+                                <MenuItem
+                                    Command="{Binding PlacementTarget.Tag.OpenInSteamCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding}"
+                                    Header="{x:Static res:Strings.Manage_Action_OpenInSteam}"
+                                    Icon="{ui:SymbolIcon Open24}" />
+                                <MenuItem
+                                    Command="{Binding PlacementTarget.Tag.RevealFileCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding}"
+                                    Header="{x:Static res:Strings.Manage_Action_Reveal}"
+                                    Icon="{ui:SymbolIcon FolderOpen24}" />
+                                <MenuItem
+                                    Command="{Binding PlacementTarget.Tag.CopyAppIdCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding}"
+                                    Header="{x:Static res:Strings.Common_CopyAppId}"
+                                    Icon="{ui:SymbolIcon Copy24}" />
+                                <MenuItem
+                                    Command="{Binding PlacementTarget.Tag.RefreshCoverCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding}"
+                                    Header="{x:Static res:Strings.Manage_Action_RefreshCover}"
+                                    Icon="{ui:SymbolIcon ArrowSync24}" />
+                                <MenuItem
+                                    Command="{Binding PlacementTarget.Tag.ChooseCoverCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding}"
+                                    Header="{x:Static res:Strings.Manage_Action_ChooseCover}"
+                                    Icon="{ui:SymbolIcon Image24}" />
+                                <Separator />
+                                <MenuItem
+                                    Command="{Binding PlacementTarget.Tag.DeleteCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                    CommandParameter="{Binding}"
+                                    Foreground="{StaticResource DangerBrush}"
+                                    Header="{x:Static res:Strings.Manage_DeleteThisLua}"
+                                    Icon="{ui:SymbolIcon Delete24}" />
+                            </ContextMenu>
+                        </Border.ContextMenu>
+                        <!-- Tag carries the page VM so the ContextMenu (outside the visual tree) can reach its commands. -->
+                        <Border.Tag>
+                            <Binding ElementName="Root" Path="DataContext" />
+                        </Border.Tag>
+                        <StackPanel>
+                            <!-- Cover (with a hover delete button) -->
+                            <Border
+                                Height="116"
+                                Style="{StaticResource MediaSlot}"
+                                CornerRadius="{StaticResource RadiusMediaTop}">
+                                <Grid>
+                                    <!-- MAN-001: placeholder glyph — the image covers it when loaded. -->
+                                    <ui:SymbolIcon
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        FontSize="26"
+                                        Foreground="{StaticResource GhostIconBrush}"
+                                        Symbol="Games24" />
+                                    <Image Source="{Binding Cover}" Stretch="UniformToFill"  AutomationProperties.Name="{Binding Name}" />
+                                    <!-- Selection toggle: matches the delete button; shows on hover or while selected -->
+                                    <ui:Button
+                                        Margin="6,6,0,0"
+                                        Padding="6"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Top"
+                                        Click="ToggleSelect_Click"
+                                        Icon="{ui:SymbolIcon Checkmark24}"
+                                        ToolTip="{x:Static res:Strings.Manage_Select}"
+                                            AutomationProperties.Name="{x:Static res:Strings.Manage_Select}">
+                                        <ui:Button.Style>
+                                            <Style BasedOn="{StaticResource {x:Type ui:Button}}" TargetType="ui:Button">
+                                                <!-- Discoverable at rest (45%), full on hover/selected -->
+                                                <Setter Property="Opacity" Value="0.45" />
+                                                <Setter Property="Background" Value="{StaticResource OverlayCardBgBrush}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsMouseOver, ElementName=TileRoot}" Value="True">
+                                                        <Setter Property="Opacity" Value="1" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                        <Setter Property="Opacity" Value="1" />
+                                                        <Setter Property="Background" Value="{StaticResource SuccessCardBgBrush}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ui:Button.Style>
+                                    </ui:Button>
+                                    <!-- MAN-002: hover quick actions — details (max 2 visible;
+                                         the rest stay in the context menu). -->
+                                    <StackPanel
+                                        Margin="0,0,6,6"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Bottom"
+                                        Orientation="Horizontal">
+                                        <StackPanel.Style>
+                                            <Style TargetType="StackPanel">
+                                                <!-- Discoverable at rest (45%), full on tile hover -->
+                                                <Setter Property="Opacity" Value="0.45" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsMouseOver, ElementName=TileRoot}" Value="True">
+                                                        <Setter Property="Opacity" Value="1" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </StackPanel.Style>
+                                        <ui:Button
+                                            Margin="0,0,6,0"
+                                            Padding="6"
+                                            Background="{StaticResource OverlayCardBgBrush}"
+                                            Command="{Binding DataContext.OpenDetailCommand, ElementName=Root}"
+                                            CommandParameter="{Binding}"
+                                            Icon="{ui:SymbolIcon Info24}"
+                                            ToolTip="{x:Static res:Strings.Manage_Action_ViewDetails}"
+                                            AutomationProperties.Name="{x:Static res:Strings.Manage_Action_ViewDetails}" />
+                                    </StackPanel>
+                                    <ui:Button
+                                        Margin="0,6,6,0"
+                                        Padding="6"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Top"
+                                        Background="{StaticResource DangerCardBgBrush}"
+                                        Command="{Binding DataContext.DeleteCommand, ElementName=Root}"
+                                        CommandParameter="{Binding}"
+                                        Icon="{ui:SymbolIcon Delete24}"
+                                        ToolTip="{x:Static res:Strings.Manage_DeleteThisLua}"
+                                            AutomationProperties.Name="{x:Static res:Strings.Manage_DeleteThisLua}">
+                                        <ui:Button.Style>
+                                            <Style BasedOn="{StaticResource {x:Type ui:Button}}" TargetType="ui:Button">
+                                                <Setter Property="Opacity" Value="0" />
+                                                <Style.Triggers>
+                                                    <!-- Reveal on tile hover -->
+                                                    <DataTrigger Binding="{Binding IsMouseOver, ElementName=TileRoot}" Value="True">
+                                                        <Setter Property="Opacity" Value="1" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ui:Button.Style>
+                                    </ui:Button>
+                                </Grid>
+                            </Border>
+                            <!-- Info -->
+                            <StackPanel Margin="12,10,12,12">
+                                <TextBlock
+                                    Height="36"
+                                    Style="{StaticResource CardTitle}"
+                                    local:TrimmedTooltip.Enabled="True"
+                                    Text="{Binding Name}"
+                                    TextTrimming="CharacterEllipsis"
+                                    TextWrapping="Wrap" />
+                                <TextBlock
+                                    Margin="0,4,0,0"
+                                    Style="{StaticResource CaptionText}"
+                                    Text="{Binding AppId, StringFormat={x:Static res:Strings.Common_AppId}}" />
+                                <TextBlock
+                                    Margin="0,2,0,0"
+                                    FontSize="{StaticResource FontSmall}"
+                                    Foreground="{StaticResource FaintTextBrush}"
+                                    Text="{Binding AddedReleaseLabel}"
+                                    local:TrimmedTooltip.Enabled="True"
+                                    TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </vwp:VirtualizingItemsControl.ItemTemplate>
+        </vwp:VirtualizingItemsControl>
+
+        <!-- Loading state (first run downloads the Steam app list) -->
+        <StackPanel
+            Grid.Row="3"
+            Margin="0,40,0,0"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Top">
+            <views:BusyHint
+                HorizontalAlignment="Center"
+                Busy="{Binding IsLoading}"
+                Hint="{Binding LoadingPhase}"
+                HintSize="13"
+                RingSize="20" />
+            <!-- UI-0802: still-working notice once the load crosses 15 s. -->
+            <TextBlock
+                Margin="0,10,0,0"
+                HorizontalAlignment="Center"
+                Style="{StaticResource CaptionText}"
+                Text="{x:Static res:Strings.Manage_Loading_Stalled}"
+                Visibility="{Binding LoadingStalled, Converter={StaticResource BoolToVis}}" />
+        </StackPanel>
+
+        <!-- Empty state -->
+        <views:EmptyState
+            Grid.Row="3"
+            Margin="0,40,0,0"
+            ActionCommand="{Binding RetryLoadCommand}"
+            ActionText="{Binding EmptyActionText}"
+            Icon="Games24"
+            IconSize="32"
+            Title="{Binding EmptyMessage}"
+            VerticalAlignment="Top"
+            Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVis}}" />
+
+        <!-- Selection action bar: floats at the bottom while one or more tiles are selected -->
+        <Border
+            Grid.Row="3"
+            Margin="0,0,0,16"
+            Padding="8,8,12,8"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Bottom"
+            Background="{StaticResource PanelBgBrush}"
+            BorderBrush="{StaticResource WhiteTint33Brush}"
+            BorderThickness="1"
+            CornerRadius="{StaticResource RadiusPanel}"
+            Visibility="{Binding IsSelecting, Converter={StaticResource BoolToVis}}">
+            <Border.Effect>
+                <DropShadowEffect
+                    BlurRadius="18"
+                    Opacity="0.5"
+                    ShadowDepth="2"
+                    Color="Black" />
+            </Border.Effect>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock
+                    Margin="8,0,12,0"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource EmphasisText}"
+                    Foreground="{StaticResource HeadingTextBrush}"
+                    Text="{Binding SelectionLabel}"/>
+                <ui:Button
+                    Margin="0,0,8,0"
+                    Command="{Binding ClearSelectionCommand}"
+                    Content="{x:Static res:Strings.Manage_Clear}"
+                    Icon="{ui:SymbolIcon Dismiss24}" />
+                <ui:Button
+                    Appearance="Danger"
+                    Command="{Binding DeleteSelectedCommand}"
+                    Content="{x:Static res:Strings.Manage_DeleteSelected}"
+                    Icon="{ui:SymbolIcon Delete24}" />
+            </StackPanel>
+        </Border>
+
+        <!-- Pager bar (UI-0201 shared): numbered pages centered + per-page overlaid right. -->
+        <views:PagerBar
+            Grid.Row="4"
+            Margin="0,12,0,2"
+            Numbered="True"
+            ShowNav="{Binding ShowPager}"
+            Visibility="{Binding ShowItems, Converter={StaticResource BoolToVis}}" />
+
+        <!-- Detail flyout: dim scrim + slide-in panel from the right -->
+        <Grid
+            Grid.Row="0"
+            Grid.RowSpan="5"
+            Style="{StaticResource ScrimLayer}"
+            Visibility="{Binding IsDetailOpen, Converter={StaticResource BoolToVis}}">
+            <!-- Click the scrim to dismiss -->
+            <Border Background="Transparent" local:DismissOnClick.Command="{Binding CloseDetailCommand}" />
+            <Border Width="380" Style="{StaticResource FlyoutPanel}">
+                <Grid Margin="{StaticResource PanelContentPadding}" DataContext="{Binding SelectedTile}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Close -->
+                    <ui:Button
+                        Grid.Row="0"
+                        HorizontalAlignment="Right"
+                        Appearance="Transparent"
+                        Command="{Binding DataContext.CloseDetailCommand, ElementName=Root}"
+                        Icon="{ui:SymbolIcon Dismiss24}"
+                        AutomationProperties.Name="{x:Static res:Strings.Common_Close}" />
+
+                    <!-- Cover + title -->
+                    <StackPanel Grid.Row="1" Margin="0,4,0,0">
+                        <Border
+                            Height="170"
+                            Style="{StaticResource MediaSlot}"
+                            CornerRadius="{StaticResource RadiusPill}">
+                            <Grid>
+                                <ui:SymbolIcon
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    FontSize="{StaticResource FontHero}"
+                                    Foreground="{StaticResource GhostIconBrush}"
+                                    Symbol="Games24" />
+                                <Image Source="{Binding Cover}" Stretch="UniformToFill"  AutomationProperties.Name="{Binding Name}" />
+                            </Grid>
+                        </Border>
+                        <TextBlock
+                            Margin="0,12,0,0"
+                            Style="{StaticResource DetailTitle}"
+                            Text="{Binding Name}"
+                            TextWrapping="Wrap" />
+                        <Button
+                            Margin="0,4,0,0"
+                            HorizontalAlignment="Left"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Command="{Binding DataContext.CopyAppIdCommand, ElementName=Root}"
+                            CommandParameter="{Binding}"
+                            Cursor="Hand"
+                            ToolTip="{x:Static res:Strings.Manage_CopyAppIdTip}"
+                                            AutomationProperties.Name="{x:Static res:Strings.Manage_CopyAppIdTip}">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <ContentPresenter />
+                                </ControlTemplate>
+                            </Button.Template>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock
+                                    Style="{StaticResource MutedBodyText}"
+                                    Text="{Binding AppId, StringFormat={x:Static res:Strings.Common_AppId}}" />
+                                <ui:SymbolIcon
+                                    Margin="6,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontSize="{StaticResource FontBody}"
+                                    Foreground="{StaticResource MutedTextBrush}"
+                                    Symbol="Copy24" />
+                            </StackPanel>
+                        </Button>
+                        <TextBlock
+                            Margin="0,2,0,0"
+                            Style="{StaticResource MutedBodyText}"
+                            Text="{Binding AddedReleaseLabel}" />
+                    </StackPanel>
+
+                    <!-- Game info, straight from the cached appdetails blob (no network). The depot/DLC
+                         breakdown that used to sit here lives on the Builds page now. Scrolls on its own
+                         so a long blurb can't push the Actions block off the panel. -->
+                    <ScrollViewer
+                        Grid.Row="2"
+                        Margin="0,14,0,0"
+                        VerticalScrollBarVisibility="Auto">
+                        <StackPanel
+                            Margin="0,0,6,0"
+                            DataContext="{Binding DataContext.Overview, ElementName=Root}">
+                            <!-- Hidden until there's room for a few readable lines. This block sits in
+                                 the flyout's star row, so at the default window height it gets ~40px and
+                                 renders one clipped line of blurb, which just looks broken.
+
+                                 The height comes from the parent ScrollViewer, not from this panel:
+                                 gating an element on its OWN ActualHeight is circular (see the
+                                 converter). The ScrollViewer is stretched by the star row, so its height
+                                 doesn't move when this child collapses. -->
+                            <StackPanel.Visibility>
+                                <MultiBinding Converter="{StaticResource MinHeightToVis}" ConverterParameter="100">
+                                    <Binding Path="HasAnything" />
+                                    <Binding Path="ActualHeight" RelativeSource="{RelativeSource AncestorType=ScrollViewer}" />
+                                </MultiBinding>
+                            </StackPanel.Visibility>
+                            <TextBlock
+                                Style="{StaticResource ContentHeader}"
+                                Text="{x:Static res:Strings.Manage_AboutHeader}" />
+                            <TextBlock
+                                Margin="0,6,0,0"
+                                Style="{StaticResource MutedBodyText}"
+                                LineHeight="17"
+                                Text="{Binding ShortDescription}"
+                                TextWrapping="Wrap"
+                                Visibility="{Binding HasDescription, Converter={StaticResource BoolToVis}}" />
+
+                            <!-- Developer / publisher. The publisher line only renders when it's a
+                                 different studio (identical for ~40% of apps). -->
+                            <Grid Margin="0,12,0,0" Visibility="{Binding HasDeveloper, Converter={StaticResource BoolToVis}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="72" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    Style="{StaticResource CaptionText}"
+                                    Text="{x:Static res:Strings.Manage_Info_Developer}" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    FontSize="{StaticResource FontSmall}"
+                                    Foreground="{StaticResource BodyTextBrush}"
+                                    Text="{Binding DeveloperLabel}"
+                                    TextWrapping="Wrap" />
+                            </Grid>
+                            <Grid Margin="0,4,0,0" Visibility="{Binding HasDistinctPublisher, Converter={StaticResource BoolToVis}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="72" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    Style="{StaticResource CaptionText}"
+                                    Text="{x:Static res:Strings.Manage_Info_Publisher}" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    FontSize="{StaticResource FontSmall}"
+                                    Foreground="{StaticResource BodyTextBrush}"
+                                    Text="{Binding PublisherLabel}"
+                                    TextWrapping="Wrap" />
+                            </Grid>
+
+                            <!-- Genre pills -->
+                            <ItemsControl
+                                Margin="0,12,0,0"
+                                ItemsSource="{Binding Genres}"
+                                Visibility="{Binding HasGenres, Converter={StaticResource BoolToVis}}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <views:StatusBadge
+                                            Margin="0,0,6,6"
+                                            InnerPadding="7,2"
+                                            Text="{Binding}"
+                                            Tone="Neutral" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- Actions -->
+                    <StackPanel Grid.Row="3" Margin="0,16,0,0">
+                        <TextBlock
+                            Margin="0,0,0,8"
+                            Style="{StaticResource ContentHeader}"
+                            Text="{x:Static res:Strings.Manage_ActionsHeader}" />
+
+                        <!-- Steamless progress (only while running) -->
+                        <views:BusyProgress
+                            Height="3"
+                            Margin="0,0,0,8"
+                            Busy="{Binding DataContext.IsBusy, ElementName=Root}"
+                            Indeterminate="{Binding DataContext.IsProgressIndeterminate, ElementName=Root}"
+                            Progress="{Binding DataContext.Progress, ElementName=Root}" />
+
+                        <ui:Button
+                            HorizontalAlignment="Stretch"
+                            Appearance="Primary"
+                            Command="{Binding DataContext.ManageBuildCommand, ElementName=Root}"
+                            CommandParameter="{Binding}"
+                            Content="{x:Static res:Strings.Manage_Action_ManageBuild}"
+                            Icon="{ui:SymbolIcon BranchFork24}" />
+                        <ui:Button
+                            Margin="0,8,0,0"
+                            HorizontalAlignment="Stretch"
+                            Command="{Binding DataContext.UpdateCommand, ElementName=Root}"
+                            CommandParameter="{Binding}"
+                            Content="{x:Static res:Strings.Manage_Action_Update}"
+                            Icon="{ui:SymbolIcon ArrowDownload24}"
+                            IsEnabled="{Binding DataContext.NotBusy, ElementName=Root}" />
+                        <ui:Button
+                            Margin="0,8,0,0"
+                            HorizontalAlignment="Stretch"
+                            Command="{Binding DataContext.EditLaunchOptionsCommand, ElementName=Root}"
+                            CommandParameter="{Binding}"
+                            Content="{x:Static res:Strings.Manage_Action_LaunchOptions}"
+                            Icon="{ui:SymbolIcon Play24}" />
+                        <ui:Button
+                            Margin="0,8,0,0"
+                            HorizontalAlignment="Stretch"
+                            Command="{Binding DataContext.RemoveDrmCommand, ElementName=Root}"
+                            CommandParameter="{Binding}"
+                            Content="{x:Static res:Strings.Manage_Action_RemoveDrm}"
+                            Icon="{ui:SymbolIcon WrenchScrewdriver24}"
+                            IsEnabled="{Binding DataContext.NotBusy, ElementName=Root}" />
+                        <ui:Button
+                            Margin="0,8,0,0"
+                            HorizontalAlignment="Stretch"
+                            Command="{Binding DataContext.ApplyEmulatorCommand, ElementName=Root}"
+                            CommandParameter="{Binding}"
+                            Content="{x:Static res:Strings.Manage_Action_Emulator}"
+                            Icon="{ui:SymbolIcon Games24}"
+                            IsEnabled="{Binding DataContext.NotBusy, ElementName=Root}" />
+                        <ui:Button
+                            Margin="0,8,0,0"
+                            HorizontalAlignment="Stretch"
+                            Command="{Binding DataContext.RevertEmulatorCommand, ElementName=Root}"
+                            CommandParameter="{Binding}"
+                            Content="{x:Static res:Strings.Manage_Action_EmulatorRevert}"
+                            Icon="{ui:SymbolIcon ArrowUndo24}"
+                            IsEnabled="{Binding DataContext.NotBusy, ElementName=Root}" />
+                        <ui:Button
+                            Margin="0,8,0,0"
+                            HorizontalAlignment="Stretch"
+                            Command="{Binding DataContext.ImportSchemaCommand, ElementName=Root}"
+                            CommandParameter="{Binding}"
+                            Content="{x:Static res:Strings.Manage_Action_ImportSchema}"
+                            Icon="{ui:SymbolIcon ArrowDownload24}"
+                            IsEnabled="{Binding DataContext.NotBusy, ElementName=Root}" />
+                        <UniformGrid Margin="0,8,0,0" Columns="2" Rows="2">
+                            <ui:Button
+                                Margin="0,0,4,4"
+                                HorizontalAlignment="Stretch"
+                                Command="{Binding DataContext.OpenStorePageCommand, ElementName=Root}"
+                                CommandParameter="{Binding}"
+                                Content="{x:Static res:Strings.Manage_Action_OpenStore}"
+                                Icon="{ui:SymbolIcon Globe24}" />
+                            <ui:Button
+                                Margin="4,0,0,4"
+                                HorizontalAlignment="Stretch"
+                                Command="{Binding DataContext.OpenInSteamCommand, ElementName=Root}"
+                                CommandParameter="{Binding}"
+                                Content="{x:Static res:Strings.Manage_Action_OpenInSteam}"
+                                Icon="{ui:SymbolIcon Open24}" />
+                            <ui:Button
+                                Margin="0,4,4,0"
+                                HorizontalAlignment="Stretch"
+                                Command="{Binding DataContext.RevealFileCommand, ElementName=Root}"
+                                CommandParameter="{Binding}"
+                                Content="{x:Static res:Strings.Manage_Action_Reveal}"
+                                Icon="{ui:SymbolIcon FolderOpen24}" />
+                            <ui:Button
+                                Margin="4,4,0,0"
+                                HorizontalAlignment="Stretch"
+                                Command="{Binding DataContext.CopyAppIdCommand, ElementName=Root}"
+                                CommandParameter="{Binding}"
+                                Content="{x:Static res:Strings.Manage_Action_CopyAppId}"
+                                Icon="{ui:SymbolIcon Copy24}" />
+                        </UniformGrid>
+                        <ui:Button
+                            Margin="0,8,0,0"
+                            HorizontalAlignment="Stretch"
+                            Command="{Binding DataContext.DeleteCommand, ElementName=Root}"
+                            CommandParameter="{Binding}"
+                            Content="{x:Static res:Strings.Manage_DeleteThisLua}"
+                            Foreground="{StaticResource DangerBrush}"
+                            Icon="{ui:SymbolIcon Delete24}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

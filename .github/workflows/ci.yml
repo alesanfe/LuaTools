@@ -1,0 +1,93 @@
+name: ci
+
+# TEST-004: static analysis + build/test gate.
+#   - Warnings are already errors repo-wide (Directory.Build.props) — any NEW
+#     compiler/analyzer warning fails the build.
+#   - Selected security analyzers are promoted to error in .editorconfig.
+#   - `dotnet format whitespace --verify-no-changes` gates EOL/charset/indent —
+#     the one-time normalization pass already ran (see TEST-004).
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'Directory.Build.props'
+      - '.editorconfig'
+      - '.github/workflows/ci.yml'
+  push:
+    branches: [master, main]
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'Directory.Build.props'
+      - '.editorconfig'
+
+jobs:
+  build-test:
+    runs-on: windows-latest # WPF — cannot build on Linux
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore
+        run: dotnet restore LuaTools.sln
+
+      - name: Format check (whitespace/EOL/charset)
+        run: dotnet format whitespace LuaTools.sln --verify-no-changes
+
+      - name: Build (warnings as errors)
+        run: dotnet build LuaTools.sln --no-restore -c Release
+
+      - name: Test
+        run: dotnet test tests/LuaTools.Tests/LuaTools.Tests.csproj --no-build -c Release
+
+      # TEST-005: collect coverage and gate it — floors ratchet, they never drop.
+      - name: Coverage
+        run: |
+          dotnet test tests/LuaTools.Tests/LuaTools.Tests.csproj --no-build -c Release `
+            --collect:"XPlat Code Coverage" --results-directory coverage
+          $xml = (Get-ChildItem coverage -Recurse -Filter coverage.cobertura.xml | Select-Object -First 1).FullName
+          python scripts/check-coverage.py $xml
+        shell: pwsh
+
+      # UX-003/004: localization parity + hardcoded-string lint + a11y lint.
+      # check-i18n also enforces resx/placeholder parity across all locales;
+      # check-contrast gates WCAG AA ratios for every theme text brush;
+      # check-ui-debt ratchets literal FontSize/CornerRadius/#hex outside tokens.
+      - name: i18n + a11y checks
+        run: |
+          python scripts/check-i18n.py
+          python scripts/check-a11y.py
+          python scripts/check-contrast.py
+          python scripts/check-ui-debt.py
+
+      # SUP-002: CycloneDX SBOM (NuGet top-level+transitive + supplemental
+      # external tools from sbom/supplemental.json) — attached as an artifact,
+      # and every release packaging step should upload it alongside binaries.
+      - name: SBOM
+        run: python scripts/gen-sbom.py sbom/bom.json
+
+      - name: Upload SBOM
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom-bom.json
+          path: sbom/bom.json
+
+      # SUP-002: known-vulnerability gate — exits non-zero if any listed
+      # dependency has a published advisory.
+      - name: Vulnerable packages
+        run: dotnet list src/LuaTools.Presentation.Wpf/LuaTools.Presentation.Wpf.csproj package --vulnerable --include-transitive --format json | python -c "import json,sys; d=json.load(sys.stdin); v=[p for pr in d['projects'] for f in pr.get('frameworks',[]) for s in ('topLevelPackages','transitivePackages') for p in f.get(s,[]) if p.get('vulnerabilities')]; sys.exit('vulnerable packages: '+str(v) if v else 0)"
+
+  secrets-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # gitleaks needs history to scan commits
+      - name: Gitleaks
+        uses: gitleaks/gitleaks-action@v2

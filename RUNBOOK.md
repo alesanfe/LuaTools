@@ -126,6 +126,8 @@ machine-readable output. Exit codes: `0` ok · `1` error · `2` check failed ·
 | `manifests fetch <depot> <manifest>` | pull one manifest into depotcache via the API chain |
 | `auth status` | whether stored credentials exist (never prints values) |
 | `update rollback` | stage the version the last update replaced |
+| `stores audit` | health-check every JSON store — Missing/Ok/Legacy/TooNew/Corrupt (exit 2 on corrupt) |
+| `stores repair` | quarantine corrupt stores to `<file>.corrupt-<ts>` so they reload clean |
 
 Mutating verbs accept `--dry-run` (prints the plan, writes nothing).
 `manifests verify` on a real install caught a planted ZIP-as-.manifest

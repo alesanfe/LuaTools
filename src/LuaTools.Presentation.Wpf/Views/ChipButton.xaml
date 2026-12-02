@@ -1,0 +1,38 @@
+<UserControl
+    x:Class="LuaTools.Presentation.Views.ChipButton"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    mc:Ignorable="d">
+
+    <!-- UI-0203: the ONE clickable filter chip. The Border+TextBlock Button template was
+         re-declared ~6× with subtly different "active" recipes; ActiveKind centralizes
+         them: AccentText (muted→accent text), Filled (tint outline→solid accent),
+         AccentOrStrike (accent→struck muted, for "hidden provider" style chips). -->
+
+    <Button
+        x:Name="Btn"
+        Command="{Binding Command, RelativeSource={RelativeSource AncestorType=UserControl}}"
+        CommandParameter="{Binding CommandParameter, RelativeSource={RelativeSource AncestorType=UserControl}}"
+        Cursor="Hand">
+        <Button.Template>
+            <ControlTemplate TargetType="Button">
+                <Border
+                    x:Name="Bd"
+                    Padding="8,3"
+                    Background="{StaticResource ChipBgBrush}"
+                    CornerRadius="{StaticResource RadiusPill}">
+                    <TextBlock x:Name="Tx" FontSize="{StaticResource FontSmall}" />
+                </Border>
+                <ControlTemplate.Triggers>
+                    <!-- Tag carries the per-kind hover brush, resolved by the code-behind. -->
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter TargetName="Bd" Property="Background" Value="{Binding Tag, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+                    </Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+        </Button.Template>
+    </Button>
+</UserControl>

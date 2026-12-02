@@ -1,0 +1,25 @@
+<UserControl
+    x:Class="LuaTools.Presentation.Views.BusyHint"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    mc:Ignorable="d">
+    <!-- UI-002: the shared "indeterminate ring + muted hint text" recipe (spinner + operation
+         name) that busy panels used to inline — visibility follows Busy. -->
+    <StackPanel x:Name="Root" Orientation="Horizontal">
+        <ui:ProgressRing
+            x:Name="Ring"
+            Width="16"
+            Height="16"
+            VerticalAlignment="Center"
+            IsIndeterminate="True" />
+        <TextBlock
+            x:Name="HintElement"
+            Margin="8,0,0,0"
+            VerticalAlignment="Center"
+            Style="{StaticResource MutedBodyText}"
+            TextWrapping="Wrap" />
+    </StackPanel>
+</UserControl>

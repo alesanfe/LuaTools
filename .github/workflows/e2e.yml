@@ -1,0 +1,55 @@
+name: e2e-gui
+
+# TEST-006: the GUI E2E suite (Category=E2E) launches the real LuaTools.exe and
+# drives it through UI Automation — real windows, real focus, real UIA events.
+# By design it runs SERIAL ([Collection(GuiSerial)]): every test shares the one
+# interactive desktop, so parallelizing would race focus/mouse/screenshots.
+#
+# It cannot run on GitHub-hosted runners: those agents live in session 0 with no
+# interactive desktop, so focus/foreground/input never reach the app. It needs a
+# self-hosted Windows runner started in an interactive session (auto-logon +
+# `run.cmd`, or scheduled task at logon), labeled `e2e`:
+#
+#   config.cmd --labels self-hosted,windows,e2e
+#
+# The job is manual-dispatch only — queue it via Actions → e2e-gui → Run workflow.
+# If no matching runner is registered the run stays queued (no fake green).
+#
+# NVDA speech test: the suite auto-attaches to a running nvda.exe or launches an
+# NVDA binary from %TEMP%\nvda-stable|nvda-portable or LUATOOLS_NVDA. To enable the
+# spoken-output assertion on the runner, extract portable NVDA once:
+#   nvda_2024.4.2.exe --create-portable-silent --portable-path=%TEMP%\nvda-stable
+# (owned instances are launched with --log-level=10 so `Speaking` entries land in
+# %TEMP%\nvda.log — at INFO+ they aren't logged at all).
+
+on:
+  workflow_dispatch:
+    inputs:
+      filter:
+        description: 'dotnet test --filter expression'
+        required: false
+        default: 'Category=E2E'
+
+jobs:
+  gui-e2e:
+    runs-on: [self-hosted, windows, e2e]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: GUI E2E (serial — one interactive desktop)
+        shell: pwsh
+        run: ./scripts/run-e2e.ps1 -Filter "${{ github.event.inputs.filter }}"
+
+      - name: Screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-screenshots
+          path: tests/LuaTools.Tests/artifacts/e2e-screenshots/
+          if-no-files-found: ignore

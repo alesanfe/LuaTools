@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SUP-004 / LT-SEC-004: SignPath artifact configuration.
+     Tells the SignPath service which files inside the submitted zip get an
+     Authenticode signature. Register this as an "artifact configuration" in the
+     SignPath project (slug referenced from release.yml's signpath job).
+     Docs: https://about.signpath.io/documentation/artifact-configuration -->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <zip-file>
+    <include path="*" max-size="200MB" />
+    <file-set>
+      <include path="*.exe" />
+      <include path="*.dll" />
+      <include path="*.msi" />
+      <authenticode-sign />
+    </file-set>
+  </zip-file>
+</artifact-configuration>

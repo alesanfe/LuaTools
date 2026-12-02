@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- `dotnet test --settings coverage.runsettings --collect:"XPlat Code Coverage"`
+     Exclusions: generated code (resx designer, XAML *.g.cs), program entry point and
+     test assemblies themselves — they skew the number without signalling anything. -->
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="XPlat Code Coverage">
+        <Configuration>
+          <Exclude>[*]LuaToolsGui.Resources.Strings,[*]*.g.*,[*]LuaToolsGui.Tests.*</Exclude>
+          <ExcludeByFile>**/Resources/Strings.Designer.cs,**/obj/**,**/AssemblyInfo.cs</ExcludeByFile>
+          <IncludeTestAssembly>false</IncludeTestAssembly>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>

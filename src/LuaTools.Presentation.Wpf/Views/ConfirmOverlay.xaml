@@ -1,0 +1,100 @@
+<UserControl
+    x:Class="LuaTools.Presentation.Views.ConfirmOverlay"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:res="clr-namespace:LuaTools.Presentation.Resources"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:views="clr-namespace:LuaTools.Presentation.Views"
+    xmlns:vm="clr-namespace:LuaTools.Presentation.ViewModels"
+    d:DataContext="{d:DesignInstance Type=vm:DropInstallViewModel}"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+    </UserControl.Resources>
+
+    <!-- In-window overlay (dim scrim + centered card). Same pattern as the Add-page confirm dialog,
+         NOT a Popup. A Popup gets a system drop-shadow around its rectangular surface ("boxed glow"). -->
+    <Grid
+        Background="{StaticResource BlackTint99Brush}"
+        Visibility="{Binding IsConfirming, Converter={StaticResource BoolToVis}}">
+        <Border
+            MaxWidth="460"
+            MaxHeight="560"
+            Margin="8"
+            Padding="18"
+            Style="{StaticResource ModalCard}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock
+                    Style="{StaticResource ConfirmTitle}"
+                    Text="{Binding ConfirmTitle}"
+                    TextWrapping="Wrap"/>
+                <TextBlock
+                    Grid.Row="1"
+                    Margin="0,4,0,0"
+                    Style="{StaticResource MutedBodyText}"
+                    Text="{x:Static res:Strings.Confirm_ReviewChanges}" />
+
+                <ScrollViewer
+                    Grid.Row="2"
+                    Margin="0,12,0,0"
+                    VerticalScrollBarVisibility="Auto">
+                    <!-- Right margin keeps the scrollbar in its own lane instead of sitting on the rows. -->
+                    <StackPanel Margin="0,0,12,0">
+                        <TextBlock
+                            Style="{StaticResource MutedBodyText}"
+                            Text="{Binding ConfirmNoChanges}"
+                            TextWrapping="Wrap"
+                            Visibility="{Binding ConfirmNoChanges, Converter={StaticResource NullToCollapsed}}" />
+
+                        <StackPanel Visibility="{Binding HasAdded, Converter={StaticResource BoolToVis}}">
+                            <TextBlock
+                                Style="{StaticResource EmphasisText}"
+                                Foreground="{StaticResource SuccessBrush}"
+                                Text="{Binding Added.Count, StringFormat={x:Static res:Strings.Confirm_Adding}}" />
+                            <ItemsControl
+                                Margin="0,6,0,0"
+                                ItemTemplate="{StaticResource DiffRowTemplate}"
+                                ItemsSource="{Binding Added}" />
+                        </StackPanel>
+
+                        <StackPanel Margin="0,10,0,0" Visibility="{Binding HasRemoved, Converter={StaticResource BoolToVis}}">
+                            <TextBlock
+                                Style="{StaticResource EmphasisText}"
+                                Foreground="{StaticResource WarningBrush}"
+                                Text="{Binding Removed.Count, StringFormat={x:Static res:Strings.Confirm_Removing}}" />
+                            <ItemsControl
+                                Margin="0,6,0,0"
+                                ItemTemplate="{StaticResource DiffRowTemplate}"
+                                ItemsSource="{Binding Removed}" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <StackPanel
+                    Grid.Row="3"
+                    Margin="0,14,0,0"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal">
+                    <ui:Button
+                        Margin="0,0,8,0"
+                        Command="{Binding CancelOverwriteCommand}"
+                        Content="{x:Static res:Strings.Confirm_Skip}" />
+                    <ui:Button
+                        Appearance="Primary"
+                        Command="{Binding ConfirmOverwriteCommand}"
+                        Content="{x:Static res:Strings.Confirm_Replace}"
+                        Icon="{ui:SymbolIcon ArrowDownload24}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

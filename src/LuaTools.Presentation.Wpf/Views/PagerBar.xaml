@@ -1,0 +1,161 @@
+<UserControl
+    x:Class="LuaTools.Presentation.Views.PagerBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:res="clr-namespace:LuaTools.Presentation.Resources"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    mc:Ignorable="d">
+
+    <!-- UI-0201: the ONE pager. Compact = ‹ "Página x de y" › with per-page centered below
+         (Builds). Numbered = ‹ [1][2]…[28] › with per-page overlaid at the right
+         edge (Manage). Both bind straight onto PagedListViewModel<T> through the inherited
+         DataContext — no passthrough properties needed. -->
+
+    <Grid>
+        <!-- ── Numbered variant: pager centered, per-page overlaid right. ── -->
+        <Grid x:Name="NumberedLayout" Visibility="Collapsed">
+            <StackPanel x:Name="NumberedNav" HorizontalAlignment="Center" Orientation="Horizontal">
+                <ui:Button
+                    Margin="2,0"
+                    Padding="8,4"
+                    AutomationProperties.Name="{x:Static res:Strings.Common_PrevPage}"
+                    Command="{Binding PrevPageCommand}"
+                    Content="‹"
+                    FontSize="{StaticResource FontSection}"
+                    IsEnabled="{Binding CanGoPrev}" />
+                <!-- Fixed-width zone for the numbers so ‹/› never move — you can
+                     rapid-click without re-aiming (Manage's original behavior). -->
+                <Grid Width="320">
+                    <ItemsControl HorizontalAlignment="Center" ItemsSource="{Binding PageNumbers}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <!-- Ellipsis gap (sentinel 0): non-clickable "…" -->
+                                <TextBlock
+                                    Margin="6,0"
+                                    VerticalAlignment="Center"
+                                    Foreground="{StaticResource MutedTextBrush}"
+                                    Text="…">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding}" Value="0">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <ui:Button
+                                    Margin="2,0"
+                                    Padding="8,4"
+                                    AutomationProperties.Name="{Binding StringFormat={x:Static res:Strings.Common_Page}}"
+                                    Command="{Binding DataContext.GoToPageCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                    CommandParameter="{Binding}"
+                                    Content="{Binding}"
+                                    FontSize="{StaticResource FontEmphasis}">
+                                    <ui:Button.Style>
+                                        <Style BasedOn="{StaticResource {x:Type ui:Button}}" TargetType="ui:Button">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding}" Value="0">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                                <DataTrigger Value="True">
+                                                    <DataTrigger.Binding>
+                                                        <MultiBinding Converter="{StaticResource EqualityMulti}">
+                                                            <Binding />
+                                                            <Binding Path="DataContext.CurrentPage" RelativeSource="{RelativeSource AncestorType=ItemsControl}" />
+                                                        </MultiBinding>
+                                                    </DataTrigger.Binding>
+                                                    <Setter Property="Appearance" Value="Primary" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ui:Button.Style>
+                                </ui:Button>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Grid>
+                <ui:Button
+                    Margin="2,0"
+                    Padding="8,4"
+                    AutomationProperties.Name="{x:Static res:Strings.Common_NextPage}"
+                    Command="{Binding NextPageCommand}"
+                    Content="›"
+                    FontSize="{StaticResource FontSection}"
+                    IsEnabled="{Binding CanGoNext}" />
+            </StackPanel>
+            <StackPanel
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Orientation="Horizontal">
+                <TextBlock
+                    Margin="0,0,8,0"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource CaptionText}"
+                    Text="{x:Static res:Strings.Manage_ResultsPerPage}" />
+                <ComboBox
+                    MinWidth="72"
+                    AutomationProperties.Name="{x:Static res:Strings.Manage_ResultsPerPage}"
+                    ItemTemplate="{StaticResource FilterOptionTemplate}"
+                    ItemsSource="{Binding PageSizeOptions}"
+                    SelectedItem="{Binding SelectedPageSize}" />
+            </StackPanel>
+        </Grid>
+
+        <!-- ── Compact variant: ‹ label › centered, per-page below. ── -->
+        <StackPanel x:Name="CompactLayout">
+            <StackPanel x:Name="CompactNav" HorizontalAlignment="Center" Orientation="Horizontal">
+                <ui:Button
+                    Padding="8,2"
+                    AutomationProperties.Name="{x:Static res:Strings.Common_PrevPage}"
+                    Command="{Binding PrevPageCommand}"
+                    Content="‹"
+                    FontSize="{StaticResource FontSection}"
+                    IsEnabled="{Binding CanGoPrev}" />
+                <!-- LiveSetting: a page change is meaningful to announce (D-03). -->
+                <TextBlock
+                    MinWidth="90"
+                    Margin="6,0"
+                    VerticalAlignment="Center"
+                    AutomationProperties.LiveSetting="Polite"
+                    Style="{StaticResource CaptionText}"
+                    Text="{Binding PageLabel}"
+                    TextAlignment="Center" />
+                <ui:Button
+                    Padding="8,2"
+                    AutomationProperties.Name="{x:Static res:Strings.Common_NextPage}"
+                    Command="{Binding NextPageCommand}"
+                    Content="›"
+                    FontSize="{StaticResource FontSection}"
+                    IsEnabled="{Binding CanGoNext}" />
+            </StackPanel>
+            <StackPanel
+                Margin="0,6,0,0"
+                HorizontalAlignment="Center"
+                Orientation="Horizontal">
+                <TextBlock
+                    Margin="0,0,6,0"
+                    VerticalAlignment="Center"
+                    Style="{StaticResource CaptionText}"
+                    Text="{x:Static res:Strings.Manage_ResultsPerPage}" />
+                <ComboBox
+                    MinWidth="66"
+                    AutomationProperties.Name="{x:Static res:Strings.Manage_ResultsPerPage}"
+                    ItemTemplate="{StaticResource FilterOptionTemplate}"
+                    ItemsSource="{Binding PageSizeOptions}"
+                    SelectedItem="{Binding SelectedPageSize}" />
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -1,0 +1,914 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:schema id="root">
+    <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xs:element name="root" ns1:IsDataSet="true">
+      <xs:complexType>
+        <xs:choice maxOccurs="unbounded">
+          <xs:element name="metadata">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" />
+              </xs:sequence>
+              <xs:attribute name="name" use="required" type="xsd:string" />
+              <xs:attribute name="type" type="xsd:string" />
+              <xs:attribute name="mimetype" type="xsd:string" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="assembly">
+            <xs:complexType>
+              <xs:attribute name="alias" type="xsd:string" />
+              <xs:attribute name="name" type="xsd:string" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="data">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+                <xs:element name="comment" type="xsd:string" minOccurs="0" ns1:Ordinal="2" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" ns1:Ordinal="1" />
+              <xs:attribute name="type" type="xsd:string" ns1:Ordinal="3" />
+              <xs:attribute name="mimetype" type="xsd:string" ns1:Ordinal="4" />
+              <xs:attribute ref="xml:space" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="resheader">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="value" type="xsd:string" minOccurs="0" ns1:Ordinal="1" />
+              </xs:sequence>
+              <xs:attribute name="name" type="xsd:string" use="required" />
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  
+  <data name="Nav_Home" xml:space="preserve"><value>Domů</value></data>
+  <data name="Nav_Add" xml:space="preserve"><value>Přidat</value></data>
+  <data name="Nav_Manage" xml:space="preserve"><value>Spravovat</value></data>
+  <data name="Nav_Mode" xml:space="preserve"><value>Režim</value></data>
+  <data name="Nav_Fixes" xml:space="preserve"><value>Opravy</value></data>
+  <data name="Nav_RestartSteam" xml:space="preserve"><value>Restartovat Steam</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Nastavení</value></data>
+  <data name="Nav_SignInDiscord" xml:space="preserve"><value>Přihlásit se přes Discord</value></data>
+  <data name="Nav_WaitingForBrowser" xml:space="preserve"><value>Čekání na prohlížeč…</value></data>
+  <data name="Nav_Footer_Guest" xml:space="preserve"><value>Procházení jako host</value></data>
+  <data name="Nav_Footer_LoggedIn" xml:space="preserve"><value>Přihlášeno</value></data>
+  <data name="Main_RestartSteam_Ask" xml:space="preserve"><value>Restartovat Steam nyní? Tím se zavře Steam i všechny spuštěné hry a poté se znovu spustí.</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>Nastavení</value></data>
+  <data name="Settings_Section_Account" xml:space="preserve"><value>ÚČET</value></data>
+  <data name="Settings_Section_General" xml:space="preserve"><value>OBECNÉ</value></data>
+  <data name="Settings_Section_Steam" xml:space="preserve"><value>STEAM</value></data>
+  <data name="Settings_Section_Install" xml:space="preserve"><value>INSTALACE</value></data>
+  <data name="Settings_Section_Community" xml:space="preserve"><value>KOMUNITA</value></data>
+  <data name="Settings_SignOut" xml:space="preserve"><value>Odhlásit se</value></data>
+  <data name="Settings_BrowsingAsGuest" xml:space="preserve"><value>Procházení jako host</value></data>
+  <data name="Settings_GuestHint" xml:space="preserve"><value>Přihlaste se ke stažení manifestů a odemknutí DLC</value></data>
+  <data name="Settings_SignInDiscord" xml:space="preserve"><value>Přihlásit se přes Discord</value></data>
+  <data name="Settings_BotCode_Hint" xml:space="preserve"><value>Máte kód? Spusťte /login na Discordu a zadejte ho zde.</value></data>
+  <data name="Settings_BotCode_Placeholder" xml:space="preserve"><value>A3X9K2</value></data>
+  <data name="Settings_BotCode_Redeem" xml:space="preserve"><value>Uplatnit</value></data>
+  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>Kód vypršel — spusťte /login znovu.</value></data>
+  <data name="Settings_BotCode_Invalid" xml:space="preserve"><value>Neplatný nebo neznámý kód.</value></data>
+  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>Chyba serveru — zkuste to znovu.</value></data>
+  <data name="Settings_BotLink_Title" xml:space="preserve"><value>Dokončete propojení účtu</value></data>
+  <data name="Settings_BotLink_Body" xml:space="preserve"><value>Jste přihlášeni dočasným účtem Discord. Přihlaste se na lua.tools, poté znovu spusťte /login a zadejte kód pro propojení svého plného účtu.</value></data>
+  <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>Zavřít</value></data>
+  <data name="Settings_LoginRequired" xml:space="preserve"><value>Pro tuto akci je vyžadováno přihlášení.</value></data>
+  <data name="Settings_Section_Hubcap" xml:space="preserve"><value>HUBCAP</value></data>
+  <data name="Settings_HubcapKey" xml:space="preserve"><value>Klíč API Hubcap</value></data>
+  <data name="Settings_HubcapKey_Hint" xml:space="preserve"><value>Vložte svůj osobní klíč API Hubcap pro odemčení manifestů Hubcap. Aplikace se připojuje k Hubcap přímo pomocí vašeho klíče.</value></data>
+  <data name="Settings_HubcapKeyPlaceholder" xml:space="preserve"><value>Vložte svůj klíč API (smm_…)</value></data>
+  <data name="Settings_HubcapValidate" xml:space="preserve"><value>Ověřit a uložit</value></data>
+  <data name="Settings_HubcapClear" xml:space="preserve"><value>Vymazat</value></data>
+  <data name="Settings_HubcapGetKey" xml:space="preserve"><value>Získejte klíč na</value></data>
+  <data name="Settings_HubcapKeyOk" xml:space="preserve"><value>{0}/{1} požadavků dnes</value></data>
+  <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>{0}/{1} dnes · vyprší {2}</value></data>
+  <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>Toto nevypadá jako platný klíč (smm_…).</value></data>
+  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Klíč se nepodařilo ověřit — může být neplatný, vypršel, nebo je Hubcap nedostupný.</value></data>
+  <data name="Settings_HubcapRefresh" xml:space="preserve"><value>Obnovit</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Jazyk</value></data>
+  <data name="Settings_Language_Hint" xml:space="preserve"><value>Vyberte jazyk zobrazení aplikace. Použije se po restartu.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Výchozí systému</value></data>
+  <data name="Settings_Dns" xml:space="preserve"><value>Překlad DNS</value></data>
+  <data name="Settings_Dns_Hint" xml:space="preserve"><value>Pokud váš poskytovatel blokuje lua.tools, aplikace může adresy překládat přes Cloudflare (1.1.1.1) místo systémového překladače. „Automaticky“ se přepne až po selhání běžného DNS.</value></data>
+  <data name="Settings_Dns_Auto" xml:space="preserve"><value>Automaticky</value></data>
+  <data name="Settings_Dns_Always" xml:space="preserve"><value>Vždy použít Cloudflare</value></data>
+  <data name="Settings_Dns_Never" xml:space="preserve"><value>Používat jen systémové DNS</value></data>
+  <data name="Settings_SteamLocation" xml:space="preserve"><value>Umístění Steamu</value></data>
+  <data name="Settings_Change" xml:space="preserve"><value>Změnit…</value></data>
+  <data name="Settings_Open" xml:space="preserve"><value>Otevřít</value></data>
+  <data name="Settings_ResetToAuto" xml:space="preserve"><value>Obnovit na automatické</value></data>
+  <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>Automaticky aktualizovat hry (nezamykat manifesty)</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Instaluje bez připnutí verze, takže Steam udržuje hry aktuální. Vypněte pro uzamčení her na stažené verzi.</value></data>
+  <data name="Settings_DonateKeys" xml:space="preserve"><value>Darovat dešifrovací klíče</value></data>
+  <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>Sdílejte přebytečné dešifrovací klíče depotů Steamu, abyste rozšířili komunitní fond. Odesílají se pouze ověřené klíče — žádné údaje o účtu ani osobní data.</value></data>
+  <data name="Settings_SteamNotFound" xml:space="preserve"><value>Steam nenalezen</value></data>
+  <data name="Settings_SteamSource_Custom" xml:space="preserve"><value>Vlastní umístění</value></data>
+  <data name="Settings_SteamSource_NotFound" xml:space="preserve"><value>Nenalezeno</value></data>
+  <data name="Settings_SteamSource_Auto" xml:space="preserve"><value>Automaticky zjištěno z registru</value></data>
+  <data name="Settings_SteamWarning_NoExe" xml:space="preserve"><value>V této složce nebyl nalezen steam.exe.</value></data>
+  <data name="Settings_ChooseSteamFolder" xml:space="preserve"><value>Vyberte složku Steamu</value></data>
+  <data name="Lang_Changed_Title" xml:space="preserve"><value>Jazyk změněn</value></data>
+  <data name="Lang_Changed_Body" xml:space="preserve"><value>Restartujte aplikaci, aby se nový jazyk použil.</value></data>
+  <data name="Lang_Changed_Restart" xml:space="preserve"><value>Restartovat nyní</value></data>
+  <data name="Home_Welcome" xml:space="preserve"><value>Vítejte v LuaTools</value></data>
+  <data name="Home_LuasOnBoard" xml:space="preserve"><value>Lua na palubě</value></data>
+  <data name="Home_PluginStatus" xml:space="preserve"><value>Stav pluginu</value></data>
+  <data name="Home_RecentlyAdded" xml:space="preserve"><value>Nedávno přidané</value></data>
+  <data name="Home_ViewDetails" xml:space="preserve"><value>Zobrazit podrobnosti</value></data>
+  <data name="Home_CheckingSteam" xml:space="preserve"><value>Kontrola Steamu…</value></data>
+  <data name="Home_SteamDetected" xml:space="preserve"><value>Steam zjištěn · {0}</value></data>
+  <data name="Home_SteamNotFound" xml:space="preserve"><value>Steam nenalezen — nastavte jeho umístění v Nastavení.</value></data>
+  <data name="Home_BrowsingAsGuest" xml:space="preserve"><value>Procházení jako host</value></data>
+  <data name="Home_SignedIn" xml:space="preserve"><value>Přihlášeno</value></data>
+  <data name="Home_SignedInAs" xml:space="preserve"><value>Přihlášeno jako {0}</value></data>
+  <data name="Home_NoModeSelected" xml:space="preserve"><value>Není vybrán žádný režim</value></data>
+  <data name="Home_ModeIs" xml:space="preserve"><value>Režim · {0}</value></data>
+  <data name="Mode_Title" xml:space="preserve"><value>Režim</value></data>
+  <data name="Mode_Subtitle" xml:space="preserve"><value>Přepněte backend používaný k odemykání her přidaných pomocí LuaTools — aktivní vždy jen jeden.</value></data>
+  <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Zkontrolovat aktualizace</value></data>
+  <data name="Mode_Active" xml:space="preserve"><value>AKTIVNÍ</value></data>
+  <data name="Mode_Recommended" xml:space="preserve"><value>DOPORUČENO</value></data>
+  <data name="Mode_Confirm_Body" xml:space="preserve"><value>Steam bude zavřen, aby bylo možné změnit jeho soubory, a poté se automaticky restartuje. Všechny spuštěné hry nebo stahování se zastaví.</value></data>
+  <data name="Mode_Cancel" xml:space="preserve"><value>Zrušit</value></data>
+  <data name="Mode_CloseSteamContinue" xml:space="preserve"><value>Zavřít Steam a pokračovat</value></data>
+  <data name="Mode_Desc_Bst" xml:space="preserve"><value>Open source fork OpenSteamTools, který aktivně udržuje tým LuaTools. Přináší opravy a nové funkce!</value></data>
+  <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>Spravovat</value></data>
+  <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>Nepodařilo se stáhnout ani spustit CloudRedirect.</value></data>
+  <data name="Mode_Desc_Ost" xml:space="preserve"><value>Noční sestavení OpenSteamTools z nejnovějšího zdroje. Nejnovější opravy, ale může být méně stabilní.</value></data>
+  <data name="Mode_UserManaged" xml:space="preserve"><value>Teď je to na tobě</value></data>
+  <data name="Mode_Desc_Custom" xml:space="preserve"><value>Použij vlastní řešení odemykání, my do něj sahat nebudeme</value></data>
+  <data name="Mode_Name_Custom" xml:space="preserve"><value>Vlastní odemykač</value></data>
+  <data name="Mode_Experimental" xml:space="preserve"><value>EXPERIMENTÁLNÍ</value></data>
+  <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>PODPORA CLOUDREDIRECT</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Vrací nativní podporu Steam Cloud přes poskytovatele úložišť třetích stran, jako jsou Google Drive / OneDrive / Cloudflare R2 a další. Zatím kompatibilní pouze s OpenSteamTools / BetterSteamTools. Nezapomeňte jej po zapnutí nastavit kliknutím na "Spravovat" a poté restartujte Steam!</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Vyberte OpenSteamTools / BetterSteamTools, abyste mohli použít CloudRedirect.</value></data>
+  <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>Zapnout</value></data>
+  <data name="Mode_CloudRedirect_Disable" xml:space="preserve"><value>Vypnout</value></data>
+  <data name="Mode_CloudRedirect_Status_Enabled" xml:space="preserve"><value>Zapnuto.</value></data>
+  <data name="Mode_CloudRedirect_Status_Disabled" xml:space="preserve"><value>Nainstalováno, ale vypnuto.</value></data>
+  <data name="Mode_CloudRedirect_Status_NotInstalled" xml:space="preserve"><value>Zatím nenainstalováno.</value></data>
+  <data name="Mode_CloudRedirect_Status_UpdateAvailable" xml:space="preserve"><value>K dispozici je aktualizace.</value></data>
+  <data name="Mode_CloudRedirect_Toast_Enabled" xml:space="preserve"><value>Zapnuto — restartujte Steam pro použití.</value></data>
+  <data name="Mode_CloudRedirect_Toast_Disabled" xml:space="preserve"><value>Vypnuto — restartujte Steam pro použití.</value></data>
+  <data name="Mode_CloudRedirect_Toast_Updated" xml:space="preserve"><value>Aktualizováno — restartujte Steam pro použití.</value></data>
+  <data name="Onboarding_Title" xml:space="preserve"><value>Vítejte v aplikaci LuaTools!</value></data>
+  <data name="Onboarding_SignIn_Blurb" xml:space="preserve"><value>Přihlaste se a odemkněte přidávání her a oprav.</value></data>
+  <data name="Onboarding_SignedIn" xml:space="preserve"><value>Přihlášeno ✓</value></data>
+  <data name="Onboarding_Recommended_Title" xml:space="preserve"><value>Použít doporučená nastavení</value></data>
+  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Režim: BetterSteamTools · FastFetch zapnutý</value></data>
+  <data name="Onboarding_Plugin_Title" xml:space="preserve"><value>Nainstalovat náš slavný plugin</value></data>
+  <data name="Onboarding_Plugin_Detail" xml:space="preserve"><value>Přidá tlačítko „Add via LuaTools“ na stránky obchodu Steam.</value></data>
+  <data name="Onboarding_Yes" xml:space="preserve"><value>Ano, prosím</value></data>
+  <data name="Onboarding_No" xml:space="preserve"><value>Ne, děkuji</value></data>
+  <data name="Onboarding_Go" xml:space="preserve"><value>Jdeme na to!</value></data>
+  <data name="Onboarding_Applying" xml:space="preserve"><value>Nastavuji…</value></data>
+  <data name="Mode_Checking" xml:space="preserve"><value>Kontrola…</value></data>
+  <data name="Mode_StatusUnavailable" xml:space="preserve"><value>Stav nedostupný (offline?)</value></data>
+  <data name="Mode_NotActive" xml:space="preserve"><value>Neaktivní</value></data>
+  <data name="Mode_NotInstalled" xml:space="preserve"><value>Nenainstalováno</value></data>
+  <data name="Mode_UpToDate" xml:space="preserve"><value>Aktuální</value></data>
+  <data name="Mode_UpdateAvailable" xml:space="preserve"><value>Dostupná aktualizace</value></data>
+  <data name="Mode_Btn_Reinstall" xml:space="preserve"><value>Přeinstalovat</value></data>
+  <data name="Mode_Btn_Update" xml:space="preserve"><value>Aktualizovat</value></data>
+  <data name="Mode_Btn_Install" xml:space="preserve"><value>Nainstalovat</value></data>
+  <data name="Mode_Btn_Switch" xml:space="preserve"><value>Přepnout na tento</value></data>
+  <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>Přeinstalovat {0}?</value></data>
+  <data name="Mode_Confirm_Switch" xml:space="preserve"><value>Přepnout na {0}?</value></data>
+  <data name="Mode_Toast_Updated" xml:space="preserve"><value>Režim aktualizován</value></data>
+  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} je nainstalován — Steam se restartuje.</value></data>
+  <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>{0} je nainstalován. Spusťte Steam, abyste jej mohli používat.</value></data>
+  <data name="Mode_Toast_InstallFailed" xml:space="preserve"><value>Instalace se nezdařila</value></data>
+  <data name="Mode_Toast_InstallFailed_Body" xml:space="preserve"><value>Něco se pokazilo.</value></data>
+  <data name="Drop_Title" xml:space="preserve"><value>Sem přetáhněte soubory .lua, .manifest nebo .zip</value></data>
+  <data name="Drop_BrowseFiles" xml:space="preserve"><value>Procházet soubory…</value></data>
+  <data name="Drop_Picker_Title" xml:space="preserve"><value>Vyberte soubory .lua / .manifest / .zip</value></data>
+  <data name="Drop_Picker_Filter" xml:space="preserve"><value>Lua / manifest / zip|*.lua;*.manifest;*.zip|Všechny soubory|*.*</value></data>
+  <data name="Drop_Nothing" xml:space="preserve"><value>Není co instalovat — přetáhněte soubory .lua, .manifest nebo .zip.</value></data>
+  <data name="Drop_Confirm_Replace" xml:space="preserve"><value>Nahradit „{0}“?</value></data>
+  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>Žádné změny depotu/DLC — stejný obsah.</value></data>
+  <data name="Drop_NothingInstalled" xml:space="preserve"><value>Nic nenainstalováno (zrušeno nebo nerozpoznané názvy souborů).</value></data>
+  <data name="Drop_Count_Luas" xml:space="preserve"><value>{0} lua</value></data>
+  <data name="Drop_Count_Manifests" xml:space="preserve"><value>{0} manifest(ů)</value></data>
+  <data name="Drop_Result_Installed" xml:space="preserve"><value>{0} nainstalováno do Steamu.</value></data>
+  <data name="Drop_Result_Failed" xml:space="preserve"><value> {0} soubor(ů) selhalo — zavřete Steam a zkuste to znovu.</value></data>
+  <data name="Common_SearchPlaceholder" xml:space="preserve"><value>Hledat podle názvu nebo App ID...</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Načítání…</value></data>
+  <data name="Common_AppId" xml:space="preserve"><value>App ID: {0}</value></data>
+  <data name="Common_AppFallback" xml:space="preserve"><value>Aplikace {0}</value></data>
+  <data name="Manage_Title" xml:space="preserve"><value>Spravovat</value></data>
+  <data name="Manage_Refresh" xml:space="preserve"><value>Obnovit</value></data>
+  <data name="Manage_Filters" xml:space="preserve"><value>Filtry</value></data>
+  <data name="Manage_Filter_Type" xml:space="preserve"><value>Typ</value></data>
+  <data name="Manage_Filter_Genre" xml:space="preserve"><value>Žánr</value></data>
+  <data name="Manage_Filter_Year" xml:space="preserve"><value>Rok</value></data>
+  <data name="Manage_Filter_Price" xml:space="preserve"><value>Cena</value></data>
+  <data name="Manage_Filter_Content" xml:space="preserve"><value>Obsah</value></data>
+  <data name="Manage_Content_HideAdult" xml:space="preserve"><value>Skrýt obsah pro dospělé (18+)</value></data>
+  <data name="Manage_Content_AdultOnly" xml:space="preserve"><value>Pouze pro dospělé</value></data>
+  <data name="Manage_Filter_SortBy" xml:space="preserve"><value>Seřadit podle</value></data>
+  <data name="Manage_ClearFilters" xml:space="preserve"><value>Vymazat filtry</value></data>
+  <data name="Manage_Select" xml:space="preserve"><value>Vybrat</value></data>
+  <data name="Manage_DeleteThisLua" xml:space="preserve"><value>Smazat tento lua</value></data>
+  <data name="Manage_ResultsPerPage" xml:space="preserve"><value>Výsledků na stránku</value></data>
+  <data name="Manage_Action_ViewDetails" xml:space="preserve"><value>Zobrazit podrobnosti</value></data>
+  <data name="Manage_Action_Update" xml:space="preserve"><value>Aktualizovat / stáhnout znovu</value></data>
+  <data name="Manage_Action_OpenStore" xml:space="preserve"><value>Otevřít stránku obchodu</value></data>
+  <data name="Manage_Action_OpenInSteam" xml:space="preserve"><value>Otevřít ve Steamu</value></data>
+  <data name="Manage_Action_Reveal" xml:space="preserve"><value>Zobrazit .lua</value></data>
+  <data name="Manage_Action_CopyAppId" xml:space="preserve"><value>Kopírovat App ID</value></data>
+  <data name="Manage_Action_RemoveDrm" xml:space="preserve"><value>Odebrat Steam DRM</value></data>
+  <data name="Manage_ActionsHeader" xml:space="preserve"><value>Akce</value></data>
+  <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>Odebrat Steam DRM?</value></data>
+  <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>Tímto se na spustitelném souboru hry spustí Steamless, aby odstranil DRM SteamStub. Původní .exe se nejprve zazálohuje jako .bak. Některé hry mohou poté vyžadovat ověření souborů ve Steamu. Pokračovat?</value></data>
+  <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>{0} upraveno, {1} beze změny.</value></data>
+  <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Složka hry nenalezena — je nainstalovaná?</value></data>
+  <data name="Manage_Steamless_Failed" xml:space="preserve"><value>DRM se nepodařilo odebrat. {0}</value></data>
+  <data name="Manage_CopyAppIdTip" xml:space="preserve"><value>Kliknutím zkopírujte App ID</value></data>
+  <data name="Manage_LoadingDepotInfo" xml:space="preserve"><value>Načítání informací o depotu…</value></data>
+  <data name="Manage_MissingHint" xml:space="preserve"><value>Na Steamu, ale ne ve vašem lua (často cenzurované nebo na černé listině depoty)</value></data>
+  <data name="Manage_UnknownHint" xml:space="preserve"><value>Poškozené, nevydané nebo sdílené redistribuovatelné depoty — obvykle není čeho se obávat</value></data>
+  <data name="Manage_Clear" xml:space="preserve"><value>Vymazat</value></data>
+  <data name="Manage_DeleteSelected" xml:space="preserve"><value>Smazat vybrané</value></data>
+  <data name="Manage_LoadingGames" xml:space="preserve"><value>Načítání vašich her…</value></data>
+  <data name="Manage_Opt_Any" xml:space="preserve"><value>Libovolný</value></data>
+  <data name="Manage_Opt_Free" xml:space="preserve"><value>Zdarma</value></data>
+  <data name="Manage_Opt_Paid" xml:space="preserve"><value>Placené</value></data>
+  <data name="Manage_Sort_RecentlyAdded" xml:space="preserve"><value>Nedávno přidané</value></data>
+  <data name="Manage_Sort_NameAZ" xml:space="preserve"><value>Název (A–Z)</value></data>
+  <data name="Manage_Sort_ReleaseNewest" xml:space="preserve"><value>Datum vydání (nejnovější)</value></data>
+  <data name="Manage_Sort_Metacritic" xml:space="preserve"><value>Metacritic</value></data>
+  <data name="Manage_Sort_MostReviewed" xml:space="preserve"><value>Nejvíce recenzí</value></data>
+  <data name="Manage_PageSize_All" xml:space="preserve"><value>Vše</value></data>
+  <data name="Manage_PageLabel" xml:space="preserve"><value>Stránka {0} z {1}</value></data>
+  <data name="Manage_SelectionLabel" xml:space="preserve"><value>Vybráno: {0}</value></data>
+  <data name="Manage_FetchingDetails" xml:space="preserve"><value>Načítání podrobností pro {0} aplikací</value></data>
+  <data name="Manage_Empty_NoMatch" xml:space="preserve"><value>Žádné hry neodpovídají vašim filtrům.</value></data>
+  <data name="Manage_Empty_NoLuas" xml:space="preserve"><value>Zatím nebyly nalezeny žádné soubory lua. Přidejte hru na kartě Přidat.</value></data>
+  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>Umístění Steamu nenalezeno — nastavte jej v Nastavení.</value></data>
+  <data name="Manage_Toast_NotFound_Title" xml:space="preserve"><value>Nenalezeno</value></data>
+  <data name="Manage_Toast_NotFound_Body" xml:space="preserve"><value>Tato hra už není ve vaší knihovně.</value></data>
+  <data name="Manage_Toast_Refreshed_Title" xml:space="preserve"><value>Knihovna obnovena</value></data>
+  <data name="Manage_Toast_Refreshed_Body" xml:space="preserve"><value>{0} her na palubě.</value></data>
+  <data name="Manage_DepotError" xml:space="preserve"><value>Nepodařilo se načíst informace o depotu (offline nebo neznámá aplikace).</value></data>
+  <data name="Manage_Toggle_InLua" xml:space="preserve"><value>V lua</value></data>
+  <data name="Manage_Toggle_Missing" xml:space="preserve"><value>Chybějící depoty / DLC</value></data>
+  <data name="Manage_Toggle_Unknown" xml:space="preserve"><value>Neznámé věci</value></data>
+  <data name="Manage_Depot" xml:space="preserve"><value>Depot</value></data>
+  <data name="Manage_SharedDepot" xml:space="preserve"><value>Sdílený depot</value></data>
+  <data name="Manage_DlcName" xml:space="preserve"><value>DLC {0}</value></data>
+  <data name="Manage_Delete_Title" xml:space="preserve"><value>Odebrat soubor lua</value></data>
+  <data name="Manage_Delete_Body" xml:space="preserve"><value>Odebrat „{0}“ (App ID {1})?
+
+Tím se smaže jeho soubor .lua ze Steam\config\stplug-in.</value></data>
+  <data name="Manage_DeleteMany_Title" xml:space="preserve"><value>Odebrat soubory lua</value></data>
+  <data name="Manage_DeleteMany_Body" xml:space="preserve"><value>Odebrat {0} souborů lua?
+
+Tím se smažou soubory .lua ze Steam\config\stplug-in.</value></data>
+  <data name="Manage_RemoveFailed_Title" xml:space="preserve"><value>Odebrání se nezdařilo</value></data>
+  <data name="Manage_RemoveFailed_Named" xml:space="preserve"><value>„{0}“ se nepodařilo smazat:
+{1}</value></data>
+  <data name="Manage_RemoveFailed_Count" xml:space="preserve"><value>{0} souborů se nepodařilo smazat.</value></data>
+  <data name="Manage_RestartSteam_Title" xml:space="preserve"><value>Restartovat Steam</value></data>
+  <data name="Manage_RestartSteam_Failed" xml:space="preserve"><value>Steam se nepodařilo najít ani spustit. Nastavte jeho umístění v Nastavení.</value></data>
+  <data name="Fixes_Title" xml:space="preserve"><value>Opravy</value></data>
+  <data name="Fixes_Build" xml:space="preserve"><value>Sestavení {0}</value></data>
+  <data name="Fixes_Manifest" xml:space="preserve"><value>Manifest</value></data>
+  <data name="Fixes_Fix" xml:space="preserve"><value>Oprava</value></data>
+  <data name="Fixes_Count" xml:space="preserve"><value>{0} oprav</value></data>
+  <data name="Fixes_Err_Load" xml:space="preserve"><value>Opravy se nepodařilo načíst — zkontrolujte připojení.</value></data>
+  <data name="Fixes_Empty_None" xml:space="preserve"><value>Zatím nejsou k dispozici žádné opravy.</value></data>
+  <data name="Fixes_SignIn" xml:space="preserve"><value>Pro stahování oprav se přihlaste přes Discord.</value></data>
+  <data name="Fixes_SignInRequired" xml:space="preserve"><value>Vyžadováno přihlášení</value></data>
+  <data name="Fixes_Toast_DownloadFailed" xml:space="preserve"><value>Stahování se nezdařilo</value></data>
+  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>Něco se pokazilo — zkuste to znovu.</value></data>
+  <data name="Fixes_Toast_InstallFailed" xml:space="preserve"><value>Instalace se nezdařila</value></data>
+  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>Nepodařilo se nainstalovat — zavřete Steam (nebo jej restartujte) a zkuste to znovu.</value></data>
+  <data name="Fixes_Toast_FixInstalled" xml:space="preserve"><value>Oprava nainstalována</value></data>
+  <data name="Fixes_Toast_FixInstalled_Body" xml:space="preserve"><value>Manifest {0} nainstalován.</value></data>
+  <data name="Fixes_Toast_GameNotFound" xml:space="preserve"><value>Hra nenalezena</value></data>
+  <data name="Fixes_Toast_GameNotFound_Body" xml:space="preserve"><value>Nejprve nainstalujte {0} do Steamu a poté použijte opravu.</value></data>
+  <data name="Fixes_Toast_PartiallyApplied" xml:space="preserve"><value>Oprava použita částečně</value></data>
+  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>{0} soubor(ů) se nepodařilo zapsat — zavřete hru a zkuste to znovu.</value></data>
+  <data name="Fixes_Toast_FixApplied" xml:space="preserve"><value>Oprava použita</value></data>
+  <data name="Fixes_Toast_FixApplied_Body" xml:space="preserve"><value>Oprava {0} rozbalena do složky hry.</value></data>
+  <data name="Fixes_Toast_CouldntApply" xml:space="preserve"><value>Opravu se nepodařilo použít</value></data>
+  <data name="Fixes_Toast_Refreshed_Title" xml:space="preserve"><value>Obnoveno</value></data>
+  <data name="Fixes_Toast_Refreshed_Body" xml:space="preserve"><value>{0} her s fixy.</value></data>
+  <data name="Add_Title" xml:space="preserve"><value>Jdeme na Lua™!</value></data>
+  <data name="Add_Subtitle" xml:space="preserve"><value>Zadejte App ID, vložte odkaz Steam nebo vyhledejte podle názvu hry</value></data>
+  <data name="Add_SearchPlaceholder" xml:space="preserve"><value>Zadejte App ID nebo vyhledejte hry...</value></data>
+  <data name="Add_Featured_TopSellers" xml:space="preserve"><value>Nejprodávanější</value></data>
+  <data name="Add_Featured_NewReleases" xml:space="preserve"><value>Nově vydané</value></data>
+  <data name="Add_Released" xml:space="preserve"><value>Vydáno {0}</value></data>
+  <data name="Add_Fetch" xml:space="preserve"><value>Načíst</value></data>
+  <data name="Add_Checking" xml:space="preserve"><value>Kontrola…</value></data>
+  <data name="Add_Reveal" xml:space="preserve"><value>Zobrazit</value></data>
+  <data name="Add_Supporter" xml:space="preserve"><value>Supporter</value></data>
+  <data name="Add_Unlimited" xml:space="preserve"><value>Neomezeno</value></data>
+  <data name="Add_RequiresOwnKey" xml:space="preserve"><value>Vyžaduje váš vlastní klíč API</value></data>
+  <data name="Add_Discord" xml:space="preserve"><value>Discord</value></data>
+  <data name="Add_JoinDiscord" xml:space="preserve"><value>Připojte se k Discordu tohoto zdroje</value></data>
+  <data name="Add_Download" xml:space="preserve"><value>Stáhnout</value></data>
+  <data name="Add_NeedsHubcapKey" xml:space="preserve"><value>Vyžaduje klíč Hubcap</value></data>
+  <data name="Add_NeedsHubcapKey_Tip" xml:space="preserve"><value>Nastavte svůj klíč API Hubcap v Nastavení pro odemčení tohoto zdroje</value></data>
+  <data name="Add_Depots" xml:space="preserve"><value>DEPOTY</value></data>
+  <data name="Add_Available" xml:space="preserve"><value>DOSTUPNÉ</value></data>
+  <data name="Add_Missing" xml:space="preserve"><value>CHYBÍ</value></data>
+  <data name="Add_NoKey" xml:space="preserve"><value>BEZ KLÍČE</value></data>
+  <data name="Add_DownloadLua" xml:space="preserve"><value>Stáhnout .lua</value></data>
+  <data name="Add_Generating" xml:space="preserve"><value>Generování…</value></data>
+  <data name="Add_DlcHint" xml:space="preserve"><value>Umístěte soubor .lua do steam\config\stplug-in — ujistěte se, že je přidána i základní hra. Započítává se do vašeho denního limitu (25/den).</value></data>
+  <data name="Add_AlreadyHaveFiles" xml:space="preserve"><value>Už soubory máte?</value></data>
+  <data name="Add_SignIn_Dlc" xml:space="preserve"><value>Pro zobrazení odemknutí DLC se přihlaste přes Discord.</value></data>
+  <data name="Add_SignIn_Download" xml:space="preserve"><value>Pro stahování se přihlaste přes Discord.</value></data>
+  <data name="Add_Err_BaseGame" xml:space="preserve"><value>Nepodařilo se určit základní hru pro toto DLC</value></data>
+  <data name="Add_Err_Generic" xml:space="preserve"><value>Něco se pokazilo — zkontrolujte připojení a zkuste to znovu.</value></data>
+  <data name="Add_Err_Download" xml:space="preserve"><value>Stahování se nezdařilo — přihlaste se do aplikace LuaTools pomocí tlačítka „{0}" a zkuste to znovu.</value></data>
+  <data name="Add_Confirm_Replace" xml:space="preserve"><value>Nahradit „{0}“?</value></data>
+  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>Žádné změny depotu/DLC — stejný obsah.</value></data>
+  <data name="Add_Status_Cancelled" xml:space="preserve"><value>Instalace zrušena — stávající soubory zůstaly beze změny.</value></data>
+  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>Nepodařilo se nainstalovat {0} soubor(ů) — zavřete Steam (nebo použijte Restartovat Steam) a zkuste to znovu.</value></data>
+  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>Přidáno {0}: lua + {1} manifest(ů).</value></data>
+  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>Přidáno {0}. Steam stáhne manifesty.</value></data>
+  <data name="Confirm_OpenSteamDb" xml:space="preserve"><value>Otevřít na SteamDB</value></data>
+  <data name="Confirm_Shared" xml:space="preserve"><value>SDÍLENÝ</value></data>
+  <data name="Confirm_ReviewChanges" xml:space="preserve"><value>Tím se nahradí nainstalovaný lua. Zkontrolujte, co se mění:</value></data>
+  <data name="Confirm_Adding" xml:space="preserve"><value>Přidávání ({0})</value></data>
+  <data name="Confirm_Removing" xml:space="preserve"><value>Odebírání ({0})</value></data>
+  <data name="Confirm_Skip" xml:space="preserve"><value>Přeskočit</value></data>
+  <data name="Confirm_Replace" xml:space="preserve"><value>Nahradit</value></data>
+  <data name="Settings_Section_Startup" xml:space="preserve"><value>SPUŠTĚNÍ</value></data>
+  <data name="Settings_StartWithWindows" xml:space="preserve"><value>Spustit se systémem Windows</value></data>
+  <data name="Settings_StartWithWindows_Hint" xml:space="preserve"><value>Automaticky spustit LuaTools při startu systému Windows.</value></data>
+  <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Minimalizovat do oznamovací oblasti</value></data>
+  <data name="Settings_MinimizeToTray_Hint" xml:space="preserve"><value>Při zavření okna nechat LuaTools běžet v oznamovací oblasti místo ukončení. Dvojklikem na ikonu obnovíte okno.</value></data>
+  <data name="Tray_Open" xml:space="preserve"><value>Otevřít LuaTools</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Ukončit</value></data>
+
+  <data name="Add_FastFetch" xml:space="preserve"><value>FastFetch™️</value></data>
+  <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Automatické stažení z prvního dostupného zdroje</value></data>
+  <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>Pro tuto hru nebyly nalezeny žádné dostupné zdroje</value></data>
+  <data name="Add_FastFetch_Via" xml:space="preserve"><value>· přes {0}</value></data>
+  <data name="Plugin_Title" xml:space="preserve"><value>Plugin LuaTools</value></data>
+  <data name="Plugin_Subtitle" xml:space="preserve"><value>Plugin LuaTools pro Steam! — Nyní používá LuaLoader místo Shittenium</value></data>
+  <data name="Plugin_CardTitle" xml:space="preserve"><value>Stav</value></data>
+  <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Dostupná aktualizace</value></data>
+  <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>Nainstalovaná verze</value></data>
+  <data name="Plugin_Row_Frontend" xml:space="preserve"><value>Frontend</value></data>
+  <data name="Plugin_Row_Loader" xml:space="preserve"><value>Zavaděč (winmm.dll)</value></data>
+  <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Zjištěn Millennium — LuaTools běží vedle něj. Instalace zakáže vlastní kopii tohoto pluginu v Millenniu, takže vkládá pouze LuaLoader.</value></data>
+  <data name="Plugin_Footer" xml:space="preserve"><value>LuaLoader se nainstaluje do složky Steam. Tato aplikace funguje jako backend — pokud ji zavřete z oznamovací oblasti, plugin přestane fungovat!</value></data>
+  <data name="Plugin_Btn_Install" xml:space="preserve"><value>Instalovat</value></data>
+  <data name="Plugin_Btn_Update" xml:space="preserve"><value>Aktualizovat</value></data>
+  <data name="Plugin_Btn_Reinstall" xml:space="preserve"><value>Přeinstalovat</value></data>
+  <data name="Plugin_Btn_Uninstall" xml:space="preserve"><value>Odinstalovat</value></data>
+  <data name="Plugin_Btn_CheckForUpdates" xml:space="preserve"><value>Zkontrolovat aktualizace</value></data>
+  <data name="Plugin_Checking" xml:space="preserve"><value>Kontrola…</value></data>
+  <data name="Plugin_Status_Installed" xml:space="preserve"><value>Nainstalováno</value></data>
+  <data name="Plugin_Status_NotInstalled" xml:space="preserve"><value>Nenainstalováno</value></data>
+  <data name="Plugin_Status_UpToDate" xml:space="preserve"><value>Aktuální</value></data>
+  <data name="Plugin_Status_OutOfDate" xml:space="preserve"><value>Zastaralé</value></data>
+  <data name="Plugin_Version_Unknown" xml:space="preserve"><value>neznámá</value></data>
+  <data name="Plugin_Version_Offline" xml:space="preserve"><value>offline</value></data>
+  <data name="Plugin_Status_OfflineCheck" xml:space="preserve"><value>GitHub není dostupný pro kontrolu aktualizací.</value></data>
+  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>Port 8080 už používá jiný program — prohlížečový most pluginu nemusí fungovat. Zavřete cokoli, co tento port používá, a znovu nainstalujte nebo restartujte Steam.</value></data>
+  <data name="Plugin_Confirm_RestartBody" xml:space="preserve"><value>Tímto se Steam zavře a restartuje, aby se zavaděč projevil. Pokračovat?</value></data>
+  <data name="Plugin_Confirm_RestartCaption" xml:space="preserve"><value>Restartovat Steam</value></data>
+  <data name="Plugin_Toast_Title" xml:space="preserve"><value>Plugin</value></data>
+  <data name="Plugin_Toast_Installed" xml:space="preserve"><value>Plugin nainstalován. Steam se restartuje, aby jej načetl.</value></data>
+  <data name="Plugin_Toast_InstallFailed" xml:space="preserve"><value>Instalace selhala: {0}</value></data>
+  <data name="Plugin_Toast_Removed" xml:space="preserve"><value>Plugin odebrán. Steam se restartuje.</value></data>
+  <data name="Plugin_Toast_UninstallFailed" xml:space="preserve"><value>Odinstalace selhala: {0}</value></data>
+  <data name="Plugin_Toast_UpdateAvailable" xml:space="preserve"><value>Je dostupná aktualizace.</value></data>
+  <data name="Plugin_Toast_UpToDate" xml:space="preserve"><value>Máte nejnovější verzi.</value></data>
+  <data name="Plugin_Err_SteamNotFound" xml:space="preserve"><value>Instalace Steamu nebyla nalezena.</value></data>
+  <data name="Plugin_Err_GithubUnreachable" xml:space="preserve"><value>GitHub není dostupný pro stažení nejnovější verze.</value></data>
+  <data name="Plugin_Err_MissingAssets" xml:space="preserve"><value>Ve vydání {0} chybí {1} nebo {2}.</value></data>
+  <data name="Plugin_Err_VerifyFailed" xml:space="preserve"><value>Ověření hashe {0} selhalo.</value></data>
+  <data name="Plugin_Err_NoLuatoolsJs" xml:space="preserve"><value>plugin.zip neobsahoval public/luatools.js.</value></data>
+  <data name="Plugin_About_Header" xml:space="preserve"><value>Hlavní funkce</value></data>
+  <data name="Plugin_Feature_StoreButton" xml:space="preserve"><value>Přidá tlačítko „Add via LuaTools“ na stránky obchodu Steam</value></data>
+  <data name="Plugin_Feature_AutoUpdate" xml:space="preserve"><value>Automaticky se aktualizuje</value></data>
+  <data name="Plugin_Feature_Millennium" xml:space="preserve"><value>Funguje s Millennium i bez něj</value></data>
+  <data name="Drop_LinkHint" xml:space="preserve"><value>…nebo sem přetáhněte odkaz ze SteamDB / obchodu Steam a hru tím přidejte.</value></data>
+  <data name="Manage_Action_ManageBuild" xml:space="preserve"><value>Spravovat depoty</value></data>
+  <data name="Manage_AboutHeader" xml:space="preserve"><value>O hře</value></data>
+  <data name="Manage_Info_Developer" xml:space="preserve"><value>Vývojář</value></data>
+  <data name="Manage_Info_Publisher" xml:space="preserve"><value>Vydavatel</value></data>
+  <data name="Nav_Builds" xml:space="preserve"><value>Depoty</value></data>
+  <data name="Builds_Title" xml:space="preserve"><value>Depoty</value></data>
+  <data name="Builds_Subtitle" xml:space="preserve"><value>Uchovávejte více verzí souboru lua dané hry a vybírejte, kterou Steam používá.</value></data>
+  <data name="Builds_NoSelection" xml:space="preserve"><value>Vyberte hru vlevo a zobrazí se její předvolby.</value></data>
+  <data name="Builds_ActiveBuild" xml:space="preserve"><value>Aktivní předvolba</value></data>
+  <data name="Builds_Active" xml:space="preserve"><value>AKTIVNÍ</value></data>
+  <data name="Builds_Variant_Default" xml:space="preserve"><value>Výchozí</value></data>
+  <data name="Builds_Variant_Build" xml:space="preserve"><value>Sestavení {0}</value></data>
+  <data name="Builds_Variant_Preset" xml:space="preserve"><value>Uloženo · {0}</value></data>
+  <data name="Builds_Pinned" xml:space="preserve"><value>Připnuto</value></data>
+  <data name="Builds_AutoUpdating" xml:space="preserve"><value>Automatické aktualizace</value></data>
+  <data name="Builds_LatestBuild" xml:space="preserve"><value>Nejnovější sestavení na Steamu: {0}</value></data>
+  <data name="Builds_Manifest" xml:space="preserve"><value>manifest {0}</value></data>
+  <data name="Builds_ManifestLatest" xml:space="preserve"><value>nejnovější je {0}</value></data>
+  <data name="Builds_PinDisabled" xml:space="preserve"><value>připnutí vypnuto (automatická aktualizace)</value></data>
+  <data name="Builds_Meta_Depots" xml:space="preserve"><value>{0} depotů · {1} DLC</value></data>
+  <data name="Builds_Meta_Unsaved" xml:space="preserve"><value>neuloženo</value></data>
+  <data name="Builds_Source" xml:space="preserve"><value>z {0}</value></data>
+  <data name="Builds_Action_Apply" xml:space="preserve"><value>Použít</value></data>
+  <data name="Builds_Action_Rename" xml:space="preserve"><value>Přejmenovat</value></data>
+  <data name="Builds_Action_Edit" xml:space="preserve"><value>Upravit</value></data>
+  <data name="Builds_Action_Delete" xml:space="preserve"><value>Smazat</value></data>
+  <data name="Builds_Action_Save" xml:space="preserve"><value>Uložit</value></data>
+  <data name="Builds_Action_SaveAsPreset" xml:space="preserve"><value>Uložit jako předvolbu</value></data>
+  <data name="Builds_Action_Cancel" xml:space="preserve"><value>Zrušit</value></data>
+  <data name="Builds_RenamePlaceholder" xml:space="preserve"><value>Pojmenujte tuto předvolbu…</value></data>
+  <data name="Builds_Editor_Title" xml:space="preserve"><value>Úprava souboru lua, který Steam používá</value></data>
+  <data name="Builds_Delete_Title" xml:space="preserve"><value>Smazat tuto předvolbu?</value></data>
+  <data name="Builds_Delete_Body" xml:space="preserve"><value>„{0}“ bude odebrána z uložených předvoleb. Na samotnou hru to nemá vliv.</value></data>
+  <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>Předvolbu, která se právě používá, nelze smazat.</value></data>
+  <data name="Builds_Apply_Done" xml:space="preserve"><value>Nyní se používá „{0}“.</value></data>
+  <data name="Builds_Apply_Failed" xml:space="preserve"><value>Předvolbu se nepodařilo přepnout — soubor lua může být používán.</value></data>
+  <data name="Builds_Save_Failed" xml:space="preserve"><value>Nepodařilo se uložit — soubor lua může být používán.</value></data>
+  <data name="Builds_Preset_Saved" xml:space="preserve"><value>Uloženo jako předvolba.</value></data>
+  <data name="Builds_Action_SaveTo" xml:space="preserve"><value>Uložit do „{0}“</value></data>
+  <data name="Builds_Action_SaveAsNew" xml:space="preserve"><value>Uložit jako nové</value></data>
+  <data name="Builds_Save_Updated" xml:space="preserve"><value>„{0}“ aktualizováno.</value></data>
+  <data name="Builds_Depot_Lock" xml:space="preserve"><value>Zamknout</value></data>
+  <data name="Builds_Depot_LockTip" xml:space="preserve"><value>Zamčeno: tento depot zůstává na manifestu výše. Odemčeno: Steam jej aktualizuje na nejnovější verzi. (Zakomentuje nebo odkomentuje řádek setManifestid.)</value></data>
+  <data name="Builds_Depot_EnableTip" xml:space="preserve"><value>Zapnuto: použije se dešifrovací klíč tohoto depotu. Vypnuto: depot se vůbec neodemkne. (Zakomentuje nebo odkomentuje řádek addappid.)</value></data>
+  <data name="Builds_Depot_Search" xml:space="preserve"><value>Hledat depoty podle názvu, ID nebo typu…</value></data>
+  <data name="Builds_Depot_NoMatch" xml:space="preserve"><value>Vašemu hledání neodpovídá žádný depot.</value></data>
+  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>Upravujete předvolbu, která není použitá — změny se ukládají přímo do ní a Steam dál používá použitou předvolbu, dokud nekliknete na Použít.</value></data>
+  <data name="Manage_Action_LaunchOptions" xml:space="preserve"><value>Možnosti spuštění…</value></data>
+  <data name="Launch_Title" xml:space="preserve"><value>Možnosti spuštění</value></data>
+  <data name="Launch_Loading" xml:space="preserve"><value>Načítání mezipaměti aplikací Steamu…</value></data>
+  <data name="Launch_NotFound" xml:space="preserve"><value>Steam zatím nemá o této hře uložené informace. Spusťte jednou Steam a zkuste to znovu.</value></data>
+  <data name="Launch_UnsupportedFormat" xml:space="preserve"><value>Mezipaměť aplikací Steamu je ve formátu, kterému tato verze nerozumí ({0}). Aktualizujte LuaTools.</value></data>
+  <data name="Launch_ReadFailed" xml:space="preserve"><value>Nepodařilo se načíst mezipaměť aplikací Steamu. {0}</value></data>
+  <data name="Launch_ExecutableRequired" xml:space="preserve"><value>Každá možnost spuštění potřebuje spustitelný soubor.</value></data>
+  <data name="Launch_Add" xml:space="preserve"><value>Přidat</value></data>
+  <data name="Launch_Delete" xml:space="preserve"><value>Smazat</value></data>
+  <data name="Launch_Field_Executable" xml:space="preserve"><value>Spustitelný soubor</value></data>
+  <data name="Launch_Field_Arguments" xml:space="preserve"><value>Argumenty</value></data>
+  <data name="Launch_Field_WorkingDir" xml:space="preserve"><value>Pracovní adresář</value></data>
+  <data name="Launch_Field_Description" xml:space="preserve"><value>Popisek (zobrazuje se v nabídce hraní na Steamu)</value></data>
+  <data name="Launch_Field_Os" xml:space="preserve"><value>Operační systém</value></data>
+  <data name="Launch_Field_Type" xml:space="preserve"><value>Typ</value></data>
+  <data name="Launch_Field_BetaKey" xml:space="preserve"><value>Jen ve větvi</value></data>
+  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Název větve, na kterou je tato možnost omezena — například beta, default, development. Ponechte prázdné, aby se zobrazovala ve všech větvích.</value></data>
+  <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>Jen při vlastnictví DLC (App ID)</value></data>
+  <data name="Launch_InstallPath" xml:space="preserve"><value>Cesta instalace: {0}</value></data>
+  <data name="Launch_SteamRestartNote" xml:space="preserve"><value>Použití změn zavře a znovu otevře Steam.</value></data>
+  <data name="Launch_Restore" xml:space="preserve"><value>Obnovit původní</value></data>
+  <data name="Launch_Restore_Tip" xml:space="preserve"><value>Vrátí možnosti spuštění, se kterými Steam přišel, před jejich změnou v LuaTools.</value></data>
+  <data name="Launch_Restore_Title" xml:space="preserve"><value>Obnovit původní možnosti spuštění?</value></data>
+  <data name="Launch_Restore_Body" xml:space="preserve"><value>Tím se možnosti spuštění vrátí do stavu, v jakém je měl Steam, a vaše změny se zahodí. Steam bude zavřen a znovu otevřen. Pokračovat?</value></data>
+  <data name="Launch_NothingToRestore" xml:space="preserve"><value>Tato hra nebyla změněna, takže není co obnovovat.</value></data>
+  <data name="Launch_ApplyNow_Title" xml:space="preserve"><value>Použít ve Steamu hned?</value></data>
+  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>Vaše změny jsou uložené. Jejich zápis do Steamu vyžaduje zavřít a znovu otevřít Steam — udělat to teď? Zvolte Zrušit, chcete-li je použít později.</value></data>
+  <data name="Launch_Staged" xml:space="preserve"><value>Uloženo. Použijte je z tohoto okna, až budete moci restartovat Steam.</value></data>
+  <data name="Launch_Applied" xml:space="preserve"><value>Možnosti spuštění byly použity.</value></data>
+  <data name="Launch_Applied_Restarted" xml:space="preserve"><value>Možnosti spuštění byly použity. Steam byl restartován.</value></data>
+  <data name="Launch_ApplyFailed" xml:space="preserve"><value>Možnosti spuštění se nepodařilo použít. {0}</value></data>
+  <data name="Launch_Drift_Title" xml:space="preserve"><value>Možnosti spuštění byly resetovány</value></data>
+  <data name="Launch_Drift_Body" xml:space="preserve"><value>Steam přepsal vaše možnosti spuštění u {0} her. Opětovné použití zavře a znovu otevře Steam.</value></data>
+  <data name="Launch_Drift_Action" xml:space="preserve"><value>Použít znovu</value></data>
+  <data name="Err_SteamNotFound" xml:space="preserve"><value>Umístění Steamu nenalezeno. Nastav ho v Nastavení.</value></data>
+  <data name="Err_GithubUnreachable" xml:space="preserve"><value>Nepodařilo se spojit s GitHubem. Zkontroluj připojení a zkus to znovu.</value></data>
+  <data name="Err_UpdateServerUnreachable" xml:space="preserve"><value>Nepodařilo se spojit s aktualizačním serverem. Zkontroluj připojení a zkus to znovu.</value></data>
+  <data name="Err_Cancelled" xml:space="preserve"><value>Zrušeno.</value></data>
+  <data name="Err_CancelledByUser" xml:space="preserve"><value>Zrušeno uživatelem</value></data>
+  <data name="Err_ReleaseMissingDownload" xml:space="preserve"><value>V releasu chybí očekávaný soubor ke stažení.</value></data>
+  <data name="Err_ReleaseMissingFile" xml:space="preserve"><value>V releasu chybí {0}.</value></data>
+  <data name="Err_VerifyFailed" xml:space="preserve"><value>Stažený soubor neprošel ověřením (nesouhlasí sha256).</value></data>
+  <data name="Err_VerifyFailedFile" xml:space="preserve"><value>{0} neprošel ověřením (nesouhlasí sha256).</value></data>
+  <data name="Err_DownloadMissingFiles" xml:space="preserve"><value>Ve stažených souborech chybí: {0}.</value></data>
+  <data name="Err_WriteFailedCount" xml:space="preserve"><value>Nepodařilo se zapsat {0} soubor(ů). Zavři Steam a zkus to znovu.</value></data>
+  <data name="Err_WriteFailedFile" xml:space="preserve"><value>Nepodařilo se zapsat {0}. Zavři Steam a zkus to znovu.</value></data>
+  <data name="Err_OpenDownloadFailed" xml:space="preserve"><value>Nepodařilo se otevřít stažený soubor: {0}</value></data>
+  <data name="Err_NoSourceAvailable" xml:space="preserve"><value>Pro tuto hru není dostupný žádný zdroj.</value></data>
+  <data name="Auth_Err_Timeout" xml:space="preserve"><value>Vypršel časový limit přihlášení. Prohlížeč neodpověděl.</value></data>
+  <data name="Auth_Err_TokenExchangeFailed" xml:space="preserve"><value>Výměna tokenu selhala ({0}): {1}</value></data>
+  <data name="Auth_Err_TokenExchangeEmpty" xml:space="preserve"><value>Výměna tokenu vrátila prázdnou relaci.</value></data>
+  <data name="Auth_Err_NotSignedIn" xml:space="preserve"><value>Nejsi přihlášen.</value></data>
+  <data name="Auth_Err_RefreshFailed" xml:space="preserve"><value>Obnovení relace selhalo ({0}).</value></data>
+  <data name="Auth_Err_RefreshEmpty" xml:space="preserve"><value>Obnovení relace vrátilo prázdnou relaci.</value></data>
+  <data name="Api_Err_EmptyDownloadLink" xml:space="preserve"><value>Odkaz ke stažení byl prázdný. Zkus to znovu.</value></data>
+  <data name="Api_Err_DownloadFailed" xml:space="preserve"><value>Stahování selhalo ({0}).</value></data>
+  <data name="Api_Err_RequestFailed" xml:space="preserve"><value>Požadavek selhal ({0})</value></data>
+  <data name="Api_Err_SessionExpired" xml:space="preserve"><value>Relace vypršela. Přihlas se znovu.</value></data>
+  <data name="Hubcap_Err_InvalidKey" xml:space="preserve"><value>Tvůj klíč Hubcap je neplatný nebo vypršel.</value></data>
+  <data name="Hubcap_Err_LimitReached" xml:space="preserve"><value>Dosáhl jsi denního limitu Hubcap.</value></data>
+  <data name="Hubcap_Err_NoManifest" xml:space="preserve"><value>Pro tuto aplikaci není dostupný žádný manifest Hubcap.</value></data>
+  <data name="Hubcap_Err_DownloadFailed" xml:space="preserve"><value>Stahování z Hubcap selhalo ({0}).</value></data>
+  <data name="Nav_Downloads" xml:space="preserve"><value>Stahování</value></data>
+  <data name="Downloads_Title" xml:space="preserve"><value>Stahování</value></data>
+  <data name="Downloads_Empty" xml:space="preserve"><value>Nic se právě nestahuje. Tak si něco stáhni!</value></data>
+  <data name="Downloads_Section_Active" xml:space="preserve"><value>Fronta</value></data>
+  <data name="Downloads_Section_History" xml:space="preserve"><value>Historie</value></data>
+  <data name="Downloads_Status_Queued" xml:space="preserve"><value>Ve frontě</value></data>
+  <data name="Downloads_Status_Downloading" xml:space="preserve"><value>Stahuje se</value></data>
+  <data name="Downloads_Status_AwaitingConfirm" xml:space="preserve"><value>Čeká na tebe</value></data>
+  <data name="Downloads_Status_Installing" xml:space="preserve"><value>Instaluje se</value></data>
+  <data name="Downloads_Status_Completed" xml:space="preserve"><value>Hotovo</value></data>
+  <data name="Downloads_Status_Failed" xml:space="preserve"><value>Selhalo</value></data>
+  <data name="Downloads_Status_Cancelled" xml:space="preserve"><value>Zrušeno</value></data>
+  <data name="Downloads_Action_Cancel" xml:space="preserve"><value>Zrušit</value></data>
+  <data name="Downloads_Action_Retry" xml:space="preserve"><value>Zkusit znovu</value></data>
+  <data name="Downloads_Action_Remove" xml:space="preserve"><value>Odebrat</value></data>
+  <data name="Downloads_Action_MoveUp" xml:space="preserve"><value>Nahoru</value></data>
+  <data name="Downloads_Action_MoveDown" xml:space="preserve"><value>Dolů</value></data>
+  <data name="Downloads_Action_ClearHistory" xml:space="preserve"><value>Vymazat historii</value></data>
+  <data name="Downloads_Action_Review" xml:space="preserve"><value>Zkontrolovat</value></data>
+  <data name="Downloads_Of" xml:space="preserve"><value>{0} z {1}</value></data>
+  <data name="Downloads_Eta" xml:space="preserve"><value>Zbývá {0}</value></data>
+  <data name="Downloads_ActionRequired" xml:space="preserve"><value>Vyžaduje akci</value></data>
+  <data name="Downloads_Err_Interrupted" xml:space="preserve"><value>Přerušeno při zavření aplikace.</value></data>
+  <data name="Downloads_Kind_Dlc" xml:space="preserve"><value>Odemknutí DLC</value></data>
+  <data name="Fixes_NotInstalled_Hint" xml:space="preserve"><value>Nejdřív nainstaluj hru, abys mohl použít fix.</value></data>
+  <data name="Downloads_Status_Paused" xml:space="preserve"><value>Pozastaveno</value></data>
+  <data name="Downloads_Status_Verifying" xml:space="preserve"><value>Ověřování…</value></data>
+  <data name="Downloads_Action_Pause" xml:space="preserve"><value>Pozastavit</value></data>
+  <data name="Downloads_Action_Resume" xml:space="preserve"><value>Pokračovat</value></data>
+  <data name="Downloads_Kind_Depot" xml:space="preserve"><value>Soubory depotu</value></data>
+  <data name="Downloads_Depots_Progress" xml:space="preserve"><value>Depoty · {0} z {1}</value></data>
+  <data name="Depot_Err_Tool" xml:space="preserve"><value>Nepodařilo se získat stahovač depotů.</value></data>
+  <data name="Depot_Err_NoKeys" xml:space="preserve"><value>Pro tuto hru nebyly nalezeny žádné dešifrovací klíče.</value></data>
+  <data name="Depot_Err_Failed" xml:space="preserve"><value>Depot {0} selhal: {1}</value></data>
+  <data name="Depot_Status_Done" xml:space="preserve"><value>Staženo {0} depotů do {1}.</value></data>
+  <data name="Builds_Action_Download" xml:space="preserve"><value>Stáhnout</value></data>
+  <data name="Builds_Select_Title" xml:space="preserve"><value>Vyber depoty ke stažení</value></data>
+  <data name="Builds_Select_Confirm" xml:space="preserve"><value>Stáhnout {0} depotů ({1})</value></data>
+  <data name="Builds_Select_NoManifest" xml:space="preserve"><value>Tento depot neuvádí žádnou verzi ke stažení.</value></data>
+  <data name="Builds_Select_All" xml:space="preserve"><value>Vybrat vše</value></data>
+  <data name="Builds_Select_None" xml:space="preserve"><value>Nevybrány žádné depoty</value></data>
+  <data name="Builds_Select_ChooseFolder" xml:space="preserve"><value>Vyber, kam uložit soubory depotu</value></data>
+  <data name="Depot_Err_NoSpace" xml:space="preserve"><value>Nedostatek místa na disku: potřeba {0}, volných jen {1}.</value></data>
+  <data name="Builds_Select_SaveTo" xml:space="preserve"><value>Uložit do</value></data>
+  <data name="Builds_Select_Space" xml:space="preserve"><value>Potřeba {0} · volných {1} na {2}</value></data>
+  <data name="Builds_Select_SignIn" xml:space="preserve"><value>Přihlas se pro stažení tohoto depotu.</value></data>
+  <data name="Depot_Err_SignIn" xml:space="preserve"><value>Pro stahování depotů se přihlas.</value></data>
+  <data name="Downloads_Depot_FetchingManifest" xml:space="preserve"><value>načítání manifestu</value></data>
+  <data name="Depot_Err_NoManifest" xml:space="preserve"><value>Nepodařilo se získat manifest tohoto depotu.</value></data>
+  <data name="Downloads_Depots_Preparing" xml:space="preserve"><value>Příprava · {0} z {1}</value></data>
+  <data name="Downloads_Depots_GettingTool" xml:space="preserve"><value>Získávání nástroje</value></data>
+  <data name="Downloads_Kind_Tool" xml:space="preserve"><value>Nástroj</value></data>
+  <data name="Downloads_SteamAutoCrack" xml:space="preserve"><value>SteamAutoCrack</value></data>
+  <data name="Downloads_SAC_GettingRuntime" xml:space="preserve"><value>Kontrola běhového prostředí .NET</value></data>
+  <data name="Downloads_SAC_GettingTool" xml:space="preserve"><value>Získávání SteamAutoCrack</value></data>
+  <data name="Downloads_SAC_Launched" xml:space="preserve"><value>SteamAutoCrack otevřen.</value></data>
+  <data name="Downloads_SAC_Err_Runtime" xml:space="preserve"><value>Nepodařilo se nainstalovat běhové prostředí .NET, které SteamAutoCrack potřebuje.</value></data>
+  <data name="Downloads_SAC_Err_Restart" xml:space="preserve"><value>Běhové prostředí .NET bylo nainstalováno, ale Windows je nutné restartovat, než půjde SteamAutoCrack spustit.</value></data>
+  <data name="Downloads_SAC_Err_Tool" xml:space="preserve"><value>Nepodařilo se stáhnout SteamAutoCrack.</value></data>
+  <data name="Downloads_SAC_Err_Launch" xml:space="preserve"><value>Nepodařilo se spustit SteamAutoCrack.</value></data>
+  <data name="Downloads_SAC_Updated" xml:space="preserve"><value>SteamAutoCrack aktualizován.</value></data>
+  <data name="Downloads_Depot_PreAllocating" xml:space="preserve"><value>alokace souborů</value></data>
+  <data name="Downloads_Depot_Validating" xml:space="preserve"><value>kontrola existujících souborů</value></data>
+  <data name="Depot_Cancel_Title" xml:space="preserve"><value>Zrušit stahování</value></data>
+  <data name="Depot_Cancel_Body" xml:space="preserve"><value>Již bylo zapsáno {0} do:
+{1}
+
+Ano - zastavit a smazat tyto soubory
+Ne - zastavit, ale ponechat
+Zrušit - pokračovat ve stahování</value></data>
+  <data name="Depot_Cancel_DeleteFailed" xml:space="preserve"><value>Stažené soubory se nepodařilo smazat. Zůstávají v {0}.</value></data>
+  <data name="Common_CopyAppId" xml:space="preserve"><value>Kopírovat App ID</value></data>
+  <data name="Common_ShowInFolder" xml:space="preserve"><value>Zobrazit ve složce</value></data>
+  <data name="Err_ClipboardBusy" xml:space="preserve"><value>Nelze zkopírovat — schránku používá jiná aplikace.</value></data>
+  <data name="Err_PathMissing" xml:space="preserve"><value>Nelze otevřít {0} — možná byl přesunut nebo smazán.</value></data>
+  <data name="Builds_Select_NoKey" xml:space="preserve"><value>V Lua není dešifrovací klíč pro tento depot.</value></data>
+  <data name="Depot_Err_BadKey" xml:space="preserve"><value>Dešifrovací klíč pro depot {0} je nesprávný.</value></data>
+  <data name="Depot_Err_NoKeyFor" xml:space="preserve"><value>V Lua není dešifrovací klíč pro depot {0}.</value></data>
+  <data name="Builds_Select_SharedHint" xml:space="preserve"><value>Sdílený runtime — obvykle již nainstalován. Zaškrtnutím jej přesto stáhnete.</value></data>
+  <data name="Downloads_ClearHistory_Confirm" xml:space="preserve"><value>Odstranit všech {0} záznamů z historie stahování? Stažené soubory zůstanou zachovány.</value></data>
+  <data name="Fixes_Applied_Hint" xml:space="preserve"><value>Tato oprava je již použita. Vraťte ji zpět, pokud chcete nainstalovat jinou.</value></data>
+  <data name="Fixes_MyGames" xml:space="preserve"><value>Moje hry</value></data>
+  <data name="Fixes_MyGames_Count" xml:space="preserve"><value>{0} z vašich her má opravy. Zbytek zobrazíte posunutím seznamu.</value></data>
+  <data name="Fixes_MyGames_NotInstalled" xml:space="preserve"><value>Zatím nebyly přidány žádné soubory lua. Přidejte (nebo nainstalujte) hru, aby se zde zobrazila.</value></data>
+  <data name="Fixes_Revert" xml:space="preserve"><value>Vrátit zpět</value></data>
+  <data name="Fixes_Revert_Cancel" xml:space="preserve"><value>Zrušit</value></data>
+  <data name="Fixes_Revert_Confirm_Body" xml:space="preserve"><value>Vrátit zpět „{0}“? Změněné soubory budou obnoveny ze zálohy a soubory přidané opravou budou smazány.</value></data>
+  <data name="Fixes_Revert_Confirm_Title" xml:space="preserve"><value>Vrátit zpět opravu pro {0}?</value></data>
+  <data name="Fixes_Revert_Done" xml:space="preserve"><value>Oprava vrácena zpět</value></data>
+  <data name="Fixes_Revert_Done_Body" xml:space="preserve"><value>Obnoveno {0}, odstraněno {1} přidaných souborů.</value></data>
+  <data name="Fixes_Revert_Failed" xml:space="preserve"><value>Opravu se nepodařilo vrátit zpět</value></data>
+  <data name="Fixes_Revert_NoRecord" xml:space="preserve"><value>O použití této opravy neexistuje záznam. Možná už byla vrácena zpět.</value></data>
+  <data name="Fixes_Revert_Conflict" xml:space="preserve"><value>Opravu nelze bezpečně vrátit</value></data>
+  <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>Soubor {0} se od použití této opravy změnil, takže obnovení by tyto změny přepsalo. Pokud jste navrch použili jinou opravu, vraťte nejprve ji. Dotčeno {1} souborů.</value></data>
+  <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Oprava vrácena zpět částečně</value></data>
+  <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>{0} soubor(ů) se nepodařilo obnovit. Zavřete hru a zkuste to znovu.</value></data>
+  <data name="Settings_SearchPlaceholder" xml:space="preserve"><value>Nastavení vyhledávání…</value></data>
+  <data name="Settings_SearchEmpty" xml:space="preserve"><value>Žádná sekce nastavení neodpovídá.</value></data>
+  <data name="Settings_OfflineHint" xml:space="preserve"><value>Offline – přihlášení a kontrola klíčů poskytovatele vyžaduje připojení.</value></data>
+  <data name="Settings_Section_Glossary" xml:space="preserve"><value>SLOVNÍK</value></data>
+  <data name="Settings_Group_Account" xml:space="preserve"><value>ÚČET A POSKYTOVATELÉ</value></data>
+  <data name="Settings_Group_App" xml:space="preserve"><value>APLIKACE</value></data>
+  <data name="Settings_Group_Support" xml:space="preserve"><value>PODPORA A REFERENCE</value></data>
+  <data name="Glossary_T_Lua" xml:space="preserve"><value>Lua / manifest</value></data>
+  <data name="Glossary_D_Lua" xml:space="preserve"><value>Soubor .lua, který uživateli sdělí, které aplikace a úložiště má pro hru aktivovat.</value></data>
+  <data name="Glossary_T_Depot" xml:space="preserve"><value>Depot</value></data>
+  <data name="Glossary_D_Depot" xml:space="preserve"><value>Jednotka obsahu ke stažení poskytuje Steam; soubory hry jsou uloženy v jednom nebo více depech.</value></data>
+  <data name="Glossary_T_Preset" xml:space="preserve"><value>Přednastaveno / varianta</value></data>
+  <data name="Glossary_D_Preset" xml:space="preserve"><value>Uložená lua verze, mezi kterou můžete přepínat, aniž byste museli cokoli znovu stahovat.</value></data>
+  <data name="Glossary_T_Fix" xml:space="preserve"><value>Opravit</value></data>
+  <data name="Glossary_D_Fix" xml:space="preserve"><value>Oprava kompatibility – manifest nebo další soubory – aplikovaná na hru.</value></data>
+  <data name="Glossary_T_Plugin" xml:space="preserve"><value>Plugin</value></data>
+  <data name="Glossary_D_Plugin" xml:space="preserve"><value>Komponenta vložená do služby Steam, která ovládá tlačítko „přidat“ v obchodě.</value></data>
+  <data name="Glossary_T_Loader" xml:space="preserve"><value>Nakladač</value></data>
+  <data name="Glossary_D_Loader" xml:space="preserve"><value>DLL umístěná vedle služby Steam, která spouští plugin při spuštění služby Steam.</value></data>  <data name="Downloads_ShowMore" xml:space="preserve"><value>Zobrazit další ({0})</value></data>
+  <data name="Settings_ResetPrefs" xml:space="preserve"><value>Obnovit předvolby</value></data>
+  <data name="Settings_ResetPrefs_Hint" xml:space="preserve"><value>Obnoví výchozí předvolby (automatická aktualizace, velikosti stránek, chování při spouštění, DNS). Vaše cesta ke Steamu, režim, jazyk a klíče API jsou zachovány.</value></data>
+  <data name="Settings_ResetPrefs_Confirm" xml:space="preserve"><value>Obnovit všechny předvolby na jejich výchozí hodnoty? Cesta, režim, jazyk a klíče API ve službě Steam NEBUDOU změněny.</value></data>
+  <data name="Settings_ResetPrefs_Done" xml:space="preserve"><value>Předvolby byly obnoveny na výchozí hodnoty.</value></data>
+  <data name="Plugin_Chip_Active" xml:space="preserve"><value>Aktivní</value></data>
+  <data name="Plugin_Chip_NeedsInstall" xml:space="preserve"><value>Vyžaduje instalaci</value></data>
+  <data name="Plugin_Chip_Update" xml:space="preserve"><value>Aktualizace k dispozici</value></data>
+  <data name="Plugin_Chip_UpToDate" xml:space="preserve"><value>Aktuální</value></data>
+  <data name="Plugin_Chip_Detected" xml:space="preserve"><value>Zjištěno</value></data>
+  <data name="Plugin_Chip_NotDetected" xml:space="preserve"><value>Nezjištěno</value></data>
+  <data name="Plugin_ViewGitHub" xml:space="preserve"><value>Zobrazit na GitHubu</value></data>
+  <data name="Settings_Transfer_Title" xml:space="preserve"><value>Export / import nastavení</value></data>
+  <data name="Settings_Transfer_Hint" xml:space="preserve"><value>Přesuňte své preference mezi stroji. Klíče API nejsou nikdy zahrnuty – zůstávají v zabezpečeném úložišti tohoto počítače.</value></data>
+  <data name="Settings_Export" xml:space="preserve"><value>Exportovat nastavení…</value></data>
+  <data name="Settings_Export_Done" xml:space="preserve"><value>Nastavení exportováno do {0}.</value></data>
+  <data name="Settings_Import" xml:space="preserve"><value>Importovat nastavení…</value></data>
+  <data name="Settings_Import_Invalid" xml:space="preserve"><value>Tento soubor není platný export nastavení LuaTools.</value></data>
+  <data name="Settings_Import_Confirm" xml:space="preserve"><value>Použít nastavení {0} z tohoto souboru? Aktuální preference budou přepsány. Klíče API se nikdy neimportují.</value></data>
+  <data name="Settings_Import_Done" xml:space="preserve"><value>Nastavení byla importována.</value></data>
+  <data name="Common_CopyDetails" xml:space="preserve"><value>Zkopírujte podrobnosti</value></data>
+  <data name="Settings_Key_Paste" xml:space="preserve"><value>Vložit</value></data>
+  <data name="Settings_Section_Diagnostics" xml:space="preserve"><value>DIAGNOSTIKA</value></data>
+  <data name="Settings_Diag_Export" xml:space="preserve"><value>Export diagnostického balíčku…</value></data>
+  <data name="Settings_Diag_Hint" xml:space="preserve"><value>Vytvoří ZIP, který můžete sdílet s podporou. Cesty jsou anonymizovány a nejsou zahrnuty žádné klíče, tokeny ani soubory cookie.</value></data>
+  <data name="Settings_Diag_Title" xml:space="preserve"><value>Diagnostický balíček</value></data>
+  <data name="Settings_Diag_Preview" xml:space="preserve"><value>Balíček bude obsahovat:\n\n{0}\n\nNeobsahuje žádné klíče API, tokeny, soubory cookie ani osobní údaje. Exportovat?</value></data>
+  <data name="Settings_Diag_Done" xml:space="preserve"><value>Uloženo do {0}</value></data>
+  <data name="Settings_Diag_Summary" xml:space="preserve"><value>Zobrazit souhrn diagnostiky</value></data>
+  <data name="Settings_Website" xml:space="preserve"><value>Web projektu</value></data>
+  <data name="Settings_Website_Open" xml:space="preserve"><value>Otevřít</value></data>
+  <data name="Settings_Diag_Failed" xml:space="preserve"><value>Export se nezdařil: {0}</value></data>
+  <data name="Nav_Conn_Offline" xml:space="preserve"><value>Offline — pouze místní funkce</value></data>
+  <data name="Nav_Conn_BackendDown" xml:space="preserve"><value>Backend nedostupný – opakování pokusu</value></data>
+  <data name="Settings_Vault_Title" xml:space="preserve"><value>Úložiště v trezoru Lua</value></data>
+  <data name="Settings_Vault_Stats" xml:space="preserve"><value>{0} uložených · {1} obnovitelných</value></data>
+  <data name="Settings_Vault_Clean" xml:space="preserve"><value>Čistěte hned</value></data>
+  <data name="Settings_Vault_Cleaned" xml:space="preserve"><value>Uvolněno {0}. Sirotci a zkorumpované záznamy odstraněny; aktivní sestavení a předvolby byly zachovány.</value></data>
+  <data name="Settings_Vault_Hint" xml:space="preserve"><value>Trezor je omezen (výchozí 2 GB). Cleanup nejprve odstraní sirotky a poškozené položky, poté nejstarší nepřipnuté verze – nikdy předvolby nebo používanou verzi.</value></data>
+  <data name="Settings_Cache_Row" xml:space="preserve"><value>Počet záznamů: {0} · {1}</value></data>
+  <data name="Settings_Cache_Clear" xml:space="preserve"><value>Jasný</value></data>
+  <data name="Settings_Cache_Cleared" xml:space="preserve"><value>Vymazáno</value></data>
+  <data name="Settings_Cache_Notes" xml:space="preserve"><value>Mezipaměti se obnovují na vyžádání. Trezor Lua je vyloučen – obsahuje vaše uložené verze, nikoli mezipaměť.</value></data>
+  <data name="Home_ViewAll" xml:space="preserve"><value>Zobrazit vše</value></data>
+  <data name="Home_DownloadsFailed" xml:space="preserve"><value>Počet neúspěšných stahování: {0} – klepnutím proveďte kontrolu</value></data>
+  <data name="Home_DownloadsActive" xml:space="preserve"><value>Probíhá stahování (celkem {0}).</value></data>
+  <data name="Home_UpdatedAt" xml:space="preserve"><value>Aktualizováno {0}</value></data>
+  <data name="Mode_Recommended_Tip" xml:space="preserve"><value>Nejlepší vyvážení stability a funkcí pro většinu nastavení</value></data>
+  <data name="Mode_Experimental_Tip" xml:space="preserve"><value>Noční sestavení – nejnovější funkce, ale méně testované a mohou se změnit bez upozornění</value></data>
+  <data name="Mode_Cmp_Bst" xml:space="preserve"><value>Stabilní kanál · CloudRedirect · Automatická aktualizace</value></data>
+  <data name="Mode_Cmp_Ost" xml:space="preserve"><value>Noční kanál · CloudRedirect · Automatická aktualizace</value></data>
+  <data name="Mode_Cmp_Custom" xml:space="preserve"><value>Spravováno uživatelem · Žádná automatická aktualizace · Plná kontrola</value></data>
+  <data name="Mode_CloudRedirect_NotAvailable" xml:space="preserve"><value>V tomto režimu nedostupné</value></data>
+  <data name="Mode_OfflineHint" xml:space="preserve"><value>Offline – instalace režimu nebo kontrola aktualizací vyžaduje připojení.</value></data>
+  <data name="Onboarding_OfflineHint" xml:space="preserve"><value>Offline – přihlášení a stahování vyžadují připojení.</value></data>
+  <data name="Drop_Busy_Cancel" xml:space="preserve"><value>Zrušit zbývající</value></data>
+  <data name="Drop_Busy_Working" xml:space="preserve"><value>Instalace vynechaných souborů…</value></data>
+  <data name="Manage_Action_ChooseCover" xml:space="preserve"><value>Nastavit obálku ze souboru…</value></data>
+  <data name="Manage_ChooseCover_Title" xml:space="preserve"><value>Vyberte titulní obrázek</value></data>
+  <data name="Manage_ChooseCover_Filter" xml:space="preserve"><value>Obrázky (*.jpg;*.jpeg;*.png;*.webp)|*.jpg;*.jpeg;*.png;*.webp</value></data>
+  <data name="Manage_Action_RefreshCover" xml:space="preserve"><value>Obnovte kryt</value></data>
+  <data name="Fixes_OfflineHint" xml:space="preserve"><value>Backend nedostupný – seznam oprav nelze právě teď načíst.</value></data>
+  <data name="Fixes_Chip_InLibrary" xml:space="preserve"><value>V knihovně</value></data>
+  <data name="Add_Retry" xml:space="preserve"><value>Zkuste to znovu</value></data>
+  <data name="Add_Searching" xml:space="preserve"><value>Vyhledávání…</value></data>
+  <data name="Add_NoResults" xml:space="preserve"><value>Žádné výsledky pro „{0}“.</value></data>
+  <data name="Add_OfflineSearch" xml:space="preserve"><value>Hledání her vyžaduje připojení — appid stále funguje offline.</value></data>
+  <data name="Add_Featured_Loading" xml:space="preserve"><value>Načítání doporučených her…</value></data>
+  <data name="Add_Featured_Failed" xml:space="preserve"><value>Vybrané hry se nepodařilo načíst.</value></data>
+  <data name="Plugin_OfflineHint" xml:space="preserve"><value>Offline – instalace a kontroly aktualizací vyžadují připojení.</value></data>
+  <data name="Plugin_Details_Toggle" xml:space="preserve"><value>Technické detaily</value></data>
+  <data name="Plugin_Details_FrontendPath" xml:space="preserve"><value>Složka pluginu</value></data>
+  <data name="Plugin_Details_LoaderPath" xml:space="preserve"><value>Nakladač</value></data>
+  <data name="Plugin_OpenFolder" xml:space="preserve"><value>Otevřete složku pluginu</value></data>
+  <data name="Plugin_CopyDiagnostics" xml:space="preserve"><value>Zkopírujte diagnostiku</value></data>
+  <data name="Plugin_Confirm_UninstallBody" xml:space="preserve"><value>Tím se odstraní plugin LuaTools a jeho zavaděč z vaší instalace Steam. Herní doplňky nainstalované prostřednictvím aplikace zůstávají na svém místě.</value></data>
+  <data name="Plugin_Confirm_UninstallCaption" xml:space="preserve"><value>Odinstalovat plugin LuaTools?</value></data>
+  <data name="Builds_NoSelectionSummary" xml:space="preserve"><value>{0} her · {1} uložených předvoleb u {2} z nich</value></data>
+  <data name="Builds_NoSelectionAction" xml:space="preserve"><value>Procházejte své hry</value></data>
+  <data name="Builds_RecentTitle" xml:space="preserve"><value>Nedávno zachyceno</value></data>
+  <data name="Builds_Action_Duplicate" xml:space="preserve"><value>Duplicitní</value></data>
+  <data name="Builds_Action_Export" xml:space="preserve"><value>Exportovat</value></data>
+  <data name="Builds_Action_Validate" xml:space="preserve"><value>Ověřit</value></data>
+  <data name="Builds_Action_Import" xml:space="preserve"><value>Importovat .lua…</value></data>
+  <data name="Builds_Import_Title" xml:space="preserve"><value>Importujte soubor .lua</value></data>
+  <data name="Builds_Import_Filter" xml:space="preserve"><value>Soubory Lua (*.lua)|*.lua|Všechny soubory (*.*)|*.*</value></data>
+  <data name="Builds_Import_Done" xml:space="preserve"><value>Importováno jako {0}.</value></data>
+  <data name="Plugin_Activity_Header" xml:space="preserve"><value>Nedávná aktivita</value></data>
+  <data name="Plugin_Activity_Install" xml:space="preserve"><value>Instalace pluginu</value></data>
+  <data name="Plugin_Activity_Uninstall" xml:space="preserve"><value>Odinstalace pluginu</value></data>
+  <data name="Builds_Duplicate_Label" xml:space="preserve"><value>{0} (kopie)</value></data>
+  <data name="Builds_Duplicate_Done" xml:space="preserve"><value>Duplikováno „{0}“ jako nová předvolba.</value></data>
+  <data name="Builds_Export_Done" xml:space="preserve"><value>Exportováno do {0}.</value></data>
+  <data name="Builds_Validate_Report" xml:space="preserve"><value>Platné: {0} záznamů · {1} připnuto · {2} zakázáno.</value></data>
+  <data name="Builds_Validate_Invalid" xml:space="preserve"><value>Lua je prázdná nebo k nepoznání.</value></data>
+  <data name="Downloads_Empty_GoAdd" xml:space="preserve"><value>Přejděte na Přidat</value></data>
+  <data name="Downloads_Prov_DepotVerified" xml:space="preserve"><value>depotní hash ověřen</value></data>
+  <data name="Downloads_Prov_VaultVerified" xml:space="preserve"><value>vault hash ověřen</value></data>
+  <data name="Downloads_Action_Details" xml:space="preserve"><value>Podrobnosti</value></data>
+  <data name="Downloads_Sort_Newest" xml:space="preserve"><value>Nejdříve nejnovější</value></data>
+  <data name="Downloads_Sort_Oldest" xml:space="preserve"><value>Nejdříve nejstarší</value></data>
+  <data name="Downloads_EtaCalculating" xml:space="preserve"><value>Počítání…</value></data>
+  <data name="Downloads_Status_Retrying" xml:space="preserve"><value>Opakování…</value></data>
+  <data name="Downloads_AutoRetryScheduled" xml:space="preserve"><value>Automaticky opakovat {0}/{1} za {2} s…</value></data>
+  <data name="Err_Unauthorized" xml:space="preserve"><value>Je vyžadováno přihlášení.</value></data>
+  <data name="Err_Forbidden" xml:space="preserve"><value>Přístup odepřen (403).</value></data>
+  <data name="Err_NotFound" xml:space="preserve"><value>Nenalezeno (404).</value></data>
+  <data name="Err_RateLimited" xml:space="preserve"><value>Omezená sazba – zkuste to znovu později.</value></data>
+  <data name="Err_ServerError" xml:space="preserve"><value>Chyba serveru – zkuste to znovu později.</value></data>
+  <data name="Downloads_Filter_All" xml:space="preserve"><value>všechny</value></data>
+  <data name="Downloads_Filter_Active" xml:space="preserve"><value>Probíhá</value></data>
+  <data name="Downloads_Filter_Queued" xml:space="preserve"><value>Ve frontě</value></data>
+  <data name="Downloads_Filter_Downloading" xml:space="preserve"><value>Stahování</value></data>
+  <data name="Downloads_Filter_Installing" xml:space="preserve"><value>Instalace</value></data>
+  <data name="Downloads_Filter_Paused" xml:space="preserve"><value>Pozastaveno</value></data>
+  <data name="Downloads_Filter_Failed" xml:space="preserve"><value>Nepodařilo se</value></data>
+  <data name="Downloads_Action_PauseQueue" xml:space="preserve"><value>Pozastavit frontu</value></data>
+  <data name="Downloads_Action_ResumeQueue" xml:space="preserve"><value>Obnovit frontu</value></data>
+  <data name="Downloads_Action_RetryFailed" xml:space="preserve"><value>Opakování se nezdařilo</value></data>
+  <data name="Downloads_CopyCorrelationId" xml:space="preserve"><value>Zkopírovat ID korelace</value></data>
+  <data name="Downloads_Action_ClearFinished" xml:space="preserve"><value>Clear hotovo</value></data>
+  <data name="Nav_Plugin" xml:space="preserve"><value>Plugin</value></data>
+  <data name="Manage_AddedOn" xml:space="preserve"><value>Přidáno {0}</value></data>
+  <data name="Manage_Released" xml:space="preserve"><value>Vydáno {0}</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Zavřít</value></data>
+  <data name="Common_PrevPage" xml:space="preserve"><value>Předchozí stránka</value></data>
+  <data name="Common_NextPage" xml:space="preserve"><value>Další stránka</value></data>
+  <data name="Common_Page" xml:space="preserve"><value>stránka {0}</value></data>
+  <data name="Preflight_Title" xml:space="preserve"><value>Kontrola kompatibility</value></data>
+  <data name="Preflight_Os" xml:space="preserve"><value>Sestavení Windows {0} je příliš staré – je vyžadováno sestavení Windows 10 {1} nebo novější.</value></data>
+  <data name="Preflight_Arch" xml:space="preserve"><value>Tento počítač je {0}, ale LuaTools vyžaduje {1} Windows.</value></data>
+  <data name="Preflight_Runtime" xml:space="preserve"><value>Tato aplikace vyžaduje .NET {1} Desktop Runtime (nalezeno: {0}).</value></data>
+  <data name="Preflight_Steam" xml:space="preserve"><value>Steam nebyl detekován. Stahování a instalace nejsou k dispozici — trezor a nastavení stále fungují.</value></data>
+  <data name="Preflight_Disk" xml:space="preserve"><value>Málo místa na disku: {0} MB volného místa. Stahování může selhat.</value></data>
+  <data name="Preflight_Dll" xml:space="preserve"><value>BetterSteamTools {0} je starší než požadované {1} – aktualizujte aplikaci.</value></data>
+  <data name="Downloads_Err_Dependency" xml:space="preserve"><value>Zrušeno: Stahování, na kterém závisí, nebylo dokončeno.</value></data>
+  <data name="Nav_Notifications" xml:space="preserve"><value>Oznámení</value></data>
+  <data name="Notif_Empty" xml:space="preserve"><value>Zatím žádná upozornění – toasty a upozornění se zobrazují zde, takže si je můžete znovu přečíst.</value></data>
+  <data name="Notif_ClearAll" xml:space="preserve"><value>Vymazat vše</value></data>
+  <data name="Dialog_OK" xml:space="preserve"><value>OK</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>Zrušit</value></data>
+  <data name="Dialog_Yes" xml:space="preserve"><value>Ano</value></data>
+  <data name="Dialog_No" xml:space="preserve"><value>Ne</value></data>
+  <data name="Dialog_Details" xml:space="preserve"><value>Technické detaily</value></data>
+  <data name="Dialog_Copy" xml:space="preserve"><value>Kopírovat</value></data>
+  <data name="Mode_NotDetected_Title" xml:space="preserve"><value>Nebyl zjištěn žádný režim</value></data>
+  <data name="Mode_NotDetected_Body" xml:space="preserve"><value>OpenSteamTools ani BetterSteamTools nebyly v této instalaci Steamu nalezeny. Vyberte režim níže a nainstalujte jej, nebo spusťte detekci znovu, pokud byl Steam právě nastaven.</value></data>
+  <data name="Mode_DetectAgain" xml:space="preserve"><value>Znovu detekovat</value></data>
+  <data name="Launch_List" xml:space="preserve"><value>Spustit položky</value></data>
+  <data name="Tag_Dlc" xml:space="preserve"><value>DLC</value></data>
+  <data name="Common_Retry" xml:space="preserve"><value>Zkuste to znovu</value></data>
+  <data name="Manage_Loading_Scan" xml:space="preserve"><value>Skenování nainstalovaného luas…</value></data>
+  <data name="Manage_Loading_Names" xml:space="preserve"><value>Načítání názvů her…</value></data>
+  <data name="Manage_Loading_Stalled" xml:space="preserve"><value>Stále funguje — první stažení seznamu her může chvíli trvat.</value></data>
+  <data name="Manage_Loading_Failed" xml:space="preserve"><value>Hry se nepodařilo načíst.</value></data>
+  <data name="Sources_Err_Fetch" xml:space="preserve"><value>Tento zdroj tuto hru nemá, nebo je nedostupný.</value></data>
+  <data name="Settings_Section_Sources" xml:space="preserve"><value>Zdroje manifestů</value></data>
+  <data name="Settings_SourcePacks_Hint" xml:space="preserve"><value>Další zdroje deklarované v souborech .json. Pouze data: soubor říká, odkud manifesty stáhnout, a nic z něj se nespouští.</value></data>
+  <data name="Settings_SourcePacks_Open" xml:space="preserve"><value>Otevřít složku</value></data>
+  <data name="Settings_SourcePacks_Count" xml:space="preserve"><value>zdroje: {0}</value></data>
+  <data name="Fixes_Import" xml:space="preserve"><value>Import fixního zipu…</value></data>
+  <data name="Fixes_Import_Title" xml:space="preserve"><value>Importujte opravný zip</value></data>
+  <data name="Fixes_Import_Filter" xml:space="preserve"><value>Opravit archivy (*.zip)|*.zip|Všechny soubory (*.*)|*.*</value></data>
+  <data name="Fixes_Import_SubTitle" xml:space="preserve"><value>Importovaná oprava</value></data>
+  <data name="Sources_Err_NeedsKey" xml:space="preserve"><value>{0} potřebuje svůj vlastní klíč API – nastavte jej v Nastavení.</value></data>
+  <data name="Ryuu_Err_InvalidKey" xml:space="preserve"><value>Klíč API Ryuu zamítnut. Zkontrolujte klíč v Nastavení.</value></data>
+  <data name="Ryuu_Err_LimitReached" xml:space="preserve"><value>Pro váš klíč byl dosažen denní limit Ryuu.</value></data>
+  <data name="Settings_Section_Ryuu" xml:space="preserve"><value>RYUU</value></data>
+  <data name="Settings_RyuuKey" xml:space="preserve"><value>Ryuu API klíč</value></data>
+  <data name="Settings_RyuuKey_Hint" xml:space="preserve"><value>Vložte svůj osobní ověřovací klíč Ryuu a načtěte manifesty a opravy přímo z generator.ryuu.lol – není potřeba žádný účet lua.tools.</value></data>
+  <data name="Settings_RyuuPlaceholder" xml:space="preserve"><value>Vložte svůj Ryuu auth klíč</value></data>
+  <data name="Settings_RyuuSave" xml:space="preserve"><value>Uložit</value></data>
+  <data name="Settings_RyuuClear" xml:space="preserve"><value>Jasný</value></data>
+  <data name="Settings_RyuuKeySaved" xml:space="preserve"><value>Klíč Ryuu uložen.</value></data>
+  <data name="Settings_Section_ManifestDex" xml:space="preserve"><value>MANIFESTDEX</value></data>
+  <data name="Settings_ManifestDexKey" xml:space="preserve"><value>Klíč API ManifestDeX</value></data>
+  <data name="Settings_ManifestDexKey_Hint" xml:space="preserve"><value>Vložte svůj klíč ManifestDeX Pro a vypište a stáhněte si obejití / online opravy dat přímo z api.manifestdex.com – není potřeba žádný účet lua.tools.</value></data>
+  <data name="Settings_ManifestDexPlaceholder" xml:space="preserve"><value>Vložte klíč ManifestDeX</value></data>
+  <data name="Settings_ManifestDexSave" xml:space="preserve"><value>Uložit</value></data>
+  <data name="Settings_ManifestDexClear" xml:space="preserve"><value>Jasný</value></data>
+  <data name="Settings_ManifestDexKeySaved" xml:space="preserve"><value>Klíč ManifestDeX byl uložen.</value></data>
+  <data name="Fixes_Locked_Hint" xml:space="preserve"><value>Vyžaduje váš klíč poskytovatele – nastavte jej v Nastavení.</value></data>
+  <data name="GameInfo_Title" xml:space="preserve"><value>Informace o hře</value></data>
+  <data name="GameInfo_Players" xml:space="preserve"><value>{0} právě hraje</value></data>
+  <data name="GameInfo_News" xml:space="preserve"><value>Nejnovější zprávy</value></data>
+  <data name="GameInfo_Compat" xml:space="preserve"><value>PCGamingWiki</value></data>
+  <data name="GameInfo_SavePaths" xml:space="preserve"><value>Uložte místa</value></data>
+  <data name="GameInfo_Backup" xml:space="preserve"><value>Zálohovat uložení</value></data>
+  <data name="GameInfo_BackupDone" xml:space="preserve"><value>Záloha vytvořena: {0}</value></data>
+  <data name="GameInfo_NoSaves" xml:space="preserve"><value>Pro tuto hru nebyly nalezeny žádné složky pro ukládání.</value></data>
+  <data name="GameInfo_NoInstall" xml:space="preserve"><value>Hra není nainstalována – místní nástroje nejsou k dispozici.</value></data>
+  <data name="GameInfo_Snapshot" xml:space="preserve"><value>Kontrola integrity</value></data>
+  <data name="GameInfo_SnapshotTaken" xml:space="preserve"><value>Pořízen snímek výchozího stavu (soubory: {0}) – spusťte znovu později a porovnejte.</value></data>
+  <data name="GameInfo_NoChanges" xml:space="preserve"><value>Žádné změny souboru od snímku.</value></data>
+  <data name="GameInfo_Changes" xml:space="preserve"><value>Změněno od snímku: +{0} přidáno, -{1} odstraněno, ~{2} upraveno.</value></data>
+  <data name="Settings_Providers_Hint" xml:space="preserve"><value>Zdraví každého vzdáleného poskytovatele, s nímž aplikace mluvila při této relaci, nejhorší na prvním místě.</value></data>
+  <data name="Settings_Providers_None" xml:space="preserve"><value>Zatím žádní poskytovatelé nevolá – nejprve si stáhněte manifest nebo procházejte výpis.</value></data>
+  <data name="GameInfo_DiskFree" xml:space="preserve"><value>{0:F1} GB volného místa na tomto disku</value></data>
+  <data name="GameInfo_Runtimes" xml:space="preserve"><value>Běhové časy</value></data>
+  <data name="GameInfo_Profiles" xml:space="preserve"><value>Spusťte profily možností</value></data>
+  <data name="GameInfo_ProfileNameHint" xml:space="preserve"><value>Název profilu</value></data>
+  <data name="GameInfo_ProfileOptionsHint" xml:space="preserve"><value>Možnosti spuštění (např. -novid -high)</value></data>
+  <data name="GameInfo_AddProfile" xml:space="preserve"><value>Uložit profil</value></data>
+  <data name="GameInfo_ProfileSaved" xml:space="preserve"><value>Profil byl uložen – pomocí Kopírovat jej vložte do možností spouštění Steamu.</value></data>
+  <data name="GameInfo_ProfileCopied" xml:space="preserve"><value>Možnosti spuštění zkopírovány — vložte do Steamu → hra → Vlastnosti → Možnosti spuštění.</value></data>
+  <data name="GameInfo_Copy" xml:space="preserve"><value>Kopírovat</value></data>
+  <data name="GameInfo_Delete" xml:space="preserve"><value>Smazat</value></data>  <data name="Settings_Updates_Title" xml:space="preserve"><value>Nejnovější upstream verze</value></data>
+  <data name="Settings_Section_SteamGridDb" xml:space="preserve"><value>SteamGridDB</value></data>
+  <data name="Settings_SteamGridDbKey" xml:space="preserve"><value>Klíč API SteamGridDB</value></data>
+  <data name="Settings_SteamGridDbKey_Hint" xml:space="preserve"><value>Volitelné. S klíčem se obal obalu vrátí zpět na SteamGridDB, když CDN Steamu žádné nemá. Používá se pouze na kryty.</value></data>
+  <data name="Settings_SteamGridDbPlaceholder" xml:space="preserve"><value>Vložte svůj klíč API SteamGridDB</value></data>
+  <data name="Settings_SteamGridDbSave" xml:space="preserve"><value>Uložit klíč</value></data>
+  <data name="Settings_SteamGridDbClear" xml:space="preserve"><value>Odstraňte uložený klíč</value></data>
+  <data name="Settings_SteamGridDbKeySaved" xml:space="preserve"><value>Klíč uložen – kryty vyzkouší SteamGridDB, když Steam žádný nemá.</value></data>
+  <data name="GameInfo_Backups" xml:space="preserve"><value>Ukládat zálohy</value></data>
+  <data name="GameInfo_Restore" xml:space="preserve"><value>Obnovit</value></data>
+  <data name="GameInfo_RestoreTitle" xml:space="preserve"><value>Obnovit uloženou zálohu?</value></data>
+  <data name="GameInfo_RestoreConfirm" xml:space="preserve"><value>Obnovit „{0}“ do {1}? Existující soubory budou přepsány.</value></data>
+  <data name="GameInfo_RestoreDone" xml:space="preserve"><value>Počet obnovených souborů: {0}.</value></data>
+  <data name="GameInfo_Open" xml:space="preserve"><value>Otevřít</value></data>
+  <data name="GameInfo_Diff_Added" xml:space="preserve"><value>přidáno: {0}</value></data>
+  <data name="GameInfo_Diff_Removed" xml:space="preserve"><value>odstraněno: {0}</value></data>
+  <data name="GameInfo_Diff_Modified" xml:space="preserve"><value>upraveno: {0}</value></data>
+  <data name="GameInfo_Diff_More" xml:space="preserve"><value>…a další ({0}).</value></data>
+  <data name="Settings_SourcePacks_ToggleTip" xml:space="preserve"><value>Vypnuto přeskočí každý zdroj, který tento balíček deklaruje – soubor zůstane ve složce se zdroji.</value></data>
+  <data name="Manage_Action_Emulator" xml:space="preserve"><value>Emulátor (Goldberg)</value></data>
+  <data name="Manage_Emulator_Confirm_Title" xml:space="preserve"><value>Použít emulátor?</value></data>
+  <data name="Manage_Emulator_Confirm_Body" xml:space="preserve"><value>Tím se vymění knihovny DLL steam_api hry za emulátor Goldberg a přidá steam_appid.txt, takže lze spustit bez Steamu (pro jednoho hráče / LAN). Originály jsou uchovávány jako soubory .bak. Online multiplayer s legitimními hráči nebude fungovat. Pokračovat?</value></data>
+  <data name="Manage_Emulator_NoTool" xml:space="preserve"><value>Nelze získat soubory emulátoru. Zkontrolujte připojení a zkuste to znovu.</value></data>
+  <data name="Manage_Emulator_NoTarget" xml:space="preserve"><value>Nebyly nalezeny žádné knihovny DLL Steamworks – tato hra nepoužívá rozhraní Steam API, není co emulovat.</value></data>
+  <data name="Manage_Emulator_Failed" xml:space="preserve"><value>Nelze použít emulátor. {0}</value></data>
+  <data name="Manage_Toast_Emulator_Done" xml:space="preserve"><value>{0} použito, {1} přeskočeno.</value></data>
+  <data name="Sources_Err_ProtectedFix" xml:space="preserve"><value>Tato oprava je archiv chráněný heslem, který LuaTools nemůže otevřít.</value></data>
+  <data name="Manage_Action_EmulatorRevert" xml:space="preserve"><value>Vrátit emulátor</value></data>
+  <data name="Manage_Emulator_Revert_Title" xml:space="preserve"><value>Vrátit emulátor?</value></data>
+  <data name="Manage_Emulator_Revert_Body" xml:space="preserve"><value>Tím se obnoví původní steam_api DLL z jejich záloh .bak, čímž se emulátor vrátí zpět. steam_appid.txt soubory jsou ponechány na místě (bez emulátoru neškodné). Pokračovat?</value></data>
+  <data name="Manage_Toast_Emulator_Reverted" xml:space="preserve"><value>{0} obnoveno.</value></data>
+  <data name="Manage_Toast_Emulator_RevertNone" xml:space="preserve"><value>Nebyly nalezeny žádné zálohy emulátoru – není co vrátit.</value></data>
+  <data name="Settings_NativeDepots" xml:space="preserve"><value>Nativní sklad ke stažení</value></data>
+  <data name="Settings_NativeDepots_Hint" xml:space="preserve"><value>Stahujte herní soubory přímo přes SteamKit2 namísto externího nástroje DepotDownloader – žádné další stahování, žádný pomocný proces. Pokud se zabudovaný engine nemůže připojit, LuaTools se automaticky vrátí k nástroji. Vypněte, abyste vždy používali externí nástroj.</value></data>
+  <data name="Settings_Section_SteamWebApi" xml:space="preserve"><value>Steam Web API</value></data>
+  <data name="Settings_SteamWebApiKey" xml:space="preserve"><value>Klíč webového rozhraní API Steam</value></data>
+  <data name="Settings_SteamWebApiKey_Hint" xml:space="preserve"><value>Volitelné. Pomocí klíče nastavení emulátoru získá skutečné herní úspěchy, položky inventáře a konfigurace ovladačů. Bez něj jsou tato obohacení přeskočena — emulátor stále funguje.</value></data>
+  <data name="Settings_SteamWebApiPlaceholder" xml:space="preserve"><value>Vložte svůj klíč Steam Web API</value></data>
+  <data name="Settings_SteamWebApiSave" xml:space="preserve"><value>Uložit klíč</value></data>
+  <data name="Settings_SteamWebApiClear" xml:space="preserve"><value>Odstraňte uložený klíč</value></data>
+  <data name="Settings_SteamWebApiKeySaved" xml:space="preserve"><value>Klíč uložen – nastavení emulátoru načte skutečná herní data, jakmile budou k dispozici.</value></data>
+  <data name="Manage_Action_ImportSchema" xml:space="preserve"><value>Importovat schéma…</value></data>
+  <data name="Manage_ImportSchema_Title" xml:space="preserve"><value>Importujte Goldbergovo schéma</value></data>
+  <data name="Manage_ImportSchema_Invalid" xml:space="preserve"><value>Tento soubor není platným schématem emulátoru – potřebuje údaje o úspěších nebo statistikách (odpověď GetSchemaForGame nebo JSON holého schématu).</value></data>
+  <data name="Manage_ImportSchema_Unreadable" xml:space="preserve"><value>Vybraný soubor nelze přečíst.</value></data>
+  <data name="Manage_Toast_Schema_Imported" xml:space="preserve"><value>Schéma bylo uloženo – použije jej další emulátor aplikace {0}.</value></data>
+  <data name="ManifestWatch_Title" xml:space="preserve"><value>Změny knihovny Steam</value></data>
+  <data name="ManifestWatch_Added" xml:space="preserve"><value>Položka {0} byla přidána do vaší knihovny Steam</value></data>
+  <data name="ManifestWatch_Removed" xml:space="preserve"><value>Položka {0} byla odebrána z vaší knihovny Steam</value></data>
+  <data name="ManifestWatch_BuildUpdated" xml:space="preserve"><value>Steam aktualizován {0}</value></data>
+  <data name="ManifestWatch_InstallDirMoved" xml:space="preserve"><value>{0} instalační složka přesunuta</value></data>
+  <data name="ManifestWatch_DepotsChanged" xml:space="preserve"><value>Obsah skladu {0} se změnil</value></data>
+  <data name="ManifestWatch_StateChanged" xml:space="preserve"><value>Stav instalace {0} změněn</value></data>
+  <data name="ManifestWatch_More" xml:space="preserve"><value>…a další ({0}).</value></data>
+  <data name="Settings_Stores_Title" xml:space="preserve"><value>Úložiště dat</value></data>
+  <data name="Settings_Stores_Hint" xml:space="preserve"><value>Kontroluje soubory JSON, které LuaTools používá k zapamatování vašich dat (fronta, nastavení, sledování knihovny, index úschovny). Oprava přesune nečitelné soubory stranou, takže se znovu sestaví čistě – nic se neodstraní.</value></data>
+  <data name="Settings_Stores_Check" xml:space="preserve"><value>Zkontrolujte obchody</value></data>
+  <data name="Settings_Stores_Repair" xml:space="preserve"><value>Opravte poškozené soubory</value></data>
+  <data name="Settings_Stores_AllOk" xml:space="preserve"><value>Všechna datová úložiště jsou v pořádku.</value></data>
+  <data name="Settings_Stores_CorruptFound" xml:space="preserve"><value>Počet nalezených poškozených souborů: {0} – zkontrolujte níže a poté opravte.</value></data>
+  <data name="Settings_Stores_Repaired" xml:space="preserve"><value>Poškozené soubory (celkem {0}) byly přesunuty stranou. Obnoví se při příštím uložení.</value></data>
+  <data name="Settings_Stores_NothingToRepair" xml:space="preserve"><value>Není co opravovat.</value></data>
+  <data name="Settings_Stores_ReadOnly" xml:space="preserve"><value>Toto je instance prohlížeče pouze pro čtení – hlavní okno LuaTools vlastní opravy.</value></data>
+  <data name="Settings_Stores_RepairConfirm_Title" xml:space="preserve"><value>Opravit datová úložiště?</value></data>
+  <data name="Settings_Stores_RepairConfirm_Body" xml:space="preserve"><value>{0} nečitelných souborů úložiště bude přesunuto do kopie .corrupt s časovým razítkem, takže LuaTools začne znovu. Původní bajty jsou zachovány pro kontrolu. Pokračovat?</value></data>
+  <data name="Settings_ProviderKeys_Label" xml:space="preserve"><value>Klíče API pro tyto zdroje:</value></data>
+  <data name="Settings_ProviderKey_Configured" xml:space="preserve"><value>nakonfigurováno</value></data>
+  <data name="Settings_ProviderKey_NotSet" xml:space="preserve"><value>není nastaveno</value></data>
+  <data name="Settings_ProviderKey_Save" xml:space="preserve"><value>Uložit</value></data>
+  <data name="Settings_ProviderKey_Clear" xml:space="preserve"><value>Jasný</value></data>
+  <data name="Settings_ProviderKey_Saved" xml:space="preserve"><value>Klíč uložen.</value></data>
+  <data name="Settings_ProviderKey_Cleared" xml:space="preserve"><value>Klíč vymazán.</value></data>
+</root>

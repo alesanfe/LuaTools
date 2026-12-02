@@ -600,7 +600,10 @@ duplicidad por completo — **ADR-0015** y **ADR-0016** son el registro formal.
   **dependencia externa honesta: el endpoint es contrato, no garantía** (404 →
   `UnavailableBackendMissing`). `SteamWebApiSchemaProvider` usa la clave del usuario en el
   slot `"steam-webapi"` (`RequiresCredentials`; sin clave ni llama). `ManualSchemaProvider`
-  lee `{DataDir}\goldberg-schemas\manual\{appid}.json`. `GoldbergSchemaValidator` = puerta
+  lee `{DataDir}\goldberg-schemas\manual\{appid}.json` — con vía UI: el comando
+  `ImportSchema` del tile (Manage, junto a Apply/Revert emulator) abre un file-picker,
+  `GoldbergSchemaImporter` valida con el mismo `GoldbergSchemaValidator` y escribe el
+  archivo; ya no hace falta conocer la carpeta. `GoldbergSchemaValidator` = puerta
   estructural superficial (achievements/stats/available_game_stats|availableGameStats/
   schema-wrapper); `InvalidSchema` nunca rellena parcial. Estados nuevos:
   `UnavailableNotFound`, `UnavailableUpstreamError`. DI: `AddGoldbergSchema()` en

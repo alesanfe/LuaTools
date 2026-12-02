@@ -1,0 +1,89 @@
+root = true
+
+# TEST-004: analyzer rules promoted to error — picked so the codebase already
+# complies, meaning they gate NEW violations without a baseline cleanup.
+# Widening this set is a separate task (the full recommended set flags ~459
+# pre-existing findings; fix those deliberately, not as collateral).
+#
+# Deliberately NOT enabled here:
+#   CA5350/CA5351 (weak crypto) — AppInfoFile.cs uses SHA1.HashData because the
+#     VDF format mandates SHA1 checksums; it is a format requirement, not a
+#     crypto choice. Would need call-site suppression to enable.
+#   VSTHRD* — needs the external Microsoft.VisualStudio.Threading analyzer.
+#   CA2007 (ConfigureAwait) — app code, library-only rule.
+
+[*.cs]
+
+# ── Security: all already-clean, now enforced ────────────────────────────────
+dotnet_diagnostic.CA2100.severity = error         # SQL built from string concatenation
+dotnet_diagnostic.CA3075.severity = error         # unsafe XML parsing (DTD processing)
+dotnet_diagnostic.CA3076.severity = error         # unsafe XSLT execution
+dotnet_diagnostic.CA3077.severity = error         # XmlDocument with unsafe resolver
+dotnet_diagnostic.CA3147.severity = error         # Verb handler missing ValidateAntiForgeryToken
+
+# ── External-analyzer gates ────────────────────────────────────────────────────
+# Every Roslynator (RCS), Meziantou (MA), VS.Threading (VSTHRD), Sonar (S), SecurityCodeScan
+# (SCS) and IDisposableAnalyzers (IDISP) rule below is a hard **error** — the sites were
+# fixed in the analyzer-promotion passes (see BACKLOG §7), and new violations gate in CI.
+# Findings stay visible per user requirement: sites that can't comply carry a narrow,
+# documented `#pragma` at the boundary — never a demoted/silent rule.
+
+dotnet_diagnostic.MA0002.severity = error
+dotnet_diagnostic.MA0004.severity = error
+dotnet_diagnostic.MA0006.severity = error
+dotnet_diagnostic.MA0009.severity = error
+dotnet_diagnostic.MA0011.severity = error
+dotnet_diagnostic.MA0016.severity = error
+dotnet_diagnostic.MA0023.severity = error
+dotnet_diagnostic.MA0048.severity = error
+dotnet_diagnostic.MA0051.severity = error
+dotnet_diagnostic.MA0134.severity = error
+
+dotnet_diagnostic.VSTHRD001.severity = error
+dotnet_diagnostic.VSTHRD100.severity = error
+dotnet_diagnostic.VSTHRD101.severity = error
+dotnet_diagnostic.VSTHRD103.severity = error
+dotnet_diagnostic.VSTHRD200.severity = error
+
+dotnet_diagnostic.IDISP001.severity = error
+dotnet_diagnostic.IDISP003.severity = error
+dotnet_diagnostic.IDISP004.severity = error
+dotnet_diagnostic.IDISP006.severity = error
+
+dotnet_diagnostic.SCS0018.severity = error
+
+
+dotnet_diagnostic.S108.severity = error
+dotnet_diagnostic.S1075.severity = error
+dotnet_diagnostic.S1172.severity = error
+dotnet_diagnostic.S3267.severity = error
+dotnet_diagnostic.S3358.severity = error
+dotnet_diagnostic.S4036.severity = error
+dotnet_diagnostic.S6444.severity = error
+dotnet_diagnostic.S6580.severity = error
+dotnet_diagnostic.S6966.severity = error
+dotnet_diagnostic.S8949.severity = error
+dotnet_diagnostic.S8969.severity = error
+
+dotnet_diagnostic.S2486.severity = error
+dotnet_diagnostic.S2325.severity = error
+dotnet_diagnostic.S1104.severity = error
+dotnet_diagnostic.MA0046.severity = error
+dotnet_diagnostic.S6667.severity = error
+dotnet_diagnostic.S2223.severity = error
+dotnet_diagnostic.MA0074.severity = error
+dotnet_diagnostic.S927.severity = error
+dotnet_diagnostic.S1994.severity = error
+
+# ── Formatting (matches the dominant existing style; dotnet format --verify is
+# intentionally NOT in CI yet — normalizing EOL/charset repo-wide is a one-time
+# reformat tracked in TEST-004's remaining tasks) ────────────────────────────
+[*.{cs,xaml,json,yml,yaml,md,py}]
+end_of_line = crlf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.cs]
+indent_style = space
+indent_size = 4
+charset = utf-8

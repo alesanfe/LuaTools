@@ -1,0 +1,949 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- ── Navigation (MainWindow) ── -->
+  <data name="Nav_Home" xml:space="preserve"><value>Home</value></data>
+  <data name="Nav_Add" xml:space="preserve"><value>Add</value></data>
+  <data name="Nav_Manage" xml:space="preserve"><value>Manage</value></data>
+  <data name="Nav_Mode" xml:space="preserve"><value>Mode</value></data>
+  <data name="Nav_Fixes" xml:space="preserve"><value>Fixes</value></data>
+  <data name="Nav_RestartSteam" xml:space="preserve"><value>Restart Steam</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Nav_SignInDiscord" xml:space="preserve"><value>Sign in with Discord</value></data>
+  <data name="Nav_WaitingForBrowser" xml:space="preserve"><value>Waiting for browser…</value></data>
+  <data name="Nav_Footer_Guest" xml:space="preserve"><value>Browsing as Guest</value></data>
+  <data name="Nav_Footer_LoggedIn" xml:space="preserve"><value>Logged In</value></data>
+  <data name="Main_RestartSteam_Ask" xml:space="preserve"><value>Restart Steam now? This closes Steam and any running games, then relaunches it.</value></data>
+
+  <!-- ── Settings ── -->
+  <data name="Settings_Title" xml:space="preserve"><value>Settings</value></data>
+  <data name="Settings_SearchPlaceholder" xml:space="preserve"><value>Search settings…</value></data>
+  <data name="Settings_SearchEmpty" xml:space="preserve"><value>No settings section matches.</value></data>
+  <data name="Settings_OfflineHint" xml:space="preserve"><value>Offline — sign-in and provider key checks need a connection.</value></data>
+  <data name="Settings_Section_Glossary" xml:space="preserve"><value>GLOSSARY</value></data>
+  <data name="Settings_Group_Account" xml:space="preserve"><value>ACCOUNT &amp; PROVIDERS</value></data>
+  <data name="Settings_Group_App" xml:space="preserve"><value>APPLICATION</value></data>
+  <data name="Settings_Group_Support" xml:space="preserve"><value>SUPPORT &amp; REFERENCE</value></data>
+  <data name="Glossary_T_Lua" xml:space="preserve"><value>Lua / manifest</value></data>
+  <data name="Glossary_D_Lua" xml:space="preserve"><value>The .lua file that tells the unlocker which apps and depots to activate for a game.</value></data>
+  <data name="Glossary_T_Depot" xml:space="preserve"><value>Depot</value></data>
+  <data name="Glossary_D_Depot" xml:space="preserve"><value>A downloadable content unit Steam delivers; a game's files live in one or more depots.</value></data>
+  <data name="Glossary_T_Preset" xml:space="preserve"><value>Preset / variant</value></data>
+  <data name="Glossary_D_Preset" xml:space="preserve"><value>A saved lua version you can switch between without downloading anything again.</value></data>
+  <data name="Glossary_T_Fix" xml:space="preserve"><value>Fix</value></data>
+  <data name="Glossary_D_Fix" xml:space="preserve"><value>A compatibility patch — a manifest or extra files — applied to a game.</value></data>
+  <data name="Glossary_T_Plugin" xml:space="preserve"><value>Plugin</value></data>
+  <data name="Glossary_D_Plugin" xml:space="preserve"><value>The component injected into Steam that powers the in-store "add" button.</value></data>
+  <data name="Glossary_T_Loader" xml:space="preserve"><value>Loader</value></data>
+  <data name="Glossary_D_Loader" xml:space="preserve"><value>The DLL placed next to Steam that starts the plugin when Steam launches.</value></data>  <data name="Downloads_ShowMore" xml:space="preserve"><value>Show {0} more</value></data>
+  <data name="Settings_ResetPrefs" xml:space="preserve"><value>Reset preferences</value></data>
+  <data name="Settings_ResetPrefs_Hint" xml:space="preserve"><value>Restores default preferences (auto-update, page sizes, startup behavior, DNS). Your Steam path, mode, language and API keys are kept.</value></data>
+  <data name="Settings_ResetPrefs_Confirm" xml:space="preserve"><value>Restore all preferences to their defaults? Steam path, mode, language and API keys will NOT be changed.</value></data>
+  <data name="Settings_ResetPrefs_Done" xml:space="preserve"><value>Preferences restored to defaults.</value></data>
+  <data name="Plugin_Chip_Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Plugin_Chip_NeedsInstall" xml:space="preserve"><value>Requires install</value></data>
+  <data name="Plugin_Chip_Update" xml:space="preserve"><value>Update available</value></data>
+  <data name="Plugin_Chip_UpToDate" xml:space="preserve"><value>Up to date</value></data>
+  <data name="Plugin_Chip_Detected" xml:space="preserve"><value>Detected</value></data>
+  <data name="Plugin_Chip_NotDetected" xml:space="preserve"><value>Not detected</value></data>
+  <data name="Plugin_ViewGitHub" xml:space="preserve"><value>View on GitHub</value></data>
+  <data name="Settings_Transfer_Title" xml:space="preserve"><value>Export / import settings</value></data>
+  <data name="Settings_Transfer_Hint" xml:space="preserve"><value>Move your preferences between machines. API keys are never included — they stay in secure storage on this PC.</value></data>
+  <data name="Settings_Export" xml:space="preserve"><value>Export settings…</value></data>
+  <data name="Settings_Export_Done" xml:space="preserve"><value>Settings exported to {0}.</value></data>
+  <data name="Settings_Import" xml:space="preserve"><value>Import settings…</value></data>
+  <data name="Settings_Import_Invalid" xml:space="preserve"><value>That file isn't a valid LuaTools settings export.</value></data>
+  <data name="Settings_Import_Confirm" xml:space="preserve"><value>Apply {0} settings from this file? Current preferences will be overwritten. API keys are never imported.</value></data>
+  <data name="Settings_Import_Done" xml:space="preserve"><value>Settings imported.</value></data>
+  <data name="Common_CopyDetails" xml:space="preserve"><value>Copy details</value></data>
+  <data name="Settings_Section_Account" xml:space="preserve"><value>ACCOUNT</value></data>
+  <data name="Settings_Section_General" xml:space="preserve"><value>GENERAL</value></data>
+  <data name="Settings_Section_Steam" xml:space="preserve"><value>STEAM</value></data>
+  <data name="Settings_Section_Install" xml:space="preserve"><value>INSTALL</value></data>
+  <data name="Settings_Section_Community" xml:space="preserve"><value>COMMUNITY</value></data>
+  <data name="Settings_SignOut" xml:space="preserve"><value>Sign out</value></data>
+  <data name="Settings_BrowsingAsGuest" xml:space="preserve"><value>Browsing as guest</value></data>
+  <data name="Settings_GuestHint" xml:space="preserve"><value>Sign in to download manifests and DLC unlocks</value></data>
+  <data name="Settings_SignInDiscord" xml:space="preserve"><value>Sign in with Discord</value></data>
+  <data name="Settings_BotCode_Hint" xml:space="preserve"><value>Have a code? Run /login in Discord and enter it here.</value></data>
+  <data name="Settings_BotCode_Placeholder" xml:space="preserve"><value>A3X9K2</value></data>
+  <data name="Settings_BotCode_Redeem" xml:space="preserve"><value>Redeem</value></data>
+  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>Code expired. Run /login again.</value></data>
+  <data name="Settings_BotCode_Invalid" xml:space="preserve"><value>Invalid or unknown code.</value></data>
+  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>Server error. Try again.</value></data>
+  <data name="Settings_BotLink_Title" xml:space="preserve"><value>Finish linking your account</value></data>
+  <data name="Settings_BotLink_Body" xml:space="preserve"><value>You're signed in with a temporary Discord account. Sign in at lua.tools, then run /login again and enter the code to link your full account.</value></data>
+  <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>Dismiss</value></data>
+  <data name="Settings_LoginRequired" xml:space="preserve"><value>Login is required for this action.</value></data>
+  <data name="Settings_Section_Hubcap" xml:space="preserve"><value>HUBCAP</value></data>
+  <data name="Settings_HubcapKey" xml:space="preserve"><value>Hubcap API key</value></data>
+  <data name="Settings_HubcapKey_Hint" xml:space="preserve"><value>Paste your personal Hubcap API key to unlock Hubcap manifests. The app connects to Hubcap directly with your key.</value></data>
+  <data name="Settings_HubcapKeyPlaceholder" xml:space="preserve"><value>Paste your API key (smm_…)</value></data>
+  <data name="Settings_HubcapValidate" xml:space="preserve"><value>Validate &amp; Save</value></data>
+  <data name="Settings_HubcapClear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Settings_HubcapGetKey" xml:space="preserve"><value>Get a key at</value></data>
+  <data name="Settings_HubcapKeyOk" xml:space="preserve"><value>{0}/{1} requests today</value></data>
+  <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>{0}/{1} today · expires {2}</value></data>
+  <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>That doesn't look like a valid key (smm_…).</value></data>
+  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>Couldn't verify the key. It may be invalid, expired, or Hubcap is unreachable.</value></data>
+  <data name="Settings_Key_Paste" xml:space="preserve"><value>Paste</value></data>
+  <data name="Settings_Section_Diagnostics" xml:space="preserve"><value>DIAGNOSTICS</value></data>
+  <data name="Settings_Diag_Export" xml:space="preserve"><value>Export diagnostic package…</value></data>
+  <data name="Settings_Diag_Hint" xml:space="preserve"><value>Creates a ZIP you can share with support. Paths are anonymized and no keys, tokens or cookies are included.</value></data>
+  <data name="Settings_Diag_Title" xml:space="preserve"><value>Diagnostic package</value></data>
+  <data name="Settings_Diag_Preview" xml:space="preserve"><value>The package will contain:\n\n{0}\n\nNo API keys, tokens, cookies or personal data are included. Export it?</value></data>
+  <data name="Settings_Diag_Done" xml:space="preserve"><value>Saved to {0}</value></data>
+  <data name="Settings_Diag_Summary" xml:space="preserve"><value>View diagnostic summary</value></data>
+  <data name="Settings_Website" xml:space="preserve"><value>Project website</value></data>
+  <data name="Settings_Website_Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Settings_Diag_Failed" xml:space="preserve"><value>Export failed: {0}</value></data>
+  <data name="Nav_Conn_Offline" xml:space="preserve"><value>Offline — local features only</value></data>
+  <data name="Nav_Conn_BackendDown" xml:space="preserve"><value>Backend unavailable — retrying</value></data>
+  <data name="Settings_Vault_Title" xml:space="preserve"><value>Lua vault storage</value></data>
+  <data name="Settings_Vault_Stats" xml:space="preserve"><value>{0} stored · {1} recoverable</value></data>
+  <data name="Settings_Vault_Clean" xml:space="preserve"><value>Clean now</value></data>
+  <data name="Settings_Vault_Cleaned" xml:space="preserve"><value>Freed {0}. Orphans and corrupt entries removed; active builds and presets were kept.</value></data>
+  <data name="Settings_Vault_Hint" xml:space="preserve"><value>The vault is capped (default 2 GB). Cleanup removes orphans and corrupt entries first, then the oldest non-pinned versions — never presets or the version in use.</value></data>
+  <data name="Settings_Cache_Row" xml:space="preserve"><value>{0} entries · {1}</value></data>
+  <data name="Settings_Cache_Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Settings_Cache_Cleared" xml:space="preserve"><value>Cleared</value></data>
+  <data name="Settings_Cache_Notes" xml:space="preserve"><value>Caches rebuild on demand. The Lua vault is excluded — it holds your saved versions, not cache.</value></data>
+  <data name="Settings_Stores_Title" xml:space="preserve"><value>Data stores</value></data>
+  <data name="Settings_Stores_Hint" xml:space="preserve"><value>Checks the JSON files LuaTools uses to remember your data (queue, settings, library watch, vault index). Repair moves unreadable files aside so they rebuild cleanly — nothing is deleted.</value></data>
+  <data name="Settings_Stores_Check" xml:space="preserve"><value>Check stores</value></data>
+  <data name="Settings_Stores_Repair" xml:space="preserve"><value>Repair corrupt files</value></data>
+  <data name="Settings_Stores_AllOk" xml:space="preserve"><value>All data stores are healthy.</value></data>
+  <data name="Settings_Stores_CorruptFound" xml:space="preserve"><value>{0} corrupt file(s) found — review below, then repair.</value></data>
+  <data name="Settings_Stores_Repaired" xml:space="preserve"><value>Moved {0} corrupt file(s) aside. They will rebuild on the next save.</value></data>
+  <data name="Settings_Stores_NothingToRepair" xml:space="preserve"><value>Nothing to repair.</value></data>
+  <data name="Settings_Stores_ReadOnly" xml:space="preserve"><value>This is a read-only viewer instance — the main LuaTools window owns repairs.</value></data>
+  <data name="Settings_Stores_RepairConfirm_Title" xml:space="preserve"><value>Repair data stores?</value></data>
+  <data name="Settings_Stores_RepairConfirm_Body" xml:space="preserve"><value>{0} unreadable store file(s) will be moved to a timestamped .corrupt copy so LuaTools starts fresh. The original bytes are preserved for inspection. Continue?</value></data>
+  <data name="Settings_HubcapRefresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Settings_Language_Hint" xml:space="preserve"><value>Choose the app's display language. Applies after a restart.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>System default</value></data>
+  <data name="Settings_Dns" xml:space="preserve"><value>DNS resolution</value></data>
+  <data name="Settings_Dns_Hint" xml:space="preserve"><value>If your provider blocks lua.tools, the app can look up addresses through Cloudflare (1.1.1.1) instead of your system resolver. Automatic only switches over after your normal DNS fails.</value></data>
+  <data name="Settings_Dns_Auto" xml:space="preserve"><value>Automatic</value></data>
+  <data name="Settings_Dns_Always" xml:space="preserve"><value>Always use Cloudflare</value></data>
+  <data name="Settings_Dns_Never" xml:space="preserve"><value>Use system DNS only</value></data>
+  <data name="Settings_SteamLocation" xml:space="preserve"><value>Steam location</value></data>
+  <data name="Settings_Change" xml:space="preserve"><value>Change…</value></data>
+  <data name="Settings_Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Settings_ResetToAuto" xml:space="preserve"><value>Reset to auto</value></data>
+  <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>Auto Update Apps (Don't Lock Manifests)</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Installs without pinning a version, so Steam keeps games updated. Turn off to lock games to the downloaded version.</value></data>
+  <data name="Settings_DonateKeys" xml:space="preserve"><value>Donate Decryption Keys</value></data>
+  <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>Share spare Steam depot decryption keys to grow the community pool. Only validated keys are sent, never account info or personal data.</value></data>
+  <data name="Settings_Section_Startup" xml:space="preserve"><value>STARTUP</value></data>
+  <data name="Settings_StartWithWindows" xml:space="preserve"><value>Start with Windows</value></data>
+  <data name="Settings_StartWithWindows_Hint" xml:space="preserve"><value>Launch LuaTools automatically when Windows starts.</value></data>
+  <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Minimize to System Tray</value></data>
+  <data name="Settings_MinimizeToTray_Hint" xml:space="preserve"><value>When you close the window, keep LuaTools running in the system tray instead of quitting. Double-click the tray icon to restore.</value></data>
+  <data name="Settings_NativeDepots" xml:space="preserve"><value>Native depot downloads</value></data>
+  <data name="Settings_NativeDepots_Hint" xml:space="preserve"><value>Download game files directly through SteamKit2 instead of the external DepotDownloader tool — no extra download, no helper process. If the built-in engine can't connect, LuaTools falls back to the tool automatically. Turn off to always use the external tool.</value></data>
+  <data name="Tray_Open" xml:space="preserve"><value>Open LuaTools</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Exit</value></data>
+  <data name="Settings_SteamNotFound" xml:space="preserve"><value>Steam not found</value></data>
+  <data name="Settings_SteamSource_Custom" xml:space="preserve"><value>Custom location</value></data>
+  <data name="Settings_SteamSource_NotFound" xml:space="preserve"><value>Not found</value></data>
+  <data name="Settings_SteamSource_Auto" xml:space="preserve"><value>Auto-detected from registry</value></data>
+  <data name="Settings_SteamWarning_NoExe" xml:space="preserve"><value>steam.exe not found in this folder.</value></data>
+  <data name="Settings_ChooseSteamFolder" xml:space="preserve"><value>Choose your Steam folder</value></data>
+
+  <!-- ── Language changed prompt ── -->
+  <data name="Lang_Changed_Title" xml:space="preserve"><value>Language changed</value></data>
+  <data name="Lang_Changed_Body" xml:space="preserve"><value>Restart the app to apply the new language.</value></data>
+  <data name="Lang_Changed_Restart" xml:space="preserve"><value>Restart now</value></data>
+
+  <!-- ── Home ── -->
+  <data name="Home_Welcome" xml:space="preserve"><value>Welcome to LuaTools</value></data>
+  <data name="Home_LuasOnBoard" xml:space="preserve"><value>Luas on board</value></data>
+  <data name="Home_PluginStatus" xml:space="preserve"><value>Plugin Status</value></data>
+  <data name="Home_RecentlyAdded" xml:space="preserve"><value>Recently added</value></data>
+  <data name="Home_ViewDetails" xml:space="preserve"><value>View details</value></data>
+  <data name="Home_ViewAll" xml:space="preserve"><value>View all</value></data>
+  <data name="Home_CheckingSteam" xml:space="preserve"><value>Checking Steam…</value></data>
+  <data name="Home_SteamDetected" xml:space="preserve"><value>Steam detected · {0}</value></data>
+  <data name="Home_SteamNotFound" xml:space="preserve"><value>Steam not found. Set its location in Settings.</value></data>
+  <data name="Home_BrowsingAsGuest" xml:space="preserve"><value>Browsing as guest</value></data>
+  <data name="Home_SignedIn" xml:space="preserve"><value>Signed in</value></data>
+  <data name="Home_SignedInAs" xml:space="preserve"><value>Signed in as {0}</value></data>
+  <data name="Home_NoModeSelected" xml:space="preserve"><value>No mode selected</value></data>
+  <data name="Home_ModeIs" xml:space="preserve"><value>Mode · {0}</value></data>
+  <data name="Home_DownloadsFailed" xml:space="preserve"><value>{0} failed download(s) — tap to review</value></data>
+  <data name="Home_DownloadsActive" xml:space="preserve"><value>{0} download(s) in progress</value></data>
+  <data name="Home_UpdatedAt" xml:space="preserve"><value>Updated {0}</value></data>
+
+  <!-- ── Mode ── -->
+  <data name="Mode_Title" xml:space="preserve"><value>Mode</value></data>
+  <data name="Mode_Subtitle" xml:space="preserve"><value>Switch the backend used to unlock games added with LuaTools. Only one is active at a time.</value></data>
+  <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Check for updates</value></data>
+  <data name="Mode_Active" xml:space="preserve"><value>ACTIVE</value></data>
+  <data name="Mode_Recommended" xml:space="preserve"><value>RECOMMENDED</value></data>
+  <data name="Mode_Recommended_Tip" xml:space="preserve"><value>Best balance of stability and features for most setups</value></data>
+  <data name="Mode_Confirm_Body" xml:space="preserve"><value>Steam will be closed so its files can be changed, then restarted automatically. Any running games or downloads will stop.</value></data>
+  <data name="Mode_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Mode_CloseSteamContinue" xml:space="preserve"><value>Close Steam &amp; continue</value></data>
+  <!-- Mode descriptions + C# strings -->
+  <data name="Mode_Desc_Bst" xml:space="preserve"><value>An open source fork of OpenSteamTools actively maintained by the LuaTools team. Introducing fixes and new features!</value></data>
+  <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>Manage</value></data>
+  <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>Couldn't download or launch CloudRedirect.</value></data>
+  <data name="Mode_Desc_Ost" xml:space="preserve"><value>Nightly build of OpenSteamTools from the latest source. Newest fixes, but may be less stable.</value></data>
+  <data name="Mode_Name_Custom" xml:space="preserve"><value>Custom Unlocker</value></data>
+  <data name="Mode_Desc_Custom" xml:space="preserve"><value>Use your own unlocking solution, we will not mess with it</value></data>
+  <data name="Mode_UserManaged" xml:space="preserve"><value>You're on your own</value></data>
+  <data name="Mode_Experimental" xml:space="preserve"><value>EXPERIMENTAL</value></data>
+  <data name="Mode_Experimental_Tip" xml:space="preserve"><value>Nightly build — newest features, but less tested and may change without notice</value></data>
+  <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>CLOUDREDIRECT SUPPORT</value></data>
+  <data name="Mode_Cmp_Bst" xml:space="preserve"><value>Stable channel · CloudRedirect · Auto-update</value></data>
+  <data name="Mode_Cmp_Ost" xml:space="preserve"><value>Nightly channel · CloudRedirect · Auto-update</value></data>
+  <data name="Mode_Cmp_Custom" xml:space="preserve"><value>User-managed · No auto-update · Full control</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Brings back native Steam Cloud support via third-party storage providers such as Google Drive / OneDrive / Cloudflare R2 + more. Only compatible with OpenSteamTools / BetterSteamTools at the moment. Don't forget to configure it by clicking "Manage" after enabling, then restart Steam!</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Select OpenSteamTools / BetterSteamTools to use CloudRedirect.</value></data>
+  <data name="Mode_CloudRedirect_NotAvailable" xml:space="preserve"><value>Unavailable with this mode</value></data>
+  <data name="Mode_OfflineHint" xml:space="preserve"><value>Offline — installing a mode or checking for updates needs a connection.</value></data>
+  <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>Enable</value></data>
+  <data name="Mode_CloudRedirect_Disable" xml:space="preserve"><value>Disable</value></data>
+  <data name="Mode_CloudRedirect_Status_Enabled" xml:space="preserve"><value>Enabled.</value></data>
+  <data name="Mode_CloudRedirect_Status_Disabled" xml:space="preserve"><value>Installed, but disabled.</value></data>
+  <data name="Mode_CloudRedirect_Status_NotInstalled" xml:space="preserve"><value>Not installed yet.</value></data>
+  <data name="Mode_CloudRedirect_Status_UpdateAvailable" xml:space="preserve"><value>Update available.</value></data>
+  <data name="Mode_CloudRedirect_Toast_Enabled" xml:space="preserve"><value>Enabled. Restart Steam to apply.</value></data>
+  <data name="Mode_CloudRedirect_Toast_Disabled" xml:space="preserve"><value>Disabled. Restart Steam to apply.</value></data>
+  <data name="Mode_CloudRedirect_Toast_Updated" xml:space="preserve"><value>Updated. Restart Steam to apply.</value></data>
+  <!-- First-run onboarding (English-only draft; translations deferred) -->
+  <data name="Onboarding_Title" xml:space="preserve"><value>Welcome to the LuaTools App!</value></data>
+  <data name="Onboarding_OfflineHint" xml:space="preserve"><value>Offline — sign-in and downloads need a connection.</value></data>
+  <data name="Onboarding_SignIn_Blurb" xml:space="preserve"><value>Sign in to unlock adding games and fixes.</value></data>
+  <data name="Onboarding_SignedIn" xml:space="preserve"><value>Signed in ✓</value></data>
+  <data name="Onboarding_Recommended_Title" xml:space="preserve"><value>Apply recommended settings</value></data>
+  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Mode: BetterSteamTools · FastFetch on</value></data>
+  <data name="Onboarding_Plugin_Title" xml:space="preserve"><value>Install our famous plugin</value></data>
+  <data name="Onboarding_Plugin_Detail" xml:space="preserve"><value>Adds the "Add via LuaTools" button to Steam store pages.</value></data>
+  <data name="Onboarding_Yes" xml:space="preserve"><value>Yes please</value></data>
+  <data name="Onboarding_No" xml:space="preserve"><value>No thanks</value></data>
+  <data name="Onboarding_Go" xml:space="preserve"><value>Let's go!</value></data>
+  <data name="Onboarding_Applying" xml:space="preserve"><value>Setting things up…</value></data>
+  <data name="Mode_Checking" xml:space="preserve"><value>Checking…</value></data>
+  <data name="Mode_StatusUnavailable" xml:space="preserve"><value>Status unavailable (offline?)</value></data>
+  <data name="Mode_NotActive" xml:space="preserve"><value>Not active</value></data>
+  <data name="Mode_NotInstalled" xml:space="preserve"><value>Not installed</value></data>
+  <data name="Mode_UpToDate" xml:space="preserve"><value>Up to date</value></data>
+  <data name="Mode_UpdateAvailable" xml:space="preserve"><value>Update available</value></data>
+  <data name="Mode_Btn_Reinstall" xml:space="preserve"><value>Reinstall</value></data>
+  <data name="Mode_Btn_Update" xml:space="preserve"><value>Update</value></data>
+  <data name="Mode_Btn_Install" xml:space="preserve"><value>Install</value></data>
+  <data name="Mode_Btn_Switch" xml:space="preserve"><value>Switch to this</value></data>
+  <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>Reinstall {0}?</value></data>
+  <data name="Mode_Confirm_Switch" xml:space="preserve"><value>Switch to {0}?</value></data>
+  <data name="Mode_Toast_Updated" xml:space="preserve"><value>Mode updated</value></data>
+  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>{0} is installed. Steam is restarting.</value></data>
+  <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>{0} is installed. Start Steam to use it.</value></data>
+  <data name="Mode_Toast_InstallFailed" xml:space="preserve"><value>Install failed</value></data>
+  <data name="Mode_Toast_InstallFailed_Body" xml:space="preserve"><value>Something went wrong.</value></data>
+
+  <!-- ── Drop zone ── -->
+  <data name="Drop_Title" xml:space="preserve"><value>Drop .lua, .manifest or .zip files here</value></data>
+  <data name="Drop_LinkHint" xml:space="preserve"><value>…or drag in a SteamDB / Steam store link to add that game.</value></data>
+  <data name="Drop_BrowseFiles" xml:space="preserve"><value>Browse files…</value></data>
+  <data name="Drop_Picker_Title" xml:space="preserve"><value>Choose .lua / .manifest / .zip files</value></data>
+  <data name="Drop_Picker_Filter" xml:space="preserve"><value>Lua / manifest / zip|*.lua;*.manifest;*.zip|All files|*.*</value></data>
+  <!-- Drop installer C# strings -->
+  <data name="Drop_Nothing" xml:space="preserve"><value>Nothing to install. Drop .lua, .manifest, or .zip files.</value></data>
+  <data name="Drop_Confirm_Replace" xml:space="preserve"><value>Replace "{0}"?</value></data>
+  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>No depot/DLC changes. Same content.</value></data>
+  <data name="Drop_NothingInstalled" xml:space="preserve"><value>Nothing installed (cancelled or unrecognised file names).</value></data>
+  <data name="Drop_Count_Luas" xml:space="preserve"><value>{0} lua(s)</value></data>
+  <data name="Drop_Count_Manifests" xml:space="preserve"><value>{0} manifest(s)</value></data>
+  <data name="Drop_Result_Installed" xml:space="preserve"><value>Installed {0} to Steam.</value></data>
+  <data name="Drop_Result_Failed" xml:space="preserve"><value> {0} file(s) failed. Close Steam and retry.</value></data>
+  <data name="Drop_Busy_Cancel" xml:space="preserve"><value>Cancel remaining</value></data>
+  <data name="Drop_Busy_Working" xml:space="preserve"><value>Installing dropped files…</value></data>
+
+  <!-- ── Common ── -->
+  <data name="Common_SearchPlaceholder" xml:space="preserve"><value>Search by name or App ID...</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Loading…</value></data>
+  <data name="Common_AppId" xml:space="preserve"><value>App ID: {0}</value></data>
+  <data name="Common_AppFallback" xml:space="preserve"><value>App {0}</value></data>
+  <data name="Common_Retry" xml:space="preserve"><value>Retry</value></data>
+
+  <!-- ── Manage ── -->
+  <data name="Manage_Title" xml:space="preserve"><value>Manage</value></data>
+  <data name="Manage_Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Manage_Filters" xml:space="preserve"><value>Filters</value></data>
+  <data name="Manage_Filter_Type" xml:space="preserve"><value>Type</value></data>
+  <data name="Manage_Filter_Genre" xml:space="preserve"><value>Genre</value></data>
+  <data name="Manage_Filter_Year" xml:space="preserve"><value>Year</value></data>
+  <data name="Manage_Filter_Price" xml:space="preserve"><value>Price</value></data>
+  <data name="Manage_Filter_Content" xml:space="preserve"><value>Content</value></data>
+  <data name="Manage_Content_HideAdult" xml:space="preserve"><value>Hide adult (18+)</value></data>
+  <data name="Manage_Content_AdultOnly" xml:space="preserve"><value>Adult only</value></data>
+  <data name="Manage_Filter_SortBy" xml:space="preserve"><value>Sort by</value></data>
+  <data name="Manage_ClearFilters" xml:space="preserve"><value>Clear filters</value></data>
+  <data name="Manage_Select" xml:space="preserve"><value>Select</value></data>
+  <data name="Manage_DeleteThisLua" xml:space="preserve"><value>Delete this lua</value></data>
+  <data name="Manage_ResultsPerPage" xml:space="preserve"><value>Results per page</value></data>
+  <data name="Manage_Action_ViewDetails" xml:space="preserve"><value>View details</value></data>
+  <data name="Manage_Action_Update" xml:space="preserve"><value>Update / re-download</value></data>
+      <data name="Manage_Action_ChooseCover" xml:space="preserve"><value>Set cover from file…</value></data>
+  <data name="Manage_ChooseCover_Title" xml:space="preserve"><value>Choose cover image</value></data>
+  <data name="Manage_ChooseCover_Filter" xml:space="preserve"><value>Images (*.jpg;*.jpeg;*.png;*.webp)|*.jpg;*.jpeg;*.png;*.webp</value></data>
+  <data name="Manage_Action_RefreshCover" xml:space="preserve"><value>Refresh cover</value></data>
+  <data name="Manage_Action_OpenStore" xml:space="preserve"><value>Open store page</value></data>
+  <data name="Manage_Action_OpenInSteam" xml:space="preserve"><value>Open in Steam</value></data>
+  <data name="Manage_Action_Reveal" xml:space="preserve"><value>Reveal .lua</value></data>
+  <data name="Manage_Action_CopyAppId" xml:space="preserve"><value>Copy App ID</value></data>
+  <data name="Manage_Action_RemoveDrm" xml:space="preserve"><value>Remove Steam DRM</value></data>
+  <data name="Manage_Action_ManageBuild" xml:space="preserve"><value>Manage Depots</value></data>
+  <data name="Manage_AboutHeader" xml:space="preserve"><value>About</value></data>
+  <data name="Manage_Info_Developer" xml:space="preserve"><value>Developer</value></data>
+  <data name="Manage_Info_Publisher" xml:space="preserve"><value>Publisher</value></data>
+  <data name="Manage_ActionsHeader" xml:space="preserve"><value>Actions</value></data>
+  <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>Remove Steam DRM?</value></data>
+  <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>This runs Steamless on the game's executable to strip SteamStub DRM. The original .exe is backed up to .bak first. Some games may need a Steam file verification afterwards. Continue?</value></data>
+  <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>{0} patched, {1} unchanged.</value></data>
+  <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>Game folder not found. Is it installed?</value></data>
+  <data name="Manage_Steamless_Failed" xml:space="preserve"><value>Couldn't remove DRM. {0}</value></data>
+  <data name="Manage_Action_Emulator" xml:space="preserve"><value>Emulator (Goldberg)</value></data>
+  <data name="Manage_Action_EmulatorRevert" xml:space="preserve"><value>Revert emulator</value></data>
+  <data name="Manage_Emulator_Confirm_Title" xml:space="preserve"><value>Apply the emulator?</value></data>
+  <data name="Manage_Emulator_Confirm_Body" xml:space="preserve"><value>This swaps the game's steam_api DLLs for the Goldberg emulator and adds steam_appid.txt, so it can launch without Steam (single-player / LAN). Originals are kept as .bak files. Online multiplayer with legit players won't work. Continue?</value></data>
+  <data name="Manage_Emulator_NoTool" xml:space="preserve"><value>Couldn't get the emulator files. Check your connection and try again.</value></data>
+  <data name="Manage_Emulator_NoTarget" xml:space="preserve"><value>No Steamworks DLLs found — this game doesn't use the Steam API, nothing to emulate.</value></data>
+  <data name="Manage_Emulator_Failed" xml:space="preserve"><value>Couldn't apply the emulator. {0}</value></data>
+  <data name="Manage_Emulator_Revert_Title" xml:space="preserve"><value>Revert the emulator?</value></data>
+  <data name="Manage_Emulator_Revert_Body" xml:space="preserve"><value>This restores the original steam_api DLLs from their .bak backups, undoing the emulator. steam_appid.txt files are left in place (harmless without the emulator). Continue?</value></data>
+  <data name="Manage_Toast_Emulator_Done" xml:space="preserve"><value>{0} applied, {1} skipped.</value></data>
+  <data name="Manage_Toast_Emulator_Reverted" xml:space="preserve"><value>{0} restored.</value></data>
+  <data name="Manage_Toast_Emulator_RevertNone" xml:space="preserve"><value>No emulator backups found — nothing to revert.</value></data>
+  <data name="Manage_Action_ImportSchema" xml:space="preserve"><value>Import schema…</value></data>
+  <data name="Manage_ImportSchema_Title" xml:space="preserve"><value>Import a Goldberg schema</value></data>
+  <data name="Manage_ImportSchema_Invalid" xml:space="preserve"><value>That file isn't a valid emulator schema — it needs achievements or stats data (a GetSchemaForGame response or a bare schema JSON).</value></data>
+  <data name="Manage_ImportSchema_Unreadable" xml:space="preserve"><value>Couldn't read the selected file.</value></data>
+  <data name="Manage_Toast_Schema_Imported" xml:space="preserve"><value>Schema saved — the next emulator apply for app {0} will use it.</value></data>
+  <data name="Manage_CopyAppIdTip" xml:space="preserve"><value>Click to copy App ID</value></data>
+  <data name="Manage_LoadingDepotInfo" xml:space="preserve"><value>Loading depot info…</value></data>
+  <data name="Manage_MissingHint" xml:space="preserve"><value>On Steam but not in your lua (often censored or blacklisted depots)</value></data>
+  <data name="Manage_UnknownHint" xml:space="preserve"><value>Broken, unreleased, or shared redistributable depots. Usually nothing to worry about</value></data>
+  <data name="ManifestWatch_Title" xml:space="preserve"><value>Steam library changes</value></data>
+  <data name="ManifestWatch_Added" xml:space="preserve"><value>{0} was added to your Steam library</value></data>
+  <data name="ManifestWatch_Removed" xml:space="preserve"><value>{0} was removed from your Steam library</value></data>
+  <data name="ManifestWatch_BuildUpdated" xml:space="preserve"><value>Steam updated {0}</value></data>
+  <data name="ManifestWatch_InstallDirMoved" xml:space="preserve"><value>{0} install folder moved</value></data>
+  <data name="ManifestWatch_DepotsChanged" xml:space="preserve"><value>{0} depot contents changed</value></data>
+  <data name="ManifestWatch_StateChanged" xml:space="preserve"><value>{0} install state changed</value></data>
+  <data name="ManifestWatch_More" xml:space="preserve"><value>…and {0} more</value></data>
+  <data name="Manage_Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Manage_DeleteSelected" xml:space="preserve"><value>Delete selected</value></data>
+  <data name="Manage_LoadingGames" xml:space="preserve"><value>Loading your games…</value></data>
+  <data name="Manage_Loading_Scan" xml:space="preserve"><value>Scanning installed luas…</value></data>
+  <data name="Manage_Loading_Names" xml:space="preserve"><value>Fetching game names…</value></data>
+  <data name="Manage_Loading_Stalled" xml:space="preserve"><value>Still working — the first download of the game list can take a while.</value></data>
+  <data name="Manage_Loading_Failed" xml:space="preserve"><value>Couldn't load your games.</value></data>
+  <!-- Filter/sort option DISPLAY labels (the stored value stays the English key; only the shown text is localized). -->
+  <data name="Manage_Opt_Any" xml:space="preserve"><value>Any</value></data>
+  <data name="Manage_Opt_Free" xml:space="preserve"><value>Free</value></data>
+  <data name="Manage_Opt_Paid" xml:space="preserve"><value>Paid</value></data>
+  <data name="Manage_Sort_RecentlyAdded" xml:space="preserve"><value>Recently added</value></data>
+  <data name="Manage_Sort_NameAZ" xml:space="preserve"><value>Name (A–Z)</value></data>
+  <data name="Manage_Sort_ReleaseNewest" xml:space="preserve"><value>Release date (newest)</value></data>
+  <data name="Manage_Sort_Metacritic" xml:space="preserve"><value>Metacritic</value></data>
+  <data name="Manage_Sort_MostReviewed" xml:space="preserve"><value>Most reviewed</value></data>
+  <data name="Manage_PageSize_All" xml:space="preserve"><value>All</value></data>
+  <!-- Manage dynamic / C# strings -->
+  <data name="Manage_PageLabel" xml:space="preserve"><value>Page {0} of {1}</value></data>
+  <data name="Manage_SelectionLabel" xml:space="preserve"><value>{0} selected</value></data>
+  <data name="Manage_FetchingDetails" xml:space="preserve"><value>Fetching details for {0} apps</value></data>
+  <data name="Manage_Empty_NoMatch" xml:space="preserve"><value>No games match your filters.</value></data>
+  <data name="Manage_Empty_NoLuas" xml:space="preserve"><value>No lua files found yet. Add a game from the Add tab.</value></data>
+  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>Steam location not found. Set it in Settings.</value></data>
+  <data name="Manage_Toast_NotFound_Title" xml:space="preserve"><value>Not found</value></data>
+  <data name="Manage_Toast_NotFound_Body" xml:space="preserve"><value>That game is no longer in your library.</value></data>
+  <data name="Manage_Toast_Refreshed_Title" xml:space="preserve"><value>Library refreshed</value></data>
+  <data name="Manage_Toast_Refreshed_Body" xml:space="preserve"><value>{0} games on board.</value></data>
+  <data name="Manage_DepotError" xml:space="preserve"><value>Couldn't load depot info (offline or unknown app).</value></data>
+  <data name="Manage_Toggle_InLua" xml:space="preserve"><value>In lua</value></data>
+  <data name="Manage_Toggle_Missing" xml:space="preserve"><value>Missing depots / DLC</value></data>
+  <data name="Manage_Toggle_Unknown" xml:space="preserve"><value>Unknown shit</value></data>
+  <data name="Manage_Depot" xml:space="preserve"><value>Depot</value></data>
+  <data name="Manage_SharedDepot" xml:space="preserve"><value>Shared depot</value></data>
+  <data name="Manage_DlcName" xml:space="preserve"><value>DLC {0}</value></data>
+  <data name="Manage_Delete_Title" xml:space="preserve"><value>Remove lua file</value></data>
+  <data name="Manage_Delete_Body" xml:space="preserve"><value>Remove "{0}" (App ID {1})?
+
+This deletes its .lua file from Steam\config\stplug-in.</value></data>
+  <data name="Manage_DeleteMany_Title" xml:space="preserve"><value>Remove lua files</value></data>
+  <data name="Manage_DeleteMany_Body" xml:space="preserve"><value>Remove {0} lua files?
+
+This deletes the .lua files from Steam\config\stplug-in.</value></data>
+  <data name="Manage_RemoveFailed_Title" xml:space="preserve"><value>Remove failed</value></data>
+  <data name="Manage_RemoveFailed_Named" xml:space="preserve"><value>Couldn't delete "{0}":
+{1}</value></data>
+  <data name="Manage_RemoveFailed_Count" xml:space="preserve"><value>{0} files couldn't be deleted.</value></data>
+  <data name="Manage_RestartSteam_Title" xml:space="preserve"><value>Restart Steam</value></data>
+  <data name="Manage_RestartSteam_Failed" xml:space="preserve"><value>Couldn't find or launch Steam. Set its location in Settings.</value></data>
+
+  <!-- ── Fixes ── -->
+  <data name="Fixes_Title" xml:space="preserve"><value>Fixes</value></data>
+  <data name="Fixes_Build" xml:space="preserve"><value>Build {0}</value></data>
+  <data name="Fixes_Manifest" xml:space="preserve"><value>Manifest</value></data>
+  <data name="Fixes_Fix" xml:space="preserve"><value>Fix</value></data>
+  <data name="Fixes_Import" xml:space="preserve"><value>Import fix zip…</value></data>
+  <data name="Fixes_Import_Title" xml:space="preserve"><value>Import a fix zip</value></data>
+  <data name="Fixes_Import_Filter" xml:space="preserve"><value>Fix archives (*.zip)|*.zip|All files (*.*)|*.*</value></data>
+  <data name="Fixes_Import_SubTitle" xml:space="preserve"><value>Imported fix</value></data>
+  <!-- Fixes C# strings -->
+  <data name="Fixes_Count" xml:space="preserve"><value>{0} fixes</value></data>
+  <data name="Fixes_Err_Load" xml:space="preserve"><value>Couldn't load fixes. Check your connection.</value></data>
+  <data name="Fixes_Empty_None" xml:space="preserve"><value>No fixes available yet.</value></data>
+  <data name="Fixes_OfflineHint" xml:space="preserve"><value>Backend unreachable — the fixes listing can't be fetched right now.</value></data>
+  <data name="Fixes_SignIn" xml:space="preserve"><value>Sign in with Discord to download fixes.</value></data>
+  <data name="Fixes_SignInRequired" xml:space="preserve"><value>Sign in required</value></data>
+  <data name="Fixes_Toast_DownloadFailed" xml:space="preserve"><value>Download failed</value></data>
+  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>Something went wrong. Try again.</value></data>
+  <data name="Fixes_Toast_InstallFailed" xml:space="preserve"><value>Install failed</value></data>
+  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>Couldn't install. Close Steam (or Restart Steam) and try again.</value></data>
+  <data name="Fixes_Toast_FixInstalled" xml:space="preserve"><value>Fix installed</value></data>
+  <data name="Fixes_Toast_FixInstalled_Body" xml:space="preserve"><value>{0} manifest installed.</value></data>
+  <data name="Fixes_Toast_GameNotFound" xml:space="preserve"><value>Game not found</value></data>
+  <data name="Fixes_Toast_GameNotFound_Body" xml:space="preserve"><value>Install {0} in Steam first, then apply the fix.</value></data>
+  <data name="Fixes_Toast_PartiallyApplied" xml:space="preserve"><value>Fix partially applied</value></data>
+  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>{0} file(s) couldn't be written. Close the game and try again.</value></data>
+  <data name="Fixes_Toast_FixApplied" xml:space="preserve"><value>Fix applied</value></data>
+  <data name="Fixes_Toast_FixApplied_Body" xml:space="preserve"><value>{0} fix extracted into the game folder.</value></data>
+  <data name="Fixes_Toast_CouldntApply" xml:space="preserve"><value>Couldn't apply fix</value></data>
+  <data name="Fixes_Toast_Refreshed_Title" xml:space="preserve"><value>Refreshed</value></data>
+  <data name="Fixes_Toast_Refreshed_Body" xml:space="preserve"><value>{0} games with fixes.</value></data>
+  <data name="Fixes_Revert" xml:space="preserve"><value>Revert</value></data>
+  <data name="Fixes_Revert_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Fixes_Revert_Confirm_Title" xml:space="preserve"><value>Revert fix for {0}?</value></data>
+  <data name="Fixes_Revert_Confirm_Body" xml:space="preserve"><value>Revert "{0}"? Modified files will be restored from backup and files added by the fix will be deleted.</value></data>
+  <data name="Fixes_Revert_Done" xml:space="preserve"><value>Fix reverted</value></data>
+  <data name="Fixes_Revert_Done_Body" xml:space="preserve"><value>{0} restored, {1} added files removed.</value></data>
+  <data name="Fixes_Revert_Partial" xml:space="preserve"><value>Fix partially reverted</value></data>
+  <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>{0} file(s) couldn't be restored. Close the game and try again.</value></data>
+  <data name="Fixes_Revert_Failed" xml:space="preserve"><value>Couldn't revert fix</value></data>
+  <data name="Fixes_Revert_NoRecord" xml:space="preserve"><value>No record of this fix being applied. It may already have been reverted.</value></data>
+  <data name="Fixes_Revert_Conflict" xml:space="preserve"><value>Fix can't be reverted safely</value></data>
+  <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>{0} has changed since this fix was applied, so restoring it would overwrite those changes. If you applied another fix on top, revert that one first. {1} file(s) affected.</value></data>
+  <data name="Fixes_Applied_Hint" xml:space="preserve"><value>This fix is already applied. Revert it if you want to install another.</value></data>
+  <data name="Fixes_MyGames" xml:space="preserve"><value>My games</value></data>
+  <data name="Fixes_Chip_InLibrary" xml:space="preserve"><value>In library</value></data>
+  <data name="Fixes_MyGames_Count" xml:space="preserve"><value>{0} of your games have fixes. Scroll the grid to browse the rest.</value></data>
+  <data name="Fixes_MyGames_NotInstalled" xml:space="preserve"><value>No luas added yet — add a game (or install one) to see it here.</value></data>
+
+  <!-- ── Add / Download page ── -->
+  <data name="Add_Title" xml:space="preserve"><value>Let's get Luing™!</value></data>
+  <data name="Add_Subtitle" xml:space="preserve"><value>Enter an App ID, paste a Steam link, or search by game name</value></data>
+  <data name="Add_SearchPlaceholder" xml:space="preserve"><value>Enter App ID or search games...</value></data>
+  <data name="Add_Featured_TopSellers" xml:space="preserve"><value>Top Sellers</value></data>
+  <data name="Add_Featured_NewReleases" xml:space="preserve"><value>New Releases</value></data>
+  <data name="Add_Released" xml:space="preserve"><value>Released {0}</value></data>
+  <data name="Add_Fetch" xml:space="preserve"><value>Fetch</value></data>
+  <data name="Add_Checking" xml:space="preserve"><value>Checking…</value></data>
+  <data name="Add_Retry" xml:space="preserve"><value>Retry</value></data>
+  <data name="Add_Searching" xml:space="preserve"><value>Searching…</value></data>
+  <data name="Add_NoResults" xml:space="preserve"><value>No results for "{0}".</value></data>
+  <data name="Add_OfflineSearch" xml:space="preserve"><value>Game search needs a connection — an appid still works offline.</value></data>
+  <data name="Add_Featured_Loading" xml:space="preserve"><value>Loading featured games…</value></data>
+  <data name="Add_Featured_Failed" xml:space="preserve"><value>Featured games couldn't be loaded.</value></data>
+  <data name="Add_Reveal" xml:space="preserve"><value>Reveal</value></data>
+  <data name="Add_Supporter" xml:space="preserve"><value>Supporter</value></data>
+  <data name="Add_Unlimited" xml:space="preserve"><value>Unlimited</value></data>
+  <data name="Add_RequiresOwnKey" xml:space="preserve"><value>Requires your own API key</value></data>
+  <data name="Add_Discord" xml:space="preserve"><value>Discord</value></data>
+  <data name="Add_JoinDiscord" xml:space="preserve"><value>Join this source's Discord</value></data>
+  <data name="Add_Download" xml:space="preserve"><value>Download</value></data>
+  <data name="Add_NeedsHubcapKey" xml:space="preserve"><value>Needs Hubcap key</value></data>
+  <data name="Add_NeedsHubcapKey_Tip" xml:space="preserve"><value>Set your Hubcap API key in Settings to unlock this source</value></data>
+  <data name="Add_Depots" xml:space="preserve"><value>DEPOTS</value></data>
+  <data name="Add_Available" xml:space="preserve"><value>AVAILABLE</value></data>
+  <data name="Add_Missing" xml:space="preserve"><value>MISSING</value></data>
+  <data name="Add_NoKey" xml:space="preserve"><value>NO KEY</value></data>
+  <data name="Add_DownloadLua" xml:space="preserve"><value>Download .lua</value></data>
+  <data name="Add_Generating" xml:space="preserve"><value>Generating…</value></data>
+  <data name="Add_DlcHint" xml:space="preserve"><value>Put the .lua into steam\config\stplug-in, and make sure the base game is added too. Counts toward your daily limit (25/day).</value></data>
+  <data name="Add_AlreadyHaveFiles" xml:space="preserve"><value>Already have the files?</value></data>
+  <!-- Add / Download C# strings -->
+  <data name="Add_SignIn_Dlc" xml:space="preserve"><value>Sign in with Discord to view DLC unlocks.</value></data>
+  <data name="Add_SignIn_Download" xml:space="preserve"><value>Sign in with Discord to download.</value></data>
+  <data name="Add_Err_BaseGame" xml:space="preserve"><value>Could not resolve the base game for this DLC</value></data>
+  <data name="Add_Err_Generic" xml:space="preserve"><value>Something went wrong. Check your connection and try again.</value></data>
+  <data name="Add_Err_Download" xml:space="preserve"><value>Download failed — Log in to the LuaTools app using the "{0}" button and try again.</value></data>
+  <data name="Add_Confirm_Replace" xml:space="preserve"><value>Replace "{0}"?</value></data>
+  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>No depot/DLC changes. Same content.</value></data>
+  <data name="Add_Status_Cancelled" xml:space="preserve"><value>Install cancelled. Existing files left unchanged.</value></data>
+  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>Couldn't install {0} file(s). Close Steam (or use Restart Steam) and try again.</value></data>
+  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>Added {0}: lua + {1} manifest(s).</value></data>
+  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>Added {0}. Steam will fetch manifests.</value></data>
+  <data name="Add_FastFetch" xml:space="preserve"><value>FastFetch™️</value></data>
+  <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Auto-download from the first available source</value></data>
+  <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>No available sources found for this game</value></data>
+  <data name="Add_FastFetch_Via" xml:space="preserve"><value>· via {0}</value></data>
+
+  <!-- ── Confirm overlay (overwrite diff) ── -->
+  <data name="Confirm_OpenSteamDb" xml:space="preserve"><value>Open on SteamDB</value></data>
+  <data name="Confirm_Shared" xml:space="preserve"><value>SHARED</value></data>
+  <data name="Confirm_ReviewChanges" xml:space="preserve"><value>This replaces the installed lua. Review what changes:</value></data>
+  <data name="Confirm_Adding" xml:space="preserve"><value>Adding ({0})</value></data>
+  <data name="Confirm_Removing" xml:space="preserve"><value>Removing ({0})</value></data>
+  <data name="Confirm_Skip" xml:space="preserve"><value>Skip</value></data>
+  <data name="Confirm_Replace" xml:space="preserve"><value>Replace</value></data>
+  <data name="Plugin_Title" xml:space="preserve"><value>LuaTools Plugin</value></data>
+  <data name="Plugin_Subtitle" xml:space="preserve"><value>The LuaTools Steam Plugin! Now using LuaLoader instead of Shittenium</value></data>
+  <data name="Plugin_CardTitle" xml:space="preserve"><value>Status</value></data>
+  <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Update available</value></data>
+  <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>Installed version</value></data>
+  <data name="Plugin_Row_Frontend" xml:space="preserve"><value>Frontend</value></data>
+  <data name="Plugin_Row_Loader" xml:space="preserve"><value>Loader (winmm.dll)</value></data>
+  <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Millennium detected. LuaTools runs alongside it. Installing disables Millennium's own copy of this plugin so only LuaLoader injects.</value></data>
+  <data name="Plugin_Footer" xml:space="preserve"><value>LuaLoader installs into your Steam folder. This app works as the backend, so if you close it from the tray, the plugin will no longer function!</value></data>
+  <data name="Plugin_Btn_Install" xml:space="preserve"><value>Install</value></data>
+  <data name="Plugin_Btn_Update" xml:space="preserve"><value>Update</value></data>
+  <data name="Plugin_Btn_Reinstall" xml:space="preserve"><value>Reinstall</value></data>
+  <data name="Plugin_Btn_Uninstall" xml:space="preserve"><value>Uninstall</value></data>
+  <data name="Plugin_Btn_CheckForUpdates" xml:space="preserve"><value>Check for updates</value></data>
+  <data name="Plugin_Checking" xml:space="preserve"><value>Checking…</value></data>
+  <data name="Plugin_Status_Installed" xml:space="preserve"><value>Installed</value></data>
+  <data name="Plugin_Status_NotInstalled" xml:space="preserve"><value>Not installed</value></data>
+  <data name="Plugin_Status_UpToDate" xml:space="preserve"><value>Up to date</value></data>
+  <data name="Plugin_Status_OutOfDate" xml:space="preserve"><value>Out of date</value></data>
+  <data name="Plugin_Version_Unknown" xml:space="preserve"><value>unknown</value></data>
+  <data name="Plugin_Version_Offline" xml:space="preserve"><value>offline</value></data>
+  <data name="Plugin_Status_OfflineCheck" xml:space="preserve"><value>Couldn't reach GitHub to check for updates.</value></data>
+  <data name="Plugin_OfflineHint" xml:space="preserve"><value>Offline — installing and update checks need a connection.</value></data>
+  <data name="Plugin_Status_Port8080Busy" xml:space="preserve"><value>Another program is already using port 8080, so the plugin's browser bridge may not work. Close whatever's using that port and reinstall or restart Steam.</value></data>
+  <data name="Plugin_Details_Toggle" xml:space="preserve"><value>Technical details</value></data>
+  <data name="Plugin_Details_FrontendPath" xml:space="preserve"><value>Plugin folder</value></data>
+  <data name="Plugin_Details_LoaderPath" xml:space="preserve"><value>Loader</value></data>
+  <data name="Plugin_OpenFolder" xml:space="preserve"><value>Open plugin folder</value></data>
+  <data name="Plugin_CopyDiagnostics" xml:space="preserve"><value>Copy diagnostics</value></data>
+  <data name="Plugin_Confirm_RestartBody" xml:space="preserve"><value>This will close and restart Steam to apply the loader. Continue?</value></data>
+  <data name="Plugin_Confirm_RestartCaption" xml:space="preserve"><value>Restart Steam</value></data>
+  <data name="Plugin_Confirm_UninstallBody" xml:space="preserve"><value>This removes the LuaTools plugin and its loader from your Steam installation. Game additions installed through the app stay in place.</value></data>
+  <data name="Plugin_Confirm_UninstallCaption" xml:space="preserve"><value>Uninstall LuaTools plugin?</value></data>
+  <data name="Plugin_Toast_Title" xml:space="preserve"><value>Plugin</value></data>
+  <data name="Plugin_Toast_Installed" xml:space="preserve"><value>Plugin installed. Steam is restarting to load it.</value></data>
+  <data name="Plugin_Toast_InstallFailed" xml:space="preserve"><value>Install failed: {0}</value></data>
+  <data name="Plugin_Toast_Removed" xml:space="preserve"><value>Plugin removed. Steam is restarting.</value></data>
+  <data name="Plugin_Toast_UninstallFailed" xml:space="preserve"><value>Uninstall failed: {0}</value></data>
+  <data name="Plugin_Toast_UpdateAvailable" xml:space="preserve"><value>An update is available.</value></data>
+  <data name="Plugin_Toast_UpToDate" xml:space="preserve"><value>You're up to date.</value></data>
+  <data name="Plugin_Err_SteamNotFound" xml:space="preserve"><value>Steam installation not found.</value></data>
+  <data name="Plugin_Err_GithubUnreachable" xml:space="preserve"><value>Couldn't reach GitHub to fetch the latest release.</value></data>
+  <data name="Plugin_Err_MissingAssets" xml:space="preserve"><value>Release {0} is missing {1} or {2}.</value></data>
+  <data name="Plugin_Err_VerifyFailed" xml:space="preserve"><value>{0} failed hash verification.</value></data>
+  <data name="Plugin_Err_NoLuatoolsJs" xml:space="preserve"><value>plugin.zip did not contain public/luatools.js.</value></data>
+  <data name="Plugin_About_Header" xml:space="preserve"><value>Notable Features</value></data>
+  <data name="Plugin_Feature_StoreButton" xml:space="preserve"><value>Adds an “Add via LuaTools” button to Steam store pages</value></data>
+  <data name="Plugin_Feature_AutoUpdate" xml:space="preserve"><value>Automatically keeps itself updated</value></data>
+  <data name="Plugin_Feature_Millennium" xml:space="preserve"><value>Works with or without Millennium</value></data>
+
+  <!-- ── Builds page (multi-build switching) ──
+       NOT YET TRANSLATED. These keys are English-only on purpose while the page settles; the
+       Strings.<tag>.resx files fall back to English for anything missing. See Resources/README.md
+       (“Pending translation”) for the list to hand to the translation pass. -->
+  <data name="Nav_Builds" xml:space="preserve"><value>Depots</value></data>
+  <data name="Builds_Title" xml:space="preserve"><value>Depots</value></data>
+  <data name="Builds_Subtitle" xml:space="preserve"><value>Keep multiple versions of a game's lua and switch which one Steam uses.</value></data>
+  <data name="Builds_NoSelection" xml:space="preserve"><value>Pick a game on the left to see its presets.</value></data>
+  <data name="Builds_NoSelectionSummary" xml:space="preserve"><value>{0} games · {1} saved presets across {2} of them</value></data>
+  <data name="Builds_NoSelectionAction" xml:space="preserve"><value>Browse your games</value></data>
+  <data name="Builds_RecentTitle" xml:space="preserve"><value>Recently captured</value></data>
+  <data name="Builds_ActiveBuild" xml:space="preserve"><value>Active preset</value></data>
+  <data name="Builds_Active" xml:space="preserve"><value>ACTIVE</value></data>
+  <data name="Builds_Variant_Default" xml:space="preserve"><value>Default</value></data>
+  <data name="Builds_Variant_Build" xml:space="preserve"><value>Build {0}</value></data>
+  <data name="Builds_Variant_Preset" xml:space="preserve"><value>Saved · {0}</value></data>
+  <data name="Builds_Pinned" xml:space="preserve"><value>Pinned</value></data>
+  <data name="Builds_AutoUpdating" xml:space="preserve"><value>Auto-updating</value></data>
+  <data name="Builds_LatestBuild" xml:space="preserve"><value>Latest build on Steam: {0}</value></data>
+  <data name="Builds_Manifest" xml:space="preserve"><value>manifest {0}</value></data>
+  <data name="Builds_ManifestLatest" xml:space="preserve"><value>latest is {0}</value></data>
+  <data name="Builds_PinDisabled" xml:space="preserve"><value>pin off (Auto Update)</value></data>
+  <data name="Builds_Meta_Depots" xml:space="preserve"><value>{0} depots · {1} DLC</value></data>
+  <data name="Builds_Meta_Unsaved" xml:space="preserve"><value>unsaved</value></data>
+  <data name="Builds_Source" xml:space="preserve"><value>from {0}</value></data>
+  <data name="Builds_Action_Apply" xml:space="preserve"><value>Apply</value></data>
+  <data name="Builds_Action_Rename" xml:space="preserve"><value>Rename</value></data>
+  <data name="Builds_Action_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Builds_Action_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Builds_Action_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Builds_Action_SaveAsPreset" xml:space="preserve"><value>Save as preset</value></data>
+  <data name="Builds_Action_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Builds_RenamePlaceholder" xml:space="preserve"><value>Name this preset…</value></data>
+  <data name="Builds_Editor_Title" xml:space="preserve"><value>Editing the lua Steam is using</value></data>
+  <data name="Builds_Delete_Title" xml:space="preserve"><value>Delete this preset?</value></data>
+  <data name="Builds_Delete_Body" xml:space="preserve"><value>“{0}” will be removed from your saved presets. This doesn't affect the game itself.</value></data>
+  <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>Can't delete the preset that's currently in use.</value></data>
+  <data name="Builds_Apply_Done" xml:space="preserve"><value>Now using “{0}”.</value></data>
+  <data name="Builds_Apply_Failed" xml:space="preserve"><value>Couldn't switch presets. The lua file may be in use.</value></data>
+  <data name="Builds_Save_Failed" xml:space="preserve"><value>Couldn't save. The lua file may be in use.</value></data>
+  <data name="Builds_Preset_Saved" xml:space="preserve"><value>Saved as a preset.</value></data>
+  <data name="Builds_Action_Duplicate" xml:space="preserve"><value>Duplicate</value></data>
+  <data name="Builds_Action_Export" xml:space="preserve"><value>Export</value></data>
+  <data name="Builds_Action_Validate" xml:space="preserve"><value>Validate</value></data>
+  <data name="Builds_Action_Import" xml:space="preserve"><value>Import .lua…</value></data>
+  <data name="Builds_Import_Title" xml:space="preserve"><value>Import a .lua file</value></data>
+  <data name="Builds_Import_Filter" xml:space="preserve"><value>Lua files (*.lua)|*.lua|All files (*.*)|*.*</value></data>
+  <data name="Builds_Import_Done" xml:space="preserve"><value>Imported as {0}.</value></data>
+  <data name="Plugin_Activity_Header" xml:space="preserve"><value>Recent activity</value></data>
+  <data name="Plugin_Activity_Install" xml:space="preserve"><value>Plugin install</value></data>
+  <data name="Plugin_Activity_Uninstall" xml:space="preserve"><value>Plugin uninstall</value></data>
+  <data name="Builds_Duplicate_Label" xml:space="preserve"><value>{0} (copy)</value></data>
+  <data name="Builds_Duplicate_Done" xml:space="preserve"><value>Duplicated “{0}” as a new preset.</value></data>
+  <data name="Builds_Export_Done" xml:space="preserve"><value>Exported to {0}.</value></data>
+  <data name="Builds_Validate_Report" xml:space="preserve"><value>Valid: {0} entries · {1} pinned · {2} disabled.</value></data>
+  <data name="Builds_Validate_Invalid" xml:space="preserve"><value>The lua is empty or unrecognizable.</value></data>
+  <data name="Builds_Action_SaveTo" xml:space="preserve"><value>Save to “{0}”</value></data>
+  <data name="Builds_Action_SaveAsNew" xml:space="preserve"><value>Save as new</value></data>
+  <data name="Builds_Save_Updated" xml:space="preserve"><value>Updated “{0}”.</value></data>
+  <data name="Builds_Depot_Lock" xml:space="preserve"><value>Lock</value></data>
+  <data name="Builds_Depot_LockTip" xml:space="preserve"><value>Locked: this depot stays on the manifest above. Unlocked: Steam updates it to the latest version. (Comments the setManifestid line in or out.)</value></data>
+  <data name="Builds_Depot_EnableTip" xml:space="preserve"><value>On: this depot's decryption key applies. Off: the depot isn't unlocked at all. (Comments the addappid line in or out.)</value></data>
+  <data name="Builds_Depot_Search" xml:space="preserve"><value>Search depots by name, ID or type…</value></data>
+  <data name="Builds_Depot_NoMatch" xml:space="preserve"><value>No depots match your search.</value></data>
+  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>You’re editing a preset that isn’t applied. Changes save straight into it, and Steam keeps using the applied preset until you hit Apply.</value></data>
+
+  <!-- ── Launch options (appinfo.vdf editing) ──  NOT YET TRANSLATED, see Resources/README.md -->
+  <data name="Manage_Action_LaunchOptions" xml:space="preserve"><value>Launch options…</value></data>
+  <data name="Launch_Title" xml:space="preserve"><value>Launch options</value></data>
+  <data name="Launch_Loading" xml:space="preserve"><value>Reading Steam's app cache…</value></data>
+  <data name="Launch_NotFound" xml:space="preserve"><value>Steam has no cached info for this game yet. Launch Steam once, then try again.</value></data>
+  <data name="Launch_UnsupportedFormat" xml:space="preserve"><value>Steam's app cache is in a format this version doesn't understand ({0}). Update LuaTools.</value></data>
+  <data name="Launch_ReadFailed" xml:space="preserve"><value>Couldn't read Steam's app cache. {0}</value></data>
+  <data name="Launch_ExecutableRequired" xml:space="preserve"><value>Every launch option needs an executable.</value></data>
+  <data name="Launch_Add" xml:space="preserve"><value>Add</value></data>
+  <data name="Launch_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Launch_Field_Executable" xml:space="preserve"><value>Executable</value></data>
+  <data name="Launch_Field_Arguments" xml:space="preserve"><value>Arguments</value></data>
+  <data name="Launch_Field_WorkingDir" xml:space="preserve"><value>Working directory</value></data>
+  <data name="Launch_Field_Description" xml:space="preserve"><value>Label (shown in Steam's play menu)</value></data>
+  <data name="Launch_Field_Os" xml:space="preserve"><value>Operating system</value></data>
+  <data name="Launch_Field_Type" xml:space="preserve"><value>Type</value></data>
+  <data name="Launch_Field_BetaKey" xml:space="preserve"><value>Only on branch</value></data>
+  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Branch name this option is limited to, e.g. beta, default, development. Leave blank to show it on every branch.</value></data>
+  <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>Only if DLC owned (App ID)</value></data>
+  <data name="Launch_InstallPath" xml:space="preserve"><value>Install path: {0}</value></data>
+  <data name="Launch_SteamRestartNote" xml:space="preserve"><value>Applying changes closes and reopens Steam.</value></data>
+  <data name="Launch_Restore" xml:space="preserve"><value>Restore original</value></data>
+  <data name="Launch_Restore_Tip" xml:space="preserve"><value>Put back the launch options Steam shipped, before LuaTools changed them.</value></data>
+  <data name="Launch_Restore_Title" xml:space="preserve"><value>Restore original launch options?</value></data>
+  <data name="Launch_Restore_Body" xml:space="preserve"><value>This puts back the launch options as Steam had them and forgets your changes. Steam will be closed and reopened. Continue?</value></data>
+  <data name="Launch_NothingToRestore" xml:space="preserve"><value>This game hasn't been changed, so there's nothing to restore.</value></data>
+  <data name="Launch_ApplyNow_Title" xml:space="preserve"><value>Apply to Steam now?</value></data>
+  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>Your changes are saved. Writing them into Steam requires closing and reopening Steam. Do that now? Choose Cancel to apply later.</value></data>
+  <data name="Launch_Staged" xml:space="preserve"><value>Saved. Apply them from this window when you're ready to restart Steam.</value></data>
+  <data name="Launch_Applied" xml:space="preserve"><value>Launch options applied.</value></data>
+  <data name="Launch_Applied_Restarted" xml:space="preserve"><value>Launch options applied. Steam was restarted.</value></data>
+  <data name="Launch_ApplyFailed" xml:space="preserve"><value>Couldn't apply the launch options. {0}</value></data>
+  <data name="Launch_Drift_Title" xml:space="preserve"><value>Launch options were reset</value></data>
+  <data name="Launch_Drift_Body" xml:space="preserve"><value>Steam has overwritten your launch options for {0} game(s). Re-applying closes and reopens Steam.</value></data>
+  <data name="Launch_Drift_Action" xml:space="preserve"><value>Re-apply</value></data>
+
+  <!-- ── Service error messages (surfaced to the user via toasts / MessageBox) ── -->
+  <data name="Err_SteamNotFound" xml:space="preserve"><value>Steam location not found. Set it in Settings.</value></data>
+  <data name="Err_GithubUnreachable" xml:space="preserve"><value>Couldn't reach GitHub. Check your connection and try again.</value></data>
+  <data name="Err_UpdateServerUnreachable" xml:space="preserve"><value>Couldn't reach the update server. Check your connection and try again.</value></data>
+  <data name="Err_Cancelled" xml:space="preserve"><value>Cancelled.</value></data>
+  <data name="Err_CancelledByUser" xml:space="preserve"><value>Cancelled by user</value></data>
+  <data name="Err_ReleaseMissingDownload" xml:space="preserve"><value>Release is missing the expected download.</value></data>
+  <data name="Err_ReleaseMissingFile" xml:space="preserve"><value>Release is missing {0}.</value></data>
+  <data name="Err_VerifyFailed" xml:space="preserve"><value>Download failed verification (sha256 mismatch).</value></data>
+  <data name="Err_VerifyFailedFile" xml:space="preserve"><value>{0} failed verification (sha256 mismatch).</value></data>
+  <data name="Err_DownloadMissingFiles" xml:space="preserve"><value>Download is missing: {0}.</value></data>
+  <data name="Err_WriteFailedCount" xml:space="preserve"><value>Couldn't write {0} file(s). Close Steam and try again.</value></data>
+  <data name="Err_WriteFailedFile" xml:space="preserve"><value>Couldn't write {0}. Close Steam and try again.</value></data>
+  <data name="Err_OpenDownloadFailed" xml:space="preserve"><value>Couldn't open the download: {0}</value></data>
+  <data name="Err_NoSourceAvailable" xml:space="preserve"><value>No available source for this game.</value></data>
+  <data name="Auth_Err_Timeout" xml:space="preserve"><value>Sign-in timed out. No response from the browser.</value></data>
+  <data name="Auth_Err_TokenExchangeFailed" xml:space="preserve"><value>Token exchange failed ({0}): {1}</value></data>
+  <data name="Auth_Err_TokenExchangeEmpty" xml:space="preserve"><value>Token exchange returned an empty session.</value></data>
+  <data name="Auth_Err_NotSignedIn" xml:space="preserve"><value>Not signed in.</value></data>
+  <data name="Auth_Err_RefreshFailed" xml:space="preserve"><value>Session refresh failed ({0}).</value></data>
+  <data name="Auth_Err_RefreshEmpty" xml:space="preserve"><value>Session refresh returned an empty session.</value></data>
+  <data name="Api_Err_EmptyDownloadLink" xml:space="preserve"><value>The download link was empty. Try again.</value></data>
+  <data name="Api_Err_DownloadFailed" xml:space="preserve"><value>Download failed ({0}).</value></data>
+  <data name="Api_Err_RequestFailed" xml:space="preserve"><value>Request failed ({0})</value></data>
+  <data name="Api_Err_SessionExpired" xml:space="preserve"><value>Session expired. Please sign in again.</value></data>
+  <data name="Hubcap_Err_InvalidKey" xml:space="preserve"><value>Your Hubcap key is invalid or expired.</value></data>
+  <data name="Hubcap_Err_LimitReached" xml:space="preserve"><value>Your Hubcap daily limit has been reached.</value></data>
+  <data name="Hubcap_Err_NoManifest" xml:space="preserve"><value>No Hubcap manifest is available for this app.</value></data>
+  <data name="Hubcap_Err_DownloadFailed" xml:space="preserve"><value>Hubcap download failed ({0}).</value></data>
+  <data name="Nav_Downloads" xml:space="preserve"><value>Downloads</value></data>
+  <data name="Downloads_Title" xml:space="preserve"><value>Downloads</value></data>
+  <data name="Downloads_Empty" xml:space="preserve"><value>Nothing downloading right now. Start downloading some shit!</value></data>
+  <data name="Downloads_Empty_GoAdd" xml:space="preserve"><value>Go to Add</value></data>
+  <data name="Downloads_Section_Active" xml:space="preserve"><value>Queue</value></data>
+  <data name="Downloads_Section_History" xml:space="preserve"><value>History</value></data>
+  <data name="Downloads_Status_Queued" xml:space="preserve"><value>Queued</value></data>
+  <data name="Downloads_Status_Downloading" xml:space="preserve"><value>Downloading</value></data>
+  <data name="Downloads_Status_AwaitingConfirm" xml:space="preserve"><value>Waiting for you</value></data>
+  <data name="Downloads_Status_Installing" xml:space="preserve"><value>Installing</value></data>
+  <data name="Downloads_Status_Completed" xml:space="preserve"><value>Done</value></data>
+  <data name="Downloads_Prov_DepotVerified" xml:space="preserve"><value>depot hash verified</value></data>
+  <data name="Downloads_Prov_VaultVerified" xml:space="preserve"><value>vault hash verified</value></data>
+  <data name="Downloads_Status_Failed" xml:space="preserve"><value>Failed</value></data>
+  <data name="Downloads_Status_Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Downloads_Action_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Downloads_Action_Retry" xml:space="preserve"><value>Retry</value></data>
+  <data name="Downloads_Action_Details" xml:space="preserve"><value>Details</value></data>
+  <data name="Downloads_Action_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Downloads_Action_MoveUp" xml:space="preserve"><value>Move up</value></data>
+  <data name="Downloads_Action_MoveDown" xml:space="preserve"><value>Move down</value></data>
+  <data name="Downloads_Action_ClearHistory" xml:space="preserve"><value>Clear history</value></data>
+  <data name="Downloads_Sort_Newest" xml:space="preserve"><value>Newest first</value></data>
+  <data name="Downloads_Sort_Oldest" xml:space="preserve"><value>Oldest first</value></data>
+  <data name="Downloads_Action_Review" xml:space="preserve"><value>Review</value></data>
+  <data name="Downloads_Of" xml:space="preserve"><value>{0} of {1}</value></data>
+  <data name="Downloads_Eta" xml:space="preserve"><value>{0} left</value></data>
+  <data name="Downloads_EtaCalculating" xml:space="preserve"><value>Calculating…</value></data>
+  <data name="Downloads_ActionRequired" xml:space="preserve"><value>Action required</value></data>
+  <data name="Downloads_Err_Dependency" xml:space="preserve"><value>Cancelled: a download it depends on did not complete.</value></data>
+  <data name="Downloads_Err_Interrupted" xml:space="preserve"><value>Interrupted when the app closed.</value></data>
+  <data name="Downloads_Kind_Dlc" xml:space="preserve"><value>DLC unlock</value></data>
+  <data name="Fixes_NotInstalled_Hint" xml:space="preserve"><value>Install the game first to apply a fix.</value></data>
+  <data name="Downloads_Status_Paused" xml:space="preserve"><value>Paused</value></data>
+  <data name="Downloads_Status_Verifying" xml:space="preserve"><value>Verifying…</value></data>
+  <data name="Downloads_Status_Retrying" xml:space="preserve"><value>Retrying…</value></data>
+  <data name="Downloads_AutoRetryScheduled" xml:space="preserve"><value>Auto-retry {0}/{1} in {2} s…</value></data>
+  <data name="Downloads_Action_Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="Downloads_Action_Resume" xml:space="preserve"><value>Resume</value></data>
+  <data name="Downloads_Kind_Depot" xml:space="preserve"><value>Depot files</value></data>
+  <data name="Downloads_Depots_Progress" xml:space="preserve"><value>Depots · {0} of {1}</value></data>
+  <data name="Depot_Err_Tool" xml:space="preserve"><value>Couldn't get the depot downloader.</value></data>
+  <data name="Depot_Err_NoKeys" xml:space="preserve"><value>No decryption keys found for this game.</value></data>
+  <data name="Depot_Err_Failed" xml:space="preserve"><value>Depot {0} failed: {1}</value></data>
+  <data name="Depot_Status_Done" xml:space="preserve"><value>Downloaded {0} depot(s) to {1}.</value></data>
+  <data name="Builds_Action_Download" xml:space="preserve"><value>Download</value></data>
+  <data name="Builds_Select_Title" xml:space="preserve"><value>Select depots to download</value></data>
+  <data name="Builds_Select_Confirm" xml:space="preserve"><value>Download {0} depots ({1})</value></data>
+  <data name="Builds_Select_NoManifest" xml:space="preserve"><value>This depot declares no version to download.</value></data>
+  <data name="Builds_Select_All" xml:space="preserve"><value>Select all</value></data>
+  <data name="Builds_Select_None" xml:space="preserve"><value>No depots selected</value></data>
+  <data name="Builds_Select_ChooseFolder" xml:space="preserve"><value>Choose where to save the depot files</value></data>
+  <data name="Depot_Err_NoSpace" xml:space="preserve"><value>Not enough disk space: needs {0}, only {1} free.</value></data>
+  <data name="Builds_Select_SaveTo" xml:space="preserve"><value>Save to</value></data>
+  <data name="Builds_Select_Space" xml:space="preserve"><value>Needs {0} · {1} free on {2}</value></data>
+  <data name="Builds_Select_SignIn" xml:space="preserve"><value>Sign in to download this depot.</value></data>
+  <data name="Depot_Err_SignIn" xml:space="preserve"><value>Sign in to download depots.</value></data>
+  <data name="Downloads_Depot_FetchingManifest" xml:space="preserve"><value>fetching manifest</value></data>
+  <data name="Depot_Err_NoManifest" xml:space="preserve"><value>Couldn't get this depot's manifest.</value></data>
+  <data name="Downloads_Depots_Preparing" xml:space="preserve"><value>Preparing · {0} of {1}</value></data>
+  <data name="Downloads_Depots_GettingTool" xml:space="preserve"><value>Getting the downloader</value></data>
+  <data name="Downloads_Kind_Tool" xml:space="preserve"><value>Tool</value></data>
+  <data name="Downloads_SteamAutoCrack" xml:space="preserve"><value>SteamAutoCrack</value></data>
+  <data name="Downloads_SAC_GettingRuntime" xml:space="preserve"><value>Checking the .NET runtime</value></data>
+  <data name="Downloads_SAC_GettingTool" xml:space="preserve"><value>Getting SteamAutoCrack</value></data>
+  <data name="Downloads_SAC_Launched" xml:space="preserve"><value>SteamAutoCrack opened.</value></data>
+  <data name="Downloads_SAC_Err_Runtime" xml:space="preserve"><value>Couldn't install the .NET runtime SteamAutoCrack needs.</value></data>
+  <data name="Downloads_SAC_Err_Restart" xml:space="preserve"><value>The .NET runtime installed, but Windows needs a restart before SteamAutoCrack can run.</value></data>
+  <data name="Downloads_SAC_Err_Tool" xml:space="preserve"><value>Couldn't download SteamAutoCrack.</value></data>
+  <data name="Downloads_SAC_Err_Launch" xml:space="preserve"><value>Couldn't start SteamAutoCrack.</value></data>
+  <data name="Downloads_SAC_Updated" xml:space="preserve"><value>SteamAutoCrack updated.</value></data>
+  <data name="Downloads_Depot_PreAllocating" xml:space="preserve"><value>allocating files</value></data>
+  <data name="Downloads_Depot_Validating" xml:space="preserve"><value>checking existing files</value></data>
+  <data name="Depot_Cancel_Title" xml:space="preserve"><value>Cancel download</value></data>
+  <data name="Depot_Cancel_Body" xml:space="preserve"><value>{0} has already been written to:
+{1}
+
+Yes - stop and delete those files
+No - stop but keep them
+Cancel - keep downloading</value></data>
+  <data name="Depot_Cancel_DeleteFailed" xml:space="preserve"><value>Couldn't delete the downloaded files. They're still in {0}.</value></data>
+  <data name="Common_CopyAppId" xml:space="preserve"><value>Copy App ID</value></data>
+  <data name="Common_ShowInFolder" xml:space="preserve"><value>Show in folder</value></data>
+  <data name="Err_ClipboardBusy" xml:space="preserve"><value>Couldn't copy — another app is holding the clipboard.</value></data>
+  <data name="Err_PathMissing" xml:space="preserve"><value>Couldn't open {0} — it may have been moved or deleted.</value></data>
+  <data name="Builds_Select_NoKey" xml:space="preserve"><value>No decryption key in Lua for this depot.</value></data>
+  <data name="Depot_Err_BadKey" xml:space="preserve"><value>The decryption key for depot {0} is wrong.</value></data>
+  <data name="Depot_Err_NoKeyFor" xml:space="preserve"><value>No decryption key in Lua for depot {0}.</value></data>
+  <data name="Builds_Select_SharedHint" xml:space="preserve"><value>Shared runtime — usually already installed. Tick to download anyway.</value></data>
+  <data name="Downloads_ClearHistory_Confirm" xml:space="preserve"><value>Remove all {0} entries from the download history? Downloaded files are not affected.</value></data>
+  <data name="Err_Unauthorized" xml:space="preserve"><value>Sign-in required.</value></data>
+  <data name="Err_Forbidden" xml:space="preserve"><value>Access denied (403).</value></data>
+  <data name="Err_NotFound" xml:space="preserve"><value>Not found (404).</value></data>
+  <data name="Err_RateLimited" xml:space="preserve"><value>Rate limited — try again later.</value></data>
+  <data name="Err_ServerError" xml:space="preserve"><value>Server error — try again later.</value></data>
+  <data name="Downloads_Filter_All" xml:space="preserve"><value>All</value></data>
+  <data name="Downloads_Filter_Active" xml:space="preserve"><value>In progress</value></data>
+  <data name="Downloads_Filter_Queued" xml:space="preserve"><value>Queued</value></data>
+  <data name="Downloads_Filter_Downloading" xml:space="preserve"><value>Downloading</value></data>
+  <data name="Downloads_Filter_Installing" xml:space="preserve"><value>Installing</value></data>
+  <data name="Downloads_Filter_Paused" xml:space="preserve"><value>Paused</value></data>
+  <data name="Downloads_Filter_Failed" xml:space="preserve"><value>Failed</value></data>
+  <data name="Downloads_Action_PauseQueue" xml:space="preserve"><value>Pause queue</value></data>
+  <data name="Downloads_Action_ResumeQueue" xml:space="preserve"><value>Resume queue</value></data>
+  <data name="Downloads_Action_RetryFailed" xml:space="preserve"><value>Retry failed</value></data>
+  <data name="Downloads_CopyCorrelationId" xml:space="preserve"><value>Copy correlation ID</value></data>
+  <data name="Downloads_Action_ClearFinished" xml:space="preserve"><value>Clear finished</value></data>
+  <data name="Nav_Notifications" xml:space="preserve"><value>Notifications</value></data>
+  <data name="Notif_Empty" xml:space="preserve"><value>No notifications yet — toasts and alerts land here so you can re-read them.</value></data>
+  <data name="Notif_ClearAll" xml:space="preserve"><value>Clear all</value></data>
+  <data name="Nav_Plugin" xml:space="preserve"><value>Plugin</value></data>
+  <data name="Manage_AddedOn" xml:space="preserve"><value>Added {0}</value></data>
+  <data name="Manage_Released" xml:space="preserve"><value>Released {0}</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Common_PrevPage" xml:space="preserve"><value>Previous page</value></data>
+  <data name="Common_NextPage" xml:space="preserve"><value>Next page</value></data>
+  <data name="Common_Page" xml:space="preserve"><value>Page {0}</value></data>
+  <data name="Preflight_Title" xml:space="preserve"><value>Compatibility check</value></data>
+  <data name="Preflight_Os" xml:space="preserve"><value>Windows build {0} is too old — Windows 10 build {1} or newer is required.</value></data>
+  <data name="Preflight_Arch" xml:space="preserve"><value>This PC is {0}, but LuaTools requires a {1} Windows.</value></data>
+  <data name="Preflight_Runtime" xml:space="preserve"><value>This app requires the .NET {1} Desktop Runtime (found: {0}).</value></data>
+  <data name="Preflight_Steam" xml:space="preserve"><value>Steam was not detected. Downloads and installs are unavailable — vault and settings still work.</value></data>
+  <data name="Preflight_Disk" xml:space="preserve"><value>Low disk space: {0} MB free. Downloads may fail.</value></data>
+  <data name="Preflight_Dll" xml:space="preserve"><value>BetterSteamTools {0} is older than the required {1} — update the app.</value></data>
+  <data name="Dialog_OK" xml:space="preserve"><value>OK</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Dialog_Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="Dialog_No" xml:space="preserve"><value>No</value></data>
+  <data name="Dialog_Details" xml:space="preserve"><value>Technical details</value></data>
+  <data name="Dialog_Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="Mode_NotDetected_Title" xml:space="preserve"><value>No mode detected</value></data>
+  <data name="Mode_NotDetected_Body" xml:space="preserve"><value>Neither OpenSteamTools nor BetterSteamTools was found in this Steam install. Pick a mode below to install it, or run detection again if Steam was just set up.</value></data>
+  <data name="Mode_DetectAgain" xml:space="preserve"><value>Detect again</value></data>
+  <data name="Launch_List" xml:space="preserve"><value>Launch entries</value></data>
+  <data name="Tag_Dlc" xml:space="preserve"><value>DLC</value></data>
+  <data name="Sources_Err_Fetch" xml:space="preserve"><value>This source doesn't have this game, or couldn't be reached.</value></data>
+  <data name="Sources_Err_NeedsKey" xml:space="preserve"><value>{0} needs its own API key — set it in Settings.</value></data>
+  <data name="Sources_Err_ProtectedFix" xml:space="preserve"><value>This fix is a password-protected archive, which LuaTools can't open.</value></data>
+  <data name="Ryuu_Err_InvalidKey" xml:space="preserve"><value>Ryuu API key rejected. Check the key in Settings.</value></data>
+  <data name="Ryuu_Err_LimitReached" xml:space="preserve"><value>Ryuu daily limit reached for your key.</value></data>
+  <data name="Settings_Section_Sources" xml:space="preserve"><value>Manifest sources</value></data>
+  <data name="Settings_Section_Ryuu" xml:space="preserve"><value>RYUU</value></data>
+  <data name="Settings_RyuuKey" xml:space="preserve"><value>Ryuu API key</value></data>
+  <data name="Settings_RyuuKey_Hint" xml:space="preserve"><value>Paste your personal Ryuu auth key to fetch manifests and fixes from generator.ryuu.lol directly — no lua.tools account needed.</value></data>
+  <data name="Settings_RyuuPlaceholder" xml:space="preserve"><value>Paste your Ryuu auth key</value></data>
+  <data name="Settings_RyuuSave" xml:space="preserve"><value>Save</value></data>
+  <data name="Settings_RyuuClear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Settings_RyuuKeySaved" xml:space="preserve"><value>Ryuu key saved.</value></data>
+  <data name="Settings_Section_ManifestDex" xml:space="preserve"><value>MANIFESTDEX</value></data>
+  <data name="Settings_ManifestDexKey" xml:space="preserve"><value>ManifestDeX API key</value></data>
+  <data name="Settings_ManifestDexKey_Hint" xml:space="preserve"><value>Paste your ManifestDeX Pro key to list and fetch bypass / online-fix payloads from api.manifestdex.com directly — no lua.tools account needed.</value></data>
+  <data name="Settings_ManifestDexPlaceholder" xml:space="preserve"><value>Paste your ManifestDeX key</value></data>
+  <data name="Settings_ManifestDexSave" xml:space="preserve"><value>Save</value></data>
+  <data name="Settings_ManifestDexClear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Settings_ManifestDexKeySaved" xml:space="preserve"><value>ManifestDeX key saved.</value></data>
+  <data name="Fixes_Locked_Hint" xml:space="preserve"><value>Needs your provider key — set it in Settings.</value></data>
+  <data name="Settings_SourcePacks_Hint" xml:space="preserve"><value>Extra sources declared in .json files. Data only: a file says where manifests can be fetched from, and nothing in it is ever executed.</value></data>
+  <data name="Settings_SourcePacks_Open" xml:space="preserve"><value>Open the folder</value></data>
+  <data name="Settings_SourcePacks_Count" xml:space="preserve"><value>sources: {0}</value></data>
+  <data name="Settings_SourcePacks_ToggleTip" xml:space="preserve"><value>Off skips every source this pack declares — the file stays in the sources folder.</value></data>
+  <data name="Settings_ProviderKeys_Label" xml:space="preserve"><value>API keys for these sources:</value></data>
+  <data name="Settings_ProviderKey_Configured" xml:space="preserve"><value>configured</value></data>
+  <data name="Settings_ProviderKey_NotSet" xml:space="preserve"><value>not set</value></data>
+  <data name="Settings_ProviderKey_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Settings_ProviderKey_Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Settings_ProviderKey_Saved" xml:space="preserve"><value>Key saved.</value></data>
+  <data name="Settings_ProviderKey_Cleared" xml:space="preserve"><value>Key cleared.</value></data>
+  <data name="GameInfo_Title" xml:space="preserve"><value>Game info</value></data>
+  <data name="GameInfo_Players" xml:space="preserve"><value>{0} playing now</value></data>
+  <data name="GameInfo_News" xml:space="preserve"><value>Latest news</value></data>
+  <data name="GameInfo_Compat" xml:space="preserve"><value>PCGamingWiki</value></data>
+  <data name="GameInfo_SavePaths" xml:space="preserve"><value>Save locations</value></data>
+  <data name="GameInfo_Backup" xml:space="preserve"><value>Back up saves</value></data>
+  <data name="GameInfo_BackupDone" xml:space="preserve"><value>Backup created: {0}</value></data>
+  <data name="GameInfo_NoSaves" xml:space="preserve"><value>No save folders found for this game.</value></data>
+  <data name="GameInfo_NoInstall" xml:space="preserve"><value>Game not installed — local tools unavailable.</value></data>
+  <data name="GameInfo_Snapshot" xml:space="preserve"><value>Integrity check</value></data>
+  <data name="GameInfo_SnapshotTaken" xml:space="preserve"><value>Baseline snapshot taken ({0} files) — run again later to diff.</value></data>
+  <data name="GameInfo_NoChanges" xml:space="preserve"><value>No file changes since the snapshot.</value></data>
+  <data name="GameInfo_Changes" xml:space="preserve"><value>Changed since snapshot: +{0} added, -{1} removed, ~{2} modified.</value></data>
+  <data name="GameInfo_DiskFree" xml:space="preserve"><value>{0:F1} GB free on this drive</value></data>
+  <data name="GameInfo_Runtimes" xml:space="preserve"><value>Runtimes</value></data>
+  <data name="GameInfo_Profiles" xml:space="preserve"><value>Launch option profiles</value></data>
+  <data name="GameInfo_ProfileNameHint" xml:space="preserve"><value>Profile name</value></data>
+  <data name="GameInfo_ProfileOptionsHint" xml:space="preserve"><value>Launch options (e.g. -novid -high)</value></data>
+  <data name="GameInfo_AddProfile" xml:space="preserve"><value>Save profile</value></data>
+  <data name="GameInfo_ProfileSaved" xml:space="preserve"><value>Profile saved — use Copy to paste it into Steam's launch options.</value></data>
+  <data name="GameInfo_ProfileCopied" xml:space="preserve"><value>Launch options copied — paste into Steam → game → Properties → Launch options.</value></data>
+  <data name="GameInfo_Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="GameInfo_Delete" xml:space="preserve"><value>Delete</value></data>  <data name="GameInfo_Backups" xml:space="preserve"><value>Save backups</value></data>
+  <data name="GameInfo_Restore" xml:space="preserve"><value>Restore</value></data>
+  <data name="GameInfo_RestoreTitle" xml:space="preserve"><value>Restore save backup?</value></data>
+  <data name="GameInfo_RestoreConfirm" xml:space="preserve"><value>Restore "{0}" into {1}? Existing files will be overwritten.</value></data>
+  <data name="GameInfo_RestoreDone" xml:space="preserve"><value>Restored {0} file(s).</value></data>
+  <data name="GameInfo_Open" xml:space="preserve"><value>Open</value></data>
+  <data name="GameInfo_Diff_Added" xml:space="preserve"><value>added: {0}</value></data>
+  <data name="GameInfo_Diff_Removed" xml:space="preserve"><value>removed: {0}</value></data>
+  <data name="GameInfo_Diff_Modified" xml:space="preserve"><value>modified: {0}</value></data>
+  <data name="GameInfo_Diff_More" xml:space="preserve"><value>…and {0} more</value></data>
+  <data name="Settings_Updates_Title" xml:space="preserve"><value>Latest upstream releases</value></data>
+  <data name="Settings_Section_SteamGridDb" xml:space="preserve"><value>SteamGridDB</value></data>
+  <data name="Settings_SteamGridDbKey" xml:space="preserve"><value>SteamGridDB API key</value></data>
+  <data name="Settings_SteamGridDbKey_Hint" xml:space="preserve"><value>Optional. With a key, cover art falls back to SteamGridDB when Steam's CDN has none. Used only for covers.</value></data>
+  <data name="Settings_SteamGridDbPlaceholder" xml:space="preserve"><value>Paste your SteamGridDB API key</value></data>
+  <data name="Settings_SteamGridDbSave" xml:space="preserve"><value>Save key</value></data>
+  <data name="Settings_SteamGridDbClear" xml:space="preserve"><value>Remove saved key</value></data>
+  <data name="Settings_SteamGridDbKeySaved" xml:space="preserve"><value>Key saved — covers will try SteamGridDB when Steam has none.</value></data>
+  <data name="Settings_Section_SteamWebApi" xml:space="preserve"><value>Steam Web API</value></data>
+  <data name="Settings_SteamWebApiKey" xml:space="preserve"><value>Steam Web API key</value></data>
+  <data name="Settings_SteamWebApiKey_Hint" xml:space="preserve"><value>Optional. With a key, emulator setups fetch the game's real achievements, inventory items and controller configs. Without it those enrichments are skipped — the emulator still works.</value></data>
+  <data name="Settings_SteamWebApiPlaceholder" xml:space="preserve"><value>Paste your Steam Web API key</value></data>
+  <data name="Settings_SteamWebApiSave" xml:space="preserve"><value>Save key</value></data>
+  <data name="Settings_SteamWebApiClear" xml:space="preserve"><value>Remove saved key</value></data>
+  <data name="Settings_SteamWebApiKeySaved" xml:space="preserve"><value>Key saved — emulator setups will fetch real game data when available.</value></data>
+  <data name="Settings_Providers_Hint" xml:space="preserve"><value>Health of every remote provider the app has talked to this session, worst first.</value></data>
+  <data name="Settings_Providers_None" xml:space="preserve"><value>No provider calls yet — fetch a manifest or browse a listing first.</value></data>
+</root>

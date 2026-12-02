@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Application layer (layered split, BACKLOG §7): ports/abstractions the
+       implementations live behind — no WPF, no concrete Infrastructure.
+       Enforced by ArchitectureTests. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>LuaTools.Application</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LuaTools.Domain\LuaTools.Domain.csproj" />
+  </ItemGroup>
+
+</Project>
