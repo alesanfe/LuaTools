@@ -86,7 +86,7 @@
                         <TextBlock
                             Margin="0,8,0,0"
                             Style="{StaticResource MutedBodyText}">
-                            <Run Text="{Binding GetKeyPrefix}" />
+                            <Run Text="{Binding GetKeyPrefix, Mode=OneWay}" />
                             <Hyperlink Command="{Binding OpenGetKeyCommand}" Foreground="{StaticResource AccentBrush}">{Binding GetKeyDisplay}</Hyperlink>
                         </TextBlock>
                     </StackPanel>
