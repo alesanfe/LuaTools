@@ -934,4 +934,9 @@ Cancelar - continuar a transferir</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Aplica-se imediatamente. "Padrão do sistema" segue o Windows, incluindo o alto contraste.</value></data>
   <data name="Cmd_Undo" xml:space="preserve"><value>Desfazer</value></data>
   <data name="Cmd_Redo" xml:space="preserve"><value>Refazer</value></data>
+  <data name="Err_Network" xml:space="preserve"><value>Não é possível aceder ao servidor. Verifique a sua ligação e tente novamente.</value></data>
+  <data name="Err_Auth" xml:space="preserve"><value>A sua sessão expirou ou é necessário fazer login. Faça login e tente novamente.</value></data>
+  <data name="Err_Validation" xml:space="preserve"><value>A entrada não foi aceite. Verifique os valores e tente novamente.</value></data>
+  <data name="Err_Io" xml:space="preserve"><value>Uma operação de ficheiro falhou — verifique as permissões e o espaço disponível em disco.</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>Algo correu mal.</value></data>
 </root>

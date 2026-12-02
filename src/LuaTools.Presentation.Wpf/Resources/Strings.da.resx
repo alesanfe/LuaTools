@@ -934,4 +934,9 @@ Annuller - fortsæt download</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Gælder med det samme. "System standard" følger Windows, inklusive høj kontrast.</value></data>
   <data name="Cmd_Undo" xml:space="preserve"><value>Fortryd</value></data>
   <data name="Cmd_Redo" xml:space="preserve"><value>Gentag</value></data>
+  <data name="Err_Network" xml:space="preserve"><value>Kan ikke nå serveren – tjek din forbindelse, og prøv igen.</value></data>
+  <data name="Err_Auth" xml:space="preserve"><value>Din session er udløbet, eller login er påkrævet. Log ind og prøv igen.</value></data>
+  <data name="Err_Validation" xml:space="preserve"><value>Inputtet blev ikke accepteret. Tjek værdierne og prøv igen.</value></data>
+  <data name="Err_Io" xml:space="preserve"><value>En filhandling mislykkedes — kontroller tilladelser og ledig diskplads.</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>Noget gik galt.</value></data>
 </root>

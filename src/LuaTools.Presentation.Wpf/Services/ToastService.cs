@@ -63,6 +63,31 @@ public class ToastService : IToastService
     }
 
     /// <summary>
+    /// UX-ERR-001: exception-aware error toast. Classifies the failure
+    /// (<see cref="LuaTools.Presentation.Errors.ErrorClassifier"/>) into a localized,
+    /// actionable message; with <paramref name="retry"/> the toast offers a Retry
+    /// button, otherwise it falls back to the Copy-details affordance carrying the
+    /// full exception for support.
+    /// </summary>
+    public void ShowError(string title, Exception ex, Action? retry = null)
+    {
+        var kind = Presentation.Errors.ErrorClassifier.Classify(ex);
+        var message = kind switch
+        {
+            Presentation.Errors.AppErrorKind.Network => Resources.Strings.Err_Network,
+            Presentation.Errors.AppErrorKind.Auth => Resources.Strings.Err_Auth,
+            Presentation.Errors.AppErrorKind.Validation => Resources.Strings.Err_Validation,
+            Presentation.Errors.AppErrorKind.Io => Resources.Strings.Err_Io,
+            Presentation.Errors.AppErrorKind.Cancelled => Resources.Strings.Err_Cancelled,
+            _ => Resources.Strings.Err_Unknown,
+        };
+        if (retry is not null)
+            ShowAction(title, message, Resources.Strings.Common_Retry, retry, error: true);
+        else
+            ShowError(title, message, Presentation.Errors.ErrorClassifier.Detail(ex));
+    }
+
+    /// <summary>
     /// Show a PERSISTENT toast with an action button (no auto-dismiss; user-closable). Used for the
     /// "update ready" prompt: the action runs <paramref name="onAction"/> (e.g. restart).
     /// </summary>

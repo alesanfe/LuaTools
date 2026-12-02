@@ -934,4 +934,9 @@
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Ισχύει άμεσα. Το "System default" ακολουθεί τα Windows, συμπεριλαμβανομένης της υψηλής αντίθεσης.</value></data>
   <data name="Cmd_Undo" xml:space="preserve"><value>Αναίρεση</value></data>
   <data name="Cmd_Redo" xml:space="preserve"><value>Επανάληψη</value></data>
+  <data name="Err_Network" xml:space="preserve"><value>Δεν είναι δυνατή η πρόσβαση στον διακομιστή — ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</value></data>
+  <data name="Err_Auth" xml:space="preserve"><value>Η συνεδρία σας έληξε ή απαιτείται σύνδεση. Συνδεθείτε και δοκιμάστε ξανά.</value></data>
+  <data name="Err_Validation" xml:space="preserve"><value>Η εισαγωγή δεν έγινε αποδεκτή. Ελέγξτε τις τιμές και δοκιμάστε ξανά.</value></data>
+  <data name="Err_Io" xml:space="preserve"><value>Μια λειτουργία αρχείου απέτυχε — ελέγξτε τα δικαιώματα και τον διαθέσιμο χώρο στο δίσκο.</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>Κάτι πήγε στραβά.</value></data>
 </root>

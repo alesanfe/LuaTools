@@ -478,6 +478,34 @@ public static class Strings
     public static string Drop_Busy_Cancel => Get(nameof(Drop_Busy_Cancel));
     public static string Drop_Busy_Working => Get(nameof(Drop_Busy_Working));
 
+    // ── Err ──
+    public static string Err_Network => Get(nameof(Err_Network));
+    public static string Err_Auth => Get(nameof(Err_Auth));
+    public static string Err_Validation => Get(nameof(Err_Validation));
+    public static string Err_Io => Get(nameof(Err_Io));
+    public static string Err_Unknown => Get(nameof(Err_Unknown));
+    public static string Err_SteamNotFound => Get(nameof(Err_SteamNotFound));
+    public static string Err_GithubUnreachable => Get(nameof(Err_GithubUnreachable));
+    public static string Err_UpdateServerUnreachable => Get(nameof(Err_UpdateServerUnreachable));
+    public static string Err_Cancelled => Get(nameof(Err_Cancelled));
+    public static string Err_CancelledByUser => Get(nameof(Err_CancelledByUser));
+    public static string Err_ReleaseMissingDownload => Get(nameof(Err_ReleaseMissingDownload));
+    public static string Err_ReleaseMissingFile => Get(nameof(Err_ReleaseMissingFile));
+    public static string Err_VerifyFailed => Get(nameof(Err_VerifyFailed));
+    public static string Err_VerifyFailedFile => Get(nameof(Err_VerifyFailedFile));
+    public static string Err_DownloadMissingFiles => Get(nameof(Err_DownloadMissingFiles));
+    public static string Err_WriteFailedCount => Get(nameof(Err_WriteFailedCount));
+    public static string Err_WriteFailedFile => Get(nameof(Err_WriteFailedFile));
+    public static string Err_OpenDownloadFailed => Get(nameof(Err_OpenDownloadFailed));
+    public static string Err_NoSourceAvailable => Get(nameof(Err_NoSourceAvailable));
+    public static string Err_ClipboardBusy => Get(nameof(Err_ClipboardBusy));
+    public static string Err_PathMissing => Get(nameof(Err_PathMissing));
+    public static string Err_Unauthorized => Get(nameof(Err_Unauthorized));
+    public static string Err_Forbidden => Get(nameof(Err_Forbidden));
+    public static string Err_NotFound => Get(nameof(Err_NotFound));
+    public static string Err_RateLimited => Get(nameof(Err_RateLimited));
+    public static string Err_ServerError => Get(nameof(Err_ServerError));
+
     // ── Cmd ──
     public static string Cmd_Palette => Get(nameof(Cmd_Palette));
     public static string Cmd_Search => Get(nameof(Cmd_Search));
@@ -831,29 +859,6 @@ public static class Strings
     public static string Launch_Drift_Body => Get(nameof(Launch_Drift_Body));
     public static string Launch_Drift_Action => Get(nameof(Launch_Drift_Action));
     public static string Launch_List => Get(nameof(Launch_List));
-
-    // ── Err ──
-    public static string Err_SteamNotFound => Get(nameof(Err_SteamNotFound));
-    public static string Err_GithubUnreachable => Get(nameof(Err_GithubUnreachable));
-    public static string Err_UpdateServerUnreachable => Get(nameof(Err_UpdateServerUnreachable));
-    public static string Err_Cancelled => Get(nameof(Err_Cancelled));
-    public static string Err_CancelledByUser => Get(nameof(Err_CancelledByUser));
-    public static string Err_ReleaseMissingDownload => Get(nameof(Err_ReleaseMissingDownload));
-    public static string Err_ReleaseMissingFile => Get(nameof(Err_ReleaseMissingFile));
-    public static string Err_VerifyFailed => Get(nameof(Err_VerifyFailed));
-    public static string Err_VerifyFailedFile => Get(nameof(Err_VerifyFailedFile));
-    public static string Err_DownloadMissingFiles => Get(nameof(Err_DownloadMissingFiles));
-    public static string Err_WriteFailedCount => Get(nameof(Err_WriteFailedCount));
-    public static string Err_WriteFailedFile => Get(nameof(Err_WriteFailedFile));
-    public static string Err_OpenDownloadFailed => Get(nameof(Err_OpenDownloadFailed));
-    public static string Err_NoSourceAvailable => Get(nameof(Err_NoSourceAvailable));
-    public static string Err_ClipboardBusy => Get(nameof(Err_ClipboardBusy));
-    public static string Err_PathMissing => Get(nameof(Err_PathMissing));
-    public static string Err_Unauthorized => Get(nameof(Err_Unauthorized));
-    public static string Err_Forbidden => Get(nameof(Err_Forbidden));
-    public static string Err_NotFound => Get(nameof(Err_NotFound));
-    public static string Err_RateLimited => Get(nameof(Err_RateLimited));
-    public static string Err_ServerError => Get(nameof(Err_ServerError));
 
     // ── Auth ──
     public static string Auth_Err_Timeout => Get(nameof(Auth_Err_Timeout));

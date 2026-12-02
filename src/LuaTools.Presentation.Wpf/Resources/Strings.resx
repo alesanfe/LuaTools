@@ -331,6 +331,11 @@
   <data name="Common_AppId" xml:space="preserve"><value>App ID: {0}</value></data>
   <data name="Common_AppFallback" xml:space="preserve"><value>App {0}</value></data>
   <data name="Common_Retry" xml:space="preserve"><value>Retry</value></data>
+  <data name="Err_Network" xml:space="preserve"><value>Can't reach the server — check your connection and try again.</value></data>
+  <data name="Err_Auth" xml:space="preserve"><value>Your session expired or sign-in is required. Sign in and try again.</value></data>
+  <data name="Err_Validation" xml:space="preserve"><value>The input wasn't accepted. Check the values and try again.</value></data>
+  <data name="Err_Io" xml:space="preserve"><value>A file operation failed — check permissions and available disk space.</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>Something went wrong.</value></data>
   <data name="Cmd_Palette" xml:space="preserve"><value>Command palette</value></data>
   <data name="Cmd_Search" xml:space="preserve"><value>Search commands</value></data>
   <data name="Cmd_Shortcuts" xml:space="preserve"><value>Keyboard shortcuts</value></data>

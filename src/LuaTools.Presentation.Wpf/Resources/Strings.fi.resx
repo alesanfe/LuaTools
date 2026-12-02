@@ -934,4 +934,9 @@ Peruuta - jatka lataamista</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Sovelletaan välittömästi. "Järjestelmän oletus" seuraa Windowsia, mukaan lukien suuri kontrasti.</value></data>
   <data name="Cmd_Undo" xml:space="preserve"><value>Kumoa</value></data>
   <data name="Cmd_Redo" xml:space="preserve"><value>Toista</value></data>
+  <data name="Err_Network" xml:space="preserve"><value>Palvelimeen ei saada yhteyttä – tarkista yhteys ja yritä uudelleen.</value></data>
+  <data name="Err_Auth" xml:space="preserve"><value>Istunto on vanhentunut tai sisäänkirjautuminen vaaditaan. Kirjaudu sisään ja yritä uudelleen.</value></data>
+  <data name="Err_Validation" xml:space="preserve"><value>Syöttöä ei hyväksytty. Tarkista arvot ja yritä uudelleen.</value></data>
+  <data name="Err_Io" xml:space="preserve"><value>Tiedostotoiminto epäonnistui – tarkista käyttöoikeudet ja käytettävissä oleva levytila.</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>Jotain meni pieleen.</value></data>
 </root>

@@ -934,4 +934,9 @@ Avbryt - fortsätt hämta</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Gäller omgående. "System default" följer Windows, inklusive hög kontrast.</value></data>
   <data name="Cmd_Undo" xml:space="preserve"><value>Ångra</value></data>
   <data name="Cmd_Redo" xml:space="preserve"><value>Gör om</value></data>
+  <data name="Err_Network" xml:space="preserve"><value>Kan inte nå servern – kontrollera din anslutning och försök igen.</value></data>
+  <data name="Err_Auth" xml:space="preserve"><value>Din session har löpt ut eller inloggning krävs. Logga in och försök igen.</value></data>
+  <data name="Err_Validation" xml:space="preserve"><value>Inmatningen accepterades inte. Kontrollera värdena och försök igen.</value></data>
+  <data name="Err_Io" xml:space="preserve"><value>En filåtgärd misslyckades — kontrollera behörigheter och tillgängligt diskutrymme.</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>Något gick fel.</value></data>
 </root>

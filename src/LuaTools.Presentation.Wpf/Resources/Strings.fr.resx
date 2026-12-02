@@ -934,4 +934,9 @@ Annuler - continuer le téléchargement</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>S'applique immédiatement. "Système par défaut" suit Windows, y compris un contraste élevé.</value></data>
   <data name="Cmd_Undo" xml:space="preserve"><value>Annuler</value></data>
   <data name="Cmd_Redo" xml:space="preserve"><value>Refaire</value></data>
+  <data name="Err_Network" xml:space="preserve"><value>Impossible d'accéder au serveur : vérifiez votre connexion et réessayez.</value></data>
+  <data name="Err_Auth" xml:space="preserve"><value>Votre session a expiré ou une connexion est requise. Connectez-vous et réessayez.</value></data>
+  <data name="Err_Validation" xml:space="preserve"><value>La contribution n'a pas été acceptée. Vérifiez les valeurs et réessayez.</value></data>
+  <data name="Err_Io" xml:space="preserve"><value>Une opération sur un fichier a échoué : vérifiez les autorisations et l’espace disque disponible.</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>Quelque chose s'est mal passé.</value></data>
 </root>

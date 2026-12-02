@@ -934,4 +934,9 @@ Steam\config\stplug-in から .lua ファイルを削除します。</value></da
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>すぐに適用されます。 「システムデフォルト」はハイコントラストを含むWindowsに準じます。</value></data>
   <data name="Cmd_Undo" xml:space="preserve"><value>元に戻す</value></data>
   <data name="Cmd_Redo" xml:space="preserve"><value>やり直し</value></data>
+  <data name="Err_Network" xml:space="preserve"><value>サーバーにアクセスできません — 接続を確認して、もう一度試してください。</value></data>
+  <data name="Err_Auth" xml:space="preserve"><value>セッションの有効期限が切れているか、サインインが必要です。サインインして再試行してください。</value></data>
+  <data name="Err_Validation" xml:space="preserve"><value>入力は受け付けられませんでした。値を確認して再試行してください。</value></data>
+  <data name="Err_Io" xml:space="preserve"><value>ファイル操作が失敗しました - 権限と利用可能なディスク容量を確認してください。</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>何か問題が発生しました。</value></data>
 </root>

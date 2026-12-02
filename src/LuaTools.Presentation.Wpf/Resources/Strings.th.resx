@@ -934,4 +934,9 @@
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>สมัครทันที "ค่าเริ่มต้นของระบบ" เป็นไปตาม Windows รวมถึงความคมชัดสูง</value></data>
   <data name="Cmd_Undo" xml:space="preserve"><value>เลิกทำ</value></data>
   <data name="Cmd_Redo" xml:space="preserve"><value>ทำซ้ำ</value></data>
+  <data name="Err_Network" xml:space="preserve"><value>ไม่สามารถเข้าถึงเซิร์ฟเวอร์ — ตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง</value></data>
+  <data name="Err_Auth" xml:space="preserve"><value>เซสชันของคุณหมดอายุหรือจำเป็นต้องลงชื่อเข้าใช้ ลงชื่อเข้าใช้แล้วลองอีกครั้ง</value></data>
+  <data name="Err_Validation" xml:space="preserve"><value>ข้อมูลเข้าไม่ได้รับการยอมรับ ตรวจสอบค่าแล้วลองอีกครั้ง</value></data>
+  <data name="Err_Io" xml:space="preserve"><value>การดำเนินการไฟล์ล้มเหลว — ตรวจสอบสิทธิ์และพื้นที่ว่างในดิสก์</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>มีบางอย่างผิดพลาด</value></data>
 </root>

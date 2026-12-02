@@ -934,4 +934,9 @@ Hủy - tiếp tục tải</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Áp dụng ngay lập tức. "Mặc định hệ thống" theo Windows, bao gồm độ tương phản cao.</value></data>
   <data name="Cmd_Undo" xml:space="preserve"><value>Hoàn tác</value></data>
   <data name="Cmd_Redo" xml:space="preserve"><value>Làm lại</value></data>
+  <data name="Err_Network" xml:space="preserve"><value>Không thể kết nối với máy chủ — hãy kiểm tra kết nối của bạn và thử lại.</value></data>
+  <data name="Err_Auth" xml:space="preserve"><value>Phiên của bạn đã hết hạn hoặc đăng nhập là bắt buộc. Đăng nhập và thử lại.</value></data>
+  <data name="Err_Validation" xml:space="preserve"><value>Đầu vào không được chấp nhận. Hãy kiểm tra các giá trị và thử lại.</value></data>
+  <data name="Err_Io" xml:space="preserve"><value>Thao tác với tệp không thành công - kiểm tra quyền và dung lượng đĩa trống.</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>Đã xảy ra lỗi.</value></data>
 </root>

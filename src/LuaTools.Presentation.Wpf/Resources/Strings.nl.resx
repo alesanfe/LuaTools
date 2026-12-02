@@ -934,4 +934,9 @@ Annuleren - doorgaan met downloaden</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Is onmiddellijk van toepassing. "Systeemstandaard" volgt Windows, inclusief hoog contrast.</value></data>
   <data name="Cmd_Undo" xml:space="preserve"><value>Ongedaan maken</value></data>
   <data name="Cmd_Redo" xml:space="preserve"><value>Opnieuw uitvoeren</value></data>
+  <data name="Err_Network" xml:space="preserve"><value>Kan de server niet bereiken. Controleer uw verbinding en probeer het opnieuw.</value></data>
+  <data name="Err_Auth" xml:space="preserve"><value>Uw sessie is verlopen of inloggen is vereist. Log in en probeer het opnieuw.</value></data>
+  <data name="Err_Validation" xml:space="preserve"><value>De invoer is niet geaccepteerd. Controleer de waarden en probeer het opnieuw.</value></data>
+  <data name="Err_Io" xml:space="preserve"><value>Een bestandsbewerking is mislukt. Controleer de machtigingen en beschikbare schijfruimte.</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>Er is iets misgegaan.</value></data>
 </root>

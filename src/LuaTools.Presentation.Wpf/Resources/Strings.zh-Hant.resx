@@ -934,4 +934,9 @@
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>立即適用。 「系統預設」遵循Windows，包括高對比。</value></data>
   <data name="Cmd_Undo" xml:space="preserve"><value>撤銷</value></data>
   <data name="Cmd_Redo" xml:space="preserve"><value>重做</value></data>
+  <data name="Err_Network" xml:space="preserve"><value>無法存取伺服器 — 請檢查您的連線並重試。</value></data>
+  <data name="Err_Auth" xml:space="preserve"><value>您的会话已过期或需要登录。登录并重试。</value></data>
+  <data name="Err_Validation" xml:space="preserve"><value>输入未被接受。检查这些值并重试。</value></data>
+  <data name="Err_Io" xml:space="preserve"><value>檔案操作失敗 - 檢查權限和可用磁碟空間。</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>出了點問題。</value></data>
 </root>

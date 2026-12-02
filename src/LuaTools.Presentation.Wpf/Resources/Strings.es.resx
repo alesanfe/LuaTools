@@ -934,4 +934,9 @@ Cancelar: seguir descargando</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Se aplica inmediatamente. "Predeterminado del sistema" sigue a Windows, incluido el alto contraste.</value></data>
   <data name="Cmd_Undo" xml:space="preserve"><value>Deshacer</value></data>
   <data name="Cmd_Redo" xml:space="preserve"><value>Rehacer</value></data>
+  <data name="Err_Network" xml:space="preserve"><value>No puedo comunicarme con el servidor: verifique su conexión e inténtelo nuevamente.</value></data>
+  <data name="Err_Auth" xml:space="preserve"><value>Su sesión expiró o es necesario iniciar sesión. Inicia sesión e inténtalo de nuevo.</value></data>
+  <data name="Err_Validation" xml:space="preserve"><value>La entrada no fue aceptada. Verifique los valores y vuelva a intentarlo.</value></data>
+  <data name="Err_Io" xml:space="preserve"><value>Falló una operación de archivo: verifique los permisos y el espacio disponible en el disco.</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>Algo salió mal.</value></data>
 </root>

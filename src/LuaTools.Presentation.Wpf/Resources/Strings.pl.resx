@@ -934,4 +934,9 @@ Anuluj - kontynuuj pobieranie</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Obowiązuje natychmiast. „Domyślne ustawienia systemu” odpowiadają systemowi Windows i obejmują wysoki kontrast.</value></data>
   <data name="Cmd_Undo" xml:space="preserve"><value>Cofnij</value></data>
   <data name="Cmd_Redo" xml:space="preserve"><value>Powtórz</value></data>
+  <data name="Err_Network" xml:space="preserve"><value>Nie można połączyć się z serwerem — sprawdź połączenie i spróbuj ponownie.</value></data>
+  <data name="Err_Auth" xml:space="preserve"><value>Twoja sesja wygasła lub wymagane jest zalogowanie się. Zaloguj się i spróbuj ponownie.</value></data>
+  <data name="Err_Validation" xml:space="preserve"><value>Dane wejściowe nie zostały zaakceptowane. Sprawdź wartości i spróbuj ponownie.</value></data>
+  <data name="Err_Io" xml:space="preserve"><value>Operacja na pliku nie powiodła się — sprawdź uprawnienia i dostępne miejsce na dysku.</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>Coś poszło nie tak.</value></data>
 </root>

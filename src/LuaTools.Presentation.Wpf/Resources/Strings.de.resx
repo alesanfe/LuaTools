@@ -934,4 +934,9 @@ Abbrechen - weiter herunterladen</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Gilt sofort. „Systemstandard“ folgt Windows, inklusive hohem Kontrast.</value></data>
   <data name="Cmd_Undo" xml:space="preserve"><value>Rückgängig machen</value></data>
   <data name="Cmd_Redo" xml:space="preserve"><value>Wiederholen</value></data>
+  <data name="Err_Network" xml:space="preserve"><value>Der Server kann nicht erreicht werden. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.</value></data>
+  <data name="Err_Auth" xml:space="preserve"><value>Ihre Sitzung ist abgelaufen oder eine Anmeldung ist erforderlich. Melden Sie sich an und versuchen Sie es erneut.</value></data>
+  <data name="Err_Validation" xml:space="preserve"><value>Die Eingabe wurde nicht akzeptiert. Überprüfen Sie die Werte und versuchen Sie es erneut.</value></data>
+  <data name="Err_Io" xml:space="preserve"><value>Ein Dateivorgang ist fehlgeschlagen. Überprüfen Sie die Berechtigungen und den verfügbaren Speicherplatz.</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>Etwas ist schief gelaufen.</value></data>
 </root>

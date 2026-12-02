@@ -934,4 +934,9 @@ Batal - lanjutkan mengunduh</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Berlaku segera. "Sistem default" mengikuti Windows, termasuk kontras tinggi.</value></data>
   <data name="Cmd_Undo" xml:space="preserve"><value>Membatalkan</value></data>
   <data name="Cmd_Redo" xml:space="preserve"><value>Ulangi</value></data>
+  <data name="Err_Network" xml:space="preserve"><value>Tidak dapat menjangkau server — periksa koneksi Anda dan coba lagi.</value></data>
+  <data name="Err_Auth" xml:space="preserve"><value>Sesi Anda telah kedaluwarsa atau perlu masuk. Masuk dan coba lagi.</value></data>
+  <data name="Err_Validation" xml:space="preserve"><value>Masukannya tidak diterima. Periksa nilainya dan coba lagi.</value></data>
+  <data name="Err_Io" xml:space="preserve"><value>Operasi file gagal — periksa izin dan ruang disk yang tersedia.</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>Ada yang tidak beres.</value></data>
 </root>

@@ -934,4 +934,9 @@ Annulla - continua a scaricare</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Si applica immediatamente. "Predefinito del sistema" segue Windows, incluso il contrasto elevato.</value></data>
   <data name="Cmd_Undo" xml:space="preserve"><value>Annulla</value></data>
   <data name="Cmd_Redo" xml:space="preserve"><value>Rifare</value></data>
+  <data name="Err_Network" xml:space="preserve"><value>Impossibile raggiungere il server: controlla la connessione e riprova.</value></data>
+  <data name="Err_Auth" xml:space="preserve"><value>La tua sessione è scaduta o è richiesto l'accesso. Accedi e riprova.</value></data>
+  <data name="Err_Validation" xml:space="preserve"><value>L'input non è stato accettato. Controlla i valori e riprova.</value></data>
+  <data name="Err_Io" xml:space="preserve"><value>Un'operazione su un file non è riuscita: controlla le autorizzazioni e lo spazio su disco disponibile.</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>Qualcosa è andato storto.</value></data>
 </root>

@@ -934,4 +934,9 @@ Anulare - continuă descărcarea</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Se aplică imediat. „Implicit de sistem” urmează Windows, inclusiv contrast ridicat.</value></data>
   <data name="Cmd_Undo" xml:space="preserve"><value>Anulați</value></data>
   <data name="Cmd_Redo" xml:space="preserve"><value>Reface</value></data>
+  <data name="Err_Network" xml:space="preserve"><value>Nu se poate ajunge la server — verificați-vă conexiunea și încercați din nou.</value></data>
+  <data name="Err_Auth" xml:space="preserve"><value>Sesiunea dvs. a expirat sau este necesară conectarea. Conectați-vă și încercați din nou.</value></data>
+  <data name="Err_Validation" xml:space="preserve"><value>Intrarea nu a fost acceptată. Verificați valorile și încercați din nou.</value></data>
+  <data name="Err_Io" xml:space="preserve"><value>O operațiune cu fișierul a eșuat — verificați permisiunile și spațiul disponibil pe disc.</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>Ceva a mers prost.</value></data>
 </root>

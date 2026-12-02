@@ -934,4 +934,9 @@
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Применяется немедленно. «Системные настройки по умолчанию» соответствуют Windows, включая высокую контрастность.</value></data>
   <data name="Cmd_Undo" xml:space="preserve"><value>Отменить</value></data>
   <data name="Cmd_Redo" xml:space="preserve"><value>Повторить</value></data>
+  <data name="Err_Network" xml:space="preserve"><value>Не удается связаться с сервером — проверьте соединение и повторите попытку.</value></data>
+  <data name="Err_Auth" xml:space="preserve"><value>Срок действия вашей сессии истек или требуется вход в систему. Войдите в систему и попробуйте еще раз.</value></data>
+  <data name="Err_Validation" xml:space="preserve"><value>Ввод не был принят. Проверьте значения и повторите попытку.</value></data>
+  <data name="Err_Io" xml:space="preserve"><value>Не удалось выполнить файловую операцию — проверьте разрешения и доступное место на диске.</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>Что-то пошло не так.</value></data>
 </root>

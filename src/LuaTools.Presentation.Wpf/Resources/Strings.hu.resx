@@ -934,4 +934,9 @@ Mégse - letöltés folytatása</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Azonnal érvényes. A „Rendszer alapértelmezett” a Windows rendszert követi, beleértve a nagy kontrasztot is.</value></data>
   <data name="Cmd_Undo" xml:space="preserve"><value>Visszavonás</value></data>
   <data name="Cmd_Redo" xml:space="preserve"><value>Újra</value></data>
+  <data name="Err_Network" xml:space="preserve"><value>Nem érhető el a szerver – ellenőrizze a kapcsolatot, és próbálja újra.</value></data>
+  <data name="Err_Auth" xml:space="preserve"><value>A munkamenet lejárt, vagy be kell jelentkezni. Jelentkezzen be, és próbálja újra.</value></data>
+  <data name="Err_Validation" xml:space="preserve"><value>A bevitelt nem fogadták el. Ellenőrizze az értékeket, és próbálja újra.</value></data>
+  <data name="Err_Io" xml:space="preserve"><value>A fájlművelet meghiúsult – ellenőrizze az engedélyeket és a szabad lemezterületet.</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>Valami elromlott.</value></data>
 </root>

@@ -934,4 +934,9 @@ Hayır - durdur ama dosyaları koru
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Hemen uygulanır. "Sistem varsayılanı", yüksek kontrast da dahil olmak üzere Windows'u takip eder.</value></data>
   <data name="Cmd_Undo" xml:space="preserve"><value>Geri al</value></data>
   <data name="Cmd_Redo" xml:space="preserve"><value>Yinele</value></data>
+  <data name="Err_Network" xml:space="preserve"><value>Sunucuya ulaşılamıyor; bağlantınızı kontrol edip tekrar deneyin.</value></data>
+  <data name="Err_Auth" xml:space="preserve"><value>Oturumunuzun süresi doldu veya oturum açmanız gerekiyor. Oturum açın ve tekrar deneyin.</value></data>
+  <data name="Err_Validation" xml:space="preserve"><value>Giriş kabul edilmedi. Değerleri kontrol edip tekrar deneyin.</value></data>
+  <data name="Err_Io" xml:space="preserve"><value>Bir dosya işlemi başarısız oldu; izinleri ve kullanılabilir disk alanını kontrol edin.</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>Bir şeyler ters gitti.</value></data>
 </root>

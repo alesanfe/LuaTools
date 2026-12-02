@@ -258,6 +258,11 @@
   <data name="Common_AppId" xml:space="preserve"><value>⟦··· Ápp ÍÐ: {0} ···⟧</value></data>
   <data name="Common_AppFallback" xml:space="preserve"><value>⟦·· Ápp {0} ··⟧</value></data>
   <data name="Common_Retry" xml:space="preserve"><value>⟦·· Řéţřý ··⟧</value></data>
+  <data name="Err_Network" xml:space="preserve"><value>⟦···················· Çáñ'ţ řéáçh ţhé šéřvéř — çhéçk ýóúř çóññéçţíóñ áñð ţřý ágáíñ. ····················⟧</value></data>
+  <data name="Err_Auth" xml:space="preserve"><value>⟦······················ Ýóúř šéššíóñ éxpířéð óř šígñ-íñ íš řéqúířéð. Šígñ íñ áñð ţřý ágáíñ. ······················⟧</value></data>
+  <data name="Err_Validation" xml:space="preserve"><value>⟦··················· Ţhé íñpúţ wášñ'ţ áççépţéð. Çhéçk ţhé váľúéš áñð ţřý ágáíñ. ···················⟧</value></data>
+  <data name="Err_Io" xml:space="preserve"><value>⟦······················· Á fíľé ópéřáţíóñ fáíľéð — çhéçk péřmíššíóñš áñð áváíľábľé ðíšk špáçé. ·······················⟧</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>⟦······· Šóméţhíñg wéñţ wřóñg. ·······⟧</value></data>
   <data name="Cmd_Palette" xml:space="preserve"><value>⟦····· Çómmáñð páľéţţé ·····⟧</value></data>
   <data name="Cmd_Search" xml:space="preserve"><value>⟦····· Šéářçh çómmáñðš ·····⟧</value></data>
   <data name="Cmd_Shortcuts" xml:space="preserve"><value>⟦······ Kéýbóářð šhóřţçúţš ······⟧</value></data>

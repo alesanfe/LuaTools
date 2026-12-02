@@ -934,4 +934,9 @@ Avbryt - fortsett nedlastingen</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Gjelder umiddelbart. "System default" følger Windows, inkludert høy kontrast.</value></data>
   <data name="Cmd_Undo" xml:space="preserve"><value>Angre</value></data>
   <data name="Cmd_Redo" xml:space="preserve"><value>Gjenta</value></data>
+  <data name="Err_Network" xml:space="preserve"><value>Kan ikke nå serveren – sjekk tilkoblingen og prøv igjen.</value></data>
+  <data name="Err_Auth" xml:space="preserve"><value>Økten din har utløpt eller pålogging er nødvendig. Logg på og prøv igjen.</value></data>
+  <data name="Err_Validation" xml:space="preserve"><value>Innspillet ble ikke akseptert. Kontroller verdiene og prøv igjen.</value></data>
+  <data name="Err_Io" xml:space="preserve"><value>En filoperasjon mislyktes – sjekk tillatelser og tilgjengelig diskplass.</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>Noe gikk galt.</value></data>
 </root>

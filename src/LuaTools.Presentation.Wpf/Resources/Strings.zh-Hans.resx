@@ -954,4 +954,9 @@
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>立即适用。 “系统默认”遵循Windows，包括高对比度。</value></data>
   <data name="Cmd_Undo" xml:space="preserve"><value>撤消</value></data>
   <data name="Cmd_Redo" xml:space="preserve"><value>重做</value></data>
+  <data name="Err_Network" xml:space="preserve"><value>无法访问服务器 — 请检查您的连接并重试。</value></data>
+  <data name="Err_Auth" xml:space="preserve"><value>您的会话已过期或需要登录。登录并重试。</value></data>
+  <data name="Err_Validation" xml:space="preserve"><value>输入未被接受。检查这些值并重试。</value></data>
+  <data name="Err_Io" xml:space="preserve"><value>文件操作失败 - 检查权限和可用磁盘空间。</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>出了点问题。</value></data>
 </root>

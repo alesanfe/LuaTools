@@ -934,4 +934,9 @@ Zrušit - pokračovat ve stahování</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Platí okamžitě. "Výchozí nastavení systému" následuje Windows, včetně vysokého kontrastu.</value></data>
   <data name="Cmd_Undo" xml:space="preserve"><value>Vrátit zpět</value></data>
   <data name="Cmd_Redo" xml:space="preserve"><value>Znovu</value></data>
+  <data name="Err_Network" xml:space="preserve"><value>Nelze se spojit se serverem – zkontrolujte připojení a zkuste to znovu.</value></data>
+  <data name="Err_Auth" xml:space="preserve"><value>Vaše relace vypršela nebo je vyžadováno přihlášení. Přihlaste se a zkuste to znovu.</value></data>
+  <data name="Err_Validation" xml:space="preserve"><value>Vstup nebyl přijat. Zkontrolujte hodnoty a zkuste to znovu.</value></data>
+  <data name="Err_Io" xml:space="preserve"><value>Operace se souborem se nezdařila – zkontrolujte oprávnění a dostupné místo na disku.</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>Něco se pokazilo.</value></data>
 </root>
