@@ -40,12 +40,17 @@ uncommented, disabled variant when commented).
 **Consumer:** OpenSteamTools.
 
 ```toml
+schema_version = 1
+
 [lua]
 paths = ["config/stplug-in"]
 ```
 
-`[lua].paths` is the only required table; `[cloud].enabled` is optional.
-LuaTools only ever adds our path — it never removes paths another tool owns.
+`schema_version` is a top-level integer (REL-005): writers emit `1`; readers must
+ignore unknown top-level keys and treat a *higher* value as "written by a newer
+tool" — preserve the file, don't rewrite it. `[lua].paths` is the only required
+table; `[cloud].enabled` is optional. LuaTools only ever adds our path — it
+never removes paths another tool owns.
 
 ## 3. LuaVault `index.json` — `%AppData%/LuaToolsGui/luavault/<appid>/index.json`
 

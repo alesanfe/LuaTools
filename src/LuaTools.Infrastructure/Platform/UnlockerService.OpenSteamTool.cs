@@ -21,14 +21,15 @@ public partial class UnlockerService {
     {
         string tomlPath = Path.Combine(steamRoot, "opensteamtool.toml");
 
-        // No file → create a minimal one.
+        // No file → create a minimal one (schema_version first — REL-005 contract).
         if (!_fs.FileExists(tomlPath))
         {
-            _fs.WriteAllText(tomlPath, $"[lua]\npaths = [\"{OstLuaPath}\"]\n");
+            _fs.WriteAllText(tomlPath, $"schema_version = 1\n\n[lua]\npaths = [\"{OstLuaPath}\"]\n");
             return;
         }
 
         var lines = _fs.ReadAllLines(tomlPath).ToList();
+        EnsureSchemaVersionLine(lines);
 
         // Find the active (uncommented) [lua] section header and the bounds of that section.
         int luaHeader = lines.FindIndex(l => IsActiveTableHeader(l, "lua"));
@@ -67,6 +68,22 @@ public partial class UnlockerService {
         InsertPathIntoArray(lines, pathsEnd);
 
         _fs.WriteAllLines(tomlPath, lines);
+    }
+
+    /// <summary>REL-005: insert `schema_version = 1` at the top of an existing file that
+    /// lacks it (before the first table header). No-op when already present — commented
+    /// or otherwise.</summary>
+    private static void EnsureSchemaVersionLine(List<string> lines)
+    {
+        if (lines.Any(l => !l.TrimStart().StartsWith('#')
+                && l.TrimStart().StartsWith("schema_version", StringComparison.OrdinalIgnoreCase)))
+            return;
+        int insertAt = lines.FindIndex(IsActiveAnyTableHeader);
+        if (insertAt < 0) insertAt = lines.Count;
+        // Keep a blank line between the key and the first section for readability.
+        lines.Insert(insertAt, "schema_version = 1");
+        if (insertAt < lines.Count - 1 && lines[insertAt + 1].Trim().Length > 0)
+            lines.Insert(insertAt + 1, "");
     }
 
     /// <summary>Append a fresh [lua] section (blank-line separated) carrying just our path.</summary>
@@ -257,11 +274,12 @@ public partial class UnlockerService {
 
         if (!_fs.FileExists(tomlPath))
         {
-            _fs.WriteAllText(tomlPath, $"[cloud]\nenabled = {val}\n");
+            _fs.WriteAllText(tomlPath, $"schema_version = 1\n\n[cloud]\nenabled = {val}\n");
             return;
         }
 
         var lines = _fs.ReadAllLines(tomlPath).ToList();
+        EnsureSchemaVersionLine(lines);
 
         int header = lines.FindIndex(l => IsActiveTableHeader(l, "cloud"));
         if (header < 0)
