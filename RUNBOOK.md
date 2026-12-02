@@ -80,11 +80,35 @@ Procedimientos operativos para fallos comunes. Códigos de error: `AppFailure.Co
 ## 7. Actualización defectuosa
 
 - Velopack aplica delta completo; un paquete corrupto se detecta por hash.
-  SUP-001 (pendiente) añade verificación de firma del propio paquete — hasta
-  entonces el riesgo residual es un release malicioso firmado con la clave de
-  publicación, mitigado por el pipeline, no por el cliente.
+  SUP-001 (parcial) ya exige consenso multi-repo versión+sha256; la firma
+  Authenticode del paquete (SUP-004) está lista en pipeline pero duerme
+  hasta que exista certificado — ver "Activar firma de releases" abajo.
 - Rollback manual: reinstalar la versión anterior desde releases; la cola y
   cachés son re-construibles.
+
+### Activar firma de releases (SUP-004, ~15 min, solo maintainer)
+
+El workflow `release.yml` ya contiene el job `signpath` completo y
+`signing/artifact-configuration.xml` ya describe qué firmar. Solo falta la
+cuenta de firma — **SignPath Foundation es gratis para OSS aprobado** y el
+repo que publica releases (`alesanfe/LuaTools`, fork público):
+
+1. Registrarse en https://signpath.io con la cuenta GitHub del maintainer y
+   crear un proyecto para `alesanfe/LuaTools`.
+2. En el proyecto: subir `signing/artifact-configuration.xml` como artifact
+   configuration (slug `release-signing`) y crear una signing policy que lo
+   referencie.
+3. Generar un API token del proyecto → `gh secret set SIGNPATH_API_TOKEN`.
+4. `gh variable set SIGNPATH_ORGANIZATION_ID --body "<org-id-de-signpath>"`
+   y `gh variable set SIGNPATH_ENABLED --body "true"`.
+5. Próximo release: el job `signpath` firma `.exe/.dll/.msi` en la nube y
+   re-sube los binarios firmados. Sin pfx en nuestros secretos — la clave
+   vive en HSM de SignPath.
+
+Alternativa de pago: Azure Trusted Signing (~10 USD/mes) — mismo efecto,
+otro conector de secrets; o certificado OV clásico. Mientras tanto el job
+`sign` (pfx propio) sigue disponible si se prefiere autofirmar con cert de
+CA propia — `scripts/make-selfsigned-cert.ps1` + `set-signing-secrets.ps1`.
 
 ## 8. Caché corrupta
 
