@@ -136,5 +136,15 @@ public sealed class ThemeModeService
                 : Color.FromArgb(0xE6, 0x7c, 0x3a, 0xed));
         uiRes["AccentTextFillColorTertiaryBrush"] =
             new SolidColorBrush(dark ? Color.FromRgb(0xa7, 0x8b, 0xfa) : Color.FromRgb(0x7c, 0x3a, 0xed));
+
+        // WPF-UI's tertiary text fill is tuned for Fluent surfaces and reads dim on our
+        // mica cards (download metadata, hints). Lift it in dark mode only — and REMOVE
+        // the override on light, since a root-level key would otherwise shadow the stock
+        // (correctly dark) light-theme value forever.
+        if (dark)
+            uiRes["TextFillColorTertiaryBrush"] =
+                new SolidColorBrush(Color.FromRgb(0xbf, 0xc3, 0xcc));
+        else if (uiRes.Contains("TextFillColorTertiaryBrush"))
+            uiRes.Remove("TextFillColorTertiaryBrush");
     }
 }

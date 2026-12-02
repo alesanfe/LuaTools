@@ -6,11 +6,12 @@
          so ThemeModeService can hot-swap this dictionary for LightThemeColors
          without touching any view. -->
 
-    <!-- Text -->
-    <Color x:Key="LuaThemeMutedText">#9ca3af</Color>
+    <!-- Text. Muted/Faint lifted ~one step so secondary text stays readable on mica
+         (was #9ca3af/#9aa1ab — too close to the card bg for comfort). -->
+    <Color x:Key="LuaThemeMutedText">#b3becb</Color>
     <Color x:Key="LuaThemeBodyText">#d1d5db</Color>
     <Color x:Key="LuaThemeHeadingText">#e5e7eb</Color>
-    <Color x:Key="LuaThemeFaintText">#9aa1ab</Color>
+    <Color x:Key="LuaThemeFaintText">#a9b4c1</Color>
     <Color x:Key="LuaThemeGhostIcon">#4b5563</Color>
     <Color x:Key="LuaThemeSoftText">#c9ced6</Color>
     <Color x:Key="LuaThemeAccentLight">#c4b5fd</Color>
