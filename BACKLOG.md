@@ -523,8 +523,11 @@ Pendiente:
   locales) cubre primario caído (connection-refused), 500 y 404 → el backup
   sirve y el `ProviderRegistry` registra los outcomes reales; ambos caídos →
   `DownloadAbortedException`.
-- Adoptar `TimeProvider.Testing` para TTL/backoff reales (hoy los stubs de
-  handler cubren los mismos caminos; opcional).
+- ~~TimeProvider.Testing~~ — cubierto de facto: los seams `IClock`/
+  `Func<DateTimeOffset>` ya existen (`NegativeCacheService`,
+  `CircuitBreakerService`) y los tests de TTL congelan el reloj
+  (`BackendDecouplingTests`). El paquete Microsoft aportaría el mismo seam
+  con otro nombre — no justifica la dependencia.
 
 ## TEST-002. Añadir pruebas adversariales de parsers
 
@@ -543,15 +546,17 @@ Pendiente:
 - Los casos de archivo (`..`, separadores, nombres reservados, symlinks)
   ya estaban cubiertos por los tests de `SafeExtractor`.
 
-- Parsers C++: **primera infra de tests creada** en BetterSteamTools
-  (`-DOPENSTEAMTOOL_BUILD_TESTS=ON` → `manifest_signature_tests`, 20 checks
-  verdes: vectores compartidos + tamper/malformed/trust — espejo de los
-  casos C#). RemoteToml: lógica de URL-templates extraída a
-  `RemoteTomlTemplates.h` (header puro) + `remote_toml_template_tests`
-  (20 checks adversariales: placeholders parciales, orden de sustitución,
-  contenido hostil, stress 10k). LuaConfig/PatternLoader siguen
-  necesitando desacople de globals/Lua-state/módulos cargados — refactor
-  aparte. FsCheck property-based queda como mejora opcional.
+- Parsers C++: **infra de tests creada** en BetterSteamTools
+  (`-DOPENSTEAMTOOL_BUILD_TESTS=ON`, 3 targets ctest verdes):
+  `manifest_signature_tests` (20 checks, vectores compartidos C#/C++),
+  `remote_toml_template_tests` (20 checks: URL-templates extraídas a
+  `RemoteTomlTemplates.h`), `lua_parse_tests` (41 checks: `OSTPlatform::Numbers`
+  strict decimal/hex + `LuaConfig::MergeWatchDirs` extraído a
+  `LuaWatchDirs.h` — cazó bug real de dedup con trailing slash).
+  Residuo honesto: el núcleo de ejecución Lua de LuaConfig y la resolución
+  por ModuleHandle de PatternLoader están acoplados por diseño a estado
+  global/módulos cargados — testeables solo con un seam mayor (DI del
+  estado Lua), refactor aparte. FsCheck property-based opcional.
 
 ## TEST-004. Ejecutar análisis estático en CI
 
