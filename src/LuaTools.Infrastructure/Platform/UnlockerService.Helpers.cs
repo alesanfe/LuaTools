@@ -3,6 +3,7 @@ using System.IO;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using LuaTools.Domain;
+using LuaTools.Infrastructure.Security;
 
 using System.Globalization;
 namespace LuaTools.Infrastructure.Platform;
@@ -59,7 +60,13 @@ public partial class UnlockerService {
         {
             using var res = await gh.SendAsync(def.UpdateManifestUrl, ct).ConfigureAwait(false);
             if (res is null || !res.IsSuccessStatusCode) return null;
-            var manifest = ParseUpdateManifest(await res.Content.ReadAsStringAsync(ct).ConfigureAwait(false));
+            var (manifest, sigStatus) = ParseSignedManifest(
+                await res.Content.ReadAsStringAsync(ct).ConfigureAwait(false), _clock.UtcNow);
+            // SEC-002: a bad/expired/unknown-key signature fails closed exactly like an
+            // unparsable manifest — the update is simply not offered. Unsigned is accepted
+            // during the signing rollout (publishers haven't all signed yet).
+            if (manifest is null || sigStatus is not (ManifestSignatureStatus.Valid or ManifestSignatureStatus.Unsigned))
+                return null;
             if (manifest is not null) _manifestCache[def.Mode] = (manifest, _clock.UtcNow.UtcDateTime);
             return manifest;
         }
@@ -70,13 +77,16 @@ public partial class UnlockerService {
     }
 
     /// <summary>
-    /// Read the three keys we care about out of a flat <c>key = "value"</c> TOML. Hand-rolled on
+    /// Read the keys we care about out of a flat <c>key = "value"</c> TOML. Hand-rolled on
     /// purpose. The file has no tables, arrays or nesting, so a TOML package would be a dependency
-    /// bought for three lines of parsing.
+    /// bought for three lines of parsing. v2 adds the SEC-002 signature envelope
+    /// (<c>schemaVersion</c>/<c>keyId</c>/<c>generatedAt</c>/<c>expiresAt</c>/<c>signature</c>) —
+    /// unknown keys are ignored, so v1 manifests still parse.
     /// </summary>
-    private static UpdateManifest? ParseUpdateManifest(string toml)
+    private static (UpdateManifest? Manifest, ManifestSignatureStatus Status) ParseSignedManifest(string toml, DateTimeOffset now)
     {
         string? version = null, path = null, sha = null;
+        string? schemaVersion = null, keyId = null, generatedAt = null, expiresAt = null, signature = null;
         foreach (string raw in toml.Split('\n'))
         {
             string line = raw.Trim();
@@ -91,13 +101,25 @@ public partial class UnlockerService {
                 case "version": version = value; break;
                 case "path": path = value; break;
                 case "sha256": sha = value; break;
+                case "schemaVersion": schemaVersion = value; break;
+                case "keyId": keyId = value; break;
+                case "generatedAt": generatedAt = value; break;
+                case "expiresAt": expiresAt = value; break;
+                case "signature": signature = value; break;
             }
         }
 
-        if (version is null or "" || path is null or "" || sha is null or "") return null;
+        if (version is null or "" || path is null or "" || sha is null or "")
+            return (null, ManifestSignatureStatus.Malformed);
+
+        var signed = new SignedManifest(version, path, sha, schemaVersion, keyId, generatedAt, expiresAt, signature);
+        var status = ManifestSignature.Verify(signed, now);
+        if (status is not (ManifestSignatureStatus.Valid or ManifestSignatureStatus.Unsigned))
+            return (null, status);
+
         // `path` is repo-relative ("opensteamtool/v1.0.0/OpenSteamTool.dll"); only the filename matters
         // to us, since that's what gets compared in the Steam root.
-        return new UpdateManifest(version, Path.GetFileName(path), sha.ToLowerInvariant());
+        return (new UpdateManifest(version, Path.GetFileName(path), sha.ToLowerInvariant()), status);
     }
 
     /// <summary>Find the small Release zip (matches the pattern, excludes any Debug build).</summary>

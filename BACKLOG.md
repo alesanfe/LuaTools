@@ -114,6 +114,29 @@ Pendiente (requiere cambios de infraestructura fuera del repo):
 
 **Prioridad:** P0 · **Tamaño:** L · **Componentes:** LuaTools GUI, BetterSteamTools e infraestructura
 
+### Estado: parcial (fase 1 C# hecha — falta publisher + espejo C++)
+
+Hecho (lado LuaTools):
+
+- Formato v2 del manifiesto: `schemaVersion`/`keyId`/`generatedAt`/`expiresAt`/`signature`
+  (campos extra ignorados por parsers v1 — compatible hacia atrás).
+- `ManifestSignature` + `SignedManifest` + `ManifestSignatureStatus`
+  (Infrastructure/Security): payload canónico `luatools-manifest-v1` +
+  verificación Ed25519 vía NSec.Cryptography.
+- `ParseSignedManifest` en UnlockerService: firma inválida/desconocida/caducada/
+  versión no soportada → fail closed (no se ofrece la actualización);
+  sin firma → aceptado (transición mientras los publishers firman).
+- 10 tests con keypairs Ed25519 reales: válido, manipulado (versión/sha),
+  keyId desconocida, caducado, malformado, schemaVersion futuro.
+
+Pendiente:
+
+- Generar el keypair de release y embeber la pública en `TrustedPublicKeys`.
+- Herramienta de firma + publicar `latest.toml` v2 firmado (mejoren en
+  BetterSteamTools: rama `updates`).
+- Espejo C++ en BetterSteamTools (AppUpdater) + vectores compartidos.
+- Modo recuperación para índices caducados (hoy: rechazo simple).
+
 ### Problema
 
 La comprobación por SHA-256 garantiza la integridad únicamente si el hash
@@ -394,11 +417,22 @@ Hecho (lado C#):
 - 3 tests: lectores concurrentes nunca ven contenido parcial, ReplaceFile
   atómico, Revision monótona.
 
-Pendiente (requiere la DLL C++, fuera del repo):
+Hecho también (lado DLL C++, BetterSteamTools `585b033`):
 
-- Que la DLL invalide su caché al cambiar la revisión / reintente lectura
-  ante el not-found transitorio del replace atómico.
-- Contrato compartido versionado GUI↔DLL (solapa con ARCH-005).
+- `ParseFile` reintenta la apertura 5×50 ms — el replace atómico
+  temp+move de la GUI ya no puede descargar una config sana por un
+  not-found transitorio.
+- `LuaFileWatcher` ejecuta un stat-sweep cada ~5 s
+  (`LuaConfig::CheckForExternalChanges`): compara (mtime,size) por
+  archivo y re-procesa lo que el buffer de ReadDirectoryChangesW haya
+  perdido — la caché de la DLL ya no puede quedar obsoleta por eventos
+  descartados.
+
+Pendiente:
+
+- Contrato compartido versionado GUI↔DLL (solapa con ARCH-005 — los
+  esquemas ya están documentados en `contracts/`; versionarlos en la DLL
+  requiere tocar el código C++, que vive en otro repo).
 - Bloqueos de duración indefinida: no aplica del lado GUI (sin locks
   interproceso; la app ya tiene mutex de instancia única).
 
