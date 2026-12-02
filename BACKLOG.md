@@ -546,9 +546,12 @@ Pendiente:
 - Parsers C++: **primera infra de tests creada** en BetterSteamTools
   (`-DOPENSTEAMTOOL_BUILD_TESTS=ON` → `manifest_signature_tests`, 20 checks
   verdes: vectores compartidos + tamper/malformed/trust — espejo de los
-  casos C#). Los parsers acoplados (LuaConfig/RemoteToml/PatternLoader)
-  siguen necesitando desacople de globals/HTTP antes de ser testeables —
-  refactor aparte. FsCheck property-based queda como mejora opcional.
+  casos C#). RemoteToml: lógica de URL-templates extraída a
+  `RemoteTomlTemplates.h` (header puro) + `remote_toml_template_tests`
+  (20 checks adversariales: placeholders parciales, orden de sustitución,
+  contenido hostil, stress 10k). LuaConfig/PatternLoader siguen
+  necesitando desacople de globals/Lua-state/módulos cargados — refactor
+  aparte. FsCheck property-based queda como mejora opcional.
 
 ## TEST-004. Ejecutar análisis estático en CI
 
@@ -581,7 +584,11 @@ Pendiente:
 - ~~StyleCop/Roslynator~~ — decidido: **Roslynator adoptado** (5.0.1 en
   `Directory.Packages.props`, reglas a error en `.editorconfig`); StyleCop
   descartado — duplica lo que dotnet format + analyzers ya gatean.
-- C++ (clang-tidy, /analyze, ASan) — BetterSteamTools no está en este repo.
+- ~~C++ (clang-tidy, /analyze, ASan)~~ — parcial hecho: `.clang-tidy` en la
+  raíz de BetterSteamTools + opción `OPENSTEAMTOOL_CLANG_TIDY` (Ninja +
+  clang-cl; el generador VS no hospeda clang-tidy — lint es pasada
+  separada). `/analyze` MSVC y ASan quedan como mejora opcional (ASan
+  requiere clang-cl + instrumentación completa del árbol de deps).
 - ~~CodeQL, Dependabot, SBOM CycloneDX (SUP-002)~~ — hecho:
   `.github/workflows/codeql.yml` (C#, build-mode none — WPF no compila en
   Linux) + `.github/dependabot.yml` (nuget con grupo de analyzers +
