@@ -932,4 +932,6 @@ Anulare - continuă descărcarea</value></data>
   <data name="Settings_Theme_Light" xml:space="preserve"><value>Lumină</value></data>
   <data name="Settings_Theme_Dark" xml:space="preserve"><value>Întuneric</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Se aplică imediat. „Implicit de sistem” urmează Windows, inclusiv contrast ridicat.</value></data>
+  <data name="Cmd_Undo" xml:space="preserve"><value>Anulați</value></data>
+  <data name="Cmd_Redo" xml:space="preserve"><value>Reface</value></data>
 </root>

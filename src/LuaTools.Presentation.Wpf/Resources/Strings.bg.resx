@@ -932,4 +932,6 @@
   <data name="Settings_Theme_Light" xml:space="preserve"><value>светлина</value></data>
   <data name="Settings_Theme_Dark" xml:space="preserve"><value>Тъмно</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Прилага се веднага. „По подразбиране на системата“ следва Windows, включително висок контраст.</value></data>
+  <data name="Cmd_Undo" xml:space="preserve"><value>Отмяна</value></data>
+  <data name="Cmd_Redo" xml:space="preserve"><value>Повторете</value></data>
 </root>

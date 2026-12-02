@@ -932,4 +932,6 @@ Abbrechen - weiter herunterladen</value></data>
   <data name="Settings_Theme_Light" xml:space="preserve"><value>Licht</value></data>
   <data name="Settings_Theme_Dark" xml:space="preserve"><value>Dunkel</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Gilt sofort. „Systemstandard“ folgt Windows, inklusive hohem Kontrast.</value></data>
+  <data name="Cmd_Undo" xml:space="preserve"><value>Rückgängig machen</value></data>
+  <data name="Cmd_Redo" xml:space="preserve"><value>Wiederholen</value></data>
 </root>

@@ -932,4 +932,6 @@ Hủy - tiếp tục tải</value></data>
   <data name="Settings_Theme_Light" xml:space="preserve"><value>Ánh sáng</value></data>
   <data name="Settings_Theme_Dark" xml:space="preserve"><value>Tối</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Áp dụng ngay lập tức. "Mặc định hệ thống" theo Windows, bao gồm độ tương phản cao.</value></data>
+  <data name="Cmd_Undo" xml:space="preserve"><value>Hoàn tác</value></data>
+  <data name="Cmd_Redo" xml:space="preserve"><value>Làm lại</value></data>
 </root>

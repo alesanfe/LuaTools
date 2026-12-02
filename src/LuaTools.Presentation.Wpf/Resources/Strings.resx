@@ -336,6 +336,8 @@
   <data name="Cmd_Shortcuts" xml:space="preserve"><value>Keyboard shortcuts</value></data>
   <data name="Cmd_Refresh" xml:space="preserve"><value>Refresh</value></data>
   <data name="Cmd_Rename" xml:space="preserve"><value>Rename</value></data>
+  <data name="Cmd_Undo" xml:space="preserve"><value>Undo</value></data>
+  <data name="Cmd_Redo" xml:space="preserve"><value>Redo</value></data>
   <data name="Cmd_Delete" xml:space="preserve"><value>Delete</value></data>
   <data name="CmdCat_Navigation" xml:space="preserve"><value>Navigation</value></data>
   <data name="CmdCat_Search" xml:space="preserve"><value>Search</value></data>

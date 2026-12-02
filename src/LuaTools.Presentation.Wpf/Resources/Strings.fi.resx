@@ -932,4 +932,6 @@ Peruuta - jatka lataamista</value></data>
   <data name="Settings_Theme_Light" xml:space="preserve"><value>Kevyt</value></data>
   <data name="Settings_Theme_Dark" xml:space="preserve"><value>Tumma</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Sovelletaan välittömästi. "Järjestelmän oletus" seuraa Windowsia, mukaan lukien suuri kontrasti.</value></data>
+  <data name="Cmd_Undo" xml:space="preserve"><value>Kumoa</value></data>
+  <data name="Cmd_Redo" xml:space="preserve"><value>Toista</value></data>
 </root>

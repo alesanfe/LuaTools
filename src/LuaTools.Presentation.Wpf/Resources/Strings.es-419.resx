@@ -932,4 +932,6 @@ Cancelar: seguir descargando</value></data>
   <data name="Settings_Theme_Light" xml:space="preserve"><value>Luz</value></data>
   <data name="Settings_Theme_Dark" xml:space="preserve"><value>oscuro</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Se aplica inmediatamente. "Predeterminado del sistema" sigue a Windows, incluido el alto contraste.</value></data>
+  <data name="Cmd_Undo" xml:space="preserve"><value>Deshacer</value></data>
+  <data name="Cmd_Redo" xml:space="preserve"><value>Rehacer</value></data>
 </root>

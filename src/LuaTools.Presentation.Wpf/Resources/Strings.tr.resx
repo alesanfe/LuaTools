@@ -932,4 +932,6 @@ Hayır - durdur ama dosyaları koru
   <data name="Settings_Theme_Light" xml:space="preserve"><value>Işık</value></data>
   <data name="Settings_Theme_Dark" xml:space="preserve"><value>Karanlık</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Hemen uygulanır. "Sistem varsayılanı", yüksek kontrast da dahil olmak üzere Windows'u takip eder.</value></data>
+  <data name="Cmd_Undo" xml:space="preserve"><value>Geri al</value></data>
+  <data name="Cmd_Redo" xml:space="preserve"><value>Yinele</value></data>
 </root>

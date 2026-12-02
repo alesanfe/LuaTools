@@ -932,4 +932,6 @@ Batal - lanjutkan mengunduh</value></data>
   <data name="Settings_Theme_Light" xml:space="preserve"><value>Ringan</value></data>
   <data name="Settings_Theme_Dark" xml:space="preserve"><value>Gelap</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Berlaku segera. "Sistem default" mengikuti Windows, termasuk kontras tinggi.</value></data>
+  <data name="Cmd_Undo" xml:space="preserve"><value>Membatalkan</value></data>
+  <data name="Cmd_Redo" xml:space="preserve"><value>Ulangi</value></data>
 </root>

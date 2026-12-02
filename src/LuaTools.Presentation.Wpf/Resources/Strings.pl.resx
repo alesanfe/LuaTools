@@ -932,4 +932,6 @@ Anuluj - kontynuuj pobieranie</value></data>
   <data name="Settings_Theme_Light" xml:space="preserve"><value>Światło</value></data>
   <data name="Settings_Theme_Dark" xml:space="preserve"><value>Ciemny</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Obowiązuje natychmiast. „Domyślne ustawienia systemu” odpowiadają systemowi Windows i obejmują wysoki kontrast.</value></data>
+  <data name="Cmd_Undo" xml:space="preserve"><value>Cofnij</value></data>
+  <data name="Cmd_Redo" xml:space="preserve"><value>Powtórz</value></data>
 </root>

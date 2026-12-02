@@ -932,4 +932,6 @@
   <data name="Settings_Theme_Light" xml:space="preserve"><value>світло</value></data>
   <data name="Settings_Theme_Dark" xml:space="preserve"><value>Темний</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Застосовується негайно. «Системне за замовчуванням» відповідає Windows, включаючи високу контрастність.</value></data>
+  <data name="Cmd_Undo" xml:space="preserve"><value>Скасувати</value></data>
+  <data name="Cmd_Redo" xml:space="preserve"><value>Повторити</value></data>
 </root>

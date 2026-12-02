@@ -216,12 +216,26 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel> {
     }
 
     /// <summary>Save the new name. Only sets the label. The build id and file are untouched, so a
-    /// renamed build still knows which build it is.</summary>
+    /// renamed build still knows which build it is. UX-UNDO: a real change pushes an undo op —
+    /// Ctrl+Z restores the previous label, Ctrl+Y re-applies the new one.</summary>
     [RelayCommand]
     private void CommitRename()
     {
         if (ActiveGame is { } game && SelectedVariant?.Variant is { } v)
-            _vault.Rename(game.AppId, v.Hash, RenameText);
+        {
+            string? oldLabel = v.Label;
+            string? newLabel = string.IsNullOrWhiteSpace(RenameText) ? null : RenameText.Trim();
+            if (!string.Equals(oldLabel, newLabel, StringComparison.Ordinal))
+            {
+                long appId = game.AppId;
+                string hash = v.Hash;
+                _vault.Rename(appId, hash, RenameText);
+                _undo.Push(new LuaTools.Application.Undo.UndoableOperation(
+                    Resources.Strings.Builds_Action_Rename,
+                    () => _vault.Rename(appId, hash, oldLabel),
+                    () => _vault.Rename(appId, hash, newLabel)));
+            }
+        }
         IsRenaming = false;
         RefreshVariants();
     }

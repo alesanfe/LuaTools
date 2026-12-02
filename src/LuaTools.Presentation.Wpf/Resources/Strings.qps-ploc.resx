@@ -263,6 +263,8 @@
   <data name="Cmd_Shortcuts" xml:space="preserve"><value>⟦······ Kéýbóářð šhóřţçúţš ······⟧</value></data>
   <data name="Cmd_Refresh" xml:space="preserve"><value>⟦·· Řéfřéšh ··⟧</value></data>
   <data name="Cmd_Rename" xml:space="preserve"><value>⟦·· Řéñámé ··⟧</value></data>
+  <data name="Cmd_Undo" xml:space="preserve"><value>⟦·· Úñðó ··⟧</value></data>
+  <data name="Cmd_Redo" xml:space="preserve"><value>⟦·· Řéðó ··⟧</value></data>
   <data name="Cmd_Delete" xml:space="preserve"><value>⟦·· Ðéľéţé ··⟧</value></data>
   <data name="CmdCat_Navigation" xml:space="preserve"><value>⟦··· Ñávígáţíóñ ···⟧</value></data>
   <data name="CmdCat_Search" xml:space="preserve"><value>⟦·· Šéářçh ··⟧</value></data>

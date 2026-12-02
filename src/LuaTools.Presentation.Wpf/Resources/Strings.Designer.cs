@@ -484,6 +484,8 @@ public static class Strings
     public static string Cmd_Shortcuts => Get(nameof(Cmd_Shortcuts));
     public static string Cmd_Refresh => Get(nameof(Cmd_Refresh));
     public static string Cmd_Rename => Get(nameof(Cmd_Rename));
+    public static string Cmd_Undo => Get(nameof(Cmd_Undo));
+    public static string Cmd_Redo => Get(nameof(Cmd_Redo));
     public static string Cmd_Delete => Get(nameof(Cmd_Delete));
 
     // ── CmdCat ──

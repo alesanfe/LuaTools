@@ -958,4 +958,6 @@
   <data name="Settings_Theme_Light" xml:space="preserve"><value>ضوء</value></data>
   <data name="Settings_Theme_Dark" xml:space="preserve"><value>الظلام</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>ينطبق على الفور. "النظام الافتراضي" يتبع نظام التشغيل Windows، بما في ذلك التباين العالي.</value></data>
+  <data name="Cmd_Undo" xml:space="preserve"><value>تراجع</value></data>
+  <data name="Cmd_Redo" xml:space="preserve"><value>إعادة</value></data>
 </root>

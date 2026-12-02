@@ -932,4 +932,6 @@ Annulla - continua a scaricare</value></data>
   <data name="Settings_Theme_Light" xml:space="preserve"><value>Luce</value></data>
   <data name="Settings_Theme_Dark" xml:space="preserve"><value>Buio</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Si applica immediatamente. "Predefinito del sistema" segue Windows, incluso il contrasto elevato.</value></data>
+  <data name="Cmd_Undo" xml:space="preserve"><value>Annulla</value></data>
+  <data name="Cmd_Redo" xml:space="preserve"><value>Rifare</value></data>
 </root>

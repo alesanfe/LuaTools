@@ -932,4 +932,6 @@ Annuller - fortsæt download</value></data>
   <data name="Settings_Theme_Light" xml:space="preserve"><value>Lys</value></data>
   <data name="Settings_Theme_Dark" xml:space="preserve"><value>Mørk</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Gælder med det samme. "System standard" følger Windows, inklusive høj kontrast.</value></data>
+  <data name="Cmd_Undo" xml:space="preserve"><value>Fortryd</value></data>
+  <data name="Cmd_Redo" xml:space="preserve"><value>Gentag</value></data>
 </root>

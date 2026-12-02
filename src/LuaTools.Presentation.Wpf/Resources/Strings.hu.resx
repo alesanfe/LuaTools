@@ -932,4 +932,6 @@ Mégse - letöltés folytatása</value></data>
   <data name="Settings_Theme_Light" xml:space="preserve"><value>Fény</value></data>
   <data name="Settings_Theme_Dark" xml:space="preserve"><value>Sötét</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Azonnal érvényes. A „Rendszer alapértelmezett” a Windows rendszert követi, beleértve a nagy kontrasztot is.</value></data>
+  <data name="Cmd_Undo" xml:space="preserve"><value>Visszavonás</value></data>
+  <data name="Cmd_Redo" xml:space="preserve"><value>Újra</value></data>
 </root>

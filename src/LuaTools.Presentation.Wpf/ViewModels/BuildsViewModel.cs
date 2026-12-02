@@ -54,6 +54,7 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
     private readonly LuaTools.Application.Abstractions.IUiMarshaller _ui;
     private readonly LuaTools.Application.Abstractions.IRegistryService _registry;
     private readonly LuaTools.Application.Abstractions.IFileSystem _fs;
+    private readonly LuaTools.Application.Undo.UndoRedoService _undo;
 
     public BuildsViewModel(SteamService steam, LuaVault vault, SteamAppListCache appList,
         SteamAppInfoCache appInfo, CoverCache covers, SteamDepotInfo depotInfo, ToastService toast,
@@ -61,7 +62,8 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
         ManifestJobFactory jobs, LuaTools.Application.Abstractions.IDialogService dialogs,
         LuaTools.Application.Abstractions.IRegistryService registry,
         LuaTools.Application.Abstractions.IUiMarshaller? ui = null,
-        LuaTools.Application.Abstractions.IFileSystem? fs = null)
+        LuaTools.Application.Abstractions.IFileSystem? fs = null,
+        LuaTools.Application.Undo.UndoRedoService? undo = null)
     {
         _dialogs = dialogs;
         _registry = registry;
@@ -78,6 +80,7 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
         _depotInfo = depotInfo;
         _toast = toast;
         _settings = settings;
+        _undo = undo ?? new LuaTools.Application.Undo.UndoRedoService();
 
         // The base offers 12/24/48/All, sized for the full-width Manage and Fixes grids. This list is a
         // narrow sidebar of single-line rows, so it gets its own steps. PageSizeOptions is a per-instance

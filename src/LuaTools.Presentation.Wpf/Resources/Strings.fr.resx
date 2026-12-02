@@ -932,4 +932,6 @@ Annuler - continuer le téléchargement</value></data>
   <data name="Settings_Theme_Light" xml:space="preserve"><value>Lumière</value></data>
   <data name="Settings_Theme_Dark" xml:space="preserve"><value>Sombre</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>S'applique immédiatement. "Système par défaut" suit Windows, y compris un contraste élevé.</value></data>
+  <data name="Cmd_Undo" xml:space="preserve"><value>Annuler</value></data>
+  <data name="Cmd_Redo" xml:space="preserve"><value>Refaire</value></data>
 </root>

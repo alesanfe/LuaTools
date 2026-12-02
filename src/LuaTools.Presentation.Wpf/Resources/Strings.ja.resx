@@ -932,4 +932,6 @@ Steam\config\stplug-in から .lua ファイルを削除します。</value></da
   <data name="Settings_Theme_Light" xml:space="preserve"><value>ライト</value></data>
   <data name="Settings_Theme_Dark" xml:space="preserve"><value>暗い</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>すぐに適用されます。 「システムデフォルト」はハイコントラストを含むWindowsに準じます。</value></data>
+  <data name="Cmd_Undo" xml:space="preserve"><value>元に戻す</value></data>
+  <data name="Cmd_Redo" xml:space="preserve"><value>やり直し</value></data>
 </root>

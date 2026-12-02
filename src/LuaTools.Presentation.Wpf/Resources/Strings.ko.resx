@@ -932,4 +932,6 @@ Steam\config\stplug-in에서 .lua 파일을 삭제합니다.</value></data>
   <data name="Settings_Theme_Light" xml:space="preserve"><value>빛</value></data>
   <data name="Settings_Theme_Dark" xml:space="preserve"><value>어둠</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>즉시 적용됩니다. "시스템 기본값"은 고대비를 포함하여 Windows를 따릅니다.</value></data>
+  <data name="Cmd_Undo" xml:space="preserve"><value>실행 취소</value></data>
+  <data name="Cmd_Redo" xml:space="preserve"><value>다시 실행</value></data>
 </root>

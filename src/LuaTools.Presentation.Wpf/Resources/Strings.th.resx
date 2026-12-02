@@ -932,4 +932,6 @@
   <data name="Settings_Theme_Light" xml:space="preserve"><value>เบา</value></data>
   <data name="Settings_Theme_Dark" xml:space="preserve"><value>มืด</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>สมัครทันที "ค่าเริ่มต้นของระบบ" เป็นไปตาม Windows รวมถึงความคมชัดสูง</value></data>
+  <data name="Cmd_Undo" xml:space="preserve"><value>เลิกทำ</value></data>
+  <data name="Cmd_Redo" xml:space="preserve"><value>ทำซ้ำ</value></data>
 </root>

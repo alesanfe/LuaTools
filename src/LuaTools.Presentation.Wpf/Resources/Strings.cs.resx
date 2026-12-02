@@ -932,4 +932,6 @@ Zrušit - pokračovat ve stahování</value></data>
   <data name="Settings_Theme_Light" xml:space="preserve"><value>Světlo</value></data>
   <data name="Settings_Theme_Dark" xml:space="preserve"><value>Tmavý</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Platí okamžitě. "Výchozí nastavení systému" následuje Windows, včetně vysokého kontrastu.</value></data>
+  <data name="Cmd_Undo" xml:space="preserve"><value>Vrátit zpět</value></data>
+  <data name="Cmd_Redo" xml:space="preserve"><value>Znovu</value></data>
 </root>

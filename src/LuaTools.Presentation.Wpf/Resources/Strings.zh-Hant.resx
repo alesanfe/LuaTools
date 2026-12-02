@@ -932,4 +932,6 @@
   <data name="Settings_Theme_Light" xml:space="preserve"><value>光</value></data>
   <data name="Settings_Theme_Dark" xml:space="preserve"><value>黑暗</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>立即適用。 「系統預設」遵循Windows，包括高對比。</value></data>
+  <data name="Cmd_Undo" xml:space="preserve"><value>撤銷</value></data>
+  <data name="Cmd_Redo" xml:space="preserve"><value>重做</value></data>
 </root>

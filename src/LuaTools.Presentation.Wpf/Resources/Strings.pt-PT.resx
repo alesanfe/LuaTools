@@ -932,4 +932,6 @@ Cancelar - continuar a transferir</value></data>
   <data name="Settings_Theme_Light" xml:space="preserve"><value>Luz</value></data>
   <data name="Settings_Theme_Dark" xml:space="preserve"><value>Escuro</value></data>
   <data name="Settings_Theme_Hint" xml:space="preserve"><value>Aplica-se imediatamente. "Padrão do sistema" segue o Windows, incluindo o alto contraste.</value></data>
+  <data name="Cmd_Undo" xml:space="preserve"><value>Desfazer</value></data>
+  <data name="Cmd_Redo" xml:space="preserve"><value>Refazer</value></data>
 </root>

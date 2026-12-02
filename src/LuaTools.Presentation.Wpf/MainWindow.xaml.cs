@@ -14,14 +14,16 @@ public sealed partial class MainWindow : Wpf.Ui.Controls.FluentWindow, LuaTools.
 {
     private readonly SettingsService _settings;
     private readonly Services.ShortcutService _shortcuts;
+    private readonly LuaTools.Application.Undo.UndoRedoService _undo;
     private System.Windows.Forms.NotifyIcon? _trayIcon;
     private bool _reallyExiting; // true once the user picks tray "Exit". Lets the close go through
 
     public MainWindow(MainViewModel viewModel, IServiceProvider services, SettingsService settings,
-        Services.ShortcutService shortcuts)
+        Services.ShortcutService shortcuts, LuaTools.Application.Undo.UndoRedoService undo)
     {
         _settings = settings;
         _shortcuts = shortcuts;
+        _undo = undo;
         InitializeComponent();
         DataContext = viewModel;
 
@@ -106,6 +108,14 @@ public sealed partial class MainWindow : Wpf.Ui.Controls.FluentWindow, LuaTools.
         s.Register(Cmd("nav.settings", "Nav_Settings", Key.OemComma, ModifierKeys.Control,
             CommandCategory.Navigation,
             () => { NavigateToSettings(); return Task.CompletedTask; }));
+
+        // UX-UNDO: global undo/redo — every pushable action (rename, …) lands here.
+        s.Register(Cmd("app.undo", "Cmd_Undo", Key.Z, ModifierKeys.Control,
+            CommandCategory.App, () => { _undo.TryUndo(); return Task.CompletedTask; }));
+        s.Register(Cmd("app.redo", "Cmd_Redo", Key.Y, ModifierKeys.Control,
+            CommandCategory.App, () => { _undo.TryRedo(); return Task.CompletedTask; }));
+        s.Register(Cmd("app.redoredo", "Cmd_Redo", Key.Z, ModifierKeys.Control | ModifierKeys.Shift,
+            CommandCategory.App, () => { _undo.TryRedo(); return Task.CompletedTask; }));
 
         // Ctrl+1..8 jump straight to the main pages (nav rail order).
         (Key key, Type page, string nameKey)[] pages =
