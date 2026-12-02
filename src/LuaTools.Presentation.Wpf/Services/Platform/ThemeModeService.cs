@@ -25,11 +25,15 @@ namespace LuaTools.Presentation.Services.Platform;
 /// </summary>
 public sealed class ThemeModeService
 {
+    // The pack URI must name the EXECUTING assembly ("LuaTools"), not the project name —
+    // a stale name here crashes every startup inside ResourceDictionary.Source resolution.
+    private static readonly string SelfAssembly =
+        System.Reflection.Assembly.GetExecutingAssembly().GetName().Name!;
     private static readonly Uri DarkColorsUri = new(
-        "pack://application:,,,/LuaTools.Presentation.Wpf;component/Theme/DarkThemeColors.xaml",
+        $"pack://application:,,,/{SelfAssembly};component/Theme/DarkThemeColors.xaml",
         UriKind.Absolute);
     private static readonly Uri LightColorsUri = new(
-        "pack://application:,,,/LuaTools.Presentation.Wpf;component/Theme/LightThemeColors.xaml",
+        $"pack://application:,,,/{SelfAssembly};component/Theme/LightThemeColors.xaml",
         UriKind.Absolute);
 
     private readonly SettingsService _settings;
