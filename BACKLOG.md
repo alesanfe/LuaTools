@@ -260,7 +260,7 @@ cancelación. 551/553 verde.
 
 **Prioridad:** P1 · **Tamaño:** M · **Componente:** BetterSteamTools
 
-### Estado: mayormente hecho (GUI + DLL configurables; queda firma del índice — SEC-002)
+### Estado: HECHO — la firma del índice (SEC-002) se implementó y publicó después de esta nota
 
 Hecho en la GUI (mismo patrón de SPOF, repo GitHub muerto en vez de dominio):
 
