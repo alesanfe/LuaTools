@@ -1036,9 +1036,17 @@ Hecho:
 
 Pendiente:
 
-- Fijar versiones concretas (hoy se resuelve "latest") — decisión de
-  producto: auto-update es un feature; pinnear exigiría una lista de
-  versiones aprobadas mantenida.
+- **Mecanismo de pins hecho (SUP-003):** `ToolVersionPins` lee
+  `tools-versions.json` (`%AppData%/LuaToolsGui/` gana sobre el archivo
+  shipped junto al exe; `tools-versions.example.json` documenta el
+  formato). Pins por herramienta: `depotdownloader`, `steamless`,
+  `steamautocrack`, `plugin`, `ost`, `bst` — valores = tag de GitHub
+  exacto. Los 5 resolvers (DepotDownloader/Steamless/SteamAutoCrack/
+  PluginInstaller/Unlocker modes) usan `releases/tags/{pin}` cuando hay
+  pin; un pin no descargable conserva la versión instalada (nunca cae a
+  "latest" en silencio). `FixedTag` de `ModeDefinition` sigue teniendo
+  prioridad sobre el pin. Archivo ausente/vacío/corrupto = comportamiento
+  anterior intacto. 7 tests.
 - Hash publicado para steamcmd.zip: Valve no lo publica — mitigado con
   registro de sha + Authenticode.
 

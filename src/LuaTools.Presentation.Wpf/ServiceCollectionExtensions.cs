@@ -41,6 +41,8 @@ public static class ServiceCollectionExtensions
     /// <summary>CACHE-001: disk/RAM caches + the admin registry that manages them uniformly.</summary>
     public static IServiceCollection AddCaching(this IServiceCollection services) => services
         .AddSingleton<CacheService>()
+        // SUP-003: approved tool-version pins (tools-versions.json) — Empty when no file ships.
+        .AddSingleton(LuaTools.Infrastructure.Security.ToolVersionPins.Load())
         .AddSingleton<SteamAppListCache>()
         .AddSingleton<SteamAppInfoCache>()
         .AddSingleton<LuaTools.Infrastructure.Network.SteamGridDbService>()

@@ -9,6 +9,7 @@ using Velopack.Windows;
 using LuaTools.Infrastructure.Network;
 using LuaTools.Infrastructure.Platform;
 using LuaTools.Infrastructure.Caching;
+using LuaTools.Infrastructure.Security;
 using LuaTools.Infrastructure.Configuration;
 using LuaTools.Domain.Depots;
 
@@ -37,10 +38,12 @@ public class SteamAutoCrackService(
     CacheService cache,
     ILogger<SteamAutoCrackService> log,
     IFileSystem? fs = null,
-    IClock? clock = null)
+    IClock? clock = null,
+    ToolVersionPins? pins = null)
 {
     private readonly IFileSystem _fs = fs ?? PhysicalFileSystem.Instance;
     private readonly IClock _clock = clock ?? SystemClock.Instance;
+    private readonly ToolVersionPins _pins = pins ?? ToolVersionPins.Empty;
 
     /// <summary>Where the SAC bundle (exe + bundled Goldberg payload) lives — internal so
     /// <see cref="EmulatorService"/> can reuse the same vetted, hash-verified install instead of
@@ -228,7 +231,7 @@ public class SteamAutoCrackService(
     /// or the release carries no zip; the caller falls back to an existing copy either way.</summary>
     private async Task<(GithubRelease? Release, GithubAsset? Asset)> FetchLatestZipAssetAsync(CancellationToken ct)
     {
-        string url = $"https://api.github.com/repos/{AppConfig.SteamAutoCrackRepo}/releases/latest";
+        string url = ToolVersionPins.ReleaseApiUrl(AppConfig.SteamAutoCrackRepo, _pins.GetPin("steamautocrack"));
         using var res = await gh.SendAsync(url, ct).ConfigureAwait(false);
         if (res is null || !res.IsSuccessStatusCode)
         {
@@ -329,7 +332,7 @@ public class SteamAutoCrackService(
             void RecordAttempt() =>
                 cache.SteamAutoCrackCheckedAtMs = _clock.UtcNow.ToUnixTimeMilliseconds();
 
-            string url = $"https://api.github.com/repos/{AppConfig.SteamAutoCrackRepo}/releases/latest";
+            string url = ToolVersionPins.ReleaseApiUrl(AppConfig.SteamAutoCrackRepo, _pins.GetPin("steamautocrack"));
             using var res = await gh.SendAsync(url, ct).ConfigureAwait(false);
             if (res is null || !res.IsSuccessStatusCode) { RecordAttempt(); return false; }
 

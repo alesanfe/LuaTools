@@ -6,6 +6,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization.Metadata;
 using LuaTools.Domain;
+using LuaTools.Infrastructure.Security;
 
 namespace LuaTools.Infrastructure.Platform;
 
@@ -27,10 +28,12 @@ namespace LuaTools.Infrastructure.Platform;
 /// redundancy needed anymore.
 /// </summary>
 public class PluginInstallerService(SteamService steam, GithubProxy gh, CefInjectorService injector,
-    IFileSystem? fs = null, IClock? clock = null, IAppStrings? strings = null)
+    IFileSystem? fs = null, IClock? clock = null, IAppStrings? strings = null,
+    ToolVersionPins? pins = null)
 {
     private readonly IFileSystem _fs = fs ?? PhysicalFileSystem.Instance;
     private readonly IClock _clock = clock ?? SystemClock.Instance;
+    private readonly ToolVersionPins _pins = pins ?? ToolVersionPins.Empty;
     private readonly IAppStrings _strings = strings ?? NullAppStrings.Instance;
 
     private static readonly JsonSerializerOptions JsonOpts = new() { PropertyNameCaseInsensitive = true };
@@ -236,7 +239,8 @@ public class PluginInstallerService(SteamService steam, GithubProxy gh, CefInjec
     public async Task<GithubRelease?> FetchLatestAsync(bool force, CancellationToken ct = default)
     {
         if (!force && _cachedLatest is not null) return _cachedLatest;
-        string url = $"https://api.github.com/repos/{AppConfig.PluginReleasesOwner}/{AppConfig.PluginReleasesRepo}/releases/latest";
+        string ownerRepo = $"{AppConfig.PluginReleasesOwner}/{AppConfig.PluginReleasesRepo}";
+        string url = ToolVersionPins.ReleaseApiUrl(ownerRepo, _pins.GetPin("plugin"));
         try
         {
             using var res = await gh.SendAsync(url, ct).ConfigureAwait(false);

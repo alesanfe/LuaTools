@@ -19,8 +19,12 @@ public partial class UnlockerService {
             && _clock.UtcNow.UtcDateTime - cached.fetchedAt < CacheTtl)
             return cached.release;
 
-        string url = def.FixedTag is not null
-            ? $"https://api.github.com/repos/{def.Owner}/{def.Repo}/releases/tags/{def.FixedTag}"
+        // SUP-003: per-mode pins key on the mode name ("ost"/"bst"); Custom manages its own.
+        string? pinKey = def.Mode is UnlockerMode.Ost or UnlockerMode.Bst
+            ? def.Mode.ToString().ToLowerInvariant() : null;
+        string? tag = def.FixedTag ?? (pinKey is null ? null : _pins.GetPin(pinKey));
+        string url = tag is not null
+            ? $"https://api.github.com/repos/{def.Owner}/{def.Repo}/releases/tags/{tag}"
             : $"https://api.github.com/repos/{def.Owner}/{def.Repo}/releases/latest";
         try
         {

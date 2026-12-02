@@ -3,6 +3,7 @@ using System.IO;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using LuaTools.Domain;
+using LuaTools.Infrastructure.Security;
 
 using System.Globalization;
 namespace LuaTools.Infrastructure.Platform;
@@ -15,8 +16,10 @@ namespace LuaTools.Infrastructure.Platform;
 /// active mode persists in settings.
 /// </summary>
 public partial class UnlockerService(SteamService steam, SettingsService settings, CacheService cache, GithubProxy gh,
-    IClock? clock = null, IFileSystem? fs = null, IAppStrings? strings = null)
+    IClock? clock = null, IFileSystem? fs = null, IAppStrings? strings = null,
+    ToolVersionPins? pins = null)
 {
+    private readonly ToolVersionPins _pins = pins ?? ToolVersionPins.Empty;
     private static readonly JsonSerializerOptions JsonOpts = new() { PropertyNameCaseInsensitive = true };
 
     // S6444: config files are user-controlled input — bound every match so a hostile toml can't ReDoS the UI thread.

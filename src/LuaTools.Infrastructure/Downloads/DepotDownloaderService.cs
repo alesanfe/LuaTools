@@ -8,6 +8,7 @@ using LuaTools.Domain;
 using LuaTools.Domain.Depots;
 using LuaTools.Domain.Downloads;
 using LuaTools.Infrastructure.Downloads.DepotKeys;
+using LuaTools.Infrastructure.Security;
 using Microsoft.Extensions.Logging;
 
 namespace LuaTools.Infrastructure.Downloads;
@@ -20,10 +21,12 @@ public partial class DepotDownloaderService(
     ILogger<DepotDownloaderService> log,
     IClock? clock = null,
     IFileSystem? fs = null,
-    DepotKeyResolver? keyResolver = null)
+    DepotKeyResolver? keyResolver = null,
+    ToolVersionPins? pins = null)
 {
     private readonly IClock _clock = clock ?? SystemClock.Instance;
     private readonly IFileSystem _fs = fs ?? PhysicalFileSystem.Instance;
+    private readonly ToolVersionPins _pins = pins ?? ToolVersionPins.Empty;
 
     /// <summary>The LT-KEYS-002 chain. DI injects the registered providers; a manually built
     /// service (tests, static call sites) gets the same default chain here.</summary>
@@ -184,13 +187,28 @@ public partial class DepotDownloaderService(
     private async Task<(GithubRelease Release, GithubAsset Asset)?> ResolveLatestReleaseAsync(CancellationToken ct)
     {
         bool have = _fs.FileExists(ExePath);
+        string? pin = _pins.GetPin("depotdownloader");
+        if (pin is not null)
+        {
+            // SUP-003: a pin is a promise — when it's already installed there is nothing to
+            // resolve, and an unfetchable pin must NOT silently fall back to "latest".
+            if (have && string.Equals(pin, cache.DepotDownloaderVersion, StringComparison.Ordinal))
+                return null;
+            var pinned = await FetchReleaseApiAsync(
+                ToolVersionPins.ReleaseApiUrl(AppConfig.DepotDownloaderRepo, pin), ct)
+                .ConfigureAwait(false);
+            return pinned;
+        }
+
         var latestTag = await gh.LatestTagAsync(AppConfig.DepotDownloaderRepo, ct).ConfigureAwait(false);
         if (have && !string.IsNullOrEmpty(cache.DepotDownloaderVersion)
                 && latestTag is not null
                 && string.Equals(latestTag, cache.DepotDownloaderVersion, StringComparison.Ordinal))
             return null; // already current — caller treats null-with-tool as "keep existing"
 
-        var viaApi = await FetchLatestViaApiAsync(ct).ConfigureAwait(false);
+        var viaApi = await FetchReleaseApiAsync(
+            $"https://api.github.com/repos/{AppConfig.DepotDownloaderRepo}/releases/latest", ct)
+            .ConfigureAwait(false);
         if (viaApi is { } v) return v;
 
         if (latestTag is not { } tag) return null; // atom failed AND api failed → nothing reliable to name
@@ -203,10 +221,9 @@ public partial class DepotDownloaderService(
         return (new GithubRelease { TagName = tag, Assets = [asset] }, asset);
     }
 
-    /// <summary>releases/latest via the conditional (etag) GET — the digest-bearing asset list.</summary>
-    private async Task<(GithubRelease Release, GithubAsset Asset)?> FetchLatestViaApiAsync(CancellationToken ct)
+    /// <summary>Conditional (etag) GET on a release endpoint — the digest-bearing asset list.</summary>
+    private async Task<(GithubRelease Release, GithubAsset Asset)?> FetchReleaseApiAsync(string url, CancellationToken ct)
     {
-        string url = $"https://api.github.com/repos/{AppConfig.DepotDownloaderRepo}/releases/latest";
         using var res = await gh.SendAsync(url, ct).ConfigureAwait(false);
         if (res is null || !res.IsSuccessStatusCode)
         {

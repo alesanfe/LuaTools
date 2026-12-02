@@ -6,6 +6,7 @@ using LuaTools.Domain;
 using LuaTools.Infrastructure.Network;
 using LuaTools.Infrastructure.Platform;
 using LuaTools.Infrastructure.Caching;
+using LuaTools.Infrastructure.Security;
 using LuaTools.Infrastructure.Configuration;
 using LuaTools.Domain.Depots;
 
@@ -20,10 +21,11 @@ namespace LuaTools.Infrastructure.Processes;
 /// first. Steamless silently no-ops on exes without DRM, so over-selection is harmless.
 /// </summary>
 public class SteamlessService(GithubProxy gh, SteamLibraryService library, SteamDepotInfo depots, CacheService cache,
-    IFileSystem? fs = null, IClock? clock = null)
+    IFileSystem? fs = null, IClock? clock = null, ToolVersionPins? pins = null)
 {
     private readonly IFileSystem _fs = fs ?? PhysicalFileSystem.Instance;
     private readonly IClock _clock = clock ?? SystemClock.Instance;
+    private readonly ToolVersionPins _pins = pins ?? ToolVersionPins.Empty;
 
     private static readonly string ToolDir =
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "LuaToolsGui", "steamless");
@@ -110,7 +112,7 @@ public class SteamlessService(GithubProxy gh, SteamLibraryService library, Steam
     /// or the release carries no zip; the caller falls back to an existing copy either way.</summary>
     private async Task<(GithubRelease? Release, GithubAsset? Asset)> FetchLatestZipAssetAsync(CancellationToken ct)
     {
-        string url = $"https://api.github.com/repos/{AppConfig.SteamlessRepo}/releases/latest";
+        string url = ToolVersionPins.ReleaseApiUrl(AppConfig.SteamlessRepo, _pins.GetPin("steamless"));
         using var res = await gh.SendAsync(url, ct).ConfigureAwait(false);
         if (res is null || !res.IsSuccessStatusCode)
             return (null, null);
