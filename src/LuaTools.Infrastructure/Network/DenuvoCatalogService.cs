@@ -48,11 +48,16 @@ public sealed class DenuvoCatalogService
         _path = path;
     }
 
+    /// <summary>Upper bound for one catalog fetch. These are small JSON documents, so a slower
+    /// answer means the host is unreachable — the last-good disk snapshot beats a page held
+    /// hostage by a dead provider (the clients' download-grade 5-minute timeout used to do that).</summary>
+    private static readonly TimeSpan FetchTimeout = TimeSpan.FromSeconds(15);
+
     /// <summary>Every game with at least one fix, plus tags. API first; the last good snapshot on
     /// any failure. Null only when nothing has ever been fetched.</summary>
     public async Task<DenuvoListingsResponse?> GetListingsAsync(CancellationToken ct = default)
     {
-        var live = await SafeCallAsync(() => _listings(ct)).ConfigureAwait(false);
+        var live = await FetchAsync(ct, _listings).ConfigureAwait(false);
         if (live is not null) { Update(c => c.ListingsJson = Serialize(live)); return live; }
         return Cached(c => c.ListingsJson, s => Deserialize<DenuvoListingsResponse>(s));
     }
@@ -61,7 +66,7 @@ public sealed class DenuvoCatalogService
     /// nothing cached for this appid.</summary>
     public async Task<DenuvoFixesResponse?> GetFixesAsync(string appid, CancellationToken ct = default)
     {
-        var live = await SafeCallAsync(() => _fixes(appid, ct)).ConfigureAwait(false);
+        var live = await FetchAsync(ct, t => _fixes(appid, t)).ConfigureAwait(false);
         if (live is not null) { Update(c => c.FixesJson[appid] = Serialize(live)); return live; }
         return Cached(c => c.FixesJson.TryGetValue(appid, out var j) ? j : null,
             s => Deserialize<DenuvoFixesResponse>(s));
@@ -72,16 +77,25 @@ public sealed class DenuvoCatalogService
     /// Null when no fetch delegate is wired and nothing was ever cached.</summary>
     public async Task<IReadOnlyList<RyuuFixGame>?> GetRyuuGamesAsync(CancellationToken ct = default)
     {
-        var live = _ryuuFixes is null ? null
-            : await SafeCallAsync(() => _ryuuFixes(ct)).ConfigureAwait(false);
+        var live = _ryuuFixes is null ? null : await FetchAsync(ct, _ryuuFixes).ConfigureAwait(false);
         if (live is not null) { Update(c => c.RyuuJson = live); return RyuuFixCatalog.Parse(live); }
         return Cached(c => c.RyuuJson, RyuuFixCatalog.Parse);
     }
 
-    private static async Task<T?> SafeCallAsync<T>(Func<Task<T?>> call) where T : class
+    /// <summary>Run one catalog fetch under <see cref="FetchTimeout"/>. The timeout token is what
+    /// reaches the HTTP layer; the caller's token still wins — a real cancellation rethrows,
+    /// a timeout reads as "unreachable" and falls through to the disk snapshot.</summary>
+    private static async Task<T?> FetchAsync<T>(CancellationToken ct, Func<CancellationToken, Task<T?>> call) where T : class
+    {
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        timeout.CancelAfter(FetchTimeout);
+        return await SafeCallAsync(() => call(timeout.Token), ct).ConfigureAwait(false);
+    }
+
+    private static async Task<T?> SafeCallAsync<T>(Func<Task<T?>> call, CancellationToken ct) where T : class
     {
         try { return await call().ConfigureAwait(false); }
-        catch (OperationCanceledException) { throw; }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
         catch { return null; }
     }
 

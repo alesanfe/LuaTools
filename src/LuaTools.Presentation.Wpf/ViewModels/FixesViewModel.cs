@@ -172,46 +172,62 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
 
     // ── Load ─────────────────────────────────────────────────────────
 
+    /// <summary>True while a LoadAsync is in flight — including the external-catalog merge
+    /// phase, where <see cref="PagedListViewModel{T}.IsLoading"/> is already false so the
+    /// grid can paint. Guards Refresh/second navigations from double-loading.</summary>
+    private bool _loadInFlight;
+
+    /// <summary>Upper bound for the keyed-provider catalog fetch that runs outside
+    /// <see cref="Infrastructure.Network.DenuvoCatalogService"/> (same 15s policy as the
+    /// catalog's own fetches — a dead provider must not hold the page).</summary>
+    private static readonly TimeSpan ExternalFetchTimeout = TimeSpan.FromSeconds(15);
+
     /// <summary>Load the games list once per session.</summary>
     /// <param name="force">True to re-fetch even if already loaded (the Refresh button); otherwise the
     /// listing loads once per session.</param>
     public async Task LoadAsync(bool force = false)
     {
-        if (!force && _allGames.Count > 0) return; // load once per session
+        if (_loadInFlight || (!force && _allGames.Count > 0)) return; // load once per session
+        _loadInFlight = true;
         IsLoading = true;
         try
         {
+            // The primary listing, the external catalogs and the local install scan are
+            // independent — start them together so an unreachable provider costs its own
+            // timeout instead of serializing ahead of (or behind) everything else.
+            var listingsTask = _catalog is not null
+                ? _catalog.GetListingsAsync()
+                : api.GetDenuvoListingsAsync();
+            var ryuuTask = _catalog?.GetRyuuGamesAsync();
+            var dexTask = FetchDexGamesAsync();
+            var installedTask = ScanInstalledAsync();
+
             // Catalog service = API first, last-good disk snapshot when the backend can't answer.
             // Falls back to the raw client in tests where no catalog is injected.
-            var data = _catalog is not null
-                ? await _catalog.GetListingsAsync()
-                : await api.GetDenuvoListingsAsync();
+            var data = await listingsTask;
             if (data is null)
             {
                 EmptyMessage = Resources.Strings.Fixes_Err_Load;
-                return;
+                return; // side tasks are fault-proof — they finish harmlessly in the background
             }
 
-            _allGames = data.Games.Select(g => new FixGameCardVm(g)).ToList();
-            Tags.Clear();
-            foreach (var t in data.Tags) Tags.Add(new TagPillVm(t));
+            // "My games" filter source: the same stplug-in scan the Manage page uses, so the toggle
+            // shows only games the user actually added. Started above — it overlapped the fetches.
+            _installedAppIds = await installedTask;
+            ApplyPrimaryListing(data);
+
+            ApplyFilter();
+            // Progressive render: the primary listing is on screen — release the skeleton
+            // before the external catalogs merge (a second ApplyFilter repaints the grid).
+            // An empty primary keeps loading: externals may still fill the page.
+            if (_allGames.Count > 0) IsLoading = false;
 
             // External keyed catalogs merged into the same grid: Ryuu's fixes.json is keyless and
             // disk-cached; ManifestDeX only lists when the user's key is configured. Games already
             // listed by lua.tools keep their row — the extra fixes join them inside the flyout.
-            await MergeExternalCatalogsAsync();
-
-            // "My games" filter source: the same stplug-in scan the Manage page uses, so the toggle
-            // shows only games the user actually added. Scanned once per listing load.
-            _installedAppIds = steam.StPlugInDir is { } dir
-                ? await Task.Run(() => LuaInstaller.EnumerateInstalled(dir).Select(i => i.AppId).ToHashSet())
-                : [];
-            OnPropertyChanged(nameof(MyGamesHint));
-
-            // PAT-003: stamp the "in library" chip now that the installed set is known.
-            foreach (var g in _allGames)
-                g.IsInLibrary = long.TryParse(g.AppId, CultureInfo.InvariantCulture, out long id) && _installedAppIds.Contains(id);
-
+            var ryuu = ryuuTask is null ? null : await ryuuTask;
+            var dex = await dexTask;
+            MergeExternalCatalogs(ryuu, dex);
             ApplyFilter();
             if (_allGames.Count == 0) EmptyMessage = Resources.Strings.Fixes_Empty_None;
         }
@@ -223,28 +239,66 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
         {
             IsLoading = false;
             Loaded = true; // gates the filter pills: they appear only once the listing settled
+            _loadInFlight = false;
         }
+    }
+
+    /// <summary>Build the game grid + tag pills from the listing response and stamp the
+    /// "in library" chips against the install scan awaited by the caller.</summary>
+    private void ApplyPrimaryListing(DenuvoListingsResponse data)
+    {
+        _allGames = data.Games.Select(g => new FixGameCardVm(g)).ToList();
+        Tags.Clear();
+        foreach (var t in data.Tags) Tags.Add(new TagPillVm(t));
+
+        OnPropertyChanged(nameof(MyGamesHint));
+
+        // PAT-003: stamp the "in library" chip now that the installed set is known.
+        foreach (var g in _allGames)
+            g.IsInLibrary = long.TryParse(g.AppId, CultureInfo.InvariantCulture, out long id) && _installedAppIds.Contains(id);
+    }
+
+    /// <summary>The stplug-in install scan — file I/O kept off the UI thread. A locked or
+    /// missing folder just means "no installed games", never a failed listing.</summary>
+    private async Task<HashSet<long>> ScanInstalledAsync()
+    {
+        if (steam.StPlugInDir is not { } dir) return [];
+        try
+        {
+            return await Task.Run(() => LuaInstaller.EnumerateInstalled(dir).Select(i => i.AppId).ToHashSet());
+        }
+        catch { return []; }
+    }
+
+    /// <summary>ManifestDeX catalog fetch — only when the user configured a key. Bounded by
+    /// <see cref="ExternalFetchTimeout"/> and failure-proof: a keyed provider must never
+    /// blank the primary listing (its ApiException used to escape "null on any failure").</summary>
+    private async Task<IReadOnlyList<RyuuFixGame>?> FetchDexGamesAsync()
+    {
+        if (_manifestDex is null || settings.KeyFor(ManifestDexService.KeyId) is not { } key)
+            return null;
+        using var timeout = new CancellationTokenSource(ExternalFetchTimeout);
+        try { return await _manifestDex.GetFixGamesAsync(key, timeout.Token); }
+        catch { return null; }
     }
 
     /// appid → synthesized fix rows for keyed providers (Ryuu's keyless catalog + ManifestDeX
     /// keyed lists). Rebuilt on every listing load; consumed by OpenGameAsync.
     private readonly Dictionary<long, List<(string Source, RyuuFixEntry Entry)>> _externalFixes = new();
 
-    /// <summary>Pull the keyed-provider catalogs and merge them into the just-built game grid.
+    /// <summary>Merge the fetched external catalogs into the just-built game grid.
     /// Ryuu is keyless (disk-cached); ManifestDeX only lists when the user has a key configured.
     /// Games lua.tools already lists keep their row — the external fixes join inside the flyout.</summary>
-    private async Task MergeExternalCatalogsAsync()
+    private void MergeExternalCatalogs(
+        IReadOnlyList<RyuuFixGame>? ryuu,
+        IReadOnlyList<RyuuFixGame>? dex)
     {
         _externalFixes.Clear();
         var listed = _allGames.Select(g => g.AppId).ToHashSet(StringComparer.Ordinal);
         var knownTags = Tags.Select(t => t.Id).ToHashSet(StringComparer.Ordinal);
 
-        var ryuu = _catalog is not null ? await _catalog.GetRyuuGamesAsync() : null;
         Merge(ryuu, "ryuu");
-
-        if (_manifestDex is not null
-            && settings.KeyFor(Infrastructure.Sources.ManifestDexService.KeyId) is { } dexKey)
-            Merge(await _manifestDex.GetFixGamesAsync(dexKey), "manifestdex");
+        Merge(dex, "manifestdex");
 
         void Merge(IReadOnlyList<RyuuFixGame>? games, string source)
         {
@@ -280,6 +334,7 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
     [RelayCommand(CanExecute = nameof(IsBackendReachable))]
     private Task RefreshAsync() => RefreshWithCooldownAsync(async () =>
     {
+        if (_loadInFlight) return; // a load/merge is already running — don't toast a no-op
         if (SearchText.Length > 0) SearchText = ""; // reset filter → full list visible
         if (SelectedTagId is not null) SelectTag(SelectedTagId); // clear active tag (toggles off)
         if (MyGamesOnly) MyGamesOnly = false; // ditto for the "my games" filter
