@@ -937,4 +937,20 @@
   <data name="Settings_ProviderKey_Clear" xml:space="preserve"><value>واضح</value></data>
   <data name="Settings_ProviderKey_Saved" xml:space="preserve"><value>تم حفظ المفتاح.</value></data>
   <data name="Settings_ProviderKey_Cleared" xml:space="preserve"><value>تم مسح المفتاح.</value></data>
+  <data name="Cmd_Palette" xml:space="preserve"><value>لوحة الأوامر</value></data>
+  <data name="Cmd_Search" xml:space="preserve"><value>أوامر البحث</value></data>
+  <data name="Cmd_Shortcuts" xml:space="preserve"><value>اختصارات لوحة المفاتيح</value></data>
+  <data name="Cmd_Refresh" xml:space="preserve"><value>تحديث</value></data>
+  <data name="Cmd_Rename" xml:space="preserve"><value>إعادة تسمية</value></data>
+  <data name="Cmd_Delete" xml:space="preserve"><value>حذف</value></data>
+  <data name="CmdCat_Navigation" xml:space="preserve"><value>الملاحة</value></data>
+  <data name="CmdCat_Search" xml:space="preserve"><value>بحث</value></data>
+  <data name="CmdCat_View" xml:space="preserve"><value>هذه الصفحة</value></data>
+  <data name="CmdCat_App" xml:space="preserve"><value>التطبيق</value></data>
+  <data name="CmdPalette_Search" xml:space="preserve"><value>أوامر البحث...</value></data>
+  <data name="CmdPalette_Results" xml:space="preserve"><value>الأوامر</value></data>
+  <data name="CmdPalette_NoResults" xml:space="preserve"><value>لا توجد أوامر مطابقة</value></data>
+  <data name="CmdPalette_Footer" xml:space="preserve"><value>اكتب للتصفية · أدخل للتشغيل · Esc للإغلاق</value></data>
+  <data name="Help_Shortcuts_Title" xml:space="preserve"><value>اختصارات لوحة المفاتيح</value></data>
+  <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>تم إنشاؤه من سجل الأوامر النشط - وهو متزامن دائمًا مع ما يعمل.</value></data>
 </root>

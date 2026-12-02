@@ -911,4 +911,20 @@
   <data name="Settings_ProviderKey_Clear" xml:space="preserve"><value>Καθαρό</value></data>
   <data name="Settings_ProviderKey_Saved" xml:space="preserve"><value>Το κλειδί αποθηκεύτηκε.</value></data>
   <data name="Settings_ProviderKey_Cleared" xml:space="preserve"><value>Το κλειδί διαγράφηκε.</value></data>
+  <data name="Cmd_Palette" xml:space="preserve"><value>Παλέτα εντολών</value></data>
+  <data name="Cmd_Search" xml:space="preserve"><value>Εντολές αναζήτησης</value></data>
+  <data name="Cmd_Shortcuts" xml:space="preserve"><value>Συντομεύσεις πληκτρολογίου</value></data>
+  <data name="Cmd_Refresh" xml:space="preserve"><value>Ανανέωση</value></data>
+  <data name="Cmd_Rename" xml:space="preserve"><value>Μετονομασία</value></data>
+  <data name="Cmd_Delete" xml:space="preserve"><value>Διαγραφή</value></data>
+  <data name="CmdCat_Navigation" xml:space="preserve"><value>Πλοήγηση</value></data>
+  <data name="CmdCat_Search" xml:space="preserve"><value>Αναζήτηση</value></data>
+  <data name="CmdCat_View" xml:space="preserve"><value>Αυτή η σελίδα</value></data>
+  <data name="CmdCat_App" xml:space="preserve"><value>App</value></data>
+  <data name="CmdPalette_Search" xml:space="preserve"><value>Εντολές αναζήτησης…</value></data>
+  <data name="CmdPalette_Results" xml:space="preserve"><value>Εντολές</value></data>
+  <data name="CmdPalette_NoResults" xml:space="preserve"><value>Δεν υπάρχουν αντίστοιχες εντολές</value></data>
+  <data name="CmdPalette_Footer" xml:space="preserve"><value>Πληκτρολογήστε για φιλτράρισμα · Enter για εκτέλεση · Esc για κλείσιμο</value></data>
+  <data name="Help_Shortcuts_Title" xml:space="preserve"><value>Συντομεύσεις πληκτρολογίου</value></data>
+  <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>Δημιουργήθηκε από το ενεργό μητρώο εντολών — πάντα σε συγχρονισμό με αυτό που λειτουργεί.</value></data>
 </root>

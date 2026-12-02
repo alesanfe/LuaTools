@@ -15,13 +15,19 @@ public partial class FixesView : UserControl
 {
     private readonly FixesViewModel _viewModel;
 
-    public FixesView(FixesViewModel viewModel)
+    public FixesView(FixesViewModel viewModel, ShortcutService shortcuts)
     {
         InitializeComponent();
         DataContext = _viewModel = viewModel;
         // On a page change, jump the grid back to the top (the new page starts fresh).
         _viewModel.ScrollToTop = () => VisualTree.ScrollToTop(GameScroller);
         Loaded += (_, _) => _ = _viewModel.LoadAsync();
+
+        // UX-KEY: page-scoped F5 refresh — only fires while this page is the active context.
+        shortcuts.Register(new AppCommand("fixes.refresh", "Cmd_Refresh", Key.F5,
+            Context: nameof(FixesView), Category: CommandCategory.View,
+            CanExecute: () => _viewModel.RefreshCommand.CanExecute(null),
+            Execute: () => _viewModel.RefreshCommand.ExecuteAsync(null)));
         // A11Y-001: Escape dismisses the detail flyout — wired in XAML via local:DismissOnEscape.
 
         // Markdig.Wpf wires each link's Click to this command (parameter = the URL). Open it in the

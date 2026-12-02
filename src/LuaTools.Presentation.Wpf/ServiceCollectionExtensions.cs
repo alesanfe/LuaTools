@@ -234,6 +234,9 @@ public static class ServiceCollectionExtensions
             .AddSingleton<PluginViewModel>()
             .AddSingleton<OnboardingViewModel>()
             .AddSingleton<NotificationsViewModel>()
+            .AddSingleton<Services.ShortcutService>()
+            .AddSingleton<CommandPaletteViewModel>()
+            .AddSingleton<ShortcutCheatSheetViewModel>()
             .AddSingleton<MainViewModel>();
         return services;
     }

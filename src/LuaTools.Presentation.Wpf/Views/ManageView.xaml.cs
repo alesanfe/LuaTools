@@ -9,7 +9,7 @@ public partial class ManageView : UserControl
 {
     private readonly ManageViewModel _viewModel;
 
-    public ManageView(ManageViewModel viewModel)
+    public ManageView(ManageViewModel viewModel, Services.ShortcutService shortcuts)
     {
         InitializeComponent();
         DataContext = _viewModel = viewModel;
@@ -18,6 +18,12 @@ public partial class ManageView : UserControl
         // Re-scan stplug-in each time the page is shown (lua files change as games are added).
         Loaded += (_, _) => _ = _viewModel.LoadAsync();
         // A11Y-001: Escape dismisses the detail flyout — wired in XAML via local:DismissOnEscape.
+
+        // UX-KEY: page-scoped F5 refresh.
+        shortcuts.Register(new Services.AppCommand("manage.refresh", "Cmd_Refresh", System.Windows.Input.Key.F5,
+            Context: nameof(ManageView), Category: Services.CommandCategory.View,
+            CanExecute: () => _viewModel.RefreshCommand.CanExecute(null),
+            Execute: () => _viewModel.RefreshCommand.ExecuteAsync(null)));
     }
 
     // Both fire as a virtualized tile is realized/scrolled into view. Resolve its cover.

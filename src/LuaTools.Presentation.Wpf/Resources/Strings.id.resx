@@ -911,4 +911,20 @@ Batal - lanjutkan mengunduh</value></data>
   <data name="Settings_ProviderKey_Clear" xml:space="preserve"><value>Jelas</value></data>
   <data name="Settings_ProviderKey_Saved" xml:space="preserve"><value>Kunci disimpan.</value></data>
   <data name="Settings_ProviderKey_Cleared" xml:space="preserve"><value>Kunci dibersihkan.</value></data>
+  <data name="Cmd_Palette" xml:space="preserve"><value>Palet perintah</value></data>
+  <data name="Cmd_Search" xml:space="preserve"><value>Perintah pencarian</value></data>
+  <data name="Cmd_Shortcuts" xml:space="preserve"><value>Pintasan keyboard</value></data>
+  <data name="Cmd_Refresh" xml:space="preserve"><value>Segarkan</value></data>
+  <data name="Cmd_Rename" xml:space="preserve"><value>Ganti nama</value></data>
+  <data name="Cmd_Delete" xml:space="preserve"><value>Hapus</value></data>
+  <data name="CmdCat_Navigation" xml:space="preserve"><value>Navigasi</value></data>
+  <data name="CmdCat_Search" xml:space="preserve"><value>Cari</value></data>
+  <data name="CmdCat_View" xml:space="preserve"><value>Halaman ini</value></data>
+  <data name="CmdCat_App" xml:space="preserve"><value>Aplikasi</value></data>
+  <data name="CmdPalette_Search" xml:space="preserve"><value>Perintah pencarian…</value></data>
+  <data name="CmdPalette_Results" xml:space="preserve"><value>Perintah</value></data>
+  <data name="CmdPalette_NoResults" xml:space="preserve"><value>Tidak ada perintah yang cocok</value></data>
+  <data name="CmdPalette_Footer" xml:space="preserve"><value>Ketik untuk memfilter · Enter untuk menjalankan · Esc untuk menutup</value></data>
+  <data name="Help_Shortcuts_Title" xml:space="preserve"><value>Pintasan keyboard</value></data>
+  <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>Dihasilkan dari registri perintah aktif — selalu sinkron dengan apa yang berfungsi.</value></data>
 </root>

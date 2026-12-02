@@ -911,4 +911,20 @@ Annulla - continua a scaricare</value></data>
   <data name="Settings_ProviderKey_Clear" xml:space="preserve"><value>Chiaro</value></data>
   <data name="Settings_ProviderKey_Saved" xml:space="preserve"><value>Chiave salvata.</value></data>
   <data name="Settings_ProviderKey_Cleared" xml:space="preserve"><value>Chiave cancellata.</value></data>
+  <data name="Cmd_Palette" xml:space="preserve"><value>Tavolozza dei comandi</value></data>
+  <data name="Cmd_Search" xml:space="preserve"><value>Comandi di ricerca</value></data>
+  <data name="Cmd_Shortcuts" xml:space="preserve"><value>Scorciatoie da tastiera</value></data>
+  <data name="Cmd_Refresh" xml:space="preserve"><value>Aggiorna</value></data>
+  <data name="Cmd_Rename" xml:space="preserve"><value>Rinominare</value></data>
+  <data name="Cmd_Delete" xml:space="preserve"><value>Elimina</value></data>
+  <data name="CmdCat_Navigation" xml:space="preserve"><value>Navigazione</value></data>
+  <data name="CmdCat_Search" xml:space="preserve"><value>Cerca</value></data>
+  <data name="CmdCat_View" xml:space="preserve"><value>Questa pagina</value></data>
+  <data name="CmdCat_App" xml:space="preserve"><value>App</value></data>
+  <data name="CmdPalette_Search" xml:space="preserve"><value>Comandi di ricerca...</value></data>
+  <data name="CmdPalette_Results" xml:space="preserve"><value>Comandi</value></data>
+  <data name="CmdPalette_NoResults" xml:space="preserve"><value>Nessun comando corrispondente</value></data>
+  <data name="CmdPalette_Footer" xml:space="preserve"><value>Digita per filtrare · Invio per eseguire · Esc per chiudere</value></data>
+  <data name="Help_Shortcuts_Title" xml:space="preserve"><value>Scorciatoie da tastiera</value></data>
+  <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>Generato dal registro dei comandi attivo: sempre sincronizzato con ciò che funziona.</value></data>
 </root>

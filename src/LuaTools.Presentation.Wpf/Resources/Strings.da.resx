@@ -911,4 +911,20 @@ Annuller - fortsæt download</value></data>
   <data name="Settings_ProviderKey_Clear" xml:space="preserve"><value>Ryd</value></data>
   <data name="Settings_ProviderKey_Saved" xml:space="preserve"><value>Nøglen er gemt.</value></data>
   <data name="Settings_ProviderKey_Cleared" xml:space="preserve"><value>Nøglen er ryddet.</value></data>
+  <data name="Cmd_Palette" xml:space="preserve"><value>Kommandopalet</value></data>
+  <data name="Cmd_Search" xml:space="preserve"><value>Søg kommandoer</value></data>
+  <data name="Cmd_Shortcuts" xml:space="preserve"><value>Tastaturgenveje</value></data>
+  <data name="Cmd_Refresh" xml:space="preserve"><value>Opdater</value></data>
+  <data name="Cmd_Rename" xml:space="preserve"><value>Omdøb</value></data>
+  <data name="Cmd_Delete" xml:space="preserve"><value>Slet</value></data>
+  <data name="CmdCat_Navigation" xml:space="preserve"><value>Navigation</value></data>
+  <data name="CmdCat_Search" xml:space="preserve"><value>Søg</value></data>
+  <data name="CmdCat_View" xml:space="preserve"><value>Denne side</value></data>
+  <data name="CmdCat_App" xml:space="preserve"><value>App</value></data>
+  <data name="CmdPalette_Search" xml:space="preserve"><value>Søgekommandoer...</value></data>
+  <data name="CmdPalette_Results" xml:space="preserve"><value>Kommandoer</value></data>
+  <data name="CmdPalette_NoResults" xml:space="preserve"><value>Ingen matchende kommandoer</value></data>
+  <data name="CmdPalette_Footer" xml:space="preserve"><value>Skriv for at filtrere · Enter for at køre · Esc for at lukke</value></data>
+  <data name="Help_Shortcuts_Title" xml:space="preserve"><value>Tastaturgenveje</value></data>
+  <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>Genereret fra det aktive kommandoregister - altid synkroniseret med det, der virker.</value></data>
 </root>

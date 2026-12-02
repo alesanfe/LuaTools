@@ -911,4 +911,20 @@
   <data name="Settings_ProviderKey_Clear" xml:space="preserve"><value>ясно</value></data>
   <data name="Settings_ProviderKey_Saved" xml:space="preserve"><value>Ключът е запазен.</value></data>
   <data name="Settings_ProviderKey_Cleared" xml:space="preserve"><value>Ключът е изчистен.</value></data>
+  <data name="Cmd_Palette" xml:space="preserve"><value>Командна палитра</value></data>
+  <data name="Cmd_Search" xml:space="preserve"><value>Команди за търсене</value></data>
+  <data name="Cmd_Shortcuts" xml:space="preserve"><value>Клавишни комбинации</value></data>
+  <data name="Cmd_Refresh" xml:space="preserve"><value>Опресняване</value></data>
+  <data name="Cmd_Rename" xml:space="preserve"><value>Преименуване</value></data>
+  <data name="Cmd_Delete" xml:space="preserve"><value>Изтриване</value></data>
+  <data name="CmdCat_Navigation" xml:space="preserve"><value>Навигация</value></data>
+  <data name="CmdCat_Search" xml:space="preserve"><value>Търсене</value></data>
+  <data name="CmdCat_View" xml:space="preserve"><value>Тази страница</value></data>
+  <data name="CmdCat_App" xml:space="preserve"><value>Приложение</value></data>
+  <data name="CmdPalette_Search" xml:space="preserve"><value>Команди за търсене...</value></data>
+  <data name="CmdPalette_Results" xml:space="preserve"><value>Команди</value></data>
+  <data name="CmdPalette_NoResults" xml:space="preserve"><value>Няма съответстващи команди</value></data>
+  <data name="CmdPalette_Footer" xml:space="preserve"><value>Въведете за филтриране · Enter за стартиране · Esc за затваряне</value></data>
+  <data name="Help_Shortcuts_Title" xml:space="preserve"><value>Клавишни комбинации</value></data>
+  <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>Генерирано от активния регистър на командите — винаги в синхрон с това, което работи.</value></data>
 </root>

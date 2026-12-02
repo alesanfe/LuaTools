@@ -757,6 +757,7 @@
                                     </StackPanel>
                                     <TextBlock
                                         Margin="0,6,0,0"
+                                        AutomationProperties.LiveSetting="Polite"
                                         Style="{StaticResource MutedBodyText}"
                                         Text="{Binding Status}"
                                         TextWrapping="Wrap"

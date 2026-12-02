@@ -326,6 +326,22 @@
   <data name="Common_AppId" xml:space="preserve"><value>App ID: {0}</value></data>
   <data name="Common_AppFallback" xml:space="preserve"><value>App {0}</value></data>
   <data name="Common_Retry" xml:space="preserve"><value>Retry</value></data>
+  <data name="Cmd_Palette" xml:space="preserve"><value>Command palette</value></data>
+  <data name="Cmd_Search" xml:space="preserve"><value>Search commands</value></data>
+  <data name="Cmd_Shortcuts" xml:space="preserve"><value>Keyboard shortcuts</value></data>
+  <data name="Cmd_Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Cmd_Rename" xml:space="preserve"><value>Rename</value></data>
+  <data name="Cmd_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="CmdCat_Navigation" xml:space="preserve"><value>Navigation</value></data>
+  <data name="CmdCat_Search" xml:space="preserve"><value>Search</value></data>
+  <data name="CmdCat_View" xml:space="preserve"><value>This page</value></data>
+  <data name="CmdCat_App" xml:space="preserve"><value>App</value></data>
+  <data name="CmdPalette_Search" xml:space="preserve"><value>Search commands…</value></data>
+  <data name="CmdPalette_Results" xml:space="preserve"><value>Commands</value></data>
+  <data name="CmdPalette_NoResults" xml:space="preserve"><value>No matching commands</value></data>
+  <data name="CmdPalette_Footer" xml:space="preserve"><value>Type to filter · Enter to run · Esc to close</value></data>
+  <data name="Help_Shortcuts_Title" xml:space="preserve"><value>Keyboard shortcuts</value></data>
+  <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>Generated from the active command registry — always in sync with what works.</value></data>
 
   <!-- ── Manage ── -->
   <data name="Manage_Title" xml:space="preserve"><value>Manage</value></data>

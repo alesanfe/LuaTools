@@ -911,4 +911,20 @@ Anuluj - kontynuuj pobieranie</value></data>
   <data name="Settings_ProviderKey_Clear" xml:space="preserve"><value>Jasne</value></data>
   <data name="Settings_ProviderKey_Saved" xml:space="preserve"><value>Klucz zapisany.</value></data>
   <data name="Settings_ProviderKey_Cleared" xml:space="preserve"><value>Klucz wyczyszczony.</value></data>
+  <data name="Cmd_Palette" xml:space="preserve"><value>Paleta poleceń</value></data>
+  <data name="Cmd_Search" xml:space="preserve"><value>Polecenia wyszukiwania</value></data>
+  <data name="Cmd_Shortcuts" xml:space="preserve"><value>Skróty klawiaturowe</value></data>
+  <data name="Cmd_Refresh" xml:space="preserve"><value>Odśwież</value></data>
+  <data name="Cmd_Rename" xml:space="preserve"><value>Zmień nazwę</value></data>
+  <data name="Cmd_Delete" xml:space="preserve"><value>Usuń</value></data>
+  <data name="CmdCat_Navigation" xml:space="preserve"><value>Nawigacja</value></data>
+  <data name="CmdCat_Search" xml:space="preserve"><value>Szukaj</value></data>
+  <data name="CmdCat_View" xml:space="preserve"><value>Ta strona</value></data>
+  <data name="CmdCat_App" xml:space="preserve"><value>Aplikacja</value></data>
+  <data name="CmdPalette_Search" xml:space="preserve"><value>Polecenia wyszukiwania…</value></data>
+  <data name="CmdPalette_Results" xml:space="preserve"><value>Polecenia</value></data>
+  <data name="CmdPalette_NoResults" xml:space="preserve"><value>Brak pasujących poleceń</value></data>
+  <data name="CmdPalette_Footer" xml:space="preserve"><value>Wpisz, aby filtrować · Enter, aby uruchomić · Esc, aby zamknąć</value></data>
+  <data name="Help_Shortcuts_Title" xml:space="preserve"><value>Skróty klawiaturowe</value></data>
+  <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>Wygenerowane z aktywnego rejestru poleceń — zawsze zsynchronizowane z tym, co działa.</value></data>
 </root>

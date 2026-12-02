@@ -911,4 +911,20 @@ Mégse - letöltés folytatása</value></data>
   <data name="Settings_ProviderKey_Clear" xml:space="preserve"><value>Világos</value></data>
   <data name="Settings_ProviderKey_Saved" xml:space="preserve"><value>Kulcs mentve.</value></data>
   <data name="Settings_ProviderKey_Cleared" xml:space="preserve"><value>Kulcs törölve.</value></data>
+  <data name="Cmd_Palette" xml:space="preserve"><value>Parancs paletta</value></data>
+  <data name="Cmd_Search" xml:space="preserve"><value>Parancsok keresése</value></data>
+  <data name="Cmd_Shortcuts" xml:space="preserve"><value>Billentyűparancsok</value></data>
+  <data name="Cmd_Refresh" xml:space="preserve"><value>Frissítés</value></data>
+  <data name="Cmd_Rename" xml:space="preserve"><value>Átnevezés</value></data>
+  <data name="Cmd_Delete" xml:space="preserve"><value>Törölje</value></data>
+  <data name="CmdCat_Navigation" xml:space="preserve"><value>Navigáció</value></data>
+  <data name="CmdCat_Search" xml:space="preserve"><value>Keresés</value></data>
+  <data name="CmdCat_View" xml:space="preserve"><value>Ez az oldal</value></data>
+  <data name="CmdCat_App" xml:space="preserve"><value>App</value></data>
+  <data name="CmdPalette_Search" xml:space="preserve"><value>Parancsok keresése…</value></data>
+  <data name="CmdPalette_Results" xml:space="preserve"><value>Parancsok</value></data>
+  <data name="CmdPalette_NoResults" xml:space="preserve"><value>Nincsenek megfelelő parancsok</value></data>
+  <data name="CmdPalette_Footer" xml:space="preserve"><value>Gépelje be a szűréshez · Enter a futtatáshoz · Esc a bezáráshoz</value></data>
+  <data name="Help_Shortcuts_Title" xml:space="preserve"><value>Billentyűparancsok</value></data>
+  <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>Az aktív parancs-nyilvántartásból generálva – mindig szinkronban azzal, ami működik.</value></data>
 </root>

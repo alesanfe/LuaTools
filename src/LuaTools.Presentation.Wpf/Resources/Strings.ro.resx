@@ -911,4 +911,20 @@ Anulare - continuă descărcarea</value></data>
   <data name="Settings_ProviderKey_Clear" xml:space="preserve"><value>Clar</value></data>
   <data name="Settings_ProviderKey_Saved" xml:space="preserve"><value>Cheia salvată.</value></data>
   <data name="Settings_ProviderKey_Cleared" xml:space="preserve"><value>Cheia a fost ștearsă.</value></data>
+  <data name="Cmd_Palette" xml:space="preserve"><value>Paleta de comenzi</value></data>
+  <data name="Cmd_Search" xml:space="preserve"><value>Comenzi de căutare</value></data>
+  <data name="Cmd_Shortcuts" xml:space="preserve"><value>Comenzi rapide de la tastatură</value></data>
+  <data name="Cmd_Refresh" xml:space="preserve"><value>Reîmprospătați</value></data>
+  <data name="Cmd_Rename" xml:space="preserve"><value>Redenumiți</value></data>
+  <data name="Cmd_Delete" xml:space="preserve"><value>Ștergeți</value></data>
+  <data name="CmdCat_Navigation" xml:space="preserve"><value>Navigare</value></data>
+  <data name="CmdCat_Search" xml:space="preserve"><value>Caută</value></data>
+  <data name="CmdCat_View" xml:space="preserve"><value>Această pagină</value></data>
+  <data name="CmdCat_App" xml:space="preserve"><value>App</value></data>
+  <data name="CmdPalette_Search" xml:space="preserve"><value>Comenzi de căutare...</value></data>
+  <data name="CmdPalette_Results" xml:space="preserve"><value>Comenzi</value></data>
+  <data name="CmdPalette_NoResults" xml:space="preserve"><value>Nu există comenzi care se potrivesc</value></data>
+  <data name="CmdPalette_Footer" xml:space="preserve"><value>Tastați pentru a filtra · Enter pentru a rula · Esc pentru a închide</value></data>
+  <data name="Help_Shortcuts_Title" xml:space="preserve"><value>Comenzi rapide de la tastatură</value></data>
+  <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>Generat din registrul de comandă activ - întotdeauna sincronizat cu ceea ce funcționează.</value></data>
 </root>

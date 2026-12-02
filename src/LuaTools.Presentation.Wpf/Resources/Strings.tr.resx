@@ -911,4 +911,20 @@ Hayır - durdur ama dosyaları koru
   <data name="Settings_ProviderKey_Clear" xml:space="preserve"><value>Temizle</value></data>
   <data name="Settings_ProviderKey_Saved" xml:space="preserve"><value>Anahtar kaydedildi.</value></data>
   <data name="Settings_ProviderKey_Cleared" xml:space="preserve"><value>Anahtar temizlendi.</value></data>
+  <data name="Cmd_Palette" xml:space="preserve"><value>Komut paleti</value></data>
+  <data name="Cmd_Search" xml:space="preserve"><value>Arama komutları</value></data>
+  <data name="Cmd_Shortcuts" xml:space="preserve"><value>Klavye kısayolları</value></data>
+  <data name="Cmd_Refresh" xml:space="preserve"><value>Yenile</value></data>
+  <data name="Cmd_Rename" xml:space="preserve"><value>Yeniden adlandır</value></data>
+  <data name="Cmd_Delete" xml:space="preserve"><value>Sil</value></data>
+  <data name="CmdCat_Navigation" xml:space="preserve"><value>Navigasyon</value></data>
+  <data name="CmdCat_Search" xml:space="preserve"><value>Ara</value></data>
+  <data name="CmdCat_View" xml:space="preserve"><value>Bu sayfa</value></data>
+  <data name="CmdCat_App" xml:space="preserve"><value>Uygulama</value></data>
+  <data name="CmdPalette_Search" xml:space="preserve"><value>Arama komutları…</value></data>
+  <data name="CmdPalette_Results" xml:space="preserve"><value>Komutlar</value></data>
+  <data name="CmdPalette_NoResults" xml:space="preserve"><value>Eşleşen komut yok</value></data>
+  <data name="CmdPalette_Footer" xml:space="preserve"><value>Filtrelemek için yazın · Çalıştırmak için Enter · Kapatmak için Esc</value></data>
+  <data name="Help_Shortcuts_Title" xml:space="preserve"><value>Klavye kısayolları</value></data>
+  <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>Etkin komut kaydından oluşturulmuştur; her zaman işe yarayanlarla senkronizedir.</value></data>
 </root>

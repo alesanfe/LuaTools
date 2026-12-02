@@ -911,4 +911,20 @@ Cancelar - continuar a transferir</value></data>
   <data name="Settings_ProviderKey_Clear" xml:space="preserve"><value>Limpar</value></data>
   <data name="Settings_ProviderKey_Saved" xml:space="preserve"><value>Chave guardada.</value></data>
   <data name="Settings_ProviderKey_Cleared" xml:space="preserve"><value>Chave apagada.</value></data>
+  <data name="Cmd_Palette" xml:space="preserve"><value>Paleta de comandos</value></data>
+  <data name="Cmd_Search" xml:space="preserve"><value>Comandos de pesquisa</value></data>
+  <data name="Cmd_Shortcuts" xml:space="preserve"><value>Atalhos de teclado</value></data>
+  <data name="Cmd_Refresh" xml:space="preserve"><value>Atualizar</value></data>
+  <data name="Cmd_Rename" xml:space="preserve"><value>Renomear</value></data>
+  <data name="Cmd_Delete" xml:space="preserve"><value>Excluir</value></data>
+  <data name="CmdCat_Navigation" xml:space="preserve"><value>Navegação</value></data>
+  <data name="CmdCat_Search" xml:space="preserve"><value>Pesquisar</value></data>
+  <data name="CmdCat_View" xml:space="preserve"><value>Esta página</value></data>
+  <data name="CmdCat_App" xml:space="preserve"><value>Aplicativo</value></data>
+  <data name="CmdPalette_Search" xml:space="preserve"><value>Comandos de pesquisa…</value></data>
+  <data name="CmdPalette_Results" xml:space="preserve"><value>Comandos</value></data>
+  <data name="CmdPalette_NoResults" xml:space="preserve"><value>Nenhum comando correspondente</value></data>
+  <data name="CmdPalette_Footer" xml:space="preserve"><value>Digite para filtrar · Enter para executar · Esc para fechar</value></data>
+  <data name="Help_Shortcuts_Title" xml:space="preserve"><value>Atalhos de teclado</value></data>
+  <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>Gerado a partir do registo de comando ativo — sempre em sincronia com o que funciona.</value></data>
 </root>

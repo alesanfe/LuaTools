@@ -911,4 +911,20 @@
   <data name="Settings_ProviderKey_Clear" xml:space="preserve"><value>ชัดเจน</value></data>
   <data name="Settings_ProviderKey_Saved" xml:space="preserve"><value>บันทึกคีย์แล้ว</value></data>
   <data name="Settings_ProviderKey_Cleared" xml:space="preserve"><value>เคลียร์คีย์แล้ว</value></data>
+  <data name="Cmd_Palette" xml:space="preserve"><value>จานสีคำสั่ง</value></data>
+  <data name="Cmd_Search" xml:space="preserve"><value>คำสั่งค้นหา</value></data>
+  <data name="Cmd_Shortcuts" xml:space="preserve"><value>แป้นพิมพ์ลัด</value></data>
+  <data name="Cmd_Refresh" xml:space="preserve"><value>รีเฟรช</value></data>
+  <data name="Cmd_Rename" xml:space="preserve"><value>เปลี่ยนชื่อ</value></data>
+  <data name="Cmd_Delete" xml:space="preserve"><value>ลบ</value></data>
+  <data name="CmdCat_Navigation" xml:space="preserve"><value>การนำทาง</value></data>
+  <data name="CmdCat_Search" xml:space="preserve"><value>ค้นหา</value></data>
+  <data name="CmdCat_View" xml:space="preserve"><value>หน้านี้</value></data>
+  <data name="CmdCat_App" xml:space="preserve"><value>แอพ</value></data>
+  <data name="CmdPalette_Search" xml:space="preserve"><value>คำสั่งค้นหา...</value></data>
+  <data name="CmdPalette_Results" xml:space="preserve"><value>คำสั่ง</value></data>
+  <data name="CmdPalette_NoResults" xml:space="preserve"><value>ไม่มีคำสั่งที่ตรงกัน</value></data>
+  <data name="CmdPalette_Footer" xml:space="preserve"><value>พิมพ์เพื่อกรอง · Enter เพื่อรัน · Esc เพื่อปิด</value></data>
+  <data name="Help_Shortcuts_Title" xml:space="preserve"><value>แป้นพิมพ์ลัด</value></data>
+  <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>สร้างจากรีจีสทรีคำสั่งที่ใช้งาน — ซิงค์กับสิ่งที่ใช้ได้ผลเสมอ</value></data>
 </root>

@@ -911,4 +911,20 @@ Avbryt - fortsätt hämta</value></data>
   <data name="Settings_ProviderKey_Clear" xml:space="preserve"><value>Rensa</value></data>
   <data name="Settings_ProviderKey_Saved" xml:space="preserve"><value>Nyckeln sparad.</value></data>
   <data name="Settings_ProviderKey_Cleared" xml:space="preserve"><value>Nyckel rensad.</value></data>
+  <data name="Cmd_Palette" xml:space="preserve"><value>Kommandopalett</value></data>
+  <data name="Cmd_Search" xml:space="preserve"><value>Sökkommandon</value></data>
+  <data name="Cmd_Shortcuts" xml:space="preserve"><value>Kortkommandon</value></data>
+  <data name="Cmd_Refresh" xml:space="preserve"><value>Uppdatera</value></data>
+  <data name="Cmd_Rename" xml:space="preserve"><value>Byt namn</value></data>
+  <data name="Cmd_Delete" xml:space="preserve"><value>Ta bort</value></data>
+  <data name="CmdCat_Navigation" xml:space="preserve"><value>Navigering</value></data>
+  <data name="CmdCat_Search" xml:space="preserve"><value>Sök</value></data>
+  <data name="CmdCat_View" xml:space="preserve"><value>Denna sida</value></data>
+  <data name="CmdCat_App" xml:space="preserve"><value>App</value></data>
+  <data name="CmdPalette_Search" xml:space="preserve"><value>Sökkommandon...</value></data>
+  <data name="CmdPalette_Results" xml:space="preserve"><value>Kommandon</value></data>
+  <data name="CmdPalette_NoResults" xml:space="preserve"><value>Inga matchande kommandon</value></data>
+  <data name="CmdPalette_Footer" xml:space="preserve"><value>Skriv för att filtrera · Enter för att köra · Esc för att stänga</value></data>
+  <data name="Help_Shortcuts_Title" xml:space="preserve"><value>Kortkommandon</value></data>
+  <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>Genereras från det aktiva kommandoregistret — alltid synkroniserat med det som fungerar.</value></data>
 </root>

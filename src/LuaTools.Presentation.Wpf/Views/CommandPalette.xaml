@@ -1,0 +1,126 @@
+<UserControl
+    x:Class="LuaTools.Presentation.Views.CommandPalette"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:res="clr-namespace:LuaTools.Presentation.Resources"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:views="clr-namespace:LuaTools.Presentation.Views"
+    xmlns:vm="clr-namespace:LuaTools.Presentation.ViewModels"
+    d:DataContext="{d:DesignInstance Type=vm:CommandPaletteViewModel}"
+    mc:Ignorable="d">
+
+    <!-- Command palette overlay (UX-KEY-020): scrim + centered card, same pattern as
+         ConfirmOverlay — no Popup so it inherits Mica and theme tokens. Fully keyboard:
+         type to filter, Up/Down to move, Enter to run, Esc to close. -->
+    <Grid
+        Background="{StaticResource BlackTint99Brush}"
+        Visibility="{Binding IsOpen, Converter={StaticResource BoolToVis}}">
+        <Border
+            Width="560"
+            MaxHeight="480"
+            Margin="24,96,24,24"
+            Padding="0"
+            VerticalAlignment="Top"
+            Style="{StaticResource ModalCard}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <ui:TextBox
+                    x:Name="QueryBox"
+                    Margin="14,12,14,8"
+                    AutomationProperties.Name="{x:Static res:Strings.CmdPalette_Search}"
+                    PlaceholderText="{Binding Placeholder}"
+                    Text="{Binding Query, UpdateSourceTrigger=PropertyChanged}"
+                    PreviewKeyDown="QueryBox_PreviewKeyDown" />
+
+                <Grid Grid.Row="1">
+                    <ListBox
+                        Margin="6,0,6,0"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        ItemsSource="{Binding Results}"
+                        ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                        SelectedIndex="{Binding SelectedIndex}"
+                        AutomationProperties.Name="{x:Static res:Strings.CmdPalette_Results}">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Padding" Value="10,7" />
+                            <Setter Property="Margin" Value="4,1" />
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock
+                                        FontWeight="SemiBold"
+                                        Text="{Binding DisplayName}" />
+                                    <TextBlock
+                                        FontSize="{StaticResource FontSmall}"
+                                        Foreground="{StaticResource MutedTextBrush}"
+                                        Text="{Binding CategoryLabel}" />
+                                </StackPanel>
+                                <Border
+                                    Grid.Column="1"
+                                    Margin="12,0,0,0"
+                                    Padding="6,1"
+                                    VerticalAlignment="Center"
+                                    Background="{StaticResource SubtleFillBrush}"
+                                    CornerRadius="3">
+                                    <TextBlock
+                                        FontSize="{StaticResource FontSmall}"
+                                        Foreground="{StaticResource MutedTextBrush}"
+                                        Text="{Binding GestureText}" />
+                                </Border>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                    <ListBox.Style>
+                        <Style TargetType="ListBox">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Results.Count, RelativeSource={RelativeSource Self}}" Value="0">
+                                    <Setter Property="ToolTip" Value="{Binding EmptyLabel}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ListBox.Style>
+                    </ListBox>
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        FontSize="{StaticResource FontBody}"
+                        Foreground="{StaticResource MutedTextBrush}"
+                        Text="{Binding EmptyLabel}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Results.Count}" Value="0">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+
+                <TextBlock
+                    Grid.Row="2"
+                    Margin="14,6,14,10"
+                    FontSize="{StaticResource FontSmall}"
+                    Foreground="{StaticResource MutedTextBrush}"
+                    Text="{x:Static res:Strings.CmdPalette_Footer}" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

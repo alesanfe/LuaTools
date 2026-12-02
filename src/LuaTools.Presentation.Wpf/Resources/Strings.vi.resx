@@ -911,4 +911,20 @@ Hủy - tiếp tục tải</value></data>
   <data name="Settings_ProviderKey_Clear" xml:space="preserve"><value>Xóa</value></data>
   <data name="Settings_ProviderKey_Saved" xml:space="preserve"><value>Đã lưu khóa.</value></data>
   <data name="Settings_ProviderKey_Cleared" xml:space="preserve"><value>Chìa khóa đã được xóa.</value></data>
+  <data name="Cmd_Palette" xml:space="preserve"><value>Bảng lệnh</value></data>
+  <data name="Cmd_Search" xml:space="preserve"><value>Lệnh tìm kiếm</value></data>
+  <data name="Cmd_Shortcuts" xml:space="preserve"><value>Phím tắt</value></data>
+  <data name="Cmd_Refresh" xml:space="preserve"><value>Làm mới</value></data>
+  <data name="Cmd_Rename" xml:space="preserve"><value>Đổi tên</value></data>
+  <data name="Cmd_Delete" xml:space="preserve"><value>Xóa</value></data>
+  <data name="CmdCat_Navigation" xml:space="preserve"><value>Điều hướng</value></data>
+  <data name="CmdCat_Search" xml:space="preserve"><value>Tìm kiếm</value></data>
+  <data name="CmdCat_View" xml:space="preserve"><value>Trang này</value></data>
+  <data name="CmdCat_App" xml:space="preserve"><value>ứng dụng</value></data>
+  <data name="CmdPalette_Search" xml:space="preserve"><value>Lệnh tìm kiếm…</value></data>
+  <data name="CmdPalette_Results" xml:space="preserve"><value>Lệnh</value></data>
+  <data name="CmdPalette_NoResults" xml:space="preserve"><value>Không có lệnh phù hợp</value></data>
+  <data name="CmdPalette_Footer" xml:space="preserve"><value>Gõ để lọc · Enter để chạy · Esc để đóng</value></data>
+  <data name="Help_Shortcuts_Title" xml:space="preserve"><value>Phím tắt</value></data>
+  <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>Được tạo từ sổ đăng ký lệnh hiện hoạt — luôn đồng bộ với những gì đang hoạt động.</value></data>
 </root>

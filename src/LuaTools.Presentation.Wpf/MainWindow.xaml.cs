@@ -1,4 +1,6 @@
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
 using LuaTools.Presentation.Services;
 using LuaTools.Domain;
 using LuaTools.Application.Abstractions;
@@ -11,17 +13,24 @@ namespace LuaTools.Presentation;
 public sealed partial class MainWindow : Wpf.Ui.Controls.FluentWindow, LuaTools.Application.Abstractions.ITrayService, IDisposable
 {
     private readonly SettingsService _settings;
+    private readonly Services.ShortcutService _shortcuts;
     private System.Windows.Forms.NotifyIcon? _trayIcon;
     private bool _reallyExiting; // true once the user picks tray "Exit". Lets the close go through
 
-    public MainWindow(MainViewModel viewModel, IServiceProvider services, SettingsService settings)
+    public MainWindow(MainViewModel viewModel, IServiceProvider services, SettingsService settings,
+        Services.ShortcutService shortcuts)
     {
         _settings = settings;
+        _shortcuts = shortcuts;
         InitializeComponent();
         DataContext = viewModel;
 
         // NavigationView resolves page instances (AddView/SettingsView) from DI.
         RootNavigation.SetServiceProvider(services);
+
+        RegisterGlobalCommands(viewModel);
+        RootNavigation.Navigated += (_, _) => UpdateShortcutContext();
+        PreviewKeyDown += OnWindowPreviewKeyDown;
 
         InitializeTrayIcon();
         Closing += OnWindowClosing;
@@ -72,6 +81,71 @@ public sealed partial class MainWindow : Wpf.Ui.Controls.FluentWindow, LuaTools.
                 case System.Windows.Documents.TextElement te: te.FontSize *= factor; break;
             }
         }
+    }
+
+    // ── Keyboard command layer (UX-KEY) ─────────────────────────────
+
+    /// <summary>Global shortcuts + Ctrl+&lt;digit&gt; page jumps. Page-scoped commands
+    /// (F5 refresh, F2 rename…) are registered by each view against its own context —
+    /// the context tag is the page type name, set on every navigation.</summary>
+    private void RegisterGlobalCommands(MainViewModel viewModel)
+    {
+        static AppCommand Cmd(string id, string nameKey, Key key, ModifierKeys mods,
+            CommandCategory cat, Func<Task> run, CommandRisk risk = CommandRisk.Safe) =>
+            new(id, nameKey, key, mods, Category: cat, Risk: risk, Execute: run);
+
+        var s = _shortcuts;
+        s.Register(Cmd("app.palette", "Cmd_Palette", Key.P, ModifierKeys.Control | ModifierKeys.Shift,
+            CommandCategory.App, () => { viewModel.Palette.Open(); return Task.CompletedTask; }));
+        s.Register(Cmd("app.search", "Cmd_Search", Key.K, ModifierKeys.Control,
+            CommandCategory.Search, () => { viewModel.Palette.Open(); return Task.CompletedTask; }));
+        s.Register(Cmd("app.shortcuts", "Cmd_Shortcuts", Key.F1, ModifierKeys.None,
+            CommandCategory.App, () => { viewModel.CheatSheet.Open(); return Task.CompletedTask; }));
+        s.Register(Cmd("app.shortcuts2", "Cmd_Shortcuts", Key.OemQuestion, ModifierKeys.Control,
+            CommandCategory.App, () => { viewModel.CheatSheet.Open(); return Task.CompletedTask; }));
+        s.Register(Cmd("nav.settings", "Nav_Settings", Key.OemComma, ModifierKeys.Control,
+            CommandCategory.Navigation,
+            () => { NavigateToSettings(); return Task.CompletedTask; }));
+
+        // Ctrl+1..8 jump straight to the main pages (nav rail order).
+        (Key key, Type page, string nameKey)[] pages =
+        [
+            (Key.D1, typeof(HomeView), "Nav_Home"),
+            (Key.D2, typeof(AddView), "Nav_Add"),
+            (Key.D3, typeof(ManageView), "Nav_Manage"),
+            (Key.D4, typeof(BuildsView), "Nav_Builds"),
+            (Key.D5, typeof(ModeView), "Nav_Mode"),
+            (Key.D6, typeof(FixesView), "Nav_Fixes"),
+            (Key.D7, typeof(PluginView), "Nav_Plugin"),
+            (Key.D8, typeof(DownloadsView), "Nav_Downloads"),
+        ];
+        foreach (var (key, page, nameKey) in pages)
+        {
+            var target = page;
+            s.Register(Cmd($"nav.{nameKey}", nameKey, key, ModifierKeys.Control,
+                CommandCategory.Navigation,
+                () => { RootNavigation.Navigate(target); return Task.CompletedTask; }));
+        }
+    }
+
+    private void UpdateShortcutContext()
+    {
+        // Page-scoped shortcuts only fire while their page is active; the tag is the
+        // view type name ("BuildsView") which views use as their Context. The active
+        // page is the outermost Views-namespace UserControl under the NavigationView —
+        // nested overlays (ConfirmOverlay etc.) are descendants, so the page wins.
+        var page = VisualTree.Descendants(RootNavigation)
+            .OfType<UserControl>()
+            .FirstOrDefault(u => string.Equals(u.GetType().Namespace, typeof(Views.HomeView).Namespace, StringComparison.Ordinal));
+        _shortcuts.SetActiveContext(page?.GetType().Name);
+    }
+
+    private void OnWindowPreviewKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+    {
+        // Keyboard.Modifiers includes the key's own modifiers state; TryHandle matches
+        // exact modifier sets so plain typing never triggers commands.
+        if (_shortcuts.TryHandle(e.Key, System.Windows.Input.Keyboard.Modifiers))
+            e.Handled = true;
     }
 
     private async Task OnLoadedAsync(MainViewModel viewModel)

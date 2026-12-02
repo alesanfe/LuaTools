@@ -193,6 +193,15 @@
             <views:OnboardingView
                 DataContext="{Binding Onboarding}"
                 Visibility="{Binding IsOpen, Converter={StaticResource BoolToVis}}" />
+
+            <!-- Command palette + shortcut cheat-sheet overlays (UX-KEY-020 / UX-HELP-010).
+                 Hosted above onboarding: the palette must work even during first run. -->
+            <views:CommandPalette
+                DataContext="{Binding Palette}"
+                Visibility="{Binding Palette.IsOpen, Converter={StaticResource BoolToVis}}" />
+            <views:ShortcutCheatSheet
+                DataContext="{Binding CheatSheet}"
+                Visibility="{Binding CheatSheet.IsOpen, Converter={StaticResource BoolToVis}}" />
         </Grid>
     </Grid>
 </ui:FluentWindow>

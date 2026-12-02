@@ -911,4 +911,20 @@
   <data name="Settings_ProviderKey_Clear" xml:space="preserve"><value>清除</value></data>
   <data name="Settings_ProviderKey_Saved" xml:space="preserve"><value>密鑰已儲存。</value></data>
   <data name="Settings_ProviderKey_Cleared" xml:space="preserve"><value>鑰匙已清除。</value></data>
+  <data name="Cmd_Palette" xml:space="preserve"><value>命令面板</value></data>
+  <data name="Cmd_Search" xml:space="preserve"><value>搜尋命令</value></data>
+  <data name="Cmd_Shortcuts" xml:space="preserve"><value>鍵盤快速鍵</value></data>
+  <data name="Cmd_Refresh" xml:space="preserve"><value>重新整理</value></data>
+  <data name="Cmd_Rename" xml:space="preserve"><value>重新命名</value></data>
+  <data name="Cmd_Delete" xml:space="preserve"><value>刪除</value></data>
+  <data name="CmdCat_Navigation" xml:space="preserve"><value>導航</value></data>
+  <data name="CmdCat_Search" xml:space="preserve"><value>搜尋</value></data>
+  <data name="CmdCat_View" xml:space="preserve"><value>本頁</value></data>
+  <data name="CmdCat_App" xml:space="preserve"><value>應用程式</value></data>
+  <data name="CmdPalette_Search" xml:space="preserve"><value>搜尋命令...</value></data>
+  <data name="CmdPalette_Results" xml:space="preserve"><value>命令</value></data>
+  <data name="CmdPalette_NoResults" xml:space="preserve"><value>沒有符合的命令</value></data>
+  <data name="CmdPalette_Footer" xml:space="preserve"><value>鍵入進行過濾 · Enter 運轉 · Esc 關閉</value></data>
+  <data name="Help_Shortcuts_Title" xml:space="preserve"><value>鍵盤快速鍵</value></data>
+  <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>從活動命令註冊表產生 - 始終與有效命令保持同步。</value></data>
 </root>

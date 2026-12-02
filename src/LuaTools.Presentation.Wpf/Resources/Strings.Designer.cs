@@ -473,6 +473,30 @@ public static class Strings
     public static string Drop_Busy_Cancel => Get(nameof(Drop_Busy_Cancel));
     public static string Drop_Busy_Working => Get(nameof(Drop_Busy_Working));
 
+    // ── Cmd ──
+    public static string Cmd_Palette => Get(nameof(Cmd_Palette));
+    public static string Cmd_Search => Get(nameof(Cmd_Search));
+    public static string Cmd_Shortcuts => Get(nameof(Cmd_Shortcuts));
+    public static string Cmd_Refresh => Get(nameof(Cmd_Refresh));
+    public static string Cmd_Rename => Get(nameof(Cmd_Rename));
+    public static string Cmd_Delete => Get(nameof(Cmd_Delete));
+
+    // ── CmdCat ──
+    public static string CmdCat_Navigation => Get(nameof(CmdCat_Navigation));
+    public static string CmdCat_Search => Get(nameof(CmdCat_Search));
+    public static string CmdCat_View => Get(nameof(CmdCat_View));
+    public static string CmdCat_App => Get(nameof(CmdCat_App));
+
+    // ── CmdPalette ──
+    public static string CmdPalette_Search => Get(nameof(CmdPalette_Search));
+    public static string CmdPalette_Results => Get(nameof(CmdPalette_Results));
+    public static string CmdPalette_NoResults => Get(nameof(CmdPalette_NoResults));
+    public static string CmdPalette_Footer => Get(nameof(CmdPalette_Footer));
+
+    // ── Help ──
+    public static string Help_Shortcuts_Title => Get(nameof(Help_Shortcuts_Title));
+    public static string Help_Shortcuts_Footer => Get(nameof(Help_Shortcuts_Footer));
+
     // ── Manage ──
     public static string Manage_Title => Get(nameof(Manage_Title));
     public static string Manage_Refresh => Get(nameof(Manage_Refresh));

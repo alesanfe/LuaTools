@@ -911,4 +911,20 @@ Zrušit - pokračovat ve stahování</value></data>
   <data name="Settings_ProviderKey_Clear" xml:space="preserve"><value>Jasný</value></data>
   <data name="Settings_ProviderKey_Saved" xml:space="preserve"><value>Klíč uložen.</value></data>
   <data name="Settings_ProviderKey_Cleared" xml:space="preserve"><value>Klíč vymazán.</value></data>
+  <data name="Cmd_Palette" xml:space="preserve"><value>Paleta příkazů</value></data>
+  <data name="Cmd_Search" xml:space="preserve"><value>Hledat příkazy</value></data>
+  <data name="Cmd_Shortcuts" xml:space="preserve"><value>Klávesové zkratky</value></data>
+  <data name="Cmd_Refresh" xml:space="preserve"><value>Obnovit</value></data>
+  <data name="Cmd_Rename" xml:space="preserve"><value>Přejmenovat</value></data>
+  <data name="Cmd_Delete" xml:space="preserve"><value>Smazat</value></data>
+  <data name="CmdCat_Navigation" xml:space="preserve"><value>Navigace</value></data>
+  <data name="CmdCat_Search" xml:space="preserve"><value>Hledat</value></data>
+  <data name="CmdCat_View" xml:space="preserve"><value>Tato stránka</value></data>
+  <data name="CmdCat_App" xml:space="preserve"><value>App</value></data>
+  <data name="CmdPalette_Search" xml:space="preserve"><value>Hledat příkazy…</value></data>
+  <data name="CmdPalette_Results" xml:space="preserve"><value>Příkazy</value></data>
+  <data name="CmdPalette_NoResults" xml:space="preserve"><value>Žádné odpovídající příkazy</value></data>
+  <data name="CmdPalette_Footer" xml:space="preserve"><value>Zadejte filtrování · Enter pro spuštění · Esc pro zavření</value></data>
+  <data name="Help_Shortcuts_Title" xml:space="preserve"><value>Klávesové zkratky</value></data>
+  <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>Generováno z aktivního registru příkazů – vždy synchronizováno s tím, co funguje.</value></data>
 </root>

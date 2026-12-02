@@ -20,6 +20,12 @@ public partial class MainViewModel : ObservableObject
     /// <summary>The first-run welcome overlay VM (hosted at the window root, shown via its IsOpen).</summary>
     public OnboardingViewModel Onboarding { get; }
 
+    /// <summary>Command palette overlay VM (Ctrl+Shift+P / Ctrl+K).</summary>
+    public CommandPaletteViewModel Palette { get; }
+
+    /// <summary>Shortcut cheat-sheet overlay VM (F1 / Ctrl+/).</summary>
+    public ShortcutCheatSheetViewModel CheatSheet { get; }
+
     /// <summary>App version shown in the nav pane footer, e.g. "v1.0.1". Read from the assembly.</summary>
     public string VersionLabel { get; } = $"v{ReadVersion()}";
 
@@ -62,6 +68,7 @@ public partial class MainViewModel : ObservableObject
 
     public MainViewModel(AuthService auth, SteamService steam, OnboardingViewModel onboarding,
         ConnectivityService connectivity, Services.NotificationCenter center,
+        CommandPaletteViewModel palette, ShortcutCheatSheetViewModel cheatSheet,
         LuaTools.Application.Abstractions.IUiMarshaller? ui = null,
         LuaTools.Application.Abstractions.IDialogService? dialogs = null)
     {
@@ -72,6 +79,8 @@ public partial class MainViewModel : ObservableObject
         _ui = ui ?? new Services.Platform.WpfUiMarshaller();
         _dialogs = dialogs ?? LuaTools.Application.Abstractions.NullDialogService.Instance;
         Onboarding = onboarding;
+        Palette = palette;
+        CheatSheet = cheatSheet;
         _auth.AuthStateChanged += (_, _) => IsGuest = _auth.IsGuest;
         // The timer fires off-thread; marshal to the UI dispatcher like DownloadQueue does.
         _connectivity.StatusChanged += (_, _) =>

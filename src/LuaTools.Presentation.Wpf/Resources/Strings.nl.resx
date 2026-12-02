@@ -911,4 +911,20 @@ Annuleren - doorgaan met downloaden</value></data>
   <data name="Settings_ProviderKey_Clear" xml:space="preserve"><value>Duidelijk</value></data>
   <data name="Settings_ProviderKey_Saved" xml:space="preserve"><value>Sleutel opgeslagen.</value></data>
   <data name="Settings_ProviderKey_Cleared" xml:space="preserve"><value>Sleutel gewist.</value></data>
+  <data name="Cmd_Palette" xml:space="preserve"><value>Commandopalet</value></data>
+  <data name="Cmd_Search" xml:space="preserve"><value>Zoekopdrachten</value></data>
+  <data name="Cmd_Shortcuts" xml:space="preserve"><value>Sneltoetsen</value></data>
+  <data name="Cmd_Refresh" xml:space="preserve"><value>Vernieuwen</value></data>
+  <data name="Cmd_Rename" xml:space="preserve"><value>Hernoemen</value></data>
+  <data name="Cmd_Delete" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="CmdCat_Navigation" xml:space="preserve"><value>Navigatie</value></data>
+  <data name="CmdCat_Search" xml:space="preserve"><value>Zoeken</value></data>
+  <data name="CmdCat_View" xml:space="preserve"><value>Deze pagina</value></data>
+  <data name="CmdCat_App" xml:space="preserve"><value>App</value></data>
+  <data name="CmdPalette_Search" xml:space="preserve"><value>Zoekopdrachten…</value></data>
+  <data name="CmdPalette_Results" xml:space="preserve"><value>Commando's</value></data>
+  <data name="CmdPalette_NoResults" xml:space="preserve"><value>Geen overeenkomende opdrachten</value></data>
+  <data name="CmdPalette_Footer" xml:space="preserve"><value>Type om te filteren · Enter om uit te voeren · Esc om te sluiten</value></data>
+  <data name="Help_Shortcuts_Title" xml:space="preserve"><value>Sneltoetsen</value></data>
+  <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>Gegenereerd vanuit het actieve opdrachtregister – altijd gesynchroniseerd met wat werkt.</value></data>
 </root>
