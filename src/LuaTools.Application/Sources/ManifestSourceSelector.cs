@@ -48,31 +48,36 @@ public sealed class ManifestSourceSelector
     /// </summary>
     public async Task<SourceResolution> ResolveAsync(long appId, CancellationToken ct = default)
     {
+        string appid = appId.ToString(CultureInfo.InvariantCulture);
         string? key = _secrets.HubcapApiKey;
-        bool hubcapAvailable = false;
-        if (!string.IsNullOrEmpty(key))
-        {
-            var hs = await _hubcap.CheckStatusAsync(key, appId.ToString(CultureInfo.InvariantCulture), ct);
-            hubcapAvailable = hs?.ManifestFileExists == true;
-        }
 
-        var statuses = new Dictionary<string, string>(await _api.CheckSourcesAsync(appId.ToString(CultureInfo.InvariantCulture), ct), StringComparer.Ordinal);
-        string hubcapStatus;
-        if (string.IsNullOrEmpty(key))
-            hubcapStatus = "unknown";
-        else
-            hubcapStatus = hubcapAvailable ? "available" : "unavailable";
-        statuses[HubcapSourceName] = hubcapStatus;
+        // Every probe is independent — start them together so one stalled provider costs its
+        // own bounded timeout (the services cap each call at ~10-20s) instead of serializing
+        // ahead of the rest. Only CheckSourcesAsync can throw; the rest degrade to null.
+        var hubcapTask = string.IsNullOrEmpty(key)
+            ? Task.FromResult<HubcapManifestStatus?>(null)
+            : _hubcap.CheckStatusAsync(key, appid, ct);
+        var sourcesTask = _api.CheckSourcesAsync(appid, ct);
+        var mlhTask = _maniluahub?.CheckStatusAsync(appid, ct);
+        var stTask = _steamTools?.CheckStatusAsync(appid, ct);
+        var packsTask = ResolvePackRowsAsync(appId, ct);
+
+        bool hubcapAvailable = (await hubcapTask.ConfigureAwait(false))?.ManifestFileExists == true;
+
+        var statuses = new Dictionary<string, string>(await sourcesTask.ConfigureAwait(false), StringComparer.Ordinal);
+        statuses[HubcapSourceName] = string.IsNullOrEmpty(key)
+            ? "unknown"
+            : hubcapAvailable ? "available" : "unavailable";
 
         // Keyless open registries — always probed, so every user sees them without configuration.
-        if (_maniluahub is not null)
+        if (mlhTask is not null)
         {
-            bool? mlh = await _maniluahub.CheckStatusAsync(appId.ToString(CultureInfo.InvariantCulture), ct);
+            bool? mlh = await mlhTask.ConfigureAwait(false);
             statuses[ManiLuaHubSourceName] = mlh == true ? "available" : mlh == false ? "unavailable" : "unknown";
         }
-        if (_steamTools is not null)
+        if (stTask is not null)
         {
-            bool? st = await _steamTools.CheckStatusAsync(appId.ToString(CultureInfo.InvariantCulture), ct);
+            bool? st = await stTask.ConfigureAwait(false);
             statuses["SteamTools"] = st == true ? "available" : st == false ? "unavailable" : "unknown";
         }
 
@@ -87,7 +92,7 @@ public sealed class ManifestSourceSelector
             })
             .ToList();
 
-        var packRows = await ResolvePackRowsAsync(appId, ct).ConfigureAwait(false);
+        var packRows = await packsTask.ConfigureAwait(false);
         // Local first among the no-account rows: bytes already on disk beat every network source,
         // and FastPick takes the first CanDownload — a file the user dropped in wins outright.
         var directRows = new List<SourceCandidate>(packRows.Count + 1);

@@ -38,9 +38,13 @@ public sealed class ManiLuaHubService : IKeylessRegistryApi, IDisposable
     {
         try
         {
-            using var res = await _http.GetAsync($"{Base}/api/v1/manifest/{Uri.EscapeDataString(appid)}", ct).ConfigureAwait(false);
+            // Tiny status probe — bound it under the client's 5-minute download timeout so
+            // a dead host degrades to "unknown" instead of stalling the source check.
+            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            timeout.CancelAfter(TimeSpan.FromSeconds(10));
+            using var res = await _http.GetAsync($"{Base}/api/v1/manifest/{Uri.EscapeDataString(appid)}", timeout.Token).ConfigureAwait(false);
             if (!res.IsSuccessStatusCode) return false;
-            var info = await ReadJsonAsync<MlhManifestInfo>(res, ct).ConfigureAwait(false);
+            var info = await ReadJsonAsync<MlhManifestInfo>(res, timeout.Token).ConfigureAwait(false);
             return string.Equals(info?.ManifestStatus, "VERIFIED", StringComparison.OrdinalIgnoreCase);
         }
         catch { return null; }

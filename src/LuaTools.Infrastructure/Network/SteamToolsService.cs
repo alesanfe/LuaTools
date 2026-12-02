@@ -37,11 +37,15 @@ public sealed class SteamToolsService : IKeylessRegistryApi, IDisposable
     {
         try
         {
+            // Tiny status probe — bound it under the client's 5-minute download timeout so
+            // a dead host degrades to "unknown" instead of stalling the source check.
+            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            timeout.CancelAfter(TimeSpan.FromSeconds(10));
             var url = $"{Base}/api/files/{Uri.EscapeDataString(appid)}/lua";
-            using var res = await _http.GetAsync(url, ct).ConfigureAwait(false);
+            using var res = await _http.GetAsync(url, timeout.Token).ConfigureAwait(false);
             if (res.StatusCode == HttpStatusCode.NotFound) return false;
             if (!res.IsSuccessStatusCode) return null;
-            return IsLuaContent(await res.Content.ReadAsStringAsync(ct).ConfigureAwait(false));
+            return IsLuaContent(await res.Content.ReadAsStringAsync(timeout.Token).ConfigureAwait(false));
         }
         catch { return null; }
     }

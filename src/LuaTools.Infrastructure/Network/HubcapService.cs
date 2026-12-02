@@ -41,9 +41,13 @@ public sealed partial class HubcapService : IHubcapApi, IDisposable
     {
         try
         {
-            using var res = await _http.GetAsync($"/api/v1/user/stats?api_key={Uri.EscapeDataString(key)}", ct).ConfigureAwait(false);
+            // Stats/status are tiny JSON probes — bound them well under the client's
+            // 5-minute download timeout so a dead host can't stall the Add page's check.
+            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            timeout.CancelAfter(TimeSpan.FromSeconds(10));
+            using var res = await _http.GetAsync($"/api/v1/user/stats?api_key={Uri.EscapeDataString(key)}", timeout.Token).ConfigureAwait(false);
             if (!res.IsSuccessStatusCode) return null;
-            return await ReadJsonAsync<HubcapStats>(res, ct).ConfigureAwait(false);
+            return await ReadJsonAsync<HubcapStats>(res, timeout.Token).ConfigureAwait(false);
         }
         catch { return null; }
     }
@@ -53,11 +57,13 @@ public sealed partial class HubcapService : IHubcapApi, IDisposable
     {
         try
         {
+            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            timeout.CancelAfter(TimeSpan.FromSeconds(10));
             using var req = new HttpRequestMessage(HttpMethod.Get, $"/api/v1/status/{Uri.EscapeDataString(appid)}");
             req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", key);
-            using var res = await _http.SendAsync(req, ct).ConfigureAwait(false);
+            using var res = await _http.SendAsync(req, timeout.Token).ConfigureAwait(false);
             if (!res.IsSuccessStatusCode) return null;
-            return await ReadJsonAsync<HubcapManifestStatus>(res, ct).ConfigureAwait(false);
+            return await ReadJsonAsync<HubcapManifestStatus>(res, timeout.Token).ConfigureAwait(false);
         }
         catch { return null; }
     }

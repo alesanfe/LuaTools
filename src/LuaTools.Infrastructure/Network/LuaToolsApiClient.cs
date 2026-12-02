@@ -92,14 +92,21 @@ public sealed class LuaToolsApiClient(AuthService auth, SteamAppInfoCache appInf
     /// <summary>Source name → "available" | "unavailable" | other status.</summary>
     public async Task<IReadOnlyDictionary<string, string>> CheckSourcesAsync(string appid, CancellationToken ct = default)
     {
+        // Status probes are tiny JSON docs — a slower answer means the host is unreachable, and
+        // the shared client's 5-minute download timeout would hold the Add page's "Checking…"
+        // hostage. One budget covers both calls below (signed-in, then the legacy fallback).
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        timeout.CancelAfter(TimeSpan.FromSeconds(20));
+        var probe = timeout.Token;
+
         // SEC-001 esquive: signed-in users get availability over HTTPS via the lua.tools API —
         // the same JWT the app already uses for downloads. Guests and endpoint failures fall
         // back to the legacy HTTP backend, which only exposes which appids were probed (no
         // secrets — donatekeys already refuses cleartext).
         try
         {
-            using var res = await SendAsync(HttpMethod.Get, $"/api/manifest/check?appid={appid}", ct).ConfigureAwait(false);
-            var parsed = ParseSourceStatuses(await res.Content.ReadAsStringAsync(ct).ConfigureAwait(false));
+            using var res = await SendAsync(HttpMethod.Get, $"/api/manifest/check?appid={appid}", probe).ConfigureAwait(false);
+            var parsed = ParseSourceStatuses(await res.Content.ReadAsStringAsync(probe).ConfigureAwait(false));
             if (parsed is { Count: > 0 }) return parsed;
         }
         catch { /* not signed in / endpoint absent / unexpected shape → legacy path */ }
@@ -108,9 +115,9 @@ public sealed class LuaToolsApiClient(AuthService auth, SteamAppInfoCache appInf
         // by a fixed User-Agent rather than a token, so guests can check availability.
         using var req = new HttpRequestMessage(HttpMethod.Get, $"{AppConfig.ManifestBackendUrl}/check_apis?appid={appid}");
         req.Headers.TryAddWithoutValidation("User-Agent", AppConfig.ManifestBackendUserAgent);
-        using var res2 = await _http.SendAsync(req, ct).ConfigureAwait(false);
+        using var res2 = await _http.SendAsync(req, probe).ConfigureAwait(false);
         if (!res2.IsSuccessStatusCode) return new Dictionary<string, string>(StringComparer.Ordinal);
-        return await ReadJsonAsync<Dictionary<string, string>>(res2, ct).ConfigureAwait(false) ?? new Dictionary<string, string>(StringComparer.Ordinal);
+        return await ReadJsonAsync<Dictionary<string, string>>(res2, probe).ConfigureAwait(false) ?? new Dictionary<string, string>(StringComparer.Ordinal);
     }
 
     /// <summary>
@@ -132,7 +139,11 @@ public sealed class LuaToolsApiClient(AuthService auth, SteamAppInfoCache appInf
             req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", await auth.GetValidAccessTokenAsync().ConfigureAwait(false));
             req.Headers.TryAddWithoutValidation("Prefer", "count=exact");
 
-            using var res = await _http.SendAsync(req, ct).ConfigureAwait(false);
+            // Decorative badge — bound it like the other status probes (5-min client timeout
+            // would otherwise stall the Add page's "Checking…" on a dead Supabase).
+            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            timeout.CancelAfter(TimeSpan.FromSeconds(15));
+            using var res = await _http.SendAsync(req, timeout.Token).ConfigureAwait(false);
             if (!res.IsSuccessStatusCode) return null;
 
             // Content-Range: "0-24/25"  (or "*/0" when empty). The count is after the slash.
@@ -153,16 +164,22 @@ public sealed class LuaToolsApiClient(AuthService auth, SteamAppInfoCache appInf
     {
         try
         {
-            using var res = await SendAsync(HttpMethod.Get, "/api/me/supporter-status", ct).ConfigureAwait(false);
-            return await ReadJsonAsync<SupporterStatus>(res, ct).ConfigureAwait(false);
+            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            timeout.CancelAfter(TimeSpan.FromSeconds(15));
+            using var res = await SendAsync(HttpMethod.Get, "/api/me/supporter-status", timeout.Token).ConfigureAwait(false);
+            return await ReadJsonAsync<SupporterStatus>(res, timeout.Token).ConfigureAwait(false);
         }
         catch { return null; }
     }
 
     public async Task<DlcInfo?> GetDlcInfoAsync(string appid, string baseAppId, CancellationToken ct = default)
     {
-        using var res = await SendAsync(HttpMethod.Get, $"/api/dlc/info?appid={appid}&base={baseAppId}", ct).ConfigureAwait(false);
-        return await ReadJsonAsync<DlcInfo>(res, ct).ConfigureAwait(false);
+        // Small JSON probe on the fetch path — bound it like the source checks so a stalled
+        // backend ends "Checking…" with an error instead of hanging for the download timeout.
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        timeout.CancelAfter(TimeSpan.FromSeconds(20));
+        using var res = await SendAsync(HttpMethod.Get, $"/api/dlc/info?appid={appid}&base={baseAppId}", timeout.Token).ConfigureAwait(false);
+        return await ReadJsonAsync<DlcInfo>(res, timeout.Token).ConfigureAwait(false);
     }
 
     /// <summary>
