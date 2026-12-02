@@ -110,17 +110,10 @@
                             <ui:SymbolIcon Symbol="Alert24" />
                         </ui:NavigationViewItem.Icon>
                         <ui:NavigationViewItem.InfoBadge>
-                            <ui:InfoBadge Severity="Attention" Value="{Binding Center.UnreadCount}">
-                                <ui:InfoBadge.Style>
-                                    <Style TargetType="ui:InfoBadge">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Center.UnreadCount}" Value="0">
-                                                <Setter Property="Visibility" Value="Collapsed" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </ui:InfoBadge.Style>
-                            </ui:InfoBadge>
+                            <!-- WPF-UI 4.3.0: an InfoBadge.Style/ DataTrigger here silently
+                                 stops the whole nav item rendering — bind Visibility instead. -->
+                            <ui:InfoBadge Severity="Attention" Value="{Binding Center.UnreadCount}"
+                                           Visibility="{Binding Center.HasUnread, Converter={StaticResource BoolToVis}}" />
                         </ui:NavigationViewItem.InfoBadge>
                     </ui:NavigationViewItem>
                     <ui:NavigationViewItem AutomationProperties.AutomationId="Nav_Page_Settings" Content="{x:Static res:Strings.Nav_Settings}" TargetPageType="{x:Type views:SettingsView}">
