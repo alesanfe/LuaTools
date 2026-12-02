@@ -838,6 +838,50 @@ public partial class GuiE2ETests : IDisposable
                 $"Tab #{i + 1} moved focus outside the app (to '{focused.Current.Name}')");
         }
 
+        // UX-003: tab-order gate. Per page, two renders must produce the same leading
+        // focus sequence — a stable, named, in-process walk. Async content can append
+        // stops late in the order, so only a common prefix is compared; a divergent
+        // prefix means tab order changed between renders (TabIndex/IsTabStop regressions,
+        // focus traps). Every actionable stop must carry an accessible name.
+        foreach (var probe in pages)
+        {
+            Navigate(probe);
+            Thread.Sleep(700);
+            WaitForPageContent(window);
+            var first = TabFocusSequence(app, 6);
+
+            var away = pages.FirstOrDefault(p => p.Current.AutomationId != probe.Current.AutomationId)!;
+            Navigate(away);
+            Thread.Sleep(500);
+            WaitForPageContent(window);
+            Navigate(probe);
+            Thread.Sleep(700);
+            WaitForPageContent(window);
+            var second = TabFocusSequence(app, 6);
+
+            Assert.True(first.Count >= 3 && second.Count >= 3,
+                $"tab probe on {probe.Current.AutomationId} recorded too few stops " +
+                $"(pass1={first.Count}, pass2={second.Count}) — focus may have escaped");
+            int common = Math.Min(first.Count, second.Count);
+            int prefix = 0;
+            while (prefix < common && prefix < 4 && first[prefix] == second[prefix])
+                prefix++;
+            Assert.True(prefix >= Math.Min(3, common),
+                $"tab order unstable on {probe.Current.AutomationId}: " +
+                $"pass1=[{string.Join(" > ", first)}] pass2=[{string.Join(" > ", second)}]");
+
+            foreach (var stop in first.Concat(second).Distinct())
+            {
+                var parts = stop.Split('|');
+                bool isActionableType = parts[0] is "ControlType.Button" or "ControlType.Edit"
+                    or "ControlType.ComboBox" or "ControlType.CheckBox"
+                    or "ControlType.RadioButton" or "ControlType.Hyperlink";
+                if (isActionableType)
+                    Assert.False(string.IsNullOrWhiteSpace(parts[2]),
+                        $"unnamed tab stop on {probe.Current.AutomationId}: {stop}");
+            }
+        }
+
         // Announcement plumbing, verified the way the environment allows: neither the
         // LiveSetting property (30135) nor the LiveRegionChanged event (20224) are readable
         // through the managed WPF provider — both raise "not supported". What IS verifiable:
@@ -1222,6 +1266,23 @@ public partial class GuiE2ETests : IDisposable
     {
         keybd_event(vk, 0, 0, nint.Zero);          // down
         keybd_event(vk, 0, 0x0002 /* KEYUP */, 0); // up
+    }
+
+    /// <summary>UX-003: send <paramref name="count"/> real Tabs and record each focused
+    /// element as "ControlType|AutomationId|Name". Stops when focus escapes the app —
+    /// the caller's in-process assertions cover that failure mode.</summary>
+    private static List<string> TabFocusSequence(System.Diagnostics.Process app, int count)
+    {
+        var seq = new List<string>();
+        for (int i = 0; i < count; i++)
+        {
+            PressKey(0x09); // VK_TAB
+            Thread.Sleep(200);
+            var f = AutomationElement.FocusedElement;
+            if (f is null || f.Current.ProcessId != app.Id) break;
+            seq.Add($"{f.Current.ControlType.ProgrammaticName}|{f.Current.AutomationId}|{f.Current.Name}");
+        }
+        return seq;
     }
 
     /// <summary>Predicate for the nameless-control audit: in the content region, enabled,

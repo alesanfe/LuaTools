@@ -42,6 +42,13 @@ TEXT_SIZED_CONTROL_RE = re.compile(
     r'<(?:ui:)?(?:TextBlock|Button|CheckBox|RadioButton|ToggleSwitch|MenuItem)\b[^>]*>', re.S)
 FIXED_SIZE_RE = re.compile(r'\b(?:Width|MaxWidth|Height|MaxHeight)\s*=\s*"\d')
 
+# UX-003: WPF tab order is visual-tree order unless TabIndex says otherwise.
+# A POSITIVE TabIndex scrambles that order (it's the classic way keyboard
+# navigation silently diverges from what sighted users see); 0 and -1 are
+# legitimate (0 = explicit tree-order slot, -1 = programmatic focus only).
+TAB_INDEX_RE = re.compile(r'\bTabIndex\s*=\s*"(\d+)"')
+TAB_NAV_RE = re.compile(r'KeyboardNavigation\.TabNavigation\s*=\s*"(\w+)"')
+
 
 def check(path: str) -> tuple[list[str], list[str]]:
     text = open(path, encoding="utf-8").read()
@@ -95,6 +102,17 @@ def check(path: str) -> tuple[list[str], list[str]]:
                 and re.search(r'\b(?:Text|Content)\s*=', el)):
             snippet = re.sub(r"\s+", " ", el)[:80]
             warnings.append(f"{name}: fixed size on text-bearing control (zoom clip risk): {snippet}")
+
+    # UX-003: tab-order audit. Positive TabIndex breaks visual order → FAIL.
+    # A non-default TabNavigation scope changes where Tab cycles → WARN for review.
+    for m in TAB_INDEX_RE.finditer(text):
+        if int(m.group(1)) > 0:
+            line = text[:m.start()].count("\n") + 1
+            problems.append(f"{name}:{line}: positive TabIndex scrambles visual tab order")
+    for m in TAB_NAV_RE.finditer(text):
+        if m.group(1) != "Continue":
+            line = text[:m.start()].count("\n") + 1
+            warnings.append(f"{name}:{line}: TabNavigation=\"{m.group(1)}\" scopes Tab cycling — verify intent")
 
     return problems, warnings
 

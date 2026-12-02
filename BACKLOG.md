@@ -756,6 +756,9 @@ Hecho:
 
 - `scripts/check-a11y.py` — lint obligatorio en CI: botones icon-only sin
   nombre accesible fallan; imágenes sin `AutomationProperties` avisan.
+  **UX-003 ampliado:** ahora también falla con `TabIndex` positivo (rompe
+  el orden visual de tabulación) y avisa de `TabNavigation` no-default
+  (único existente: `ManageView` "Once", revisado).
 - 11 violaciones reales corregidas: Pause/MoveUp/MoveDown/Remove en
   DownloadsView, Close en FixesView y ManageView, select/delete en
   ManageView — todas con `AutomationProperties.Name` localizada.
@@ -767,7 +770,11 @@ Hecho:
 
 Pendiente (requiere verificación manual con hardware/usuario):
 
-- Orden de tabulación y navegación por teclado — revisión manual.
+- ~~Orden de tabulación~~ — **gate e2e hecho:**
+  `A11y_Names_Focus_And_LiveRegion` graba la secuencia de foco (Tabs reales
+  por UIA) en dos pasadas por página y exige prefijo común ≥3 paradas +
+  nombre accesible en todo stop accionable — una regresión de orden de
+  tabulación rompe CI sin revisión manual.
 - Indicadores de foco visibles — WPF-UI ya provee FocusVisual; confirmar
   visualmente.
 - Contraste WCAG 2.2 AA — requiere medición con herramienta de contraste.
