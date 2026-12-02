@@ -207,10 +207,14 @@
 
             <!-- Emphasis text — the base recipe every emphasized label shares.
                  Semantic-color sites (diff counters, toggle headers, status lines)
-                 compose it with their own Foreground; the two headers below build on it. -->
+                 compose it with their own Foreground; the two headers below build on it.
+                 Foreground is pinned here because an explicit Style REPLACES the implicit
+                 TextBlock style — without a setter the property falls back to the black
+                 default and the text vanishes on dark surfaces. -->
             <Style x:Key="EmphasisText" TargetType="TextBlock">
                 <Setter Property="FontSize" Value="{StaticResource FontEmphasis}" />
                 <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Foreground" Value="{StaticResource BodyTextBrush}" />
             </Style>
 
             <!-- Section header — the small muted label above a card group. Was Settings-
@@ -227,8 +231,9 @@
                 <Setter Property="Foreground" Value="{StaticResource BodyTextBrush}" />
             </Style>
 
-            <!-- Typographic ladder (size + weight only — each site keeps its own
-                 Foreground/margins so semantic colors still win by precedence):
+            <!-- Typographic ladder (size + weight + a default Foreground — a local
+                 Foreground attribute still wins by precedence, but a site that sets
+                 none would otherwise fall back to the black property default):
 
                    MetaText < CaptionText < MutedBodyText < BodyText
                    FieldLabel  Emphasis+Medium   (label over a form input)
@@ -240,26 +245,32 @@
             <Style x:Key="FieldLabel" TargetType="TextBlock">
                 <Setter Property="FontSize" Value="{StaticResource FontEmphasis}" />
                 <Setter Property="FontWeight" Value="Medium" />
+                <Setter Property="Foreground" Value="{StaticResource BodyTextBrush}" />
             </Style>
             <Style x:Key="RowTitle" TargetType="TextBlock">
                 <Setter Property="FontSize" Value="{StaticResource FontBody}" />
                 <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Foreground" Value="{StaticResource HeadingTextBrush}" />
             </Style>
             <Style x:Key="CardTitle" TargetType="TextBlock">
                 <Setter Property="FontSize" Value="{StaticResource FontSection}" />
                 <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Foreground" Value="{StaticResource HeadingTextBrush}" />
             </Style>
             <Style x:Key="DialogTitle" TargetType="TextBlock">
                 <Setter Property="FontSize" Value="{StaticResource FontTitle}" />
                 <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Foreground" Value="{StaticResource HeadingTextBrush}" />
             </Style>
             <Style x:Key="ConfirmTitle" TargetType="TextBlock">
                 <Setter Property="FontSize" Value="{StaticResource FontTitle}" />
                 <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="Foreground" Value="{StaticResource HeadingTextBrush}" />
             </Style>
             <Style x:Key="DetailTitle" TargetType="TextBlock">
                 <Setter Property="FontSize" Value="{StaticResource FontHeading}" />
                 <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="Foreground" Value="{StaticResource HeadingTextBrush}" />
             </Style>
 
             <!-- Caption — secondary text (timestamps, meta lines, filter labels).
