@@ -24,6 +24,8 @@
     <PackageVersion Include="System.Security.Cryptography.ProtectedData" Version="10.0.9" />
     <PackageVersion Include="Velopack" Version="1.2.0" />
     <PackageVersion Include="VirtualizingWrapPanel" Version="2.5.1" />
+    <PackageVersion Include="protobuf-net.core" Version="3.4.40" />
+    <PackageVersion Include="WireMock.Net" Version="2.33.0" />
     <PackageVersion Include="WPF-UI" Version="4.3.0" />
     <!-- LuaTools.Tests -->
     <PackageVersion Include="coverlet.collector" Version="10.1.0" />

@@ -9,6 +9,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
+    <NoWarn>$(NoWarn);CS8032;CS8784;CS8785</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
@@ -21,6 +22,11 @@
     <PackageReference Include="Interop.UIAutomationClient" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="NetArchTest.Rules" />
+    <PackageReference Include="WireMock.Net" />
+    <!-- protobuf-net.core arrives transitively via WireMock.Net; its source generators target
+         a newer compiler than the net8 SDK ships, so its analyzers fail to load (CS8032 —
+         suppressed below; they are build-time generators this test project doesn't need). -->
+    <PackageReference Include="protobuf-net.core" />
     <PackageReference Include="xunit" />
     <PackageReference Include="xunit.analyzers">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>

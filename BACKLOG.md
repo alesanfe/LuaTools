@@ -518,15 +518,13 @@ cambio de revisión (RelAtomicWriteTests).
 
 Pendiente:
 
-- Adoptar `WireMock.Net` / `TimeProvider.Testing` para TTL/backoff reales
-  (hoy los stubs de handler cubren los mismos caminos).
-- ~~Cancelar durante INSTALACIÓN~~ — hecho:
-  `IntegrationTests.Cancel_During_Install_Settles_As_Cancelled` conduce la
-  cola real hasta `Installing` y verifica Cancelled+retryable.
-- Espejo primario caído con failover real — la cadena
-  `ManifestFetchChain` tiene failover cubierto a nivel unitario (8 tests:
-  orden, null-skip, error-remember, cancelación); "real" requeriría
-  WireMock (primera viñeta).
+- ~~Espejo primario caído con failover real~~ — hecho:
+  `ManifestFetchChainWireTests` (WireMock.Net 2.33, servers reales en sockets
+  locales) cubre primario caído (connection-refused), 500 y 404 → el backup
+  sirve y el `ProviderRegistry` registra los outcomes reales; ambos caídos →
+  `DownloadAbortedException`.
+- Adoptar `TimeProvider.Testing` para TTL/backoff reales (hoy los stubs de
+  handler cubren los mismos caminos; opcional).
 
 ## TEST-002. Añadir pruebas adversariales de parsers
 
