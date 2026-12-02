@@ -83,7 +83,8 @@ public partial class UnlockerService {
     /// (<c>schemaVersion</c>/<c>keyId</c>/<c>generatedAt</c>/<c>expiresAt</c>/<c>signature</c>) —
     /// unknown keys are ignored, so v1 manifests still parse.
     /// </summary>
-    private static (UpdateManifest? Manifest, ManifestSignatureStatus Status) ParseSignedManifest(string toml, DateTimeOffset now)
+    internal static (UpdateManifest? Manifest, ManifestSignatureStatus Status) ParseSignedManifest(
+        string toml, DateTimeOffset now, IReadOnlyDictionary<string, byte[]>? keys = null)
     {
         string? version = null, path = null, sha = null;
         string? schemaVersion = null, keyId = null, generatedAt = null, expiresAt = null, signature = null;
@@ -113,7 +114,15 @@ public partial class UnlockerService {
             return (null, ManifestSignatureStatus.Malformed);
 
         var signed = new SignedManifest(version, path, sha, schemaVersion, keyId, generatedAt, expiresAt, signature);
-        var status = ManifestSignature.Verify(signed, now);
+        var status = ManifestSignature.Verify(signed, now, keys);
+
+        // SEC-002 recovery mode: an expired-but-validly-signed manifest is rejected by
+        // default, but LUATOOLS_ALLOW_EXPIRED_MANIFEST=1 lets an operator accept it
+        // explicitly (publisher key rotation lag, offline signing host, etc.). The
+        // signature itself was still verified — only freshness is waived.
+        if (status == ManifestSignatureStatus.Expired && AllowExpiredManifests())
+            status = ManifestSignatureStatus.Valid;
+
         if (status is not (ManifestSignatureStatus.Valid or ManifestSignatureStatus.Unsigned))
             return (null, status);
 
@@ -121,6 +130,12 @@ public partial class UnlockerService {
         // to us, since that's what gets compared in the Steam root.
         return (new UpdateManifest(version, Path.GetFileName(path), sha.ToLowerInvariant()), status);
     }
+
+    /// <summary>Explicit recovery escape for SEC-002: accept expired (but still
+    /// signature-valid) manifests. Off by default — set the env var to opt in.</summary>
+    private static bool AllowExpiredManifests() =>
+        string.Equals(Environment.GetEnvironmentVariable("LUATOOLS_ALLOW_EXPIRED_MANIFEST"), "1",
+            StringComparison.Ordinal);
 
     /// <summary>Find the small Release zip (matches the pattern, excludes any Debug build).</summary>
     private static GithubAsset? FindZipAsset(ModeDefinition def, GithubRelease release)

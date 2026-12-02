@@ -114,7 +114,7 @@ Pendiente (requiere cambios de infraestructura fuera del repo):
 
 **Prioridad:** P0 · **Tamaño:** L · **Componentes:** LuaTools GUI, BetterSteamTools e infraestructura
 
-### Estado: parcial (fase 1 C# hecha — falta publisher + espejo C++)
+### Estado: implementado extremo a extremo — falta publicar el manifiesto firmado
 
 Hecho (lado LuaTools):
 
@@ -126,16 +126,33 @@ Hecho (lado LuaTools):
 - `ParseSignedManifest` en UnlockerService: firma inválida/desconocida/caducada/
   versión no soportada → fail closed (no se ofrece la actualización);
   sin firma → aceptado (transición mientras los publishers firman).
-- 10 tests con keypairs Ed25519 reales: válido, manipulado (versión/sha),
-  keyId desconocida, caducado, malformado, schemaVersion futuro.
+- Keypair de release generado: `keyId=bst-manifest-2026-12`, pública embebida en
+  `TrustedPublicKeys` (privada fuera de todo repo, custodia del maintainer).
+- `scripts/sign-manifest.py` (PyNaCl): firma un `latest.toml` → emite v2.
+- Modo recuperación: `LUATOOLS_ALLOW_EXPIRED_MANIFEST=1` acepta manifiestos
+  caducados **solo si la firma sigue siendo válida** (RUNBOOK §9).
+- Tests: 10 de firma + 4 vectores compartidos (`contracts/examples/
+  manifest-signatures.json`) + 3 de recuperación = 17 casos SEC-002.
 
-Pendiente:
+Hecho (lado BetterSteamTools):
 
-- Generar el keypair de release y embeber la pública en `TrustedPublicKeys`.
-- Herramienta de firma + publicar `latest.toml` v2 firmado (mejoren en
-  BetterSteamTools: rama `updates`).
-- Espejo C++ en BetterSteamTools (AppUpdater) + vectores compartidos.
-- Modo recuperación para índices caducados (hoy: rechazo simple).
+- Ed25519 reference (orlp) vendored en `src/Utils/Support/ed25519/`.
+- `ManifestSignature.h/.cpp`: mismo payload canónico, misma tabla de claves,
+  mismos estados — fail closed en `AppUpdater::Check()`.
+- `ManifestSignatureVectors.h` generado desde los vectores compartidos;
+  self-test corre una vez en el primer `Check()` (los LOG_* son no-op en
+  Release, así que es canario de desarrollo).
+- `latest.toml` v1.1.1 firmado y commiteado en la rama `updates` local.
+
+Pendiente (bloqueo externo — publicación):
+
+- **Push de `updates` a `madoiscool/BetterSteamTools` devuelve 403** — la cuenta
+  `alesanfe` no tiene write access. Vías: (a) push al fork
+  `alesanfe/BetterSteamTools` + jsDelivr (`cdn.jsdelivr.net/gh/alesanfe/...`)
+  como mirror primario, (b) pedir acceso de escritura al maintainer de
+  madoiscool, (c) publicar el `latest.toml` firmado vía lua.tools si ese host
+  sirve el archivo. Hasta entonces los clientes aceptan el manifiesto v1
+  sin firmar (transición) — la verificación ya está activa y fail-closed.
 
 ### Problema
 

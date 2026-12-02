@@ -1,3 +1,4 @@
+using System;
 using System.Globalization;
 using System.Text;
 using NSec.Cryptography;
@@ -24,7 +25,13 @@ public static class ManifestSignature
     /// the new keyId here while manifests still carry the old one; remove the old entry only after
     /// every supported client understands the new keyId (two valid keys during rotation).</summary>
     public static readonly IReadOnlyDictionary<string, byte[]> TrustedPublicKeys =
-        new Dictionary<string, byte[]>(StringComparer.Ordinal);
+        new Dictionary<string, byte[]>(StringComparer.Ordinal)
+        {
+            // bst-manifest-2026-12 — the release signing key for update manifests. The private
+            // half lives outside every repo (release secrets / maintainer custody).
+            ["bst-manifest-2026-12"] =
+                Convert.FromBase64String("8B9QCulZObsUkeXtKZHnOvaGolt4zXCMiPr2YI7kyC4="),
+        };
 
     public static byte[] CanonicalPayload(SignedManifest m)
     {

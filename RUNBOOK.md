@@ -22,7 +22,7 @@ Procedimientos operativos para fallos comunes. Códigos de error: `AppFailure.Co
 - **NO** reintentar en bucle: `hash-mismatch` es permanente a propósito
   (`IsTransient=false`) — re-servir el mismo bytes no repara una manipulación.
 - Comprobar que el metadato que aportó el hash procede de canal autenticado
-  (índice firmado pendiente: SEC-002).
+  (los índices de update ya admiten firma Ed25519 — SEC-002).
 - `verify.no-hash` ⇒ el origen no publicó hash; el proveedor debe obtenerlo de
   metadatos o el archivo se rechaza por diseño (fail-closed).
 
@@ -72,7 +72,7 @@ Procedimientos operativos para fallos comunes. Códigos de error: `AppFailure.Co
 - **TLS:** el usuario no puede hacer nada — renovar en el servidor. El cliente
   rechaza certs inválidos por defecto (no hay bypass implementado ni
   planeado).
-- **Clave Ed25519 (cuando SEC-002 aterrice):** publicar índice firmado con la
+- **Clave Ed25519 (SEC-002, ya activo):** publicar índice firmado con la
   clave nueva + `keyId`; mantener la antigua válida una ventana corta según la
   rotación documentada en SEC-002. Un índice firmado con clave desconocida se
   rechaza — nunca "auto-confiar".
@@ -94,10 +94,15 @@ Procedimientos operativos para fallos comunes. Códigos de error: `AppFailure.Co
 
 ## 9. Índice firmado pero caducado
 
-- Post-SEC-002: `expiresAt` vencido ⇒ modo degradado — se sirve el último
-  índice válido cacheado marcándolo como "posiblemente desactualizado"; jamás
-  se acepta silenciosamente como fresco. Solo un flag de recuperación
-  explícito del usuario lo desbloquea.
+- `expiresAt` vencido ⇒ la actualización **no se ofrece** (fail closed — la
+  firma era válida pero el índice está viejo). No hay fallback silencioso.
+- Recuperación explícita: `LUATOOLS_ALLOW_EXPIRED_MANIFEST=1` en el entorno
+  acepta el manifiesto caducado **solo si la firma Ed25519 sigue siendo
+  válida** — la frescura es lo único que se renuncia. Uso: rotación de clave
+  demorada, host de firma offline, espejo que sirve un índice viejo.
+- Si el problema es la firma (clave desconocida/manipulada), ninguna variable
+  de entorno la salva — eso es un incidente de seguridad (SEC-002), no un
+  problema operativo.
 
 ## 10. Incompatibilidad con una actualización del cliente de Steam
 
