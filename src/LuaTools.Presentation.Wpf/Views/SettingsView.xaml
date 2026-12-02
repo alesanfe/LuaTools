@@ -447,7 +447,7 @@
                         <TextBlock
                             Margin="0,8,0,0"
                             FontSize="{StaticResource FontBody}"
-                            Foreground="{Binding HubcapKeyStatusColor}"
+                            Foreground="{Binding HubcapKeyStatusColor, Converter={StaticResource ThemeColor}}"
                             Text="{Binding HubcapKeyStatus}"
                             TextWrapping="Wrap"
                             Visibility="{Binding HubcapKeyStatus, Converter={StaticResource NullToCollapsed}}" />

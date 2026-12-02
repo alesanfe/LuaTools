@@ -17,9 +17,11 @@ public class StatusToBrushConverter : IValueConverter
 
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) => value switch
     {
-        "available" => Available,
-        "unavailable" => Unavailable,
-        _ => Other,
+        // Semantic tokens resolve to theme brushes when the app resources are up; the
+        // literal fallbacks keep headless/unit-test conversions working.
+        "available" => SemanticColors.TokenBrush("success") ?? Available,
+        "unavailable" => SemanticColors.TokenBrush("muted") ?? Unavailable,
+        _ => SemanticColors.TokenBrush("warning") ?? Other,
     };
 
     public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>

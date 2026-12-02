@@ -95,11 +95,11 @@
                                 Margin="0,0,4,0"
                                 VerticalAlignment="Center"
                                 FontSize="{StaticResource FontSmall}"
-                                Foreground="{Binding StatusColor}"
+                                Foreground="{Binding StatusColor, Converter={StaticResource ThemeColor}}"
                                 Symbol="{Binding StatusGlyph}" />
                             <TextBlock
                                 FontSize="{StaticResource FontBody}"
-                                Foreground="{Binding StatusColor}"
+                                Foreground="{Binding StatusColor, Converter={StaticResource ThemeColor}}"
                                 Text="{Binding StatusLabel}" />
                         </StackPanel>
 
@@ -306,11 +306,11 @@
                                 Margin="0,0,4,0"
                                 VerticalAlignment="Center"
                                 FontSize="{StaticResource FontCaption}"
-                                Foreground="{Binding StatusColor}"
+                                Foreground="{Binding StatusColor, Converter={StaticResource ThemeColor}}"
                                 Symbol="{Binding StatusGlyph}" />
                             <TextBlock
                                 FontSize="{StaticResource FontSmall}"
-                                Foreground="{Binding StatusColor}"
+                                Foreground="{Binding StatusColor, Converter={StaticResource ThemeColor}}"
                                 Text="{Binding StatusLabel}" />
                             <!--  LT-DIAG-002: stable failure category next to the status.  -->
                             <views:StatusBadge

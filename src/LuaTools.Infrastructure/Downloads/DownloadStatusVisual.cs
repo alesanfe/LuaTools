@@ -23,16 +23,18 @@ internal static class DownloadStatusVisual
         _ => "DismissCircle24",
     };
 
+    /// <summary>Semantic color token per state ("info", "warning", "muted", …) — the WPF
+    /// layer resolves it to a theme brush via <c>SemanticColors</c>, so status text follows
+    /// light/dark swaps. Kept as plain strings: this type stays free of UI-framework refs.</summary>
     public static string Color(DownloadStatus s) => s switch
     {
-        DownloadStatus.Downloading => "#60a5fa",
-        DownloadStatus.AwaitingConfirmation => "#fbbf24",
-        DownloadStatus.Installing => "#a78bfa",
-        DownloadStatus.Verifying => "#60a5fa",
-        DownloadStatus.Retrying => "#fbbf24",
-        DownloadStatus.Completed => "#34d399",
-        DownloadStatus.Failed => "#f87171",
-        DownloadStatus.Cancelled => "#9ca3af",
-        _ => "#9ca3af", // Queued, Paused
+        DownloadStatus.Downloading => "info",
+        DownloadStatus.AwaitingConfirmation => "warning",
+        DownloadStatus.Installing => "accent",
+        DownloadStatus.Verifying => "info",
+        DownloadStatus.Retrying => "warning",
+        DownloadStatus.Completed => "success",
+        DownloadStatus.Failed => "danger",
+        _ => "muted", // Cancelled, Queued, Paused
     };
 }

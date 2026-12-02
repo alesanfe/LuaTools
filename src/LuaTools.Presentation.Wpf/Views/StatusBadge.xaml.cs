@@ -125,8 +125,10 @@ public partial class StatusBadge : UserControl
     private static Brush? Parse(object? value)
     {
         if (value is Brush b) return b;
-        if (value is not string hex || string.IsNullOrWhiteSpace(hex)) return null;
-        try { return (Brush?)BrushConv.ConvertFromString(hex); }
+        if (value is not string text || string.IsNullOrWhiteSpace(text)) return null;
+        // Semantic token first ("muted", "warning", …) → live theme brush; hex still parses.
+        if (SemanticColors.TokenBrush(text) is { } themed) return themed;
+        try { return (Brush?)BrushConv.ConvertFromString(text); }
         catch (System.FormatException) { return null; }
         catch (System.NotSupportedException) { return null; }
     }

@@ -400,6 +400,7 @@
             <local:InverseBoolToVisibilityConverter x:Key="InverseBoolToVis" />
             <local:NullToCollapsedConverter x:Key="NullToCollapsed" />
             <local:StatusToBrushConverter x:Key="StatusToBrush" />
+            <local:ThemeColorConverter x:Key="ThemeColor" />
             <local:ImagePathToSourceConverter x:Key="ImagePathToSource" />
             <local:EqualityMultiConverter x:Key="EqualityMulti" />
             <local:MinHeightToVisibilityConverter x:Key="MinHeightToVis" />

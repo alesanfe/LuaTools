@@ -137,14 +137,29 @@ public sealed class ThemeModeService
         uiRes["AccentTextFillColorTertiaryBrush"] =
             new SolidColorBrush(dark ? Color.FromRgb(0xa7, 0x8b, 0xfa) : Color.FromRgb(0x7c, 0x3a, 0xed));
 
-        // WPF-UI's tertiary text fill is tuned for Fluent surfaces and reads dim on our
-        // mica cards (download metadata, hints). Lift it in dark mode only — and REMOVE
-        // the override on light, since a root-level key would otherwise shadow the stock
-        // (correctly dark) light-theme value forever.
+        // WPF-UI's tertiary text fill and placeholder brushes are tuned for Fluent surfaces
+        // and read dim on our mica cards (download metadata, hints, every TextBox placeholder).
+        // Lift them in dark mode only — and REMOVE the overrides on light, since a root-level
+        // key would otherwise shadow the stock (correctly dark) light-theme value forever.
         if (dark)
+        {
             uiRes["TextFillColorTertiaryBrush"] =
                 new SolidColorBrush(Color.FromRgb(0xbf, 0xc3, 0xcc));
-        else if (uiRes.Contains("TextFillColorTertiaryBrush"))
-            uiRes.Remove("TextFillColorTertiaryBrush");
+            // Placeholders sit one step below tertiary so hints still read as hints.
+            var placeholder = new SolidColorBrush(Color.FromRgb(0xa9, 0xb4, 0xc1));
+            uiRes["TextPlaceholderColorBrush"] = placeholder;
+            uiRes["TextControlPlaceholderForeground"] = placeholder;
+        }
+        else
+        {
+            foreach (var key in new[]
+                     {
+                         "TextFillColorTertiaryBrush", "TextPlaceholderColorBrush",
+                         "TextControlPlaceholderForeground",
+                     }.Where(k => uiRes.Contains(k)))
+            {
+                uiRes.Remove(key);
+            }
+        }
     }
 }
