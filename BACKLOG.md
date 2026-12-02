@@ -552,11 +552,15 @@ Pendiente:
   `remote_toml_template_tests` (20 checks: URL-templates extraídas a
   `RemoteTomlTemplates.h`), `lua_parse_tests` (41 checks: `OSTPlatform::Numbers`
   strict decimal/hex + `LuaConfig::MergeWatchDirs` extraído a
-  `LuaWatchDirs.h` — cazó bug real de dedup con trailing slash).
-  Residuo honesto: el núcleo de ejecución Lua de LuaConfig y la resolución
-  por ModuleHandle de PatternLoader están acoplados por diseño a estado
-  global/módulos cargados — testeables solo con un seam mayor (DI del
-  estado Lua), refactor aparte. FsCheck property-based opcional.
+  `LuaWatchDirs.h` — cazó bug real de dedup con trailing slash),
+  `pattern_parse_tests` (29 checks: núcleo de parseo de firmas
+  extraído a `SteamMetadata/PatternCore.h` — `ParseSig`,
+  `ScanBytes`, `TableToPatternMap`, `ParsePatternString` —
+  desacoplado de ModuleHandle).
+  Residuo honesto: el núcleo de ejecución Lua de LuaConfig sigue
+  acoplado a estado global/módulos cargados — testeable solo con un
+  seam mayor (DI del estado Lua), refactor aparte. FsCheck
+  property-based opcional.
 
 ## TEST-004. Ejecutar análisis estático en CI
 
@@ -728,9 +732,15 @@ Hecho:
 
 Pendiente:
 
-- firma (depende de SEC-002 server-side). El versionado de registros
-  persistidos ya tiene convención (campos finales nullable = backcompat
-  con `downloads.json` viejo); ARCH-005 era el contrato C#↔C++, hecho.
+- ~~firma~~ — **hecho (ámbito local):** `index.json` del vault firma cada
+  guardado con Ed25519 (`VaultIndexSigner`, clave por instalación en
+  `luavault/signing.key`, dominio `luatools-vaultindex-v1`). `LoadIndex`
+  rechaza una firma inválida (cae al `.bak` firmado u índice vacío) y
+  acepta archivos sin firmar previos al cambio. Es *tamper-evidence*
+  local — no autenticidad contra un atacante con acceso al vault.
+  La firma server-side del contenido de depots (API lua.tools firmando
+  manifests) sigue siendo externa/opcional — SEC-002 ya cubre la firma
+  de manifiestos de actualización.
 - ~~modo degradado por fila~~ — hecho: RES-004 ahora tiene marcado por
   acción en todas las vistas vía `ConnectivityGate` (no solo el banner
   global); las filas de fuente siguen mostrando su estado per-source.

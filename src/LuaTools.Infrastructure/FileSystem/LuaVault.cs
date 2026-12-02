@@ -30,6 +30,7 @@ public class LuaVault : IVaultAdmin
     private readonly IClock _clock;
     private readonly IFileSystem _fs;
     private readonly Func<string?> _stPlugInDir;
+    private readonly VaultIndexSigner _signer;
 
     public LuaVault(SteamService steam, IClock? clock = null, IFileSystem? fs = null)
         : this(() => steam.StPlugInDir, DefaultRoot, clock, fs) { }
@@ -45,6 +46,7 @@ public class LuaVault : IVaultAdmin
         _root = root;
         _clock = clock ?? SystemClock.Instance;
         _fs = fs ?? PhysicalFileSystem.Instance;
+        _signer = new VaultIndexSigner(_fs, Path.Combine(root, "signing.key"), JsonOpts);
     }
 
     private static readonly JsonSerializerOptions JsonOpts = new()
@@ -631,7 +633,8 @@ public class LuaVault : IVaultAdmin
                 }
                 catch (JsonException) { /* malformed: the normal read/bak path below handles it */ }
 
-                if (JsonSerializer.Deserialize<VaultIndex>(raw, JsonOpts) is { } loaded)
+                if (JsonSerializer.Deserialize<VaultIndex>(raw, JsonOpts) is { } loaded &&
+                    SignatureOk(loaded))
                     return loaded;
             }
 
@@ -639,11 +642,22 @@ public class LuaVault : IVaultAdmin
             // save would then make permanent.
             string bak = path + ".bak";
             if (_fs.FileExists(bak) &&
-                JsonSerializer.Deserialize<VaultIndex>(_fs.ReadAllText(bak), JsonOpts) is { } fromBak)
+                JsonSerializer.Deserialize<VaultIndex>(_fs.ReadAllText(bak), JsonOpts) is { } fromBak &&
+                SignatureOk(fromBak))
                 return fromBak;
         }
         catch { /* fall through to a fresh index */ }
         return new VaultIndex { AppId = appId };
+    }
+
+    /// <summary>RES-004/UX-001: a bad signature means the index was tampered with or torn — don't
+    /// trust its variant list (a reinstall would follow it). Unsigned files are accepted: they
+    /// predate signing and get signed on their next save. Verify failures also fall through to
+    /// the .bak path in <see cref="LoadIndex"/>, which is itself signature-checked.</summary>
+    private bool SignatureOk(VaultIndex index)
+    {
+        try { return _signer.Verify(index); }
+        catch { return false; } // a key we can't load must not silently trust the index
     }
 
     // ── CACHE-002: bounded size + grooming ──────────────────────────
@@ -850,6 +864,7 @@ public class LuaVault : IVaultAdmin
 
         index.AppId = appId;
         index.Revision++;
+        try { _signer.Sign(index); } catch { /* unsigned save beats no save — see VaultIndexSigner */ }
         string path = IndexPath(appId);
         string tmp = path + ".tmp";
 

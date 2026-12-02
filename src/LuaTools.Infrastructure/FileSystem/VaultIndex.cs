@@ -31,4 +31,9 @@ internal class VaultIndex
     /// <summary>REL-005: bumped on every save — a reader can detect "index changed" without
     /// comparing the whole document.</summary>
     public int Revision { get; set; }
+
+    /// <summary>RES-004/UX-001: base64 Ed25519 over the index serialized with this field cleared.
+    /// Absent in files written before signing existed — readers accept unsigned during the
+    /// transition and reject a signature that doesn't verify.</summary>
+    public string? Signature { get; set; }
 }

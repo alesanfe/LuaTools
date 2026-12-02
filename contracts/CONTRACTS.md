@@ -63,6 +63,7 @@ never removes paths another tool owns.
 | `Variants` | yes | array of stored lua builds (see schema) |
 | `EditBaseHash` | no | hash of the variant the live edit diverged from |
 | `Revision` | yes | REL-005 generation marker, bumped every save |
+| `Signature` | no | RES-004/UX-001 base64 Ed25519 over the index with this field cleared; key = install-local `signing.key` at the vault root. Absent in pre-signing files (accepted); present-but-invalid ⇒ index ignored |
 
 The `<sha256>.lua` payloads next to it are the source of truth; the index is
 metadata — a newer schema is *preserved* (never overwritten), never read.
