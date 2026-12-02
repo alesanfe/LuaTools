@@ -89,18 +89,14 @@ Implementado en el cliente:
 - Tests dedicados de estos guards pendientes (la suite que los cubría se
   eliminó con el feature Mods — ver TEST-*).
 
-Pendiente (requiere cambios de infraestructura fuera del repo):
-
-### Tareas restantes
-
-- Publicar el backend detrás de HTTPS (no existe endpoint TLS hoy).
-- Utilizar un nombre de dominio estable en lugar de una IP.
-- Configurar TLS 1.2 como mínimo y preferiblemente TLS 1.3.
-- Eliminar la URL HTTP de `AppConfig` y migrar configuraciones antiguas.
-- Hacer que `AppHttp.Create` por defecto use la vía segura una vez migrado el
-  backend (los consumidores HTTP restantes: `check_apis`, `donatekeys`,
-  `HttpServerService`).
-- Documentar un procedimiento de rotación de dominio y certificado.
+Pendiente — **vía lista, solo falta ejecutar el deploy** (credenciales del
+maintainer): `infra/manifest-backend/` contiene un Cloudflare Worker que
+termina TLS y reenvía exactamente `/check_apis` (GET) y `/donatekeys/send`
+(POST) al VPS HTTP. Deploy = `npx wrangler deploy` con la cuenta que ya
+sirve lua.tools → `AppConfig.ManifestBackendUrl` pasa a la URL
+workers.dev (README del directorio tiene los pasos). Plan B si se obtiene
+SSH al VPS: certbot + router Traefik (RUNBOOK §6). El cliente ya rechaza
+`http://` — el cambio de URL es toda la migración.
 
 ### Criterios de aceptación
 
@@ -535,8 +531,12 @@ Pendiente:
 - Los casos de archivo (`..`, separadores, nombres reservados, symlinks)
   ya estaban cubiertos por los tests de `SafeExtractor`.
 
-Pendiente (externo): parsers C++ con libFuzzer/AFL/ASan — BetterSteamTools
-no está en este repo. FsCheck property-based queda como mejora opcional.
+- Parsers C++: **primera infra de tests creada** en BetterSteamTools
+  (`-DOPENSTEAMTOOL_BUILD_TESTS=ON` → `manifest_signature_tests`, 20 checks
+  verdes: vectores compartidos + tamper/malformed/trust — espejo de los
+  casos C#). Los parsers acoplados (LuaConfig/RemoteToml/PatternLoader)
+  siguen necesitando desacople de globals/HTTP antes de ser testeables —
+  refactor aparte. FsCheck property-based queda como mejora opcional.
 
 ## TEST-004. Ejecutar análisis estático en CI
 
@@ -1079,11 +1079,16 @@ Category=Benchmark`):
   documentado en `METRICS.md` §Benchmarks: Release obligatorio, captura
   por `--logger console`, contexto de máquina junto a los números.
 
-Pendiente (requieren app/backend real — documentados en `METRICS.md` como
-pasos manuales por release):
+Hecho además — `scripts/bench-coldstart.ps1`: cold/warm start ya no es
+manual. Lanza el exe real N veces con `LUATOOLS_DATA_DIR` aislado (mismo
+aislamiento que GuiE2ETests) y reporta `BENCH cold|warm` por corrida +
+mediana — verificado en vivo (cold ~1.6–4.4 s en dev machine). Procedimiento
+en `METRICS.md` §Benchmarks.
 
-- Arranque en frío / con caché, consulta de 100 elementos, aplicación de
-  actualización.
+Pendiente (requieren app/backend real — documentados en `METRICS.md`):
+
+- Consulta de 100 elementos y aplicación de actualización end-to-end
+  (necesitan Steam/backend reales — pasos manuales por release).
 
 ---
 

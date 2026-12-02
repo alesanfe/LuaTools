@@ -1,0 +1,10 @@
+name = "luatools-manifest-backend"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# No routes = served on the default workers.dev hostname with full HTTPS.
+# To put it on a lua.tools subdomain instead, add the zone to this Cloudflare
+# account and uncomment:
+# [[routes]]
+# pattern = "manifest-api.lua.tools/*"
+# zone_name = "lua.tools"

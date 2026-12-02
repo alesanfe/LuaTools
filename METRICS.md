@@ -58,10 +58,20 @@ Rules for comparable numbers:
 - Run on an idle machine with the app closed — the vault groom bench uses
   temp dirs, not live data, but background load still skews timings.
 
-Manual benchmarks needing the real app (cold start, warm start, 100-item
-query, update apply) stay manual per release — the steps are unchanged:
-time `LuaTools.exe` launch twice (fresh profile vs. warm), time a depot
-list of a 100-depot game, time an update apply end-to-end.
+Cold/warm start is scriptable: `scripts/bench-coldstart.ps1` launches the
+real exe N times (isolated `LUATOOLS_DATA_DIR`, onboarding pre-completed —
+same env as `GuiE2ETests`) and reports `BENCH cold|warm runK/N: <ms>` plus a
+median. `-Mode cold` = fresh profile dir per run, `-Mode warm` = shared
+profile (second-launch path). Time-to-main-window-handle is the metric —
+first interactive frame, honest proxy for "app is up". Caveat: "cold" still
+has OS file-cache/JIT warmth for the binaries; true boot-cold needs a
+reboot. Still manual per release: 100-depot query timing and update apply
+end-to-end (they need live Steam/backend state).
+
+```powershell
+.\scripts\bench-coldstart.ps1 -Runs 5            # cold + warm, Release exe
+.\scripts\bench-coldstart.ps1 -Mode cold -Runs 7 # cold only
+```
 
 ## Recorded snapshots (PERF-004)
 
@@ -81,5 +91,6 @@ Baseline for trend comparisons — each row is one Release-build benchmark run.
 | `vault_groom_200luas_oneshot` | 164.6 | ms |
 | `history_10k_deserialize` | 43.9 | ms |
 
-Manual timings (cold/warm start, 100-depot query, update apply) remain
-per-release checkboxes — they need the real app on the target machine.
+Manual timings (100-depot query, update apply) remain per-release
+checkboxes — they need the real app on the target machine. Cold/warm start
+is covered by `scripts/bench-coldstart.ps1` (see §Benchmarks above).
