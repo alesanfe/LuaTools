@@ -1,14 +1,30 @@
 # manifest-backend — SEC-001 HTTPS front
 
 The manifest backend (`/check_apis`, `/donatekeys/send`) lives on a bare-IP
-VPS that only speaks HTTP. This Cloudflare Worker terminates TLS at the edge
-and forwards exactly those two routes — the client then talks HTTPS end to
-end and `AppConfig.ManifestBackendUrl` no longer needs `http://`.
+VPS that only speaks HTTP. Two ready-to-deploy TLS fronts live here — pick
+whichever account you already have open:
 
-## Deploy (one time, ~5 min)
+- **`supabase-function.ts`** — Supabase Edge Function on the SAME project the
+  app already uses (`db.lua.tools`). Easiest path: no new account at all.
+- **`worker.js` + `wrangler.toml`** — Cloudflare Worker on the lua.tools zone.
 
-Requires a Cloudflare account with the `lua.tools` zone (the account that
-already serves `api.lua.tools`, `git.lua.tools`, etc.).
+Both terminate TLS at the edge and forward exactly those two routes — the
+client then talks HTTPS end to end and `AppConfig.ManifestBackendUrl` no
+longer needs `http://`.
+
+## Deploy via Supabase (recommended — account already exists)
+
+1. Supabase dashboard → project → **Edge Functions** → New function
+   `manifest-proxy` → paste `supabase-function.ts` → Deploy.
+   (Or CLI: `supabase functions deploy manifest-proxy`.)
+2. URL: `https://<project-ref>.supabase.co/functions/v1/manifest-proxy`
+   — with the `db.lua.tools` custom domain it should also answer at
+   `https://db.lua.tools/functions/v1/manifest-proxy` (verify with curl).
+3. Flip `AppConfig.ManifestBackendUrl` to that URL — done.
+
+## Deploy via Cloudflare Worker (alternative)
+
+Requires the Cloudflare account that serves the `lua.tools` zone.
 
 ```bash
 cd infra/manifest-backend
@@ -19,22 +35,18 @@ npx wrangler deploy
 `wrangler deploy` prints the workers.dev URL, e.g.
 `https://luatools-manifest-backend.<subdomain>.workers.dev`.
 
-## Activate in the client
+Optional: put it on a lua.tools subdomain instead of workers.dev — add a DNS
+record in the zone, then uncomment the `[[routes]]` block in `wrangler.toml`
+and redeploy.
 
-One-line change in `src/LuaTools.Infrastructure/Configuration/AppConfig.cs`:
+## Bridge patch already in the client
 
-```csharp
-public const string ManifestBackendUrl = "https://luatools-manifest-backend.<subdomain>.workers.dev";
-```
-
-`EndpointSecurity.RequireHttps` already rejects `http://`, so this switch is
-the whole client-side migration — no other code path changes.
-
-## Optional: custom domain
-
-Instead of workers.dev, add a DNS record in the lua.tools zone (e.g.
-`manifest-api.lua.tools`), then uncomment the `[[routes]]` block in
-`wrangler.toml` and redeploy. Same Worker, prettier URL.
+`DonateKeysService` refuses to send while `ManifestBackendUrl` is non-HTTPS —
+users' depot decryption keys can no longer leak over cleartext even before
+the proxy deploys (the feature silently re-enables once the URL flips).
+`check_apis` intentionally stays on HTTP until then: it only exposes which
+appids were probed, not secrets, and gating it would break availability
+checks for every user.
 
 ## Why a proxy and not TLS on the VPS
 

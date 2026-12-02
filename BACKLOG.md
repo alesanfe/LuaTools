@@ -89,14 +89,21 @@ Implementado en el cliente:
 - Tests dedicados de estos guards pendientes (la suite que los cubría se
   eliminó con el feature Mods — ver TEST-*).
 
-Pendiente — **vía lista, solo falta ejecutar el deploy** (credenciales del
-maintainer): `infra/manifest-backend/` contiene un Cloudflare Worker que
-termina TLS y reenvía exactamente `/check_apis` (GET) y `/donatekeys/send`
-(POST) al VPS HTTP. Deploy = `npx wrangler deploy` con la cuenta que ya
-sirve lua.tools → `AppConfig.ManifestBackendUrl` pasa a la URL
-workers.dev (README del directorio tiene los pasos). Plan B si se obtiene
-SSH al VPS: certbot + router Traefik (RUNBOOK §6). El cliente ya rechaza
-`http://` — el cambio de URL es toda la migración.
+Pendiente — **parche cliente aplicado + dos proxies listos para deploy**:
+
+- **Parche ya en código**: `DonateKeysService` rechaza enviar mientras
+  `ManifestBackendUrl` no sea HTTPS — las claves de descifrado de usuarios
+  ya no pueden filtrarse en claro (fail closed, se reactiva solo al migrar
+  la URL). `check_apis` sigue en HTTP a propósito: solo expone appids
+  sondeados, no secretos, y cortarlo rompería el chequeo de disponibilidad.
+- **Proxy Supabase Edge Function** (`infra/manifest-backend/supabase-function.ts`):
+  la vía más fácil — es el MISMO proyecto Supabase que la app ya usa
+  (`db.lua.tools`), no requiere cuenta nueva. Dashboard → Edge Functions →
+  `manifest-proxy` → pegar → deploy → `AppConfig.ManifestBackendUrl` =
+  `https://db.lua.tools/functions/v1/manifest-proxy`.
+- **Cloudflare Worker** (`worker.js`+`wrangler.toml`): alternativa si se
+  prefiere la zona lua.tools — `npx wrangler deploy`.
+- Plan B si se obtiene SSH al VPS: certbot + router Traefik (RUNBOOK §6).
 
 ### Criterios de aceptación
 

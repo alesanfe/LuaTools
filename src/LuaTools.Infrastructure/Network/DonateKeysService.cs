@@ -31,12 +31,20 @@ public sealed partial class DonateKeysService(SettingsService settings, SteamSer
     [GeneratedRegex(@"^[a-zA-Z0-9]{64}$", RegexOptions.None, 500)]
     private static partial Regex KeyRegex();
 
-    /// <summary>Donate new decryption keys when enabled. Silent no-op on any failure / when off.</summary>
+    /// <summary>Donate new decryption keys when enabled. Silent no-op on any failure / when off.
+    /// SEC-001: the payload carries users' depot decryption keys — those must never cross a
+    /// cleartext channel, so donation is refused while the backend URL isn't HTTPS. Re-enable
+    /// automatically once AppConfig.ManifestBackendUrl points at the TLS proxy
+    /// (infra/manifest-backend). check_apis stays on HTTP meanwhile: it only reveals which
+    /// appids were probed — availability metadata, not secrets.</summary>
     public async Task SendPendingKeysIfEnabledAsync(CancellationToken ct = default)
     {
         try
         {
             if (!settings.DonateKeys) return;
+            if (!Uri.TryCreate(DonationUrl, UriKind.Absolute, out var donationUri)
+                || !donationUri.Scheme.Equals(Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase))
+                return; // fail closed: decryption keys never leave over plain HTTP
 
             string? root = steam.EffectivePath;
             if (root is null) return;
