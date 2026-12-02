@@ -1,0 +1,286 @@
+using System.Collections.ObjectModel;
+using System.Diagnostics;
+using System.IO;
+using System.Text.RegularExpressions;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using LuaTools.Domain;
+using LuaTools.Presentation.Services;
+using LuaTools.Infrastructure.Downloads;
+using LuaTools.Infrastructure.FileSystem;
+using LuaTools.Domain.Downloads;
+using LuaTools.Infrastructure.Sources;
+using LuaTools.Application.Abstractions;
+
+using System.Globalization;
+namespace LuaTools.Presentation.ViewModels;
+
+public sealed partial class AddViewModel : ObservableObject, IDisposable {
+    // ── Featured strips (Steam top-sellers / new-releases), shown when the page is idle ──
+    public ObservableCollection<FeaturedItem> TopSellers { get; } = [];
+    public ObservableCollection<FeaturedItem> NewReleases { get; } = [];
+
+    // Per-row visibility so an empty category collapses (raised in LoadFeaturedAsync).
+    public bool HasTopSellers => TopSellers.Count > 0;
+    public bool HasNewReleases => NewReleases.Count > 0;
+
+    /// <summary>Show the featured strips only when the user hasn't started anything, no text typed, no
+    /// results open, no game loaded, no install banner. Once they search or pick a game, the strips hide.</summary>
+    public bool ShowFeatured =>
+        (TopSellers.Count > 0 || NewReleases.Count > 0)
+        && string.IsNullOrWhiteSpace(SearchText)
+        && !HasDetails && !HasSources && !HasInstallResult;
+
+    /// <summary>ADD-002: thin loading/error strip shown where the featured rows will appear — without
+    /// it the idle page looks empty (or silently broken) while Steam's featured feed loads.</summary>
+    public bool ShowFeaturedStatus =>
+        (IsFeaturedLoading || FeaturedFailed)
+        && string.IsNullOrWhiteSpace(SearchText)
+        && !HasDetails && !HasSources && !HasInstallResult;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowFeatured))]
+    [NotifyPropertyChangedFor(nameof(ShowFeaturedStatus))]
+    private string _searchText = "";
+    [ObservableProperty] private bool _isSearching;
+    [ObservableProperty] private bool _isResultsOpen;
+
+    /// <summary>ADD-002: set when a real search completed with zero hits — the dropdown closes silently
+    /// otherwise, which reads as "the app did nothing".</summary>
+    [ObservableProperty] private bool _searchReturnedEmpty;
+    [ObservableProperty] private string? _noResultsLabel;
+
+    /// <summary>ADD-002: featured-strip loading/failure state. Failure used to be invisible.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowFeaturedStatus))]
+    private bool _isFeaturedLoading;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowFeaturedStatus))]
+    private bool _featuredFailed;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasDetails))]
+    [NotifyPropertyChangedFor(nameof(ShowFeatured))]
+    [NotifyPropertyChangedFor(nameof(ShowFeaturedStatus))]
+    [NotifyCanExecuteChangedFor(nameof(FetchCommand))]
+    private GameDetails? _details;
+
+    public bool HasDetails => Details is not null;
+    public string GenresText => Details is null ? "" : string.Join(", ", Details.Genres);
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(FetchCommand))]
+    private bool _isChecking;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasSources))]
+    [NotifyPropertyChangedFor(nameof(ShowFeatured))]
+    [NotifyPropertyChangedFor(nameof(ShowFeaturedStatus))]
+    private bool _sourcesLoaded;
+
+    public bool HasSources => SourcesLoaded && Sources.Count > 0;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasDlcInfo))]
+    [NotifyPropertyChangedFor(nameof(DlcComplete))]
+    [NotifyPropertyChangedFor(nameof(CanGenerateDlc))]
+    private DlcInfo? _dlcInfo;
+
+    public bool HasDlcInfo => DlcInfo is not null;
+    public bool DlcComplete => DlcInfo?.MissingCount == 0;
+    // haveCount > 0 → keys exist; missingCount == 0 → addappid alone suffices (mirrors the website rule)
+    public bool CanGenerateDlc => DlcInfo is not null && (DlcInfo.HaveCount > 0 || DlcInfo.MissingCount == 0);
+
+    /// <summary>True while the DLC job is queued or running (drives the button's spinner/disabled state).</summary>
+    public bool IsGenerating => DlcQueueItem?.IsActive == true;
+    [ObservableProperty] private string? _error;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasLastDownload))]
+    private DownloadedFile? _lastDownload;
+
+    public bool HasLastDownload => LastDownload is not null;
+
+    /// <summary>Drag-and-drop installer shown on the Add page.</summary>
+    public DropInstallViewModel Drop { get; }
+
+    // Set while a luatools://install/silent/<id> install runs so the download path skips the interactive
+    // overwrite-confirm overlay (there's no surfaced window for the user to confirm it on).
+    private bool _silentInstall;
+
+    /// <summary>
+    /// Called by the protocol handler for luatools://install/&lt;appid&gt;. Seeds the app, fetches details,
+    /// enables FastFetch, and auto-fires the download. When <paramref name="onComplete"/> is supplied
+    /// (the silent variant) the whole fetch→download→install chain runs headless and the final outcome
+    /// is reported back via the callback (message, isError) so the caller can pop a tray notification.
+    /// </summary>
+    public async Task ProtocolInstallAsync(long appId, Action<string, bool>? onComplete = null)
+    {
+        _silentInstall = onComplete is not null;
+        // Cleared so the completion await below can't latch onto a PREVIOUS protocol install's item and
+        // report its stale outcome when this one enqueues nothing (no sources, or the fetch failed).
+#pragma warning disable IDISP003 // queue-owned item reference; clearing does not leak it
+        _lastEnqueued = null;
+#pragma warning restore IDISP003
+        FastFetch = true;
+        _suppressSearch = true;
+        SearchText = appId.ToString(CultureInfo.InvariantCulture);
+        _suppressSearch = false;
+        ResetResults();
+        IsResultsOpen = false;
+
+        try
+        {
+            Details = await _api.GetDetailsAsync(appId.ToString(CultureInfo.InvariantCulture), CancellationToken.None);
+            OnPropertyChanged(nameof(GenresText));
+        }
+        catch
+        {
+            onComplete?.Invoke(Resources.Strings.Add_Err_Generic, true);
+            _silentInstall = false;
+            return;
+        }
+
+        if (HasDetails)
+            await FetchCommand.ExecuteAsync(null);
+
+        // The download is no longer inline: FetchAsync only ENQUEUES it. Wait for the queue item to
+        // reach a terminal state before reporting, otherwise the caller's tray balloon fires early and
+        // (on a cold silent launch) App's post-balloon shutdown timer can kill the app mid-download.
+        if (onComplete is not null)
+        {
+            var item = _lastEnqueued;
+#pragma warning disable VSTHRD003 // Completion is a TCS settled by the queue pump, not a task started
+            if (item is not null) await item.Completion; // on another context — awaiting it cannot deadlock.
+#pragma warning restore VSTHRD003
+
+            if (InstallStatus is not null)
+                onComplete(InstallStatus, InstallFailed);
+            else
+                onComplete(Error ?? Resources.Strings.Add_Err_Generic, true);
+            _silentInstall = false;
+        }
+    }
+
+    // The most recent item this view model queued. ProtocolInstall awaits it so the silent-install
+    // callback reflects the real outcome rather than "the download started".
+    // Ownership stays with DownloadQueue — it disposes items when they settle (see DownloadQueue ~318).
+#pragma warning disable IDISP002, IDISP003 // queue-owned item reference, not ours to dispose
+    private DownloadItem? _lastEnqueued;
+#pragma warning restore IDISP002, IDISP003
+
+    // ── Install result banner ───────────────────────────────────────
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasInstallResult))]
+    [NotifyPropertyChangedFor(nameof(ShowFeatured))]
+    [NotifyPropertyChangedFor(nameof(ShowFeaturedStatus))]
+    private string? _installStatus;
+
+    [ObservableProperty] private bool _installFailed;
+    public bool HasInstallResult => InstallStatus is not null;
+
+    // The appid the banner's "Reveal" opens. Captured at install time so it survives the user clearing
+    // the search box (which nulls Details) while the banner is still showing.
+    private long? _installedAppId;
+
+    // ── Overwrite confirm overlay (base game whose lua already exists) ──
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasDiffAdded))]
+    private List<DiffRow> _diffAdded = [];
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasDiffRemoved))]
+    private List<DiffRow> _diffRemoved = [];
+
+    [ObservableProperty] private bool _isConfirmingOverwrite;
+    [ObservableProperty] private string _confirmTitle = "";
+    [ObservableProperty] private string? _confirmNoChanges;
+
+    public bool HasDiffAdded => DiffAdded.Count > 0;
+    public bool HasDiffRemoved => DiffRemoved.Count > 0;
+
+    // Set while an overwrite overlay is open; the confirm/cancel commands complete it, which unblocks
+    // the queue job waiting in ConfirmOverwriteAsync.
+    private TaskCompletionSource<bool>? _pendingConfirm;
+
+    // Only one overlay can be shown at a time (there is a single set of overlay properties), so
+    // simultaneous confirmations serialize here rather than overwriting each other's diff.
+    private readonly SemaphoreSlim _confirmGate = new(1, 1);
+    private readonly LuaTools.Application.Abstractions.IFileSystem _fs;
+    private readonly LuaTools.Application.Abstractions.IUiMarshaller _ui;
+    private readonly ConnectivityGate _net;
+
+    /// <summary>The in-flight DLC generate, so the DLC button can disable itself while it runs.</summary>
+#pragma warning disable IDISP002, IDISP003, IDISP005 // queue-owned item reference, not ours to dispose
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsGenerating))]
+    private DownloadItem? _dlcQueueItem;
+#pragma warning restore IDISP002, IDISP003, IDISP005
+
+    private bool _suppressSearch;
+    private string? _fastFetchSource;
+
+    [ObservableProperty] private bool _fastFetch;
+    partial void OnFastFetchChanged(bool value) => _settings.FastFetch = value;
+
+    /// <summary>Re-sync the FastFetch toggle from the saved setting when the Add view appears. The Settings
+    /// page exposes the same toggle, and both VMs are singletons that otherwise only read it at startup.</summary>
+    public void SyncFastFetch() => FastFetch = _settings.FastFetch;
+
+    public AddViewModel(LuaToolsApiClient api, ManifestSourceSelector selector, SettingsService settings,
+        AuthService auth, ToastService toast, LuaInstaller installer,
+        SteamAppListCache appList, SteamAppInfoCache appInfo, SteamDepotInfo depotInfo,
+        HardwareAppIdService hardware, DropInstallViewModel drop,
+        DownloadQueue queue, ManifestJobFactory jobs,
+        LuaTools.Application.Abstractions.IUiMarshaller? ui = null,
+        LuaTools.Application.Abstractions.IFileSystem? fs = null,
+        Infrastructure.Network.ConnectivityService? connectivity = null,
+        Infrastructure.Caching.LocalUsageService? usage = null)
+    {
+        _ui = ui ?? new Services.Platform.WpfUiMarshaller();
+        _fs = fs ?? LuaTools.Infrastructure.FileSystem.PhysicalFileSystem.Instance;
+        _net = new ConnectivityGate(connectivity, _ui, () => { }); // search checks BackendReachable inline — no CanExecute to refresh
+        _api = api;
+        _selector = selector;
+        _settings = settings;
+        _auth = auth;
+        _toast = toast;
+        _installer = installer;
+        _appList = appList;
+        _appInfo = appInfo;
+        _depotInfo = depotInfo;
+        _hardware = hardware;
+        _queue = queue;
+        _jobs = jobs;
+        _usage = usage;
+        Drop = drop;
+        _fastFetch = settings.FastFetch;
+    }
+
+    /// <summary>
+    /// Pre-fill from the Manage page "Update" action and fetch the app's details directly. The appid
+    /// is authoritative here, so resolve it straight away. Don't route through search (bare numbers
+    /// are now treated as title queries, not appids, so the text path would search instead of resolve).
+    /// </summary>
+    public void SeedSearch(long appId)
+    {
+        _suppressSearch = true;
+        SearchText = appId.ToString(CultureInfo.InvariantCulture);
+        _suppressSearch = false;
+
+        ResetResults();
+        Details = null;
+        IsResultsOpen = false;
+        _ = FetchDetailsDebouncedAsync(appId.ToString(CultureInfo.InvariantCulture));
+    }
+
+    /// <summary>Guests can browse but must sign in for gated actions. Returns true if a sign-in was triggered.</summary>
+    private async Task<bool> PromptSignInIfGuestAsync(string message)
+    {
+        if (!_auth.IsGuest) return false;
+        Error = message;
+        _toast.Show(Resources.Strings.Fixes_SignInRequired, message);
+        if (RequestSignIn is not null) await RequestSignIn();
+        return true;
+    }
+}

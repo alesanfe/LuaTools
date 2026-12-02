@@ -377,7 +377,7 @@ public static class CliRunner
         if (dryRun)
         {
             // Collect + report what WOULD ship, write nothing — the preview IS the dry-run.
-#pragma warning disable VSTHRD002
+#pragma warning disable VSTHRD002 // CLI verbs are synchronous; RunAsync callers bridge via .Result at the entry point
             var report = svc.CollectAsync().GetAwaiter().GetResult();
 #pragma warning restore VSTHRD002
             return Emit(new
@@ -532,7 +532,7 @@ public static class CliRunner
         var chain = new ManifestFetchChain([new ApiManifestSource(api, depotTool, installer, fs: fs)]);
         try
         {
-#pragma warning disable VSTHRD002
+#pragma warning disable VSTHRD002 // CLI verbs are synchronous; RunAsync callers bridge via .Result at the entry point
             var result = chain.FetchAsync(request, CancellationToken.None).GetAwaiter().GetResult();
 #pragma warning restore VSTHRD002
             return Emit(new { fetched = true, depotId, manifestId, result.ManifestPath, result.Provenance },

@@ -234,7 +234,6 @@ public sealed partial class App : System.Windows.Application, IDisposable
     // VSTHRD100: WPF forces void on this override. Alternatives are worse — fire-and-forget hides a
     // half-initialized app, blocking the dispatcher deadlocks. Bodies already contain their own guards.
 #pragma warning disable VSTHRD100
-#pragma warning disable VSTHRD100
     protected override async void OnStartup(StartupEventArgs e)
 #pragma warning restore VSTHRD100
     {

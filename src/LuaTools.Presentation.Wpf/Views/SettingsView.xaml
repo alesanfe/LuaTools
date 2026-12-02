@@ -26,6 +26,73 @@
             <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="Foreground" Value="{StaticResource FaintTextBrush}" />
         </Style>
+
+        <!-- Shared card for the four verbatim-store provider keys (SET-003 masked entry).
+             One ApiKeySlot per provider; section headers stay for nav deep-links. -->
+        <DataTemplate x:Key="ApiKeyCardTemplate" DataType="{x:Type vm:SettingsViewModel+ApiKeySlot}">
+            <Border Style="{StaticResource SubtleCard}">
+                <StackPanel Margin="14,12">
+                    <StackPanel Visibility="{Binding IsConfigured, Converter={StaticResource BoolToVis}}">
+                        <ui:Button
+                            Padding="14,7"
+                            HorizontalAlignment="Left"
+                            Command="{Binding ClearApiKeyCommand}"
+                            Content="{Binding ClearLabel}"
+                            Icon="{ui:SymbolIcon Delete24}" />
+                        <TextBlock
+                            Margin="0,8,0,0"
+                            FontSize="{StaticResource FontBody}"
+                            Foreground="{StaticResource SuccessBrush}"
+                            Text="{Binding Status}"
+                            TextWrapping="Wrap"
+                            AutomationProperties.LiveSetting="Polite"
+                            Visibility="{Binding Status, Converter={StaticResource NullToCollapsed}}" />
+                    </StackPanel>
+
+                    <StackPanel Visibility="{Binding IsConfigured, Converter={StaticResource InverseBoolToVis}}">
+                        <TextBlock
+                            Style="{StaticResource FieldLabel}"
+                            Text="{Binding Title}" />
+                        <TextBlock
+                            Margin="0,4,0,0"
+                            Style="{StaticResource MutedBodyText}"
+                            Text="{Binding Hint}"
+                            TextWrapping="Wrap" />
+                        <Grid Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ui:PasswordBox
+                                FontFamily="Consolas"
+                                Password="{Binding KeyInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                AutomationProperties.Name="{Binding Placeholder}"
+                                RevealButtonEnabled="True"
+                                ToolTip="{Binding Placeholder}" />
+                            <ui:Button
+                                Grid.Column="1"
+                                Margin="8,0,0,0"
+                                Appearance="Secondary"
+                                Command="{Binding PasteApiKeyCommand}"
+                                Content="{x:Static res:Strings.Settings_Key_Paste}" />
+                            <ui:Button
+                                Grid.Column="2"
+                                Margin="8,0,0,0"
+                                Appearance="Primary"
+                                Command="{Binding SaveApiKeyCommand}"
+                                Content="{Binding SaveLabel}" />
+                        </Grid>
+                        <TextBlock
+                            Margin="0,8,0,0"
+                            Style="{StaticResource MutedBodyText}">
+                            <Run Text="{Binding GetKeyPrefix}" />
+                            <Hyperlink Command="{Binding OpenGetKeyCommand}" Foreground="{StaticResource AccentBrush}">{Binding GetKeyDisplay}</Hyperlink>
+                        </TextBlock>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
     </UserControl.Resources>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
@@ -398,261 +465,19 @@
 
             <!-- Ryuu auth key — same pattern as Hubcap, minus validation/stats (no endpoint for them) -->
             <TextBlock x:Name="Section_Ryuu" Style="{StaticResource SectionHeader}" Text="{x:Static res:Strings.Settings_Section_Ryuu}" />
-            <Border Style="{StaticResource SubtleCard}">
-                <StackPanel Margin="14,12">
-                    <!-- Configured state: just a Clear button — nothing else to show. -->
-                    <StackPanel Visibility="{Binding RyuuIsKeyConfigured, Converter={StaticResource BoolToVis}}">
-                        <ui:Button
-                            Padding="14,7"
-                            HorizontalAlignment="Left"
-                            Command="{Binding ClearRyuuKeyCommand}"
-                            Content="{x:Static res:Strings.Settings_RyuuClear}"
-                            Icon="{ui:SymbolIcon Delete24}" />
-                        <TextBlock
-                            Margin="0,8,0,0"
-                            FontSize="{StaticResource FontBody}"
-                            Foreground="{StaticResource SuccessBrush}"
-                            Text="{Binding RyuuKeyStatus}"
-                            TextWrapping="Wrap"
-                            Visibility="{Binding RyuuKeyStatus, Converter={StaticResource NullToCollapsed}}" />
-                    </StackPanel>
-
-                    <StackPanel Visibility="{Binding RyuuIsKeyConfigured, Converter={StaticResource InverseBoolToVis}}">
-                        <TextBlock
-                            Style="{StaticResource FieldLabel}"
-                            Text="{x:Static res:Strings.Settings_RyuuKey}" />
-                        <TextBlock
-                            Margin="0,4,0,0"
-                            Style="{StaticResource MutedBodyText}"
-                            Text="{x:Static res:Strings.Settings_RyuuKey_Hint}"
-                            TextWrapping="Wrap" />
-                        <Grid Margin="0,8,0,0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <ui:PasswordBox
-                                FontFamily="Consolas"
-                                Password="{Binding RyuuKeyInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                AutomationProperties.Name="{x:Static res:Strings.Settings_RyuuPlaceholder}"
-                                RevealButtonEnabled="True"
-                                ToolTip="{x:Static res:Strings.Settings_RyuuPlaceholder}" />
-                            <ui:Button
-                                Grid.Column="1"
-                                Margin="8,0,0,0"
-                                Appearance="Secondary"
-                                Command="{Binding PasteRyuuKeyCommand}"
-                                Content="{x:Static res:Strings.Settings_Key_Paste}" />
-                            <ui:Button
-                                Grid.Column="2"
-                                Margin="8,0,0,0"
-                                Appearance="Primary"
-                                Command="{Binding SaveRyuuKeyCommand}"
-                                Content="{x:Static res:Strings.Settings_RyuuSave}" />
-                        </Grid>
-                        <TextBlock
-                            Margin="0,8,0,0"
-                            Style="{StaticResource MutedBodyText}">
-                            <Run Text="{x:Static res:Strings.Settings_HubcapGetKey}" />
-                            <Hyperlink Command="{Binding OpenRyuuCommand}" Foreground="{StaticResource AccentBrush}">generator.ryuu.lol</Hyperlink>
-                        </TextBlock>
-                    </StackPanel>
-                </StackPanel>
-            </Border>
+            <ContentControl Content="{Binding RyuuKeySlot}" ContentTemplate="{StaticResource ApiKeyCardTemplate}" />
 
             <!-- ManifestDeX Pro key — same pattern as Ryuu: stored verbatim, no validation endpoint -->
             <TextBlock x:Name="Section_ManifestDex" Style="{StaticResource SectionHeader}" Text="{x:Static res:Strings.Settings_Section_ManifestDex}" />
-            <Border Style="{StaticResource SubtleCard}">
-                <StackPanel Margin="14,12">
-                    <!-- Configured state: just a Clear button — nothing else to show. -->
-                    <StackPanel Visibility="{Binding ManifestDexIsKeyConfigured, Converter={StaticResource BoolToVis}}">
-                        <ui:Button
-                            Padding="14,7"
-                            HorizontalAlignment="Left"
-                            Command="{Binding ClearManifestDexKeyCommand}"
-                            Content="{x:Static res:Strings.Settings_ManifestDexClear}"
-                            Icon="{ui:SymbolIcon Delete24}" />
-                        <TextBlock
-                            Margin="0,8,0,0"
-                            FontSize="{StaticResource FontBody}"
-                            Foreground="{StaticResource SuccessBrush}"
-                            Text="{Binding ManifestDexKeyStatus}"
-                            TextWrapping="Wrap"
-                            Visibility="{Binding ManifestDexKeyStatus, Converter={StaticResource NullToCollapsed}}" />
-                    </StackPanel>
-
-                    <StackPanel Visibility="{Binding ManifestDexIsKeyConfigured, Converter={StaticResource InverseBoolToVis}}">
-                        <TextBlock
-                            Style="{StaticResource FieldLabel}"
-                            Text="{x:Static res:Strings.Settings_ManifestDexKey}" />
-                        <TextBlock
-                            Margin="0,4,0,0"
-                            Style="{StaticResource MutedBodyText}"
-                            Text="{x:Static res:Strings.Settings_ManifestDexKey_Hint}"
-                            TextWrapping="Wrap" />
-                        <Grid Margin="0,8,0,0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <ui:PasswordBox
-                                FontFamily="Consolas"
-                                Password="{Binding ManifestDexKeyInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                AutomationProperties.Name="{x:Static res:Strings.Settings_ManifestDexPlaceholder}"
-                                RevealButtonEnabled="True"
-                                ToolTip="{x:Static res:Strings.Settings_ManifestDexPlaceholder}" />
-                            <ui:Button
-                                Grid.Column="1"
-                                Margin="8,0,0,0"
-                                Appearance="Secondary"
-                                Command="{Binding PasteManifestDexKeyCommand}"
-                                Content="{x:Static res:Strings.Settings_Key_Paste}" />
-                            <ui:Button
-                                Grid.Column="2"
-                                Margin="8,0,0,0"
-                                Appearance="Primary"
-                                Command="{Binding SaveManifestDexKeyCommand}"
-                                Content="{x:Static res:Strings.Settings_ManifestDexSave}" />
-                        </Grid>
-                        <TextBlock
-                            Margin="0,8,0,0"
-                            Style="{StaticResource MutedBodyText}">
-                            <Run Text="{x:Static res:Strings.Settings_HubcapGetKey}" />
-                            <Hyperlink Command="{Binding OpenManifestDexCommand}" Foreground="{StaticResource AccentBrush}">manifestdex.com</Hyperlink>
-                        </TextBlock>
-                    </StackPanel>
-                </StackPanel>
-            </Border>
+            <ContentControl Content="{Binding ManifestDexKeySlot}" ContentTemplate="{StaticResource ApiKeyCardTemplate}" />
 
             <!-- SteamGridDB key — optional cover-art fallback; same pattern as ManifestDeX -->
             <TextBlock x:Name="Section_SteamGridDb" Style="{StaticResource SectionHeader}" Text="{x:Static res:Strings.Settings_Section_SteamGridDb}" />
-            <Border Style="{StaticResource SubtleCard}">
-                <StackPanel Margin="14,12">
-                    <StackPanel Visibility="{Binding SteamGridDbIsKeyConfigured, Converter={StaticResource BoolToVis}}">
-                        <ui:Button
-                            Padding="14,7"
-                            HorizontalAlignment="Left"
-                            Command="{Binding ClearSteamGridDbKeyCommand}"
-                            Content="{x:Static res:Strings.Settings_SteamGridDbClear}"
-                            Icon="{ui:SymbolIcon Delete24}" />
-                        <TextBlock
-                            Margin="0,8,0,0"
-                            FontSize="{StaticResource FontBody}"
-                            Foreground="{StaticResource SuccessBrush}"
-                            Text="{Binding SteamGridDbKeyStatus}"
-                            TextWrapping="Wrap"
-                            Visibility="{Binding SteamGridDbKeyStatus, Converter={StaticResource NullToCollapsed}}" />
-                    </StackPanel>
-
-                    <StackPanel Visibility="{Binding SteamGridDbIsKeyConfigured, Converter={StaticResource InverseBoolToVis}}">
-                        <TextBlock
-                            Style="{StaticResource FieldLabel}"
-                            Text="{x:Static res:Strings.Settings_SteamGridDbKey}" />
-                        <TextBlock
-                            Margin="0,4,0,0"
-                            Style="{StaticResource MutedBodyText}"
-                            Text="{x:Static res:Strings.Settings_SteamGridDbKey_Hint}"
-                            TextWrapping="Wrap" />
-                        <Grid Margin="0,8,0,0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <ui:PasswordBox
-                                FontFamily="Consolas"
-                                Password="{Binding SteamGridDbKeyInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                AutomationProperties.Name="{x:Static res:Strings.Settings_SteamGridDbPlaceholder}"
-                                RevealButtonEnabled="True"
-                                ToolTip="{x:Static res:Strings.Settings_SteamGridDbPlaceholder}" />
-                            <ui:Button
-                                Grid.Column="1"
-                                Margin="8,0,0,0"
-                                Appearance="Secondary"
-                                Command="{Binding PasteSteamGridDbKeyCommand}"
-                                Content="{x:Static res:Strings.Settings_Key_Paste}" />
-                            <ui:Button
-                                Grid.Column="2"
-                                Margin="8,0,0,0"
-                                Appearance="Primary"
-                                Command="{Binding SaveSteamGridDbKeyCommand}"
-                                Content="{x:Static res:Strings.Settings_SteamGridDbSave}" />
-                        </Grid>
-                        <TextBlock
-                            Margin="0,8,0,0"
-                            Style="{StaticResource MutedBodyText}">
-                            <Run Text="{x:Static res:Strings.Settings_HubcapGetKey}" />
-                            <Hyperlink Command="{Binding OpenSteamGridDbCommand}" Foreground="{StaticResource AccentBrush}">steamgriddb.com</Hyperlink>
-                        </TextBlock>
-                    </StackPanel>
-                </StackPanel>
-            </Border>
+            <ContentControl Content="{Binding SteamGridDbKeySlot}" ContentTemplate="{StaticResource ApiKeyCardTemplate}" />
 
             <!-- Steam Web API key — optional enrichment for emulator applies; same pattern as SteamGridDB -->
             <TextBlock x:Name="Section_SteamWebApi" Style="{StaticResource SectionHeader}" Text="{x:Static res:Strings.Settings_Section_SteamWebApi}" />
-            <Border Style="{StaticResource SubtleCard}">
-                <StackPanel Margin="14,12">
-                    <StackPanel Visibility="{Binding SteamWebApiIsKeyConfigured, Converter={StaticResource BoolToVis}}">
-                        <ui:Button
-                            Padding="14,7"
-                            HorizontalAlignment="Left"
-                            Command="{Binding ClearSteamWebApiKeyCommand}"
-                            Content="{x:Static res:Strings.Settings_SteamWebApiClear}"
-                            Icon="{ui:SymbolIcon Delete24}" />
-                        <TextBlock
-                            Margin="0,8,0,0"
-                            FontSize="{StaticResource FontBody}"
-                            Foreground="{StaticResource SuccessBrush}"
-                            Text="{Binding SteamWebApiKeyStatus}"
-                            TextWrapping="Wrap"
-                            Visibility="{Binding SteamWebApiKeyStatus, Converter={StaticResource NullToCollapsed}}" />
-                    </StackPanel>
-
-                    <StackPanel Visibility="{Binding SteamWebApiIsKeyConfigured, Converter={StaticResource InverseBoolToVis}}">
-                        <TextBlock
-                            Style="{StaticResource FieldLabel}"
-                            Text="{x:Static res:Strings.Settings_SteamWebApiKey}" />
-                        <TextBlock
-                            Margin="0,4,0,0"
-                            Style="{StaticResource MutedBodyText}"
-                            Text="{x:Static res:Strings.Settings_SteamWebApiKey_Hint}"
-                            TextWrapping="Wrap" />
-                        <Grid Margin="0,8,0,0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <ui:PasswordBox
-                                FontFamily="Consolas"
-                                Password="{Binding SteamWebApiKeyInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                AutomationProperties.Name="{x:Static res:Strings.Settings_SteamWebApiPlaceholder}"
-                                RevealButtonEnabled="True"
-                                ToolTip="{x:Static res:Strings.Settings_SteamWebApiPlaceholder}" />
-                            <ui:Button
-                                Grid.Column="1"
-                                Margin="8,0,0,0"
-                                Appearance="Secondary"
-                                Command="{Binding PasteSteamWebApiKeyCommand}"
-                                Content="{x:Static res:Strings.Settings_Key_Paste}" />
-                            <ui:Button
-                                Grid.Column="2"
-                                Margin="8,0,0,0"
-                                Appearance="Primary"
-                                Command="{Binding SaveSteamWebApiKeyCommand}"
-                                Content="{x:Static res:Strings.Settings_SteamWebApiSave}" />
-                        </Grid>
-                        <TextBlock
-                            Margin="0,8,0,0"
-                            Style="{StaticResource MutedBodyText}">
-                            <Run Text="{x:Static res:Strings.Settings_HubcapGetKey}" />
-                            <Hyperlink Command="{Binding OpenSteamWebApiCommand}" Foreground="{StaticResource AccentBrush}">steamcommunity.com/dev/apikey</Hyperlink>
-                        </TextBlock>
-                    </StackPanel>
-                </StackPanel>
-            </Border>
+            <ContentControl Content="{Binding SteamWebApiKeySlot}" ContentTemplate="{StaticResource ApiKeyCardTemplate}" />
 
             <!-- Install behavior (Auto Update Apps + FastFetch) -->
             <TextBlock x:Name="Section_Install" Style="{StaticResource SectionHeader}" Text="{x:Static res:Strings.Settings_Section_Install}" />
