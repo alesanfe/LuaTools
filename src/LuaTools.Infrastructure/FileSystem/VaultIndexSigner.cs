@@ -73,19 +73,29 @@ internal sealed class VaultIndexSigner
         finally { index.Signature = saved; }
     }
 
-    /// <summary>Load or generate the install-local Ed25519 seed. Stored raw (32 bytes, hex) in
-    /// <c>signing.key</c> at the vault root — same trust boundary as the data it signs: it proves
-    /// the index wasn't corrupted/edited, not who wrote it.</summary>
+    /// <summary>Load or generate the install-local Ed25519 seed. On Windows the 32-byte seed is
+    /// DPAPI-protected (CurrentUser scope) before hitting disk — <c>signing.key</c> is useless to
+    /// another user, another machine, or malware running outside this logon session. Files written
+    /// before DPAPI hold the raw hex seed and still verify; they're re-protected on next write.
+    /// Non-Windows falls back to raw hex (the vault is Windows-only in practice).</summary>
     private byte[] EnsureSeed()
     {
         if (_seed is not null) return _seed;
 
         if (_fs.FileExists(_keyPath))
         {
+            var text = _fs.ReadAllText(_keyPath).Trim();
+            if (OperatingSystem.IsWindows() && TryUnprotect(text, out var protectedSeed))
+                return _seed = protectedSeed;
             try
             {
-                var seed = Convert.FromHexString(_fs.ReadAllText(_keyPath).Trim());
-                if (seed.Length == 32) return _seed = seed;
+                var seed = Convert.FromHexString(text);
+                if (seed.Length == 32)
+                {
+                    _seed = seed;
+                    TryRewriteProtected(seed); // migrate the legacy plaintext key file
+                    return _seed;
+                }
             }
             catch { /* fall through to regeneration */ }
         }
@@ -96,9 +106,33 @@ internal sealed class VaultIndexSigner
         try
         {
             _fs.CreateDirectory(Path.GetDirectoryName(_keyPath)!);
-            _fs.WriteAllText(_keyPath, Convert.ToHexString(generated));
+            _fs.WriteAllText(_keyPath, Protect(generated));
         }
         catch { /* key persists only in memory this run — signatures still verify this session */ }
         return _seed = generated;
+    }
+
+    private static bool TryUnprotect(string text, out byte[] seed)
+    {
+        seed = [];
+        try
+        {
+            var blob = Convert.FromBase64String(text);
+            seed = System.Security.Cryptography.ProtectedData.Unprotect(
+                blob, null, System.Security.Cryptography.DataProtectionScope.CurrentUser);
+            return seed.Length == 32;
+        }
+        catch { return false; }
+    }
+
+    private static string Protect(byte[] seed) => OperatingSystem.IsWindows()
+        ? Convert.ToBase64String(System.Security.Cryptography.ProtectedData.Protect(
+            seed, null, System.Security.Cryptography.DataProtectionScope.CurrentUser))
+        : Convert.ToHexString(seed);
+
+    private void TryRewriteProtected(byte[] seed)
+    {
+        try { _fs.WriteAllText(_keyPath, Protect(seed)); }
+        catch { /* migration is best-effort — the in-memory seed still signs this run */ }
     }
 }
