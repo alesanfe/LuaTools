@@ -927,4 +927,9 @@ Steam\config\stplug-in から .lua ファイルを削除します。</value></da
   <data name="CmdPalette_Footer" xml:space="preserve"><value>フィルタするには入力します · 実行するには Enter · 閉じるには Esc</value></data>
   <data name="Help_Shortcuts_Title" xml:space="preserve"><value>キーボードショートカット</value></data>
   <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>アクティブなコマンド レジストリから生成され、動作するものと常に同期されます。</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>外観</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>システムのデフォルト</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>ライト</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>暗い</value></data>
+  <data name="Settings_Theme_Hint" xml:space="preserve"><value>すぐに適用されます。 「システムデフォルト」はハイコントラストを含むWindowsに準じます。</value></data>
 </root>

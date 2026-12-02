@@ -927,4 +927,9 @@ Annulla - continua a scaricare</value></data>
   <data name="CmdPalette_Footer" xml:space="preserve"><value>Digita per filtrare · Invio per eseguire · Esc per chiudere</value></data>
   <data name="Help_Shortcuts_Title" xml:space="preserve"><value>Scorciatoie da tastiera</value></data>
   <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>Generato dal registro dei comandi attivo: sempre sincronizzato con ciò che funziona.</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>Aspetto</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Predefinito del sistema</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Luce</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Buio</value></data>
+  <data name="Settings_Theme_Hint" xml:space="preserve"><value>Si applica immediatamente. "Predefinito del sistema" segue Windows, incluso il contrasto elevato.</value></data>
 </root>

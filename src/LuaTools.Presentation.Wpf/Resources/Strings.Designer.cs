@@ -129,6 +129,11 @@ public static class Strings
     public static string Settings_Language_Hint => Get(nameof(Settings_Language_Hint));
     public static string Settings_Language_SystemDefault => Get(nameof(Settings_Language_SystemDefault));
     public static string Settings_Dns => Get(nameof(Settings_Dns));
+    public static string Settings_Theme => Get(nameof(Settings_Theme));
+    public static string Settings_Theme_System => Get(nameof(Settings_Theme_System));
+    public static string Settings_Theme_Light => Get(nameof(Settings_Theme_Light));
+    public static string Settings_Theme_Dark => Get(nameof(Settings_Theme_Dark));
+    public static string Settings_Theme_Hint => Get(nameof(Settings_Theme_Hint));
     public static string Settings_Dns_Hint => Get(nameof(Settings_Dns_Hint));
     public static string Settings_Dns_Auto => Get(nameof(Settings_Dns_Auto));
     public static string Settings_Dns_Always => Get(nameof(Settings_Dns_Always));

@@ -927,4 +927,9 @@ Peruuta - jatka lataamista</value></data>
   <data name="CmdPalette_Footer" xml:space="preserve"><value>Kirjoita suodattaaksesi · Enter suorittaaksesi · Esc sulkeaksesi</value></data>
   <data name="Help_Shortcuts_Title" xml:space="preserve"><value>Pikanäppäimet</value></data>
   <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>Luodaan aktiivisesta komentorekisteristä – aina synkronoituna sen kanssa, mikä toimii.</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>Ulkonäkö</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Järjestelmän oletus</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Kevyt</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Tumma</value></data>
+  <data name="Settings_Theme_Hint" xml:space="preserve"><value>Sovelletaan välittömästi. "Järjestelmän oletus" seuraa Windowsia, mukaan lukien suuri kontrasti.</value></data>
 </root>

@@ -927,4 +927,9 @@
   <data name="CmdPalette_Footer" xml:space="preserve"><value>鍵入進行過濾 · Enter 運轉 · Esc 關閉</value></data>
   <data name="Help_Shortcuts_Title" xml:space="preserve"><value>鍵盤快速鍵</value></data>
   <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>從活動命令註冊表產生 - 始終與有效命令保持同步。</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>外觀</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>系統預設</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>光</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>黑暗</value></data>
+  <data name="Settings_Theme_Hint" xml:space="preserve"><value>立即適用。 「系統預設」遵循Windows，包括高對比。</value></data>
 </root>

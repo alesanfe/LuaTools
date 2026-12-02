@@ -581,6 +581,26 @@
                             TextWrapping="Wrap" />
                     </StackPanel>
                     <Border Style="{StaticResource RowDivider}" />
+                    <!-- Appearance (UX-THEME-001): applies live, no restart. -->
+                    <StackPanel Margin="14,12">
+                        <TextBlock
+                            Style="{StaticResource FieldLabel}"
+                            Text="{x:Static res:Strings.Settings_Theme}" />
+                        <ComboBox
+                            Margin="0,8,0,0"
+                            MinWidth="220"
+                            AutomationProperties.Name="{x:Static res:Strings.Settings_Theme}"
+                            HorizontalAlignment="Left"
+                            DisplayMemberPath="Display"
+                            ItemsSource="{Binding ThemeModeOptions}"
+                            SelectedItem="{Binding SelectedThemeMode}" />
+                        <TextBlock
+                            Margin="0,8,0,0"
+                            Style="{StaticResource MutedBodyText}"
+                            Text="{x:Static res:Strings.Settings_Theme_Hint}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                    <Border Style="{StaticResource RowDivider}" />
                     <!-- DNS resolution. Defaults to Automatic; see AppHttp for what each mode does. -->
                     <StackPanel Margin="14,12">
                         <TextBlock

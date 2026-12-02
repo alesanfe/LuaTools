@@ -43,6 +43,9 @@ public class AppSettings
     // UI language as a BCP-47 tag ("en", "zh-Hans"). Null = follow the Windows display language.
     public string? Language { get; set; }
 
+    /// <summary>UX-THEME-001: "system" (default) | "light" | "dark". See <see cref="ThemeModes"/>.</summary>
+    public string? ThemeMode { get; set; }
+
     // The user's own Hubcap (hubcapmanifest.com) API key ("smm_…"). Null = not configured; key-gated
     // sources stay locked until set. Stored locally. The app calls Hubcap directly with it.
     public string? HubcapApiKey { get; set; }

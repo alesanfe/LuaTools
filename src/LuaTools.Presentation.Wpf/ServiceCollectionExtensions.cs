@@ -22,6 +22,7 @@ public static class ServiceCollectionExtensions
         .AddSingleton<NotificationCenter>()   // LT-UI-002: before ToastService injects it
         .AddSingleton<ToastService>()
         .AddSingleton<IToastService>(sp => sp.GetRequiredService<ToastService>())
+        .AddSingleton<ThemeModeService>()
         .AddSingleton<IAppStrings, Services.Platform.ResourcesAppStrings>()
         .AddSingleton<IAtomicFileWriter, AtomicFileWriter>()
         // LT-ACF-002: per-resource locks + the transactional ACF store built on the atomic writer.

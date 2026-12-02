@@ -927,4 +927,9 @@
   <data name="CmdPalette_Footer" xml:space="preserve"><value>Въведете за филтриране · Enter за стартиране · Esc за затваряне</value></data>
   <data name="Help_Shortcuts_Title" xml:space="preserve"><value>Клавишни комбинации</value></data>
   <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>Генерирано от активния регистър на командите — винаги в синхрон с това, което работи.</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>Външен вид</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Система по подразбиране</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>светлина</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Тъмно</value></data>
+  <data name="Settings_Theme_Hint" xml:space="preserve"><value>Прилага се веднага. „По подразбиране на системата“ следва Windows, включително висок контраст.</value></data>
 </root>

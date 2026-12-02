@@ -122,6 +122,11 @@
   <data name="Settings_Language_Hint" xml:space="preserve"><value>⟦··················· Çhóóšé ţhé ápp'š ðíšpľáý ľáñgúágé. Áppľíéš áfţéř á řéšţářţ. ···················⟧</value></data>
   <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>⟦···· Šýšţém ðéfáúľţ ····⟧</value></data>
   <data name="Settings_Dns" xml:space="preserve"><value>⟦···· ÐÑŠ řéšóľúţíóñ ····⟧</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>⟦··· Áppéářáñçé ···⟧</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>⟦···· Šýšţém ðéfáúľţ ····⟧</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>⟦·· Ľíghţ ··⟧</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>⟦·· Ðářk ··⟧</value></data>
+  <data name="Settings_Theme_Hint" xml:space="preserve"><value>⟦·························· Áppľíéš ímméðíáţéľý. "Šýšţém ðéfáúľţ" fóľľówš Wíñðówš, íñçľúðíñg hígh çóñţřášţ. ··························⟧</value></data>
   <data name="Settings_Dns_Hint" xml:space="preserve"><value>⟦····························································· Íf ýóúř přóvíðéř bľóçkš ľúá.ţóóľš, ţhé ápp çáñ ľóók úp áððřéššéš ţhřóúgh Çľóúðfľářé (1.1.1.1) íñšţéáð óf ýóúř šýšţém řéšóľvéř. Áúţómáţíç óñľý šwíţçhéš óvéř áfţéř ýóúř ñóřmáľ ÐÑŠ fáíľš. ·····························································⟧</value></data>
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>⟦··· Áúţómáţíç ···⟧</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>⟦······· Áľwáýš úšé Çľóúðfľářé ·······⟧</value></data>

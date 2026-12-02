@@ -927,4 +927,9 @@
   <data name="CmdPalette_Footer" xml:space="preserve"><value>Введите текст для фильтрации · Введите для запуска · Esc для закрытия</value></data>
   <data name="Help_Shortcuts_Title" xml:space="preserve"><value>Сочетания клавиш</value></data>
   <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>Генерируется из активного реестра команд — всегда синхронизируется с тем, что работает.</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>Внешний вид</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Система по умолчанию</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Свет</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Темный</value></data>
+  <data name="Settings_Theme_Hint" xml:space="preserve"><value>Применяется немедленно. «Системные настройки по умолчанию» соответствуют Windows, включая высокую контрастность.</value></data>
 </root>

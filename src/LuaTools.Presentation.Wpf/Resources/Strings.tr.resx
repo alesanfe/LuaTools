@@ -927,4 +927,9 @@ Hayır - durdur ama dosyaları koru
   <data name="CmdPalette_Footer" xml:space="preserve"><value>Filtrelemek için yazın · Çalıştırmak için Enter · Kapatmak için Esc</value></data>
   <data name="Help_Shortcuts_Title" xml:space="preserve"><value>Klavye kısayolları</value></data>
   <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>Etkin komut kaydından oluşturulmuştur; her zaman işe yarayanlarla senkronizedir.</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>Görünüm</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Sistem varsayılanı</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Işık</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Karanlık</value></data>
+  <data name="Settings_Theme_Hint" xml:space="preserve"><value>Hemen uygulanır. "Sistem varsayılanı", yüksek kontrast da dahil olmak üzere Windows'u takip eder.</value></data>
 </root>

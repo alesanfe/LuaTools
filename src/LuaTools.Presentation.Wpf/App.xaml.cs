@@ -259,8 +259,16 @@ public sealed partial class App : System.Windows.Application, IDisposable
         var window = _host.Services.GetRequiredService<MainWindow>();
         LuaTools.Application.Abstractions.ITrayService tray = window;
 
+        // UX-THEME-005: apply the saved theme before the window is ever shown — the
+        // dark-seed dictionary swap happens here so a light/system user never sees a
+        // dark flash on startup. Live OS changes are handled by SystemThemeWatcher.
+        var themeService = _host.Services.GetRequiredService<Services.Platform.ThemeModeService>();
+        themeService.Attach(window);
+
         // Changing the language needs a relaunch (x:Static resources resolve at parse time).
         settingsVm.RequestRestart = RelaunchApp;
+        // Theme picker → live re-apply (no relaunch; XAML already uses DynamicResource).
+        settingsVm.RequestThemeApply = themeService.SetMode;
         // Turning off "Minimize to tray" while hidden in the tray → bring the window back.
         settingsVm.RequestShowWindow = () => Ui.Post(tray.Restore);
 

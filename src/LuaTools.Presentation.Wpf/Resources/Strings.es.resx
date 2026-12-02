@@ -927,4 +927,9 @@ Cancelar: seguir descargando</value></data>
   <data name="CmdPalette_Footer" xml:space="preserve"><value>Escribe para filtrar · Enter para ejecutar · Esc para cerrar</value></data>
   <data name="Help_Shortcuts_Title" xml:space="preserve"><value>Atajos de teclado</value></data>
   <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>Generado a partir del registro de comandos activo, siempre sincronizado con lo que funciona.</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>Apariencia</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Valor predeterminado del sistema</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Luz</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>oscuro</value></data>
+  <data name="Settings_Theme_Hint" xml:space="preserve"><value>Se aplica inmediatamente. "Predeterminado del sistema" sigue a Windows, incluido el alto contraste.</value></data>
 </root>

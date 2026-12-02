@@ -947,4 +947,9 @@
   <data name="CmdPalette_Footer" xml:space="preserve"><value>键入进行过滤 · Enter 运行 · Esc 关闭</value></data>
   <data name="Help_Shortcuts_Title" xml:space="preserve"><value>键盘快捷键</value></data>
   <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>从活动命令注册表生成 - 始终与有效命令保持同步。</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>外观</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>系统默认</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>光</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>黑暗</value></data>
+  <data name="Settings_Theme_Hint" xml:space="preserve"><value>立即适用。 “系统默认”遵循Windows，包括高对比度。</value></data>
 </root>

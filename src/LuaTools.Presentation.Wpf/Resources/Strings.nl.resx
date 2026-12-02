@@ -927,4 +927,9 @@ Annuleren - doorgaan met downloaden</value></data>
   <data name="CmdPalette_Footer" xml:space="preserve"><value>Type om te filteren · Enter om uit te voeren · Esc om te sluiten</value></data>
   <data name="Help_Shortcuts_Title" xml:space="preserve"><value>Sneltoetsen</value></data>
   <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>Gegenereerd vanuit het actieve opdrachtregister – altijd gesynchroniseerd met wat werkt.</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>Uiterlijk</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Systeemstandaard</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Licht</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Donker</value></data>
+  <data name="Settings_Theme_Hint" xml:space="preserve"><value>Is onmiddellijk van toepassing. "Systeemstandaard" volgt Windows, inclusief hoog contrast.</value></data>
 </root>

@@ -1,0 +1,62 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- UX-THEME-002: dark palette for the app-owned brushes in App.xaml.
+         Values here are the exact colors the app shipped with — the dark theme
+         must stay pixel-identical. Brushes reference these via DynamicResource
+         so ThemeModeService can hot-swap this dictionary for LightThemeColors
+         without touching any view. -->
+
+    <!-- Text -->
+    <Color x:Key="LuaThemeMutedText">#9ca3af</Color>
+    <Color x:Key="LuaThemeBodyText">#d1d5db</Color>
+    <Color x:Key="LuaThemeHeadingText">#e5e7eb</Color>
+    <Color x:Key="LuaThemeFaintText">#9aa1ab</Color>
+    <Color x:Key="LuaThemeGhostIcon">#4b5563</Color>
+    <Color x:Key="LuaThemeSoftText">#c9ced6</Color>
+    <Color x:Key="LuaThemeAccentLight">#c4b5fd</Color>
+    <Color x:Key="LuaThemeAccent">#a78bfa</Color>
+    <Color x:Key="LuaThemeAccentTextPrimary">#c4b5fd</Color>
+    <Color x:Key="LuaThemeAccentTextSecondary">#E6c4b5fd</Color>
+    <Color x:Key="LuaThemeAccentTextTertiary">#a78bfa</Color>
+    <Color x:Key="LuaThemeSuccessText">#34d399</Color>
+    <Color x:Key="LuaThemeWarningText">#f0a868</Color>
+    <Color x:Key="LuaThemeDangerText">#f87171</Color>
+    <Color x:Key="LuaThemeInfoText">#a78bfa</Color>
+    <Color x:Key="LuaThemeGoldText">#d6b36b</Color>
+    <Color x:Key="LuaThemeGoldLight">#e8c07a</Color>
+    <Color x:Key="LuaThemePeachText">#f0b48b</Color>
+    <Color x:Key="LuaThemeMintText">#6ee7a0</Color>
+    <Color x:Key="LuaThemeOrangeText">#f97316</Color>
+
+    <!-- Surfaces (alpha washes that must invert to dark tints on light) -->
+    <Color x:Key="LuaThemeCardBg">#0DFFFFFF</Color>
+    <Color x:Key="LuaThemeCardBorder">#14FFFFFF</Color>
+    <Color x:Key="LuaThemeSubtleBg">#08FFFFFF</Color>
+    <Color x:Key="LuaThemeSubtleBorder">#12FFFFFF</Color>
+    <Color x:Key="LuaThemeHoverBg">#14FFFFFF</Color>
+    <Color x:Key="LuaThemeCardBorderStrong">#1FFFFFFF</Color>
+    <Color x:Key="LuaThemeMediaSlot">#11FFFFFF</Color>
+
+    <!-- WhiteTint family → black tints on light -->
+    <Color x:Key="LuaThemeWhiteTint0A">#0AFFFFFF</Color>
+    <Color x:Key="LuaThemeWhiteTint0F">#0FFFFFFF</Color>
+    <Color x:Key="LuaThemeWhiteTint10">#10FFFFFF</Color>
+    <Color x:Key="LuaThemeWhiteTint18">#18FFFFFF</Color>
+    <Color x:Key="LuaThemeWhiteTint1A">#1AFFFFFF</Color>
+    <Color x:Key="LuaThemeWhiteTint20">#20FFFFFF</Color>
+    <Color x:Key="LuaThemeWhiteTint22">#22FFFFFF</Color>
+    <Color x:Key="LuaThemeWhiteTint28">#28FFFFFF</Color>
+    <Color x:Key="LuaThemeWhiteTint33">#33FFFFFF</Color>
+
+    <!-- Opaque surfaces -->
+    <Color x:Key="LuaThemeFlyoutBg">#1c1c22</Color>
+    <Color x:Key="LuaThemePanelBg">#1f1f27</Color>
+    <Color x:Key="LuaThemeOverlayCardBg">#Cc14161c</Color>
+    <Color x:Key="LuaThemeChipBg">#2a2440</Color>
+
+    <!-- Semantic card backgrounds -->
+    <Color x:Key="LuaThemeWarningCardBg">#3a3320</Color>
+    <Color x:Key="LuaThemeSuccessCardBg">#Cc16a34a</Color>
+    <Color x:Key="LuaThemeSuccessCardMutedBg">#1e3a2a</Color>
+    <Color x:Key="LuaThemeDangerCardBg">#Cc1f1417</Color>
+</ResourceDictionary>

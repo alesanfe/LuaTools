@@ -85,7 +85,9 @@ public class ContrastTests
             false, false);
 
         var repo = RepoRoot();
-        var brushes = LoadAppBrushes(Path.Combine(repo, "src", "LuaTools.Presentation.Wpf", "App.xaml"));
+        var appXaml = Path.Combine(repo, "src", "LuaTools.Presentation.Wpf", "App.xaml");
+        var brushes = LoadAppBrushes(appXaml,
+            Path.Combine(repo, "src", "LuaTools.Presentation.Wpf", "Theme", "DarkThemeColors.xaml"));
 
         // Rebuild the real merge context: theme + controls dictionaries are siblings
         // under Application.Resources (exactly like App.xaml). Standalone enumeration of
@@ -172,7 +174,7 @@ public class ContrastTests
             }
         }
 
-        var appPaletteKeys = LoadAppBrushes(Path.Combine(repo, "src", "LuaTools.Presentation.Wpf", "App.xaml")).Keys;
+        var appPaletteKeys = LoadAppBrushKeys(appXaml);
         foreach (var key in fgKeys) Gate(key);
         foreach (var key in appPaletteKeys.Where(k => ThemeTextKey.IsMatch(k))) Gate(key);
 
@@ -197,21 +199,66 @@ public class ContrastTests
         return dir.FullName;
     }
 
-    /// <summary>App brushes: regex the literal palette out of App.xaml — identical values to
-    /// what check-contrast.py sees, so the two gates can never silently disagree.</summary>
-    private static Dictionary<string, Color> LoadAppBrushes(string appXamlPath)
-    {
-        var text = File.ReadAllText(appXamlPath);
-        var brushes = new Dictionary<string, Color>();
-        foreach (Match m in Regex.Matches(text,
-            @"<SolidColorBrush\s+x:Key=""(?<k>\w+)""\s+Color=""(?<v>#[0-9a-fA-F]{6,8})"""))
+    /// <summary>App brushes: regex the palette out of App.xaml — identical values to
+    /// what check-contrast.py sees, so the two gates can never silently disagree.
+    /// UX-THEME-002: theme-dependent brushes carry Color="{DynamicResource LuaThemeX}"
+    /// — resolved here against DarkThemeColors.xaml (this gate audits the dark theme;
+    /// scripts/check-contrast.py covers light). Vendor DynamicResource keys resolve
+    /// to their wpf-ui dark values.</summary>
+    private static readonly IReadOnlyDictionary<string, Color> VendorDarkColors =
+        new Dictionary<string, Color>
         {
+            ["AccentFillColorDisabled"] = Color.FromArgb(0x28, 0xFF, 0xFF, 0xFF),
+        };
+
+    private static Dictionary<string, Color> LoadAppBrushes(string appXamlPath, string darkColorsPath)
+    {
+        var themeColors = LoadThemeColors(darkColorsPath);
+        var brushes = new Dictionary<string, Color>();
+        foreach (Match m in Regex.Matches(File.ReadAllText(appXamlPath),
+            @"<SolidColorBrush\s+x:Key=""(?<k>\w+)""\s+Color=""(?<v>#[0-9a-fA-F]{6,8}|\{DynamicResource\s+(?<d>\w+)\})"""))
+        {
+            var k = m.Groups["k"].Value;
             var v = m.Groups["v"].Value;
-            brushes[m.Groups["k"].Value] = v.Length == 7
-                ? Color.FromRgb(Hex(v, 1), Hex(v, 3), Hex(v, 5))
-                : Color.FromArgb(Hex(v, 1), Hex(v, 3), Hex(v, 5), Hex(v, 7));
+            Color c;
+            if (v.StartsWith('#'))
+            {
+                c = v.Length == 7
+                    ? Color.FromRgb(Hex(v, 1), Hex(v, 3), Hex(v, 5))
+                    : Color.FromArgb(Hex(v, 1), Hex(v, 3), Hex(v, 5), Hex(v, 7));
+            }
+            else
+            {
+                var dk = m.Groups["d"].Value;
+                if (VendorDarkColors.TryGetValue(dk, out var vc)) c = vc;
+                else if (!themeColors.TryGetValue(dk, out c)) continue; // unresolvable — skip
+            }
+            brushes[k] = c;
         }
         return brushes;
+    }
+
+    /// <summary>Brush keys defined in App.xaml regardless of color form (hex or DynamicResource).</summary>
+    private static HashSet<string> LoadAppBrushKeys(string appXamlPath) =>
+        Regex.Matches(File.ReadAllText(appXamlPath),
+                @"<SolidColorBrush\s+x:Key=""(?<k>\w+)""\s+Color=""")
+            .Select(m => m.Groups["k"].Value)
+            .ToHashSet(StringComparer.Ordinal);
+
+    /// <summary>&lt;Color x:Key="K"&gt;#AARRGGBB|#RRGGBB&lt;/Color&gt; from a theme color dictionary.</summary>
+    private static Dictionary<string, Color> LoadThemeColors(string path)
+    {
+        var colors = new Dictionary<string, Color>();
+        if (!File.Exists(path)) return colors;
+        foreach (Match m in Regex.Matches(File.ReadAllText(path),
+            @"<Color\s+x:Key=""(?<k>\w+)"">#(?<v>[0-9a-fA-F]{6,8})</Color>"))
+        {
+            var v = m.Groups["v"].Value;
+            colors[m.Groups["k"].Value] = v.Length == 6
+                ? Color.FromRgb(Hex(v, 0), Hex(v, 2), Hex(v, 4))
+                : Color.FromArgb(Hex(v, 0), Hex(v, 2), Hex(v, 4), Hex(v, 6));
+        }
+        return colors;
     }
 
     /// <summary>Every resource key reachable through a merged-dictionary tree —

@@ -927,4 +927,9 @@ Annuler - continuer le téléchargement</value></data>
   <data name="CmdPalette_Footer" xml:space="preserve"><value>Tapez pour filtrer · Entrée pour exécuter · Échap pour fermer</value></data>
   <data name="Help_Shortcuts_Title" xml:space="preserve"><value>Raccourcis clavier</value></data>
   <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>Généré à partir du registre de commandes actif – toujours synchronisé avec ce qui fonctionne.</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>Apparence</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Valeur par défaut du système</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Lumière</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Sombre</value></data>
+  <data name="Settings_Theme_Hint" xml:space="preserve"><value>S'applique immédiatement. "Système par défaut" suit Windows, y compris un contraste élevé.</value></data>
 </root>

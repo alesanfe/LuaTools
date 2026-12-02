@@ -927,4 +927,9 @@ Annuller - fortsæt download</value></data>
   <data name="CmdPalette_Footer" xml:space="preserve"><value>Skriv for at filtrere · Enter for at køre · Esc for at lukke</value></data>
   <data name="Help_Shortcuts_Title" xml:space="preserve"><value>Tastaturgenveje</value></data>
   <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>Genereret fra det aktive kommandoregister - altid synkroniseret med det, der virker.</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>Udseende</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>System standard</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Lys</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Mørk</value></data>
+  <data name="Settings_Theme_Hint" xml:space="preserve"><value>Gælder med det samme. "System standard" følger Windows, inklusive høj kontrast.</value></data>
 </root>

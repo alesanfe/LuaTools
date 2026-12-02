@@ -128,6 +128,14 @@ public class SettingsService : IProviderSecrets
         set { _settings.UpdateChannel = UpdateChannels.Normalize(value); Save(); }
     }
 
+    /// <summary>UX-THEME-001: appearance — "system" (default, follows Windows incl. high
+    /// contrast) | "light" | "dark". Anything unrecognized normalizes to "system".</summary>
+    public string ThemeMode
+    {
+        get => ThemeModes.Normalize(_settings.ThemeMode);
+        set { _settings.ThemeMode = ThemeModes.Normalize(value); Save(); }
+    }
+
     /// <summary>Manage-page results-per-page (default 24). 0 = "All" (single infinite scroll).</summary>
     public int ManagePageSize
     {

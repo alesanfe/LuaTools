@@ -927,4 +927,9 @@ Mégse - letöltés folytatása</value></data>
   <data name="CmdPalette_Footer" xml:space="preserve"><value>Gépelje be a szűréshez · Enter a futtatáshoz · Esc a bezáráshoz</value></data>
   <data name="Help_Shortcuts_Title" xml:space="preserve"><value>Billentyűparancsok</value></data>
   <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>Az aktív parancs-nyilvántartásból generálva – mindig szinkronban azzal, ami működik.</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>Megjelenés</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Rendszer alapértelmezett</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Fény</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Sötét</value></data>
+  <data name="Settings_Theme_Hint" xml:space="preserve"><value>Azonnal érvényes. A „Rendszer alapértelmezett” a Windows rendszert követi, beleértve a nagy kontrasztot is.</value></data>
 </root>

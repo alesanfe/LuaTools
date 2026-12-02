@@ -927,4 +927,9 @@ Anulare - continuă descărcarea</value></data>
   <data name="CmdPalette_Footer" xml:space="preserve"><value>Tastați pentru a filtra · Enter pentru a rula · Esc pentru a închide</value></data>
   <data name="Help_Shortcuts_Title" xml:space="preserve"><value>Comenzi rapide de la tastatură</value></data>
   <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>Generat din registrul de comandă activ - întotdeauna sincronizat cu ceea ce funcționează.</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>Aspectul</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>Implicit de sistem</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Lumină</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Întuneric</value></data>
+  <data name="Settings_Theme_Hint" xml:space="preserve"><value>Se aplică imediat. „Implicit de sistem” urmează Windows, inclusiv contrast ridicat.</value></data>
 </root>

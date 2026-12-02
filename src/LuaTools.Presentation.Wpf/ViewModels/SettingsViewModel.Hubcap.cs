@@ -127,6 +127,10 @@ public partial class SettingsViewModel : ObservableObject {
         // Assign the backing field, not the property: going through the setter would fire the change
         // handler and write the default straight back to disk on first open.
         _selectedDnsMode = DnsModeOptions.FirstOrDefault(o => string.Equals(o.Tag, settings.DnsMode)) ?? DnsModeOptions[0];
+
+        // Same backing-field init for the theme picker — the setter would fire
+        // RequestThemeApply and re-apply the theme on every settings open.
+        _selectedThemeMode = ThemeModeOptions.FirstOrDefault(o => string.Equals(o.Tag, settings.ThemeMode)) ?? ThemeModeOptions[0];
     }
 
     private void RefreshSteam()

@@ -182,6 +182,11 @@
   <data name="Settings_Language_Hint" xml:space="preserve"><value>Choose the app's display language. Applies after a restart.</value></data>
   <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>System default</value></data>
   <data name="Settings_Dns" xml:space="preserve"><value>DNS resolution</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>System default</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Settings_Theme_Hint" xml:space="preserve"><value>Applies immediately. "System default" follows Windows, including high contrast.</value></data>
   <data name="Settings_Dns_Hint" xml:space="preserve"><value>If your provider blocks lua.tools, the app can look up addresses through Cloudflare (1.1.1.1) instead of your system resolver. Automatic only switches over after your normal DNS fails.</value></data>
   <data name="Settings_Dns_Auto" xml:space="preserve"><value>Automatic</value></data>
   <data name="Settings_Dns_Always" xml:space="preserve"><value>Always use Cloudflare</value></data>

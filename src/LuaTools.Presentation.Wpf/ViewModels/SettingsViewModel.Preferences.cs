@@ -136,6 +136,27 @@ public partial class SettingsViewModel : ObservableObject {
 
     [ObservableProperty] private LanguageOption _selectedLanguage = null!;
 
+    // ── Appearance ──────────────────────────────────────────────────
+    /// <summary>UX-THEME-001: System (follow Windows incl. high contrast) / Light / Dark.
+    /// Applies live via <see cref="RequestThemeApply"/> — no restart needed.</summary>
+    public ObservableCollection<ThemeModeOption> ThemeModeOptions { get; } =
+    [
+        new(Resources.Strings.Settings_Theme_System, Domain.ThemeModes.System),
+        new(Resources.Strings.Settings_Theme_Light, Domain.ThemeModes.Light),
+        new(Resources.Strings.Settings_Theme_Dark, Domain.ThemeModes.Dark),
+    ];
+
+    [ObservableProperty] private ThemeModeOption _selectedThemeMode = null!;
+
+    /// <summary>Set by App: apply a theme mode live (wired to ThemeModeService.SetMode).</summary>
+    public Action<string>? RequestThemeApply { get; set; }
+
+    partial void OnSelectedThemeModeChanged(ThemeModeOption value)
+    {
+        if (value is null) return;
+        RequestThemeApply?.Invoke(value.Tag);
+    }
+
     // ── DNS ─────────────────────────────────────────────────────────
     /// <summary>How host names are resolved. See <see cref="AppHttp"/>.</summary>
     public ObservableCollection<DnsModeOption> DnsModeOptions { get; } =

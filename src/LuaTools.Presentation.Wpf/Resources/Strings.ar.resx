@@ -953,4 +953,9 @@
   <data name="CmdPalette_Footer" xml:space="preserve"><value>اكتب للتصفية · أدخل للتشغيل · Esc للإغلاق</value></data>
   <data name="Help_Shortcuts_Title" xml:space="preserve"><value>اختصارات لوحة المفاتيح</value></data>
   <data name="Help_Shortcuts_Footer" xml:space="preserve"><value>تم إنشاؤه من سجل الأوامر النشط - وهو متزامن دائمًا مع ما يعمل.</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>المظهر</value></data>
+  <data name="Settings_Theme_System" xml:space="preserve"><value>الافتراضي للنظام</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>ضوء</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>الظلام</value></data>
+  <data name="Settings_Theme_Hint" xml:space="preserve"><value>ينطبق على الفور. "النظام الافتراضي" يتبع نظام التشغيل Windows، بما في ذلك التباين العالي.</value></data>
 </root>
