@@ -85,10 +85,12 @@
                     HorizontalAlignment="Right"
                     Orientation="Horizontal">
                     <ui:Button
+                        x:Name="SkipButton"
                         Margin="0,0,8,0"
                         Command="{Binding CancelOverwriteCommand}"
                         Content="{x:Static res:Strings.Confirm_Skip}" />
                     <ui:Button
+                        x:Name="ReplaceButton"
                         Appearance="Primary"
                         Command="{Binding ConfirmOverwriteCommand}"
                         Content="{x:Static res:Strings.Confirm_Replace}"

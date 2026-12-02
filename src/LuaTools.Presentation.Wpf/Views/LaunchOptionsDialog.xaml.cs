@@ -24,6 +24,11 @@ public partial class LaunchOptionsDialog : Wpf.Ui.Controls.FluentWindow
             Close();
         };
 
-        Loaded += (_, _) => _ = _viewModel.LoadAsync(appId, gameName);
+        Loaded += (_, _) =>
+        {
+            _ = _viewModel.LoadAsync(appId, gameName);
+            // UX-A11Y: land keyboard/SR users on the first field instead of nowhere.
+            ExecutableBox.Focus();
+        };
     }
 }
