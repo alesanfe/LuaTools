@@ -803,9 +803,13 @@ public partial class GuiE2ETests : IDisposable
         var nameless = new List<string>();
         var seen = new HashSet<string>();
         double windowTop = window.Current.BoundingRectangle.Y;
-        foreach (var nav in pages)
+        // AutomationIds are captured up-front: AutomationElement instances die when layout
+        // shifts, but the id string survives — NavigateById re-resolves window+item per call.
+        var pageIds = pages.Select(p => p.Current.AutomationId)
+            .Where(id => id is not null).Cast<string>().ToList();
+        foreach (var pageId in pageIds)
         {
-            Navigate(nav);
+            window = NavigateById(app.Id, pageId);
             Thread.Sleep(700); // let the page actually switch — WaitForPageContent returns on ANY
             WaitForPageContent(window); // text, which may still be the previous page's
             foreach (var ct in actionable)
@@ -818,7 +822,7 @@ public partial class GuiE2ETests : IDisposable
                 {
                     string key = $"{ct.ProgrammaticName}@{el.Current.BoundingRectangle}";
                     if (seen.Add(key))
-                        nameless.Add($"{nav.Current.AutomationId}:{key}:id={el.Current.AutomationId}");
+                        nameless.Add($"{pageId}:{key}:id={el.Current.AutomationId}");
                 }
             }
         }
@@ -843,31 +847,33 @@ public partial class GuiE2ETests : IDisposable
         // stops late in the order, so only a common prefix is compared; a divergent
         // prefix means tab order changed between renders (TabIndex/IsTabStop regressions,
         // focus traps). Every actionable stop must carry an accessible name.
-        foreach (var probe in pages)
+        // Same stale-element hazard as above — ids, not elements.
+        var probeIds = pageIds;
+        foreach (var pageId in probeIds)
         {
-            Navigate(probe);
+            window = NavigateById(app.Id, pageId);
             Thread.Sleep(700);
             WaitForPageContent(window);
             var first = TabFocusSequence(app, 6);
 
-            var away = pages.FirstOrDefault(p => p.Current.AutomationId != probe.Current.AutomationId)!;
-            Navigate(away);
+            var away = probeIds.First(id => id != pageId);
+            window = NavigateById(app.Id, away);
             Thread.Sleep(500);
             WaitForPageContent(window);
-            Navigate(probe);
+            window = NavigateById(app.Id, pageId);
             Thread.Sleep(700);
             WaitForPageContent(window);
             var second = TabFocusSequence(app, 6);
 
             Assert.True(first.Count >= 3 && second.Count >= 3,
-                $"tab probe on {probe.Current.AutomationId} recorded too few stops " +
+                $"tab probe on {pageId} recorded too few stops " +
                 $"(pass1={first.Count}, pass2={second.Count}) — focus may have escaped");
             int common = Math.Min(first.Count, second.Count);
             int prefix = 0;
             while (prefix < common && prefix < 4 && first[prefix] == second[prefix])
                 prefix++;
             Assert.True(prefix >= Math.Min(3, common),
-                $"tab order unstable on {probe.Current.AutomationId}: " +
+                $"tab order unstable on {pageId}: " +
                 $"pass1=[{string.Join(" > ", first)}] pass2=[{string.Join(" > ", second)}]");
 
             foreach (var stop in first.Concat(second).Distinct())
@@ -878,7 +884,7 @@ public partial class GuiE2ETests : IDisposable
                     or "ControlType.RadioButton" or "ControlType.Hyperlink";
                 if (isActionableType)
                     Assert.False(string.IsNullOrWhiteSpace(parts[2]),
-                        $"unnamed tab stop on {probe.Current.AutomationId}: {stop}");
+                        $"unnamed tab stop on {pageId}: {stop}");
             }
         }
 
@@ -891,12 +897,12 @@ public partial class GuiE2ETests : IDisposable
         //     drives Narrator's announcement can't silently be deleted.
         var fixesNav = FindNavItem(window, "Nav_Page_Fixes");
         Assert.NotNull(fixesNav);
-        Navigate(fixesNav);
+        window = NavigateById(app.Id, fixesNav.Current.AutomationId!);
         WaitForPageContent(window);
 
         var refresh = WaitForAutomationId(window, "Fixes_Refresh", TimeSpan.FromSeconds(15));
         Assert.NotNull(refresh);
-        Assert.True(refresh.TryGetCurrentPattern(InvokePattern.Pattern, out var inv),
+        Assert.True(refresh.TryGetCurrentPattern(InvokePattern.Pattern, out _),
             "refresh exposes no InvokePattern");
 
         // The button exists before it enables (initial load still in flight) — invoking a
@@ -908,18 +914,30 @@ public partial class GuiE2ETests : IDisposable
             Thread.Sleep(300);
         Assert.True(refresh.Current.IsEnabled, "refresh stayed disabled — page never finished loading");
 
-        int before = window.FindAll(TreeScope.Descendants, Condition.TrueCondition).Count;
-        ((InvokePattern)inv).Invoke();
-
-        // The snackbar adds a subtree when it appears — wait for the tree to grow.
-        var deadline = DateTime.UtcNow + TimeSpan.FromSeconds(15);
-        int after = before;
-        while (after <= before && DateTime.UtcNow < deadline)
+        // RefreshWithCooldownAsync silently drops the click while the page's initial
+        // LoadAsync is still in flight (IsLoading) — a single Invoke can legitimately
+        // produce no toast. Retry with a fresh baseline per attempt; the snackbar adds
+        // a subtree when it appears, so tree growth is the materialization signal.
+        var toastDeadline = DateTime.UtcNow + TimeSpan.FromSeconds(75);
+        bool toasted = false;
+        for (int attempt = 0; attempt < 4 && !toasted && DateTime.UtcNow < toastDeadline; attempt++)
         {
-            Thread.Sleep(300);
-            after = window.FindAll(TreeScope.Descendants, Condition.TrueCondition).Count;
+            var btn = window.FindFirst(TreeScope.Descendants,
+                new PropertyCondition(AutomationElement.AutomationIdProperty, "Fixes_Refresh"));
+            if (btn is null || !btn.Current.IsEnabled) { Thread.Sleep(700); continue; }
+            if (!btn.TryGetCurrentPattern(InvokePattern.Pattern, out var inv2)) break;
+
+            int baseline = window.FindAll(TreeScope.Descendants, Condition.TrueCondition).Count;
+            ((InvokePattern)inv2).Invoke();
+            var attemptDeadline = DateTime.UtcNow + TimeSpan.FromSeconds(15);
+            while (DateTime.UtcNow < attemptDeadline)
+            {
+                Thread.Sleep(300);
+                if (window.FindAll(TreeScope.Descendants, Condition.TrueCondition).Count > baseline)
+                { toasted = true; break; }
+            }
         }
-        Assert.True(after > before,
+        Assert.True(toasted,
             "refresh ran but nothing materialized — the toast never reached the UIA tree");
     }
 
