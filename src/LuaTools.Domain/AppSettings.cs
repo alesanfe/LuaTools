@@ -51,6 +51,7 @@ public class AppSettings
     // recognition surfaces — no flag can lift an LT-UNLOCK-016 application block,
     // and no user setting bypasses a compile/distribution-level block. The
     // effective state surfaces in diagnostics without revealing secrets.
+    public bool? LinuxSlssteamIntegration { get; set; }
     public bool? UnlockTicketInspection { get; set; }
     public bool? UnlockTicketExtraction { get; set; }
     public bool? UnlockDenuvoCompatibility { get; set; }
