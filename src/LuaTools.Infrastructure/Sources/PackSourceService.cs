@@ -27,6 +27,12 @@ public class PackSourceService(GithubProxy gh, IAppStrings? strings = null, ILog
 {
     // Its own client so a probe never inherits a long download timeout.
     private readonly HttpClient _http = new() { Timeout = TimeSpan.FromSeconds(15) };
+
+    /// <summary>Overall budget for one source's probe. A game that exists nowhere walks every url
+    /// and candidate; without a cap a slow proxy (e.g. a download mirror that hangs on HEAD) can
+    /// hold the Add page's "Checking…" for minutes. Caller cancellation still propagates; budget
+    /// exhaustion degrades to "doesn't have it".</summary>
+    private static readonly TimeSpan ProbeBudget = TimeSpan.FromSeconds(60);
     private readonly IAppStrings _strings = strings ?? NullAppStrings.Instance;
     private readonly ILogger<PackSourceService>? _log = log;
     private readonly IProviderSecrets? _secrets = secrets;
@@ -39,7 +45,17 @@ public class PackSourceService(GithubProxy gh, IAppStrings? strings = null, ILog
             var auth = ResolveAuth(source);
             if (auth.Locked) return false; // keyed source, no key — can't probe, not "doesn't have it"
 
+            using var budget = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            budget.CancelAfter(ProbeBudget);
+            var probe = budget.Token;
+
             foreach (string url in Urls(source, appId, auth))
+            {
+                // Mirror candidates exist for reachability, not content: a definitive answer from any
+                // one of them (found, or a real 404 — the file is not there upstream, and a proxy
+                // can't serve what upstream doesn't have) settles this url. Only an inconclusive
+                // answer (timeout, 403/429/5xx, unreachable host) earns the next candidate.
+                var outcome = ProbeOutcome.Unknown;
                 foreach (string candidate in GithubProxy.Candidates(url))
                 {
                     // The credential only ever goes to the host the pack declared — a ghproxy/jsDelivr
@@ -50,10 +66,13 @@ public class PackSourceService(GithubProxy gh, IAppStrings? strings = null, ILog
                         && Uri.TryCreate(candidate, UriKind.Absolute, out var candUri)
                         && string.Equals(candUri.Host, ownHost, StringComparison.OrdinalIgnoreCase)
                         ? auth.Headers : null;
-                    try { if (await ExistsAsync(candidate, headers, ct).ConfigureAwait(false)) return true; }
+                    try { outcome = await ExistsAsync(candidate, headers, probe).ConfigureAwait(false); }
                     catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
-                    catch { /* this candidate is out; the next one may answer */ }
+                    catch { outcome = ProbeOutcome.Unknown; /* this candidate is out; the next one may answer */ }
+                    if (outcome != ProbeOutcome.Unknown) break;
                 }
+                if (outcome == ProbeOutcome.Found) return true;
+            }
 
             return false;
         }
@@ -105,7 +124,12 @@ public class PackSourceService(GithubProxy gh, IAppStrings? strings = null, ILog
     /// the one status GET would agree on anyway); every other refusal — bot protection answering 403
     /// to anything that isn't a browser, included — earns the ranged GET before calling it missing.
     /// </summary>
-    private async Task<bool> ExistsAsync(
+    /// <summary>Result of probing one candidate url. <see cref="Unknown"/> covers every answer that
+    /// does not prove the file absent (timeouts, 403/429/5xx, network errors) — worth trying a mirror.
+    /// <see cref="NotFound"/> is a real 404: upstream answered "not there", so no proxy can serve it.</summary>
+    private enum ProbeOutcome { Found, NotFound, Unknown }
+
+    private async Task<ProbeOutcome> ExistsAsync(
         string url, IReadOnlyDictionary<string, string>? headers, CancellationToken ct)
     {
         void ApplyAuth(HttpRequestMessage r)
@@ -118,8 +142,8 @@ public class PackSourceService(GithubProxy gh, IAppStrings? strings = null, ILog
         head.Headers.TryAddWithoutValidation("User-Agent", "LuaTools");
         ApplyAuth(head);
         using var headRes = await _http.SendAsync(head, ct).ConfigureAwait(false);
-        if (headRes.StatusCode == HttpStatusCode.OK) return true;
-        if (headRes.StatusCode == HttpStatusCode.NotFound) return false;
+        if (headRes.StatusCode == HttpStatusCode.OK) return ProbeOutcome.Found;
+        if (headRes.StatusCode == HttpStatusCode.NotFound) return ProbeOutcome.NotFound;
 
         // Range is a request, not a promise: a server may ignore it and start sending the whole file, so
         // the response is disposed without reading the body and only the status is used.
@@ -128,7 +152,9 @@ public class PackSourceService(GithubProxy gh, IAppStrings? strings = null, ILog
         get.Headers.TryAddWithoutValidation("Range", "bytes=0-0");
         ApplyAuth(get);
         using var getRes = await _http.SendAsync(get, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false);
-        return getRes.StatusCode is HttpStatusCode.OK or HttpStatusCode.PartialContent;
+        if (getRes.StatusCode is HttpStatusCode.OK or HttpStatusCode.PartialContent) return ProbeOutcome.Found;
+        if (getRes.StatusCode == HttpStatusCode.NotFound) return ProbeOutcome.NotFound;
+        return ProbeOutcome.Unknown;
     }
 
     /// <summary>The credential the source's <c>auth</c> block resolves to for this user: either a
