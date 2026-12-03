@@ -965,4 +965,14 @@ Anuluj - kontynuuj pobieranie</value></data>
   <data name="LuaState_Blocked" xml:space="preserve"><value>zablokowane</value></data>
   <data name="LuaState_Unknown" xml:space="preserve"><value>nieznany</value></data>
   <data name="LuaState_Incompatible" xml:space="preserve"><value>niezgodne</value></data>
+  <data name="Builds_Kernel_Header" xml:space="preserve"><value>Aplikacja jądra</value></data>
+  <data name="Builds_Kernel_Hint" xml:space="preserve"><value>Co jądro BST faktycznie zastosuje z tego lua — sprawdzone pod kątem dokładnych reguł jądra. Linie, które jądro po cichu ignoruje, są tutaj oznaczone, ponieważ samo jądro nigdy ci tego nie mówi.</value></data>
+  <data name="Builds_Kernel_Delivery" xml:space="preserve"><value>Tokeny magazynu: {0} · Zastąpienia statystyk: {1} · Punkty końcowe biletów: {2}</value></data>
+  <data name="Builds_Kernel_NoIssues" xml:space="preserve"><value>każda linia zastosowana przez jądro jest poprawna</value></data>
+  <data name="LuaIssue_AppIdNotInteger" xml:space="preserve"><value>pierwszy argument nie jest liczbą całkowitą — jądro ignoruje tę linię</value></data>
+  <data name="LuaIssue_TokenNotNumeric" xml:space="preserve"><value>brak tokena lub nie jest to liczba dziesiętna — jądro ignoruje tę linię</value></data>
+  <data name="LuaIssue_TokenOutOfRange" xml:space="preserve"><value>token nie pasuje do uint64 — jądro ignoruje tę linię</value></data>
+  <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid poza zakresem uint32 — jądro ignoruje tę linię</value></data>
+  <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>steamid Brakuje liczby dziesiętnej lub nie jest to liczba dziesiętna — jądro ignoruje tę linię</value></data>
+  <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>steamid nie pasuje do uint64 — jądro ignoruje tę linię</value></data>
 </root>

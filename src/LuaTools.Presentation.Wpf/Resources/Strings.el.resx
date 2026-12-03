@@ -965,4 +965,14 @@
   <data name="LuaState_Blocked" xml:space="preserve"><value>μπλοκαριστεί</value></data>
   <data name="LuaState_Unknown" xml:space="preserve"><value>άγνωστο</value></data>
   <data name="LuaState_Incompatible" xml:space="preserve"><value>ασυμβίβαστο</value></data>
+  <data name="Builds_Kernel_Header" xml:space="preserve"><value>Εφαρμογή πυρήνα</value></data>
+  <data name="Builds_Kernel_Hint" xml:space="preserve"><value>Τι θα εφαρμόσει πραγματικά ο πυρήνας BST από αυτό το lua — επικυρωμένο σύμφωνα με τους ακριβείς κανόνες του πυρήνα. Οι γραμμές που ο πυρήνας αγνοεί σιωπηλά επισημαίνονται εδώ, επειδή ο ίδιος ο πυρήνας δεν σας λέει ποτέ.</value></data>
+  <data name="Builds_Kernel_Delivery" xml:space="preserve"><value>Διακριτικά αποθήκης: {0} · Παρακάμψεις στατιστικών στοιχείων: {1} · Τελικά σημεία εισιτηρίων: {2}</value></data>
+  <data name="Builds_Kernel_NoIssues" xml:space="preserve"><value>κάθε γραμμή που εφαρμόζεται στον πυρήνα είναι έγκυρη</value></data>
+  <data name="LuaIssue_AppIdNotInteger" xml:space="preserve"><value>Το πρώτο όρισμα δεν είναι ακέραιος — ο πυρήνας αγνοεί αυτήν τη γραμμή</value></data>
+  <data name="LuaIssue_TokenNotNumeric" xml:space="preserve"><value>λείπει ή όχι δεκαδικός αριθμός — ο πυρήνας αγνοεί αυτήν τη γραμμή</value></data>
+  <data name="LuaIssue_TokenOutOfRange" xml:space="preserve"><value>Token δεν ταιριάζει στο uint64 — ο πυρήνας αγνοεί αυτήν τη γραμμή</value></data>
+  <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid εκτός του εύρους uint32 — ο πυρήνας αγνοεί αυτήν τη γραμμή</value></data>
+  <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>steamid λείπει ή όχι δεκαδικός αριθμός — ο πυρήνας αγνοεί αυτήν τη γραμμή</value></data>
+  <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>Το steamid δεν ταιριάζει στο uint64 — ο πυρήνας αγνοεί αυτήν τη γραμμή</value></data>
 </root>

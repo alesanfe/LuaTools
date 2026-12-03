@@ -965,4 +965,14 @@
   <data name="LuaState_Blocked" xml:space="preserve"><value>ถูกบล็อก</value></data>
   <data name="LuaState_Unknown" xml:space="preserve"><value>ไม่ทราบ</value></data>
   <data name="LuaState_Incompatible" xml:space="preserve"><value>เข้ากันไม่ได้</value></data>
+  <data name="Builds_Kernel_Header" xml:space="preserve"><value>แอปพลิเคชันเคอร์เนล</value></data>
+  <data name="Builds_Kernel_Hint" xml:space="preserve"><value>สิ่งที่เคอร์เนล BST จะใช้จริงจาก lua นี้ - ตรวจสอบตามกฎที่แน่นอนของเคอร์เนล เส้นที่เคอร์เนลละเว้นจะถูกตั้งค่าสถานะที่นี่ เนื่องจากเคอร์เนลไม่เคยบอกคุณ</value></data>
+  <data name="Builds_Kernel_Delivery" xml:space="preserve"><value>โทเค็นดีโป: {0} · การแทนที่สถิติ: {1} · จุดสิ้นสุด Eticket: {2}</value></data>
+  <data name="Builds_Kernel_NoIssues" xml:space="preserve"><value>ทุกบรรทัดที่ใช้เคอร์เนลนั้นถูกต้อง</value></data>
+  <data name="LuaIssue_AppIdNotInteger" xml:space="preserve"><value>อาร์กิวเมนต์แรกไม่ใช่จำนวนเต็ม - เคอร์เนลจะละเว้นบรรทัดนี้</value></data>
+  <data name="LuaIssue_TokenNotNumeric" xml:space="preserve"><value>โทเค็นหายไปหรือไม่ใช่เลขทศนิยม — เคอร์เนลจะละเว้นบรรทัดนี้</value></data>
+  <data name="LuaIssue_TokenOutOfRange" xml:space="preserve"><value>โทเค็นไม่พอดีกับ uint64 — เคอร์เนลจะละเว้นบรรทัดนี้</value></data>
+  <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid อยู่นอกช่วง uint32 - เคอร์เนลจะละเว้นบรรทัดนี้</value></data>
+  <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>steamid หายไปหรือไม่ใช่เลขทศนิยม — เคอร์เนลจะละเว้นบรรทัดนี้</value></data>
+  <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>steamid ไม่พอดีกับ uint64 — เคอร์เนลจะละเว้นบรรทัดนี้</value></data>
 </root>

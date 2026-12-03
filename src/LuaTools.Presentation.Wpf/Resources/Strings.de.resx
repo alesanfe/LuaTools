@@ -965,4 +965,14 @@ Abbrechen - weiter herunterladen</value></data>
   <data name="LuaState_Blocked" xml:space="preserve"><value>blockiert</value></data>
   <data name="LuaState_Unknown" xml:space="preserve"><value>unbekannt</value></data>
   <data name="LuaState_Incompatible" xml:space="preserve"><value>inkompatibel</value></data>
+  <data name="Builds_Kernel_Header" xml:space="preserve"><value>Kernel-Anwendung</value></data>
+  <data name="Builds_Kernel_Hint" xml:space="preserve"><value>Was der BST-Kernel tatsächlich von diesem Lua anwenden wird – validiert anhand der genauen Regeln des Kernels. Zeilen, die der Kernel stillschweigend ignoriert, werden hier markiert, da der Kernel es Ihnen nie mitteilt.</value></data>
+  <data name="Builds_Kernel_Delivery" xml:space="preserve"><value>Depot-Tokens: {0} · Statistiküberschreibungen: {1} · E-Ticket-Endpunkte: {2}</value></data>
+  <data name="Builds_Kernel_NoIssues" xml:space="preserve"><value>Jede vom Kernel angewendete Zeile ist gültig</value></data>
+  <data name="LuaIssue_AppIdNotInteger" xml:space="preserve"><value>Das erste Argument ist keine Ganzzahl – der Kernel ignoriert diese Zeile</value></data>
+  <data name="LuaIssue_TokenNotNumeric" xml:space="preserve"><value>Token fehlt oder ist keine Dezimalzahl – der Kernel ignoriert diese Zeile</value></data>
+  <data name="LuaIssue_TokenOutOfRange" xml:space="preserve"><value>Token passt nicht zu uint64 – der Kernel ignoriert diese Zeile</value></data>
+  <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid außerhalb des uint32-Bereichs – der Kernel ignoriert diese Zeile</value></data>
+  <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>Steamid fehlt oder keine Dezimalzahl – der Kernel ignoriert diese Zeile</value></data>
+  <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>Steamid passt nicht zu uint64 – der Kernel ignoriert diese Zeile</value></data>
 </root>

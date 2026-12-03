@@ -965,4 +965,14 @@ Avbryt - fortsätt hämta</value></data>
   <data name="LuaState_Blocked" xml:space="preserve"><value>blockerad</value></data>
   <data name="LuaState_Unknown" xml:space="preserve"><value>okänt</value></data>
   <data name="LuaState_Incompatible" xml:space="preserve"><value>inkompatibel</value></data>
+  <data name="Builds_Kernel_Header" xml:space="preserve"><value>Kärnapplikation</value></data>
+  <data name="Builds_Kernel_Hint" xml:space="preserve"><value>Vad BST-kärnan faktiskt kommer att tillämpa från denna lua — validerat mot kärnans exakta regler. Rader som kärnan tyst ignorerar flaggas här, eftersom själva kärnan aldrig säger det till dig.</value></data>
+  <data name="Builds_Kernel_Delivery" xml:space="preserve"><value>Depåpoletter: {0} · Statistik åsidosätter: {1} · Eticket-slutpunkter: {2}</value></data>
+  <data name="Builds_Kernel_NoIssues" xml:space="preserve"><value>varje kärna-tillämpad rad är giltig</value></data>
+  <data name="LuaIssue_AppIdNotInteger" xml:space="preserve"><value>det första argumentet är inte ett heltal — kärnan ignorerar denna rad</value></data>
+  <data name="LuaIssue_TokenNotNumeric" xml:space="preserve"><value>token saknas eller inte ett decimaltal — kärnan ignorerar denna rad</value></data>
+  <data name="LuaIssue_TokenOutOfRange" xml:space="preserve"><value>token passar inte uint64 — kärnan ignorerar denna rad</value></data>
+  <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid utanför uint32-intervallet — kärnan ignorerar denna rad</value></data>
+  <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>steamid saknar eller inte ett decimaltal — kärnan ignorerar denna rad</value></data>
+  <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>steamid passar inte uint64 — kärnan ignorerar denna rad</value></data>
 </root>

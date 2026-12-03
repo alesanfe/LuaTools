@@ -965,4 +965,14 @@ Peruuta - jatka lataamista</value></data>
   <data name="LuaState_Blocked" xml:space="preserve"><value>tukossa</value></data>
   <data name="LuaState_Unknown" xml:space="preserve"><value>tuntematon</value></data>
   <data name="LuaState_Incompatible" xml:space="preserve"><value>yhteensopimaton</value></data>
+  <data name="Builds_Kernel_Header" xml:space="preserve"><value>Ytimen sovellus</value></data>
+  <data name="Builds_Kernel_Hint" xml:space="preserve"><value>Mitä BST-ydin todella soveltaa tästä lua:sta – validoitua ytimen tarkkoja sääntöjä vastaan. Rivit, jotka ydin jättää hiljaa huomiotta, merkitään tähän, koska ydin itse ei koskaan kerro sinulle.</value></data>
+  <data name="Builds_Kernel_Delivery" xml:space="preserve"><value>Varastotunnukset: {0} · Tilastojen ohitukset: {1} · Lipun päätepisteet: {2}</value></data>
+  <data name="Builds_Kernel_NoIssues" xml:space="preserve"><value>jokainen ytimen käyttämä rivi on kelvollinen</value></data>
+  <data name="LuaIssue_AppIdNotInteger" xml:space="preserve"><value>ensimmäinen argumentti ei ole kokonaisluku - ydin jättää tämän rivin huomioimatta</value></data>
+  <data name="LuaIssue_TokenNotNumeric" xml:space="preserve"><value>token puuttuu tai ei desimaalilukua – ydin jättää tämän rivin huomioimatta</value></data>
+  <data name="LuaIssue_TokenOutOfRange" xml:space="preserve"><value>token ei sovi uint64:lle — ydin jättää tämän rivin huomioimatta</value></data>
+  <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid uint32-alueen ulkopuolella – ydin jättää tämän rivin huomioimatta</value></data>
+  <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>steamid puuttuu tai ei desimaalilukua – ydin jättää tämän rivin huomioimatta</value></data>
+  <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>steamid ei sovi uint64:lle — ydin jättää tämän rivin huomioimatta</value></data>
 </root>

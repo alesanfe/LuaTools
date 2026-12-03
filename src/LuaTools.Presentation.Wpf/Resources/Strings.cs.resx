@@ -965,4 +965,14 @@ Zrušit - pokračovat ve stahování</value></data>
   <data name="LuaState_Blocked" xml:space="preserve"><value>zablokováno</value></data>
   <data name="LuaState_Unknown" xml:space="preserve"><value>neznámý</value></data>
   <data name="LuaState_Incompatible" xml:space="preserve"><value>nekompatibilní</value></data>
+  <data name="Builds_Kernel_Header" xml:space="preserve"><value>Aplikace jádra</value></data>
+  <data name="Builds_Kernel_Hint" xml:space="preserve"><value>Co jádro BST skutečně použije z tohoto lua – ověřeno podle přesných pravidel jádra. Řádky, které jádro tiše ignoruje, jsou zde označeny, protože samotné jádro vám to nikdy neřekne.</value></data>
+  <data name="Builds_Kernel_Delivery" xml:space="preserve"><value>Tokeny skladu: {0} · Přepisy statistik: {1} · Koncové body lístku: {2}</value></data>
+  <data name="Builds_Kernel_NoIssues" xml:space="preserve"><value>každý řádek aplikovaný na jádro je platný</value></data>
+  <data name="LuaIssue_AppIdNotInteger" xml:space="preserve"><value>první argument není celé číslo — jádro tento řádek ignoruje</value></data>
+  <data name="LuaIssue_TokenNotNumeric" xml:space="preserve"><value>chybí token nebo není desetinné číslo — jádro tento řádek ignoruje</value></data>
+  <data name="LuaIssue_TokenOutOfRange" xml:space="preserve"><value>token nevyhovuje uint64 — jádro tento řádek ignoruje</value></data>
+  <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid mimo rozsah uint32 — jádro tento řádek ignoruje</value></data>
+  <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>chybí steamid nebo není desetinné číslo — jádro tento řádek ignoruje</value></data>
+  <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>steamid nevyhovuje uint64 — jádro tento řádek ignoruje</value></data>
 </root>

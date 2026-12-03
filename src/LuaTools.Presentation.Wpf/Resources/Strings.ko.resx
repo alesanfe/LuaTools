@@ -965,4 +965,14 @@ Steam\config\stplug-in에서 .lua 파일을 삭제합니다.</value></data>
   <data name="LuaState_Blocked" xml:space="preserve"><value>차단됨</value></data>
   <data name="LuaState_Unknown" xml:space="preserve"><value>알 수 없음</value></data>
   <data name="LuaState_Incompatible" xml:space="preserve"><value>호환되지 않는</value></data>
+  <data name="Builds_Kernel_Header" xml:space="preserve"><value>커널 애플리케이션</value></data>
+  <data name="Builds_Kernel_Hint" xml:space="preserve"><value>BST 커널이 이 lua에서 실제로 적용할 내용은 커널의 정확한 규칙에 대해 검증되었습니다. 커널 자체가 사용자에게 알려주지 않기 때문에 커널이 자동으로 무시하는 행은 여기에 표시됩니다.</value></data>
+  <data name="Builds_Kernel_Delivery" xml:space="preserve"><value>디포 토큰: {0} · 통계 재정의: {1} · E티켓 엔드포인트: {2}</value></data>
+  <data name="Builds_Kernel_NoIssues" xml:space="preserve"><value>모든 커널 적용 라인이 유효합니다.</value></data>
+  <data name="LuaIssue_AppIdNotInteger" xml:space="preserve"><value>첫 번째 인수는 정수가 아닙니다. 커널은 이 줄을 무시합니다.</value></data>
+  <data name="LuaIssue_TokenNotNumeric" xml:space="preserve"><value>토큰이 누락되었거나 십진수가 아님 — 커널은 이 줄을 무시합니다.</value></data>
+  <data name="LuaIssue_TokenOutOfRange" xml:space="preserve"><value>토큰이 uint64에 맞지 않습니다. 커널이 이 줄을 무시합니다.</value></data>
+  <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>uint32 범위 밖의 appid — 커널은 이 줄을 무시합니다.</value></data>
+  <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>steamid가 없거나 십진수가 아닙니다 — 커널은 이 줄을 무시합니다</value></data>
+  <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>steamid가 uint64에 맞지 않습니다. 커널이 이 줄을 무시합니다.</value></data>
 </root>

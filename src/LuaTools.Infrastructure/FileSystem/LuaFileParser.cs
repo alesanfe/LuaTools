@@ -74,8 +74,10 @@ public static partial class LuaFileParser
 
             // The base app is the first addappid id (matches how the files are generated).
             long baseId = entries.Count > 0 ? entries[0].Id : appIdFromName;
+            var appliable = LuaAppliableParser.Extract(text);
             return new LuaContents(baseId, entries, scan.Manifests, scan.CommentedManifests, disabled,
-                LuaCallScanner.Scan(text));
+                LuaCallScanner.Scan(text), appliable.DepotTokens, appliable.StatOverrides, appliable.ETicketEndpoints,
+                LuaKernelValidator.Validate(text));
         }
         catch
         {

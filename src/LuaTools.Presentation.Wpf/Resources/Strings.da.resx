@@ -965,4 +965,14 @@ Annuller - fortsæt download</value></data>
   <data name="LuaState_Blocked" xml:space="preserve"><value>blokeret</value></data>
   <data name="LuaState_Unknown" xml:space="preserve"><value>ukendt</value></data>
   <data name="LuaState_Incompatible" xml:space="preserve"><value>uforenelig</value></data>
+  <data name="Builds_Kernel_Header" xml:space="preserve"><value>Kernelapplikation</value></data>
+  <data name="Builds_Kernel_Hint" xml:space="preserve"><value>Hvad BST-kernen rent faktisk vil anvende fra denne lua — valideret i forhold til kernens nøjagtige regler. Linjer, som kernen ignorerer stille, markeres her, fordi kernen selv aldrig fortæller dig det.</value></data>
+  <data name="Builds_Kernel_Delivery" xml:space="preserve"><value>Depot-tokens: {0} · Statistik tilsidesætter: {1} · Eticket-slutpunkter: {2}</value></data>
+  <data name="Builds_Kernel_NoIssues" xml:space="preserve"><value>hver kerne-anvendt linje er gyldig</value></data>
+  <data name="LuaIssue_AppIdNotInteger" xml:space="preserve"><value>første argument er ikke et heltal — kernen ignorerer denne linje</value></data>
+  <data name="LuaIssue_TokenNotNumeric" xml:space="preserve"><value>token mangler eller ikke et decimaltal — kernen ignorerer denne linje</value></data>
+  <data name="LuaIssue_TokenOutOfRange" xml:space="preserve"><value>token passer ikke til uint64 — kernen ignorerer denne linje</value></data>
+  <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid uden for uint32-området — kernen ignorerer denne linje</value></data>
+  <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>steam mangler eller ikke et decimaltal — kernen ignorerer denne linje</value></data>
+  <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>steamid passer ikke til uint64 — kernen ignorerer denne linje</value></data>
 </root>

@@ -30,8 +30,11 @@ public static partial class LuaCallScanner
 
             string fn = m.Groups["fn"].Value;
             if (fn.Equals("addappid", StringComparison.OrdinalIgnoreCase) ||
-                fn.Equals("setmanifestid", StringComparison.OrdinalIgnoreCase))
-                continue; // executable pair — parsed fully by LuaFileParser, not "restricted"
+                fn.Equals("setmanifestid", StringComparison.OrdinalIgnoreCase) ||
+                fn.Equals("addtoken", StringComparison.OrdinalIgnoreCase) ||
+                fn.Equals("setstat", StringComparison.OrdinalIgnoreCase) ||
+                fn.Equals("seteticketurl", StringComparison.OrdinalIgnoreCase))
+                continue; // executable set — parsed fully with typed values, not "restricted"
 
             string args = m.Groups["args"].Value;
             int argCount = 0, secretChars = 0;

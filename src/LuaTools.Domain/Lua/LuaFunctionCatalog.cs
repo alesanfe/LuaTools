@@ -15,14 +15,19 @@ public static class LuaFunctionCatalog
             ["addappid"] = LuaFunctionState.Executable,
             ["setmanifestid"] = LuaFunctionState.Executable,
 
+            // LT-UNLOCK-017: delivery/configuración — parse tipado con valores, validación
+            // kernel-exacta, round-trip. NO son material de credenciales: los tokens de depot
+            // se publican abiertos en las luas del vault y los steamids de stats son
+            // identificadores públicos. El kernel las aplica; LuaTools las comprende.
+            ["addtoken"] = LuaFunctionState.Executable,
+            ["setstat"] = LuaFunctionState.Executable,
+            ["seteticketurl"] = LuaFunctionState.Executable,
+
             // Reconocidas en parser, se muestran restringidas; aplicación bloqueada
-            // tras la puerta LT-UNLOCK-016.
+            // tras la puerta LT-UNLOCK-016 — material de autenticación de cuentas.
             ["setappticket"] = LuaFunctionState.EditableRestricted,
             ["seteticket"] = LuaFunctionState.EditableRestricted,
             ["setlegacycdkey"] = LuaFunctionState.EditableRestricted,
-            ["seteticketurl"] = LuaFunctionState.ConservedRestricted,
-            ["setstat"] = LuaFunctionState.EditableRestricted,
-            ["addtoken"] = LuaFunctionState.EditableRestricted,
 
             // Obsoleta upstream (BST README: ya no soportada) — se conserva, no se aplica.
             ["pinapp"] = LuaFunctionState.ConservedRestricted,

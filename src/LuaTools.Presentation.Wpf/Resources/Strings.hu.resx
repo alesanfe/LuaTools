@@ -965,4 +965,14 @@ Mégse - letöltés folytatása</value></data>
   <data name="LuaState_Blocked" xml:space="preserve"><value>blokkolva</value></data>
   <data name="LuaState_Unknown" xml:space="preserve"><value>ismeretlen</value></data>
   <data name="LuaState_Incompatible" xml:space="preserve"><value>összeférhetetlen</value></data>
+  <data name="Builds_Kernel_Header" xml:space="preserve"><value>Kernel alkalmazás</value></data>
+  <data name="Builds_Kernel_Hint" xml:space="preserve"><value>A BST kernel valójában mit fog alkalmazni ebből a lua-ból – a kernel pontos szabályai szerint érvényesítve. A kernel által csendben figyelmen kívül hagyott sorok itt meg vannak jelölve, mert maga a kernel soha nem mondja meg.</value></data>
+  <data name="Builds_Kernel_Delivery" xml:space="preserve"><value>Depot tokenek: {0} · Statisztikák felülbírálása: {1} · Jegyárak végpontjai: {2}</value></data>
+  <data name="Builds_Kernel_NoIssues" xml:space="preserve"><value>minden kernel-alkalmazott sor érvényes</value></data>
+  <data name="LuaIssue_AppIdNotInteger" xml:space="preserve"><value>Az első argumentum nem egész – a kernel figyelmen kívül hagyja ezt a sort</value></data>
+  <data name="LuaIssue_TokenNotNumeric" xml:space="preserve"><value>token hiányzik vagy nem decimális szám – a kernel figyelmen kívül hagyja ezt a sort</value></data>
+  <data name="LuaIssue_TokenOutOfRange" xml:space="preserve"><value>a token nem illeszkedik az uint64-hez – a kernel figyelmen kívül hagyja ezt a sort</value></data>
+  <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid az uint32 tartományon kívül – a kernel figyelmen kívül hagyja ezt a sort</value></data>
+  <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>steamid hiányzik vagy nem decimális szám – a kernel figyelmen kívül hagyja ezt a sort</value></data>
+  <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>A steamid nem illeszkedik az uint64-hez – a kernel figyelmen kívül hagyja ezt a sort</value></data>
 </root>

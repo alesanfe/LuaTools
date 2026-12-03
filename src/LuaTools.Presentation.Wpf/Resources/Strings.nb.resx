@@ -965,4 +965,14 @@ Avbryt - fortsett nedlastingen</value></data>
   <data name="LuaState_Blocked" xml:space="preserve"><value>blokkert</value></data>
   <data name="LuaState_Unknown" xml:space="preserve"><value>ukjent</value></data>
   <data name="LuaState_Incompatible" xml:space="preserve"><value>uforenlig</value></data>
+  <data name="Builds_Kernel_Header" xml:space="preserve"><value>Kjerneapplikasjon</value></data>
+  <data name="Builds_Kernel_Hint" xml:space="preserve"><value>Hva BST-kjernen faktisk vil bruke fra denne lua - validert mot kjernens eksakte regler. Linjer som kjernen ignorerer stille, blir flagget her, fordi kjernen selv aldri forteller deg det.</value></data>
+  <data name="Builds_Kernel_Delivery" xml:space="preserve"><value>Depot-tokens: {0} · Statistikk overstyrer: {1} · Eticket-endepunkter: {2}</value></data>
+  <data name="Builds_Kernel_NoIssues" xml:space="preserve"><value>hver kjerne-påførte linje er gyldig</value></data>
+  <data name="LuaIssue_AppIdNotInteger" xml:space="preserve"><value>første argument er ikke et heltall — kjernen ignorerer denne linjen</value></data>
+  <data name="LuaIssue_TokenNotNumeric" xml:space="preserve"><value>token mangler eller ikke et desimaltall — kjernen ignorerer denne linjen</value></data>
+  <data name="LuaIssue_TokenOutOfRange" xml:space="preserve"><value>token passer ikke til uint64 — kjernen ignorerer denne linjen</value></data>
+  <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid utenfor uint32-området — kjernen ignorerer denne linjen</value></data>
+  <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>steam mangler eller ikke et desimaltall — kjernen ignorerer denne linjen</value></data>
+  <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>steamid passer ikke til uint64 — kjernen ignorerer denne linjen</value></data>
 </root>

@@ -846,6 +846,10 @@ public static class Strings
     public static string Builds_Select_SharedHint => Get(nameof(Builds_Select_SharedHint));
     public static string Builds_Restricted_Toggle => Get(nameof(Builds_Restricted_Toggle));
     public static string Builds_Restricted_Hint => Get(nameof(Builds_Restricted_Hint));
+    public static string Builds_Kernel_Header => Get(nameof(Builds_Kernel_Header));
+    public static string Builds_Kernel_Hint => Get(nameof(Builds_Kernel_Hint));
+    public static string Builds_Kernel_Delivery => Get(nameof(Builds_Kernel_Delivery));
+    public static string Builds_Kernel_NoIssues => Get(nameof(Builds_Kernel_NoIssues));
 
     // ── Launch options ──
     public static string Launch_Title => Get(nameof(Launch_Title));
@@ -984,6 +988,14 @@ public static class Strings
     public static string GameInfo_Diff_Removed => Get(nameof(GameInfo_Diff_Removed));
     public static string GameInfo_Diff_Modified => Get(nameof(GameInfo_Diff_Modified));
     public static string GameInfo_Diff_More => Get(nameof(GameInfo_Diff_More));
+
+    // ── LuaIssue ──
+    public static string LuaIssue_AppIdNotInteger => Get(nameof(LuaIssue_AppIdNotInteger));
+    public static string LuaIssue_AppIdOutOfRange => Get(nameof(LuaIssue_AppIdOutOfRange));
+    public static string LuaIssue_TokenNotNumeric => Get(nameof(LuaIssue_TokenNotNumeric));
+    public static string LuaIssue_TokenOutOfRange => Get(nameof(LuaIssue_TokenOutOfRange));
+    public static string LuaIssue_SteamIdNotNumeric => Get(nameof(LuaIssue_SteamIdNotNumeric));
+    public static string LuaIssue_SteamIdOutOfRange => Get(nameof(LuaIssue_SteamIdOutOfRange));
 
     // ── LuaState ──
     public static string LuaState_EditableRestricted => Get(nameof(LuaState_EditableRestricted));

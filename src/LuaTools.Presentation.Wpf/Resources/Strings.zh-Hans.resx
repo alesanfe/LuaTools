@@ -985,4 +985,14 @@
   <data name="LuaState_Blocked" xml:space="preserve"><value>被阻止</value></data>
   <data name="LuaState_Unknown" xml:space="preserve"><value>未知</value></data>
   <data name="LuaState_Incompatible" xml:space="preserve"><value>不相容的</value></data>
+  <data name="Builds_Kernel_Header" xml:space="preserve"><value>内核应用</value></data>
+  <data name="Builds_Kernel_Hint" xml:space="preserve"><value>BST 内核实际上将从这个 lua 中应用什么——根据内核的确切规则进行验证。内核默默忽略的行在这里被标记，因为内核本身永远不会告诉您。</value></data>
+  <data name="Builds_Kernel_Delivery" xml:space="preserve"><value>Depot 令牌：{0} · 统计覆盖：{1} · 电子票证端点：{2}</value></data>
+  <data name="Builds_Kernel_NoIssues" xml:space="preserve"><value>每个内核应用的行都是有效的</value></data>
+  <data name="LuaIssue_AppIdNotInteger" xml:space="preserve"><value>第一个参数不是整数 - 内核忽略这一行</value></data>
+  <data name="LuaIssue_TokenNotNumeric" xml:space="preserve"><value>令牌丢失或不是十进制数 - 内核忽略此行</value></data>
+  <data name="LuaIssue_TokenOutOfRange" xml:space="preserve"><value>token 不适合 uint64 — 内核忽略这一行</value></data>
+  <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid 超出 uint32 范围 — 内核忽略此行</value></data>
+  <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>steamid 缺失或不是十进制数 — 内核会忽略此行</value></data>
+  <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>steamid 不适合 uint64 — 内核会忽略这一行</value></data>
 </root>

@@ -965,4 +965,14 @@ Steam\config\stplug-in から .lua ファイルを削除します。</value></da
   <data name="LuaState_Blocked" xml:space="preserve"><value>ブロックされました</value></data>
   <data name="LuaState_Unknown" xml:space="preserve"><value>不明</value></data>
   <data name="LuaState_Incompatible" xml:space="preserve"><value>互換性のない</value></data>
+  <data name="Builds_Kernel_Header" xml:space="preserve"><value>カーネルアプリケーション</value></data>
+  <data name="Builds_Kernel_Hint" xml:space="preserve"><value>BST カーネルがこの lua から実際に適用するもの — カーネルの正確なルールに対して検証されます。カーネル自体が何も通知しないため、カーネルが黙って無視する行には、ここでフラグが立てられます。</value></data>
+  <data name="Builds_Kernel_Delivery" xml:space="preserve"><value>デポトークン: {0} · 統計オーバーライド: {1} · Eチケットエンドポイント: {2}</value></data>
+  <data name="Builds_Kernel_NoIssues" xml:space="preserve"><value>カーネルが適用されたすべての行が有効です</value></data>
+  <data name="LuaIssue_AppIdNotInteger" xml:space="preserve"><value>最初の引数は整数ではありません - カーネルはこの行を無視します</value></data>
+  <data name="LuaIssue_TokenNotNumeric" xml:space="preserve"><value>トークンが欠落しているか、10 進数ではありません - カーネルはこの行を無視します</value></data>
+  <data name="LuaIssue_TokenOutOfRange" xml:space="preserve"><value>トークンが uint64 に適合しません — カーネルはこの行を無視します</value></data>
+  <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid が uint32 の範囲外です - カーネルはこの行を無視します</value></data>
+  <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>steamid が欠落しているか、10 進数ではありません - カーネルはこの行を無視します</value></data>
+  <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>steamid が uint64 に適合しません — カーネルはこの行を無視します</value></data>
 </root>

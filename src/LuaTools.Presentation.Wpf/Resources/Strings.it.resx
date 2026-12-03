@@ -965,4 +965,14 @@ Annulla - continua a scaricare</value></data>
   <data name="LuaState_Blocked" xml:space="preserve"><value>bloccato</value></data>
   <data name="LuaState_Unknown" xml:space="preserve"><value>sconosciuto</value></data>
   <data name="LuaState_Incompatible" xml:space="preserve"><value>incompatibile</value></data>
+  <data name="Builds_Kernel_Header" xml:space="preserve"><value>Applicazione del kernel</value></data>
+  <data name="Builds_Kernel_Hint" xml:space="preserve"><value>Ciò che il kernel BST applicherà effettivamente da questo lua: convalidato rispetto alle regole esatte del kernel. Le righe che il kernel ignora silenziosamente sono contrassegnate qui, perché il kernel stesso non te lo dice mai.</value></data>
+  <data name="Builds_Kernel_Delivery" xml:space="preserve"><value>Token deposito: {0} · Sostituzioni statistiche: {1} · Endpoint eticket: {2}</value></data>
+  <data name="Builds_Kernel_NoIssues" xml:space="preserve"><value>ogni riga applicata al kernel è valida</value></data>
+  <data name="LuaIssue_AppIdNotInteger" xml:space="preserve"><value>il primo argomento non è un numero intero: il kernel ignora questa riga</value></data>
+  <data name="LuaIssue_TokenNotNumeric" xml:space="preserve"><value>token mancante o non è un numero decimale: il kernel ignora questa riga</value></data>
+  <data name="LuaIssue_TokenOutOfRange" xml:space="preserve"><value>il token non si adatta a uint64: il kernel ignora questa riga</value></data>
+  <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid fuori dall'intervallo uint32: il kernel ignora questa riga</value></data>
+  <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>steamid manca o non ha un numero decimale: il kernel ignora questa riga</value></data>
+  <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>steamid non si adatta a uint64: il kernel ignora questa riga</value></data>
 </root>

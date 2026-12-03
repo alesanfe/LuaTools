@@ -965,4 +965,14 @@ Annuleren - doorgaan met downloaden</value></data>
   <data name="LuaState_Blocked" xml:space="preserve"><value>geblokkeerd</value></data>
   <data name="LuaState_Unknown" xml:space="preserve"><value>onbekend</value></data>
   <data name="LuaState_Incompatible" xml:space="preserve"><value>onverenigbaar</value></data>
+  <data name="Builds_Kernel_Header" xml:space="preserve"><value>Kernel-applicatie</value></data>
+  <data name="Builds_Kernel_Hint" xml:space="preserve"><value>Wat de BST-kernel feitelijk zal toepassen vanuit deze lua - gevalideerd volgens de exacte regels van de kernel. Regels die de kernel stilzwijgend negeert, worden hier gemarkeerd, omdat de kernel dit zelf nooit vertelt.</value></data>
+  <data name="Builds_Kernel_Delivery" xml:space="preserve"><value>Depottokens: {0} · Statistische overschrijvingen: {1} · Eticket-eindpunten: {2}</value></data>
+  <data name="Builds_Kernel_NoIssues" xml:space="preserve"><value>elke kernel-toegepaste regel is geldig</value></data>
+  <data name="LuaIssue_AppIdNotInteger" xml:space="preserve"><value>het eerste argument is geen geheel getal; de kernel negeert deze regel</value></data>
+  <data name="LuaIssue_TokenNotNumeric" xml:space="preserve"><value>token ontbreekt of heeft geen decimaal getal — de kernel negeert deze regel</value></data>
+  <data name="LuaIssue_TokenOutOfRange" xml:space="preserve"><value>token past niet in uint64 — de kernel negeert deze regel</value></data>
+  <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid buiten het uint32-bereik — de kernel negeert deze regel</value></data>
+  <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>steamid mist of heeft geen decimaal getal — de kernel negeert deze regel</value></data>
+  <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>steamid past niet in uint64 — de kernel negeert deze regel</value></data>
 </root>

@@ -965,4 +965,14 @@ Batal - lanjutkan mengunduh</value></data>
   <data name="LuaState_Blocked" xml:space="preserve"><value>diblokir</value></data>
   <data name="LuaState_Unknown" xml:space="preserve"><value>tidak diketahui</value></data>
   <data name="LuaState_Incompatible" xml:space="preserve"><value>tidak kompatibel</value></data>
+  <data name="Builds_Kernel_Header" xml:space="preserve"><value>Aplikasi inti</value></data>
+  <data name="Builds_Kernel_Hint" xml:space="preserve"><value>Apa yang sebenarnya akan diterapkan oleh kernel BST dari lua ini — divalidasi berdasarkan aturan kernel yang sebenarnya. Baris yang diabaikan oleh kernel secara diam-diam ditandai di sini, karena kernel itu sendiri tidak pernah memberi tahu Anda.</value></data>
+  <data name="Builds_Kernel_Delivery" xml:space="preserve"><value>Token depot: {0} · Penggantian statistik: {1} · Titik akhir tiket: {2}</value></data>
+  <data name="Builds_Kernel_NoIssues" xml:space="preserve"><value>setiap baris yang diterapkan kernel valid</value></data>
+  <data name="LuaIssue_AppIdNotInteger" xml:space="preserve"><value>argumen pertama bukan bilangan bulat — kernel mengabaikan baris ini</value></data>
+  <data name="LuaIssue_TokenNotNumeric" xml:space="preserve"><value>token hilang atau bukan angka desimal — kernel mengabaikan baris ini</value></data>
+  <data name="LuaIssue_TokenOutOfRange" xml:space="preserve"><value>token tidak cocok dengan uint64 — kernel mengabaikan baris ini</value></data>
+  <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid di luar rentang uint32 — kernel mengabaikan baris ini</value></data>
+  <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>steamid hilang atau tidak ada angka desimal — kernel mengabaikan baris ini</value></data>
+  <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>steamid tidak cocok dengan uint64 — kernel mengabaikan baris ini</value></data>
 </root>

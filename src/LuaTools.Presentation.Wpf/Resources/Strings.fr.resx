@@ -965,4 +965,14 @@ Annuler - continuer le téléchargement</value></data>
   <data name="LuaState_Blocked" xml:space="preserve"><value>bloqué</value></data>
   <data name="LuaState_Unknown" xml:space="preserve"><value>inconnu</value></data>
   <data name="LuaState_Incompatible" xml:space="preserve"><value>incompatible</value></data>
+  <data name="Builds_Kernel_Header" xml:space="preserve"><value>Application du noyau</value></data>
+  <data name="Builds_Kernel_Hint" xml:space="preserve"><value>Ce que le noyau BST appliquera réellement à partir de ce lua — validé par rapport aux règles exactes du noyau. Les lignes que le noyau ignore silencieusement sont signalées ici, car le noyau lui-même ne vous le dit jamais.</value></data>
+  <data name="Builds_Kernel_Delivery" xml:space="preserve"><value>Jetons de dépôt : {0} · Remplacements de statistiques : {1} · Points de terminaison d'Eticket : {2}</value></data>
+  <data name="Builds_Kernel_NoIssues" xml:space="preserve"><value>chaque ligne appliquée au noyau est valide</value></data>
+  <data name="LuaIssue_AppIdNotInteger" xml:space="preserve"><value>le premier argument n'est pas un entier — le noyau ignore cette ligne</value></data>
+  <data name="LuaIssue_TokenNotNumeric" xml:space="preserve"><value>jeton manquant ou pas de nombre décimal — le noyau ignore cette ligne</value></data>
+  <data name="LuaIssue_TokenOutOfRange" xml:space="preserve"><value>le jeton ne correspond pas à uint64 — le noyau ignore cette ligne</value></data>
+  <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid en dehors de la plage uint32 — le noyau ignore cette ligne</value></data>
+  <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>steamid manque ou non un nombre décimal — le noyau ignore cette ligne</value></data>
+  <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>steamid ne correspond pas à uint64 — le noyau ignore cette ligne</value></data>
 </root>

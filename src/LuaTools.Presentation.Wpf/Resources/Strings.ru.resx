@@ -965,4 +965,14 @@
   <data name="LuaState_Blocked" xml:space="preserve"><value>заблокирован</value></data>
   <data name="LuaState_Unknown" xml:space="preserve"><value>неизвестно</value></data>
   <data name="LuaState_Incompatible" xml:space="preserve"><value>несовместимый</value></data>
+  <data name="Builds_Kernel_Header" xml:space="preserve"><value>Приложение ядра</value></data>
+  <data name="Builds_Kernel_Hint" xml:space="preserve"><value>Что ядро BST на самом деле будет применять из этого lua — проверено на соответствие точным правилам ядра. Здесь отмечены строки, которые ядро ​​молча игнорирует, потому что само ядро ​​никогда вам об этом не сообщает.</value></data>
+  <data name="Builds_Kernel_Delivery" xml:space="preserve"><value>Жетоны депо: {0} · Переопределения статистики: {1} · Конечные точки электронных билетов: {2}</value></data>
+  <data name="Builds_Kernel_NoIssues" xml:space="preserve"><value>каждая строка, примененная ядром, действительна</value></data>
+  <data name="LuaIssue_AppIdNotInteger" xml:space="preserve"><value>первый аргумент не является целым числом — ядро игнорирует эту строку</value></data>
+  <data name="LuaIssue_TokenNotNumeric" xml:space="preserve"><value>токен отсутствует или не является десятичным числом — ядро игнорирует эту строку</value></data>
+  <data name="LuaIssue_TokenOutOfRange" xml:space="preserve"><value>токен не подходит uint64 — ядро игнорирует эту строку</value></data>
+  <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid вне диапазона uint32 — ядро игнорирует эту строку</value></data>
+  <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>Steamid отсутствует или не является десятичным числом — ядро игнорирует эту строку</value></data>
+  <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>steamid не подходит uint64 — ядро игнорирует эту строку</value></data>
 </root>

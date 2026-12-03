@@ -965,4 +965,14 @@ Cancelar - continuar baixando</value></data>
   <data name="LuaState_Blocked" xml:space="preserve"><value>bloqueado</value></data>
   <data name="LuaState_Unknown" xml:space="preserve"><value>desconhecido</value></data>
   <data name="LuaState_Incompatible" xml:space="preserve"><value>incompatível</value></data>
+  <data name="Builds_Kernel_Header" xml:space="preserve"><value>Aplicativo de kernel</value></data>
+  <data name="Builds_Kernel_Hint" xml:space="preserve"><value>O que o kernel BST realmente aplicará a partir desta lua - validado de acordo com as regras exatas do kernel. As linhas que o kernel ignora silenciosamente são sinalizadas aqui, porque o próprio kernel nunca informa.</value></data>
+  <data name="Builds_Kernel_Delivery" xml:space="preserve"><value>Tokens de depósito: {0} · Substituições de estatísticas: {1} · Pontos finais do bilhete eletrônico: {2}</value></data>
+  <data name="Builds_Kernel_NoIssues" xml:space="preserve"><value>cada linha aplicada ao kernel é válida</value></data>
+  <data name="LuaIssue_AppIdNotInteger" xml:space="preserve"><value>o primeiro argumento não é um número inteiro — o kernel ignora esta linha</value></data>
+  <data name="LuaIssue_TokenNotNumeric" xml:space="preserve"><value>token faltando ou sem um número decimal — o kernel ignora esta linha</value></data>
+  <data name="LuaIssue_TokenOutOfRange" xml:space="preserve"><value>token não cabe no uint64 — o kernel ignora esta linha</value></data>
+  <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid fora do intervalo uint32 — o kernel ignora esta linha</value></data>
+  <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>steamid faltando ou sem um número decimal - o kernel ignora esta linha</value></data>
+  <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>steamid não cabe no uint64 — o kernel ignora esta linha</value></data>
 </root>

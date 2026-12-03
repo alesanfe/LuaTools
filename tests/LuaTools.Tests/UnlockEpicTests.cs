@@ -54,8 +54,11 @@ public class UnlockEpicTests
 
         Assert.Equal(LuaFunctionState.EditableRestricted,
             lua.Restricted.Single(c => c.Function == "setlegacycdkey").State);
-        Assert.Equal(LuaFunctionState.EditableRestricted,
-            lua.Restricted.Single(c => c.Function == "setstat").State);
+        // LT-UNLOCK-017: setStat/addtoken are no longer "restricted" — they're executable,
+        // parsed with typed values into the first-class model instead.
+        Assert.DoesNotContain(lua.Restricted, c => c.Function is "setstat" or "addtoken" or "seteticketurl");
+        Assert.Equal(2764735786934684318ul, lua.DepotTokens[1361510]);
+        Assert.Equal(76561197960287930ul, lua.StatOverrides[1361510]);
         Assert.Equal(LuaFunctionState.Unknown,
             lua.Restricted.Single(c => c.Function == "somefuturefunction").State);
     }

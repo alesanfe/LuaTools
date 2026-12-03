@@ -965,4 +965,14 @@ Hayır - durdur ama dosyaları koru
   <data name="LuaState_Blocked" xml:space="preserve"><value>engellendi</value></data>
   <data name="LuaState_Unknown" xml:space="preserve"><value>bilinmiyor</value></data>
   <data name="LuaState_Incompatible" xml:space="preserve"><value>uyumsuz</value></data>
+  <data name="Builds_Kernel_Header" xml:space="preserve"><value>Çekirdek uygulaması</value></data>
+  <data name="Builds_Kernel_Hint" xml:space="preserve"><value>BST çekirdeğinin bu lua'dan gerçekte uygulayacağı şey, çekirdeğin kesin kurallarına göre doğrulanmıştır. Çekirdeğin sessizce görmezden geldiği satırlar burada işaretlenir çünkü çekirdeğin kendisi size asla söylemez.</value></data>
+  <data name="Builds_Kernel_Delivery" xml:space="preserve"><value>Depo jetonları: {0} · İstatistikleri geçersiz kılma: {1} · Eticket uç noktaları: {2}</value></data>
+  <data name="Builds_Kernel_NoIssues" xml:space="preserve"><value>çekirdeğe uygulanan her satır geçerlidir</value></data>
+  <data name="LuaIssue_AppIdNotInteger" xml:space="preserve"><value>ilk argüman bir tamsayı değil; çekirdek bu satırı yok sayar</value></data>
+  <data name="LuaIssue_TokenNotNumeric" xml:space="preserve"><value>belirteç eksik veya ondalık sayı değil - çekirdek bu satırı yok sayar</value></data>
+  <data name="LuaIssue_TokenOutOfRange" xml:space="preserve"><value>token uint64'e uymuyor — çekirdek bu satırı yok sayıyor</value></data>
+  <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>uint32 aralığının dışındaki appid — çekirdek bu satırı yok sayar</value></data>
+  <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>steamid'de ondalık sayı eksik veya yok - çekirdek bu satırı dikkate almaz</value></data>
+  <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>steamid uint64'e uymuyor — çekirdek bu satırı görmezden geliyor</value></data>
 </root>

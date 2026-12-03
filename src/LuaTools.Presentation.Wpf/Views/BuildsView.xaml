@@ -763,6 +763,57 @@
                                 </StackPanel>
                             </StackPanel>
 
+                            <!-- LT-UNLOCK-017: kernel application — what BST will actually apply
+                                 (typed delivery data) and which lines it will silently ignore.
+                                 The kernel never surfaces its own rejections; this section does. -->
+                            <StackPanel Margin="0,8,0,12" Visibility="{Binding HasKernelSection, Converter={StaticResource BoolToVis}}">
+                                <TextBlock
+                                    Style="{StaticResource EmphasisText}"
+                                    Foreground="{StaticResource MutedTextBrush}"
+                                    Text="{x:Static res:Strings.Builds_Kernel_Header}" />
+                                <TextBlock
+                                    Margin="0,2,0,0"
+                                    Style="{StaticResource MetaText}"
+                                    Text="{x:Static res:Strings.Builds_Kernel_Hint}"
+                                    TextWrapping="Wrap" />
+                                <TextBlock
+                                    Margin="0,6,0,0"
+                                    FontFamily="Consolas"
+                                    FontSize="{StaticResource FontCaption}"
+                                    Foreground="{StaticResource InfoBrush}"
+                                    Text="{Binding KernelDeliverySummary, Mode=OneWay}"
+                                    Visibility="{Binding HasKernelDelivery, Converter={StaticResource BoolToVis}}" />
+                                <TextBlock
+                                    Margin="0,6,0,0"
+                                    Style="{StaticResource MetaText}"
+                                    Foreground="{StaticResource SuccessBrush}"
+                                    Text="{x:Static res:Strings.Builds_Kernel_NoIssues}"
+                                    Visibility="{Binding HasKernelIssues, Converter={StaticResource InverseBoolToVis}}" />
+                                <ItemsControl Margin="0,4,0,0" ItemsSource="{Binding KernelIssues}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="0,3">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock VerticalAlignment="Center" TextWrapping="Wrap">
+                                                    <Run Text="{Binding Function}" FontFamily="Consolas" />
+                                                    <Run Foreground="{StaticResource MutedTextBrush}" Text="{Binding Line, StringFormat=' · {0}', Mode=OneWay}" />
+                                                    <Run Foreground="{StaticResource MutedTextBrush}" Text="{Binding Explanation, StringFormat=' — {0}', Mode=OneWay}" />
+                                                </TextBlock>
+                                                <TextBlock
+                                                    Grid.Column="1"
+                                                    VerticalAlignment="Center"
+                                                    FontSize="{StaticResource FontCaption}"
+                                                    Foreground="{StaticResource WarningBrush}"
+                                                    Text="⚠" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+
                             <!-- Unknown: unnamed DLC, 0-byte/broken depots, shared redists -->
                             <StackPanel Margin="0,8,0,12" Visibility="{Binding HasUnknown, Converter={StaticResource BoolToVis}}">
                                 <Button

@@ -965,4 +965,14 @@
   <data name="LuaState_Blocked" xml:space="preserve"><value>блокиран</value></data>
   <data name="LuaState_Unknown" xml:space="preserve"><value>неизвестен</value></data>
   <data name="LuaState_Incompatible" xml:space="preserve"><value>несъвместими</value></data>
+  <data name="Builds_Kernel_Header" xml:space="preserve"><value>Приложение на ядрото</value></data>
+  <data name="Builds_Kernel_Hint" xml:space="preserve"><value>Какво действително ще приложи BST ядрото от този lua — валидирано спрямо точните правила на ядрото. Редовете, които ядрото мълчаливо игнорира, са маркирани тук, защото самото ядро ​​никога не ви казва.</value></data>
+  <data name="Builds_Kernel_Delivery" xml:space="preserve"><value>Депо токени: {0} · Замени на статистиката: {1} · Крайни точки на билета: {2}</value></data>
+  <data name="Builds_Kernel_NoIssues" xml:space="preserve"><value>всеки приложен от ядрото ред е валиден</value></data>
+  <data name="LuaIssue_AppIdNotInteger" xml:space="preserve"><value>първият аргумент не е цяло число — ядрото игнорира този ред</value></data>
+  <data name="LuaIssue_TokenNotNumeric" xml:space="preserve"><value>токен липсва или не е десетично число — ядрото игнорира този ред</value></data>
+  <data name="LuaIssue_TokenOutOfRange" xml:space="preserve"><value>токенът не отговаря на uint64 — ядрото игнорира този ред</value></data>
+  <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid извън диапазона uint32 — ядрото игнорира този ред</value></data>
+  <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>steamid липсва или не е десетично число — ядрото игнорира този ред</value></data>
+  <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>steamid не пасва на uint64 — ядрото игнорира този ред</value></data>
 </root>

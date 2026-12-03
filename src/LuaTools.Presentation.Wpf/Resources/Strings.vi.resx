@@ -965,4 +965,14 @@ Hủy - tiếp tục tải</value></data>
   <data name="LuaState_Blocked" xml:space="preserve"><value>bị chặn</value></data>
   <data name="LuaState_Unknown" xml:space="preserve"><value>không rõ</value></data>
   <data name="LuaState_Incompatible" xml:space="preserve"><value>không tương thích</value></data>
+  <data name="Builds_Kernel_Header" xml:space="preserve"><value>Ứng dụng hạt nhân</value></data>
+  <data name="Builds_Kernel_Hint" xml:space="preserve"><value>Những gì hạt nhân BST thực sự sẽ áp dụng từ lua này - được xác thực theo các quy tắc chính xác của hạt nhân. Các dòng mà hạt nhân âm thầm bỏ qua sẽ được gắn cờ ở đây vì bản thân hạt nhân không bao giờ cho bạn biết.</value></data>
+  <data name="Builds_Kernel_Delivery" xml:space="preserve"><value>Mã thông báo kho: {0} · Ghi đè số liệu thống kê: {1} · Điểm cuối vé: {2}</value></data>
+  <data name="Builds_Kernel_NoIssues" xml:space="preserve"><value>mọi dòng áp dụng kernel đều hợp lệ</value></data>
+  <data name="LuaIssue_AppIdNotInteger" xml:space="preserve"><value>đối số đầu tiên không phải là số nguyên - kernel bỏ qua dòng này</value></data>
+  <data name="LuaIssue_TokenNotNumeric" xml:space="preserve"><value>mã thông báo bị thiếu hoặc không phải là số thập phân - kernel bỏ qua dòng này</value></data>
+  <data name="LuaIssue_TokenOutOfRange" xml:space="preserve"><value>mã thông báo không vừa với uint64 - kernel bỏ qua dòng này</value></data>
+  <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid nằm ngoài phạm vi uint32 - kernel bỏ qua dòng này</value></data>
+  <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>steamid bị thiếu hoặc không phải số thập phân - kernel bỏ qua dòng này</value></data>
+  <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>steamid không vừa với uint64 — kernel bỏ qua dòng này</value></data>
 </root>

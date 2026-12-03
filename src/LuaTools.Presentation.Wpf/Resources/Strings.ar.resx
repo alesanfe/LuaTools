@@ -991,4 +991,14 @@
   <data name="LuaState_Blocked" xml:space="preserve"><value>محظور</value></data>
   <data name="LuaState_Unknown" xml:space="preserve"><value>غير معروف</value></data>
   <data name="LuaState_Incompatible" xml:space="preserve"><value>غير متوافق</value></data>
+  <data name="Builds_Kernel_Header" xml:space="preserve"><value>تطبيق النواة</value></data>
+  <data name="Builds_Kernel_Hint" xml:space="preserve"><value>ما الذي ستطبقه نواة BST فعليًا من هذا lua - تم التحقق من صحته وفقًا لقواعد النواة الدقيقة. يتم وضع علامة هنا على الخطوط التي تتجاهلها النواة بصمت، لأن النواة نفسها لا تخبرك بذلك أبدًا.</value></data>
+  <data name="Builds_Kernel_Delivery" xml:space="preserve"><value>رموز المستودع: {0} · تجاوزات الإحصائيات: {1} · نقاط نهاية التذكرة الإلكترونية: {2}</value></data>
+  <data name="Builds_Kernel_NoIssues" xml:space="preserve"><value>كل سطر مطبق على kernel صالح</value></data>
+  <data name="LuaIssue_AppIdNotInteger" xml:space="preserve"><value>الوسيطة الأولى ليست عددًا صحيحًا، إذ تتجاهل النواة هذا السطر</value></data>
+  <data name="LuaIssue_TokenNotNumeric" xml:space="preserve"><value>الرمز مفقود أو ليس رقمًا عشريًا — تتجاهل النواة هذا السطر</value></data>
+  <data name="LuaIssue_TokenOutOfRange" xml:space="preserve"><value>الرمز المميز لا يتناسب مع uint64 — يتجاهل kernel هذا السطر</value></data>
+  <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid خارج نطاق uint32 - تتجاهل النواة هذا السطر</value></data>
+  <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>Steamid مفقود أو ليس رقمًا عشريًا — تتجاهل النواة هذا السطر</value></data>
+  <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>Steamid لا يتناسب مع uint64 — النواة تتجاهل هذا السطر</value></data>
 </root>

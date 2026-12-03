@@ -15,13 +15,13 @@ Origen: `BetterSteamTools/src` (fork alesanfe, merge upstream v1.1.1).
 |---|---|---|---|
 | `addappid(id[,flag,"key"])` | `Utils/Config/LuaConfig.cpp` §Lua | aplicación | **Ejecutable** (soporte completo) |
 | `setManifestid(depot,"gid"[,size])` | `LuaConfig.cpp` §Lua | aplicación | **Ejecutable** (pins + tamaños) |
-| `addtoken(appid,"token")` | `LuaConfig.cpp:260` | aplicación | Reconocida en parser; sin aplicación |
+| `addtoken(appid,"token")` | `LuaConfig.cpp:260` | aplicación | **LT-UNLOCK-017: soporte completo** — parse tipado con valores, validación kernel-exacta, surfacing en editor |
 | `pinapp(id)` | `LuaConfig.cpp` §Lua | aplicación | Obsoleta en BST (README: ya no soportada) |
 | `setAppTicket(appid,"hex")` | `LuaConfig.cpp` + `Utils/Tickets/AppTicket.cpp` | escritura cred-store | **Reconocida+conservada, aplicación bloqueada** |
 | `setETicket(appid,"hex")` | `Utils/Tickets/AppTicket.cpp (WriteEncryptedTicket)` | escritura cred-store | Reconocida+conservada, aplicación bloqueada |
-| `setETicketUrl(url)` | `LuaConfig.cpp:341` | configuración endpoint | Reconocida+conservada |
+| `setETicketUrl(url)` | `LuaConfig.cpp:341` | configuración endpoint | **LT-UNLOCK-017: soporte completo** — endpoints parseados tipados; configuración inerte sin implementación de tickets |
 | `setlegacycdkey(appid,"KEY")` | `LuaConfig.cpp:292` + `LuaConfig.cpp:292 (lua_setlegacycdkey)` | respuesta legacy key | Reconocida+conservada, aplicación bloqueada |
-| `setStat(appid,"steamid")` | `LuaConfig.cpp` + API stats.luastools.xyz | configuración | Reconocida+conservada |
+| `setStat(appid,"steamid")` | `LuaConfig.cpp` + API stats.luastools.xyz | configuración | **LT-UNLOCK-017: soporte completo** — parse tipado, validación kernel-exacta, surfacing |
 | Ticket forge SteamStub (off-by-four) | `Utils/Tickets/AppTicket.cpp (IsUsableForgeSourceTicket, off-by-four)` | ejecución | Bloqueada (puerta LT-UNLOCK-016) |
 | `extract_tickets` (tool) | `tools/extract_tickets/extract_tickets.cpp` | extracción | Bloqueada (puerta) — usa steamclient64 del host |
 | `[[inject]]` entries toml | `opensteamtool.example.toml` | inyección proceso | Bloqueada — inyección DLL en juegos |
@@ -33,6 +33,20 @@ Origen: `BetterSteamTools/src` (fork alesanfe, merge upstream v1.1.1).
 Clasificación aplicada (LT-LUA-003 corregida): Admitida y ejecutable /
 Reconocida y editable / Reconocida y conservada / Feature bloqueada /
 Desconocida / No compatible — codificada en `Domain/Lua/LuaFunctionState`.
+
+
+### LT-UNLOCK-017 — promoción de las tres funciones no bloqueadas (2026-12)
+
+`addtoken`, `setStat` y `setETicketUrl` nunca estuvieron en la lista bloqueada de la puerta
+(no son extracción/aplicación de tickets ni circunvención — son configuración de entrega
+publicada abiertamente en las luas del vault). Su estado "sin aplicación" era trabajo no
+hecho, no política. Implementado: parse tipado con valores (`LuaAppliableParser`), validación
+kernel-exacta (`LuaKernelValidator`, reglas de `LuaConfig.cpp` + `OSTPlatform::Numbers`
+verificadas en la fuente: from_chars estricto, uint32 para appids, uint64 para tokens),
+surfacing en el editor de Builds. Las líneas muertas — que el kernel ignora en silencio
+con un log como mucho, o sin log en el caso de `addtoken(id)` sin segundo argumento —
+aparecen ahora como issues ANTES de instalar. El modelo tipado solo incluye líneas que el
+kernel aplicará de verdad: veraz por construcción.
 
 ## 2. Modelo de permisos (LT-UNLOCK-014)
 

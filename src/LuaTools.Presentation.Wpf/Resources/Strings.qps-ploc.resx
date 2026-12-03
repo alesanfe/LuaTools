@@ -902,6 +902,16 @@
   <data name="Settings_Providers_None" xml:space="preserve"><value>⟦······················ Ñó přóvíðéř çáľľš ýéţ — féţçh á máñíféšţ óř břówšé á ľíšţíñg fířšţ. ······················⟧</value></data>
   <data name="Builds_Restricted_Toggle" xml:space="preserve"><value>⟦····· Řéšţříçţéð çáľľš ·····⟧</value></data>
   <data name="Builds_Restricted_Hint" xml:space="preserve"><value>⟦············································· BŠŢ íñšţřúçţíóñš řéçógñíšéð áñð přéšéřvéð íñ ţhíš ľúá. ĽúáŢóóľš ðóéš ñóţ áppľý ţhém — šţáţéš šhów wháţ éáçh çáľľ íš, váľúéš ñévéř řéñðéř. ·············································⟧</value></data>
+  <data name="Builds_Kernel_Header" xml:space="preserve"><value>⟦······ Kéřñéľ áppľíçáţíóñ ······⟧</value></data>
+  <data name="Builds_Kernel_Hint" xml:space="preserve"><value>⟦································································ Wháţ ţhé BŠŢ kéřñéľ wíľľ áçţúáľľý áppľý fřóm ţhíš ľúá — váľíðáţéð ágáíñšţ ţhé kéřñéľ'š éxáçţ řúľéš. Ľíñéš ţhé kéřñéľ šíľéñţľý ígñóřéš ářé fľággéð héřé, béçáúšé ţhé kéřñéľ íţšéľf ñévéř ţéľľš ýóú. ································································⟧</value></data>
+  <data name="Builds_Kernel_Delivery" xml:space="preserve"><value>⟦····················· Ðépóţ ţókéñš: {0} · Šţáţš óvéřříðéš: {1} · Éţíçkéţ éñðpóíñţš: {2} ·····················⟧</value></data>
+  <data name="Builds_Kernel_NoIssues" xml:space="preserve"><value>⟦··········· évéřý kéřñéľ-áppľíéð ľíñé íš váľíð ···········⟧</value></data>
+  <data name="LuaIssue_AppIdNotInteger" xml:space="preserve"><value>⟦····················· fířšţ ářgúméñţ íš ñóţ áñ íñţégéř — ţhé kéřñéľ ígñóřéš ţhíš ľíñé ·····················⟧</value></data>
+  <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>⟦···················· áppíð óúţšíðé ţhé úíñţ32 řáñgé — ţhé kéřñéľ ígñóřéš ţhíš ľíñé ····················⟧</value></data>
+  <data name="LuaIssue_TokenNotNumeric" xml:space="preserve"><value>⟦······················ ţókéñ míššíñg óř ñóţ á ðéçímáľ ñúmbéř — ţhé kéřñéľ ígñóřéš ţhíš ľíñé ······················⟧</value></data>
+  <data name="LuaIssue_TokenOutOfRange" xml:space="preserve"><value>⟦·················· ţókéñ ðóéš ñóţ fíţ úíñţ64 — ţhé kéřñéľ ígñóřéš ţhíš ľíñé ··················⟧</value></data>
+  <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>⟦······················· šţéámíð míššíñg óř ñóţ á ðéçímáľ ñúmbéř — ţhé kéřñéľ ígñóřéš ţhíš ľíñé ·······················⟧</value></data>
+  <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>⟦··················· šţéámíð ðóéš ñóţ fíţ úíñţ64 — ţhé kéřñéľ ígñóřéš ţhíš ľíñé ···················⟧</value></data>
   <data name="LuaState_EditableRestricted" xml:space="preserve"><value>⟦······· řéçógñíšéð · éðíţábľé ·······⟧</value></data>
   <data name="LuaState_ConservedRestricted" xml:space="preserve"><value>⟦··· çóñšéřvéð ···⟧</value></data>
   <data name="LuaState_Blocked" xml:space="preserve"><value>⟦·· bľóçkéð ··⟧</value></data>

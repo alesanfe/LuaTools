@@ -995,7 +995,17 @@ Cancel - keep downloading</value></data>
   <data name="Settings_Providers_None" xml:space="preserve"><value>No provider calls yet — fetch a manifest or browse a listing first.</value></data>
   <data name="Builds_Restricted_Toggle" xml:space="preserve"><value>Restricted calls</value></data>
   <data name="Builds_Restricted_Hint" xml:space="preserve"><value>BST instructions recognised and preserved in this lua. LuaTools does not apply them — states show what each call is, values never render.</value></data>
-  <data name="LuaState_EditableRestricted" xml:space="preserve"><value>recognised · editable</value></data>
+    <data name="Builds_Kernel_Header" xml:space="preserve"><value>Kernel application</value></data>
+  <data name="Builds_Kernel_Hint" xml:space="preserve"><value>What the BST kernel will actually apply from this lua — validated against the kernel's exact rules. Lines the kernel silently ignores are flagged here, because the kernel itself never tells you.</value></data>
+  <data name="Builds_Kernel_Delivery" xml:space="preserve"><value>Depot tokens: {0} · Stats overrides: {1} · Eticket endpoints: {2}</value></data>
+  <data name="Builds_Kernel_NoIssues" xml:space="preserve"><value>every kernel-applied line is valid</value></data>
+  <data name="LuaIssue_AppIdNotInteger" xml:space="preserve"><value>first argument is not an integer — the kernel ignores this line</value></data>
+  <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid outside the uint32 range — the kernel ignores this line</value></data>
+  <data name="LuaIssue_TokenNotNumeric" xml:space="preserve"><value>token missing or not a decimal number — the kernel ignores this line</value></data>
+  <data name="LuaIssue_TokenOutOfRange" xml:space="preserve"><value>token does not fit uint64 — the kernel ignores this line</value></data>
+  <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>steamid missing or not a decimal number — the kernel ignores this line</value></data>
+  <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>steamid does not fit uint64 — the kernel ignores this line</value></data>
+<data name="LuaState_EditableRestricted" xml:space="preserve"><value>recognised · editable</value></data>
   <data name="LuaState_ConservedRestricted" xml:space="preserve"><value>conserved</value></data>
   <data name="LuaState_Blocked" xml:space="preserve"><value>blocked</value></data>
   <data name="LuaState_Unknown" xml:space="preserve"><value>unknown</value></data>

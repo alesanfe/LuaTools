@@ -34,6 +34,8 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel> {
     [ObservableProperty] private IReadOnlyList<DepotRow> _inLua = [];
     [ObservableProperty] private IReadOnlyList<RestrictedCallRow> _restrictedCalls = [];
     [ObservableProperty] private bool _isRestrictedExpanded;
+    [ObservableProperty] private IReadOnlyList<KernelIssueRow> _kernelIssues = [];
+    [ObservableProperty] private string _kernelDeliverySummary = "";
     [ObservableProperty] private IReadOnlyList<DepotRow> _missing = [];
     [ObservableProperty] private IReadOnlyList<DepotRow> _unknown = [];
 
@@ -95,6 +97,12 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel> {
 
     /// <summary>LT-UNLOCK-012 surface: count + visibility of the restricted-calls section.</summary>
     public bool HasRestrictedCalls => RestrictedCalls.Count > 0;
+
+    // LT-UNLOCK-017: kernel-application surface. Visible when the lua carries ANY kernel-relevant
+    // data — appliable tokens/stats/endpoints OR dead lines the kernel will silently ignore.
+    public bool HasKernelSection => KernelIssues.Count > 0 || KernelDeliverySummary.Length > 0;
+    public bool HasKernelIssues => KernelIssues.Count > 0;
+    public bool HasKernelDelivery => KernelDeliverySummary.Length > 0;
     public string RestrictedCount => RestrictedCalls.Count.ToString(CultureInfo.InvariantCulture);
     public string RestrictedToggleLabel =>
         $"{(IsRestrictedExpanded ? "▾" : "▸")} {Resources.Strings.Builds_Restricted_Toggle}";
@@ -474,6 +482,15 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel> {
         OnPropertyChanged(nameof(RestrictedCount));
         OnPropertyChanged(nameof(RestrictedToggleLabel));
 
+        // LT-UNLOCK-017: what the kernel WILL apply (typed values) + what it will silently drop.
+        KernelIssues = lua?.KernelIssues
+            .Select(i => new KernelIssueRow(i.Function, i.Line, KernelIssueExplanation(i.Kind)))
+            .ToList() ?? [];
+        KernelDeliverySummary = lua is null ? "" : BuildDeliverySummary(lua);
+        OnPropertyChanged(nameof(HasKernelSection));
+        OnPropertyChanged(nameof(HasKernelIssues));
+        OnPropertyChanged(nameof(HasKernelDelivery));
+
         var declared = Declarations(lua);
         var active = lua?.Entries.Select(e => e.Id).ToHashSet() ?? [];
         long baseAppId = lua?.BaseAppId ?? info.AppId;
@@ -585,6 +602,25 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel> {
     }
 
     private void OnUi(Action action) => _ui.Post(action);
+
+    private static string BuildDeliverySummary(LuaContents lua)
+    {
+        if (lua.DepotTokens.Count == 0 && lua.StatOverrides.Count == 0 && lua.ETicketEndpoints.Count == 0)
+            return "";
+        return string.Format(CultureInfo.InvariantCulture, Resources.Strings.Builds_Kernel_Delivery,
+            lua.DepotTokens.Count, lua.StatOverrides.Count, lua.ETicketEndpoints.Count);
+    }
+
+    private static string KernelIssueExplanation(LuaKernelIssueKind kind) => kind switch
+    {
+        LuaKernelIssueKind.AppIdNotInteger => Resources.Strings.LuaIssue_AppIdNotInteger,
+        LuaKernelIssueKind.AppIdOutOfRange => Resources.Strings.LuaIssue_AppIdOutOfRange,
+        LuaKernelIssueKind.TokenNotNumeric => Resources.Strings.LuaIssue_TokenNotNumeric,
+        LuaKernelIssueKind.TokenOutOfRange => Resources.Strings.LuaIssue_TokenOutOfRange,
+        LuaKernelIssueKind.SteamIdNotNumeric => Resources.Strings.LuaIssue_SteamIdNotNumeric,
+        LuaKernelIssueKind.SteamIdOutOfRange => Resources.Strings.LuaIssue_SteamIdOutOfRange,
+        _ => Resources.Strings.LuaIssue_AppIdNotInteger,
+    };
 
     private static string StateLabel(LuaFunctionState state) => state switch
     {

@@ -965,4 +965,14 @@ Anulare - continuă descărcarea</value></data>
   <data name="LuaState_Blocked" xml:space="preserve"><value>blocat</value></data>
   <data name="LuaState_Unknown" xml:space="preserve"><value>necunoscut</value></data>
   <data name="LuaState_Incompatible" xml:space="preserve"><value>incompatibil</value></data>
+  <data name="Builds_Kernel_Header" xml:space="preserve"><value>Aplicație kernel</value></data>
+  <data name="Builds_Kernel_Hint" xml:space="preserve"><value>Ce se va aplica de fapt nucleul BST din această lua — validat conform regulilor exacte ale nucleului. Liniile pe care nucleul le ignoră în tăcere sunt marcate aici, deoarece nucleul în sine nu vă spune niciodată.</value></data>
+  <data name="Builds_Kernel_Delivery" xml:space="preserve"><value>Jetoane de depozit: {0} · statistici înlocuiesc: {1} · Puncte finale pentru bilet: {2}</value></data>
+  <data name="Builds_Kernel_NoIssues" xml:space="preserve"><value>fiecare linie aplicată de nucleu este validă</value></data>
+  <data name="LuaIssue_AppIdNotInteger" xml:space="preserve"><value>primul argument nu este un număr întreg — nucleul ignoră această linie</value></data>
+  <data name="LuaIssue_TokenNotNumeric" xml:space="preserve"><value>jetonul lipsește sau nu este un număr zecimal — nucleul ignoră această linie</value></data>
+  <data name="LuaIssue_TokenOutOfRange" xml:space="preserve"><value>jetonul nu se potrivește cu uint64 — nucleul ignoră această linie</value></data>
+  <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid în afara intervalului uint32 — nucleul ignoră această linie</value></data>
+  <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>steamid lipsește sau nu un număr zecimal — nucleul ignoră această linie</value></data>
+  <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>steamid nu se potrivește cu uint64 — nucleul ignoră această linie</value></data>
 </root>
