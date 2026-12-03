@@ -83,7 +83,7 @@
   <data name="Glossary_T_Lua" xml:space="preserve"><value>Lua / manifiesto</value></data>
   <data name="Glossary_D_Lua" xml:space="preserve"><value>El archivo .lua que indica al desbloqueador qué apps y depots activar para un juego.</value></data>
   <data name="Glossary_T_Depot" xml:space="preserve"><value>Depot</value></data>
-  <data name="Glossary_D_Depot" xml:space="preserve"><value>Unidad de contenido descargable que entrega Steam; los archivos de un juego viven en uno o varios depots.</value></data>
+  <data name="Glossary_D_Depot" xml:space="preserve"><value>Unidad de contenido descargable que entrega Steam. Los archivos de un juego viven en uno o varios depots.</value></data>
   <data name="Glossary_T_Preset" xml:space="preserve"><value>Preset / variante</value></data>
   <data name="Glossary_D_Preset" xml:space="preserve"><value>Una versión guardada de un lua entre la que puedes alternar sin descargar nada de nuevo.</value></data>
   <data name="Glossary_T_Fix" xml:space="preserve"><value>Parche</value></data>
@@ -413,7 +413,7 @@ Esto elimina los archivos .lua de Steam\config\stplug-in.</value></data>
   <data name="Add_NoKey" xml:space="preserve"><value>SIN CLAVE</value></data>
   <data name="Add_DownloadLua" xml:space="preserve"><value>Descargar .lua</value></data>
   <data name="Add_Generating" xml:space="preserve"><value>Generando…</value></data>
-  <data name="Add_DlcHint" xml:space="preserve"><value>Coloca el .lua en steam\config\stplug-in; asegúrate de que el juego base también esté añadido. Cuenta para tu límite diario (25/día).</value></data>
+  <data name="Add_DlcHint" xml:space="preserve"><value>Coloca el .lua en steam\config\stplug-in. Asegúrate de que el juego base también esté añadido. Cuenta para tu límite diario (25/día).</value></data>
   <data name="Add_AlreadyHaveFiles" xml:space="preserve"><value>¿Ya tienes los archivos?</value></data>
   <data name="Add_SignIn_Dlc" xml:space="preserve"><value>Inicia sesión con Discord para ver los desbloqueos de DLC.</value></data>
   <data name="Add_SignIn_Download" xml:space="preserve"><value>Inicia sesión con Discord para descargar.</value></data>
@@ -758,7 +758,7 @@ Cancelar: seguir descargando</value></data>
   <data name="Settings_Key_Paste" xml:space="preserve"><value>Pegar</value></data>
   <data name="Settings_Section_Diagnostics" xml:space="preserve"><value>DIAGNÓSTICO</value></data>
   <data name="Settings_Vault_Clean" xml:space="preserve"><value>Limpiar ahora</value></data>
-  <data name="Settings_Vault_Cleaned" xml:space="preserve"><value>{0} liberados. Huérfanos y entradas corruptas eliminados; builds activos y preajustes conservados.</value></data>
+  <data name="Settings_Vault_Cleaned" xml:space="preserve"><value>{0} liberados. Huérfanos y entradas corruptas eliminados. Builds activos y preajustes conservados.</value></data>
   <data name="Settings_Vault_Hint" xml:space="preserve"><value>La bóveda tiene tope (2 GB por defecto). La limpieza quita primero huérfanos y entradas corruptas, luego las versiones no fijadas más antiguas — nunca preajustes ni la versión en uso.</value></data>
   <data name="Settings_Vault_Stats" xml:space="preserve"><value>{0} guardados · {1} recuperables</value></data>
   <data name="Settings_Vault_Title" xml:space="preserve"><value>Almacenamiento de la bóveda de luas</value></data>
@@ -797,19 +797,19 @@ Cancelar: seguir descargando</value></data>
   <data name="Fixes_Import_Title" xml:space="preserve"><value>Importar un zip fijo</value></data>
   <data name="Fixes_Import_Filter" xml:space="preserve"><value>Reparar archivos (*.zip)|*.zip|Todos los archivos (*.*)|*.*</value></data>
   <data name="Fixes_Import_SubTitle" xml:space="preserve"><value>Arreglo importado</value></data>
-  <data name="Sources_Err_NeedsKey" xml:space="preserve"><value>{0} necesita su propia clave API; configúrela en Configuración.</value></data>
+  <data name="Sources_Err_NeedsKey" xml:space="preserve"><value>{0} necesita su propia clave API. Configúrela en Configuración.</value></data>
   <data name="Ryuu_Err_InvalidKey" xml:space="preserve"><value>Clave API de Ryuu rechazada. Verifique la clave en Configuración.</value></data>
   <data name="Ryuu_Err_LimitReached" xml:space="preserve"><value>Se alcanzó el límite diario de Ryuu para tu clave.</value></data>
   <data name="Settings_Section_Ryuu" xml:space="preserve"><value>ryuu</value></data>
   <data name="Settings_RyuuKey" xml:space="preserve"><value>Clave API de Ryuu</value></data>
-  <data name="Settings_RyuuKey_Hint" xml:space="preserve"><value>Pegue su clave de autenticación personal de Ryuu para obtener manifiestos y correcciones desde generador.ryuu.lol directamente; no se necesita una cuenta lua.tools.</value></data>
+  <data name="Settings_RyuuKey_Hint" xml:space="preserve"><value>Pegue su clave de autenticación personal de Ryuu para obtener manifiestos y correcciones desde generador.ryuu.lol directamente. No se necesita una cuenta lua.tools.</value></data>
   <data name="Settings_RyuuPlaceholder" xml:space="preserve"><value>Pega tu clave de autenticación de Ryuu</value></data>
   <data name="Settings_RyuuSave" xml:space="preserve"><value>Guardar</value></data>
   <data name="Settings_RyuuClear" xml:space="preserve"><value>Borrar</value></data>
   <data name="Settings_RyuuKeySaved" xml:space="preserve"><value>Clave de Ryuu guardada.</value></data>
   <data name="Settings_Section_ManifestDex" xml:space="preserve"><value>MANIFESTDEX</value></data>
   <data name="Settings_ManifestDexKey" xml:space="preserve"><value>Clave API de ManifestDeX</value></data>
-  <data name="Settings_ManifestDexKey_Hint" xml:space="preserve"><value>Pegue su clave ManifestDeX Pro para enumerar y recuperar cargas útiles de omisión/corrección en línea desde api.manifestdex.com directamente; no se necesita una cuenta lua.tools.</value></data>
+  <data name="Settings_ManifestDexKey_Hint" xml:space="preserve"><value>Pegue su clave ManifestDeX Pro para enumerar y recuperar cargas útiles de omisión/corrección en línea desde api.manifestdex.com directamente. No se necesita una cuenta lua.tools.</value></data>
   <data name="Settings_ManifestDexPlaceholder" xml:space="preserve"><value>Pega tu clave ManifestDeX</value></data>
   <data name="Settings_ManifestDexSave" xml:space="preserve"><value>Guardar</value></data>
   <data name="Settings_ManifestDexClear" xml:space="preserve"><value>Borrar</value></data>
