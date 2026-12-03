@@ -143,10 +143,19 @@ public partial class StatusBadge : UserControl
             target.SetValue(property, brush);
             return;
         }
-        if (key is null || target.TryFindResource(key) is not Brush)
+        // Validation must reach app resources even when the badge isn't parented yet —
+        // OnVisualChanged can run during template inflation, before the element joins the
+        // tree, so an element-scoped TryFindResource would reject a valid app-level key and
+        // silently substitute the tone fallback (the Mode chips rendered accent-violet
+        // instead of the muted gray they asked for).
+        if (key is null || !KeyIsBrush(key, target))
             key = fallbackKey;
         target.SetResourceReference(property, key);
     }
+
+    private static bool KeyIsBrush(string key, FrameworkElement target) =>
+        target.TryFindResource(key) is Brush ||
+        System.Windows.Application.Current?.TryFindResource(key) is Brush;
 
     /// <summary>Splits a Color/Fill value into a concrete <see cref="Brush"/> (assignable) or a
     /// resource KEY (bindable): semantic token ("muted") → token key; hex → concrete brush;
