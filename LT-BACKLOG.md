@@ -60,7 +60,7 @@
 | LT-UNLOCK-015 | Fixtures sintéticos | [x] corpus inline en `UnlockEpicTests` — procedencia documentada por fixture, PE sintético byte-a-byte, hex filler, cero material real; 23 tests |
 | LT-UNLOCK-016 | Puerta de gobernanza | [x] ADR-0017 §3 — requisitos por feature, versionada, "BST lo tiene" nunca suficiente |
 | LT-UNLOCK-017 | aprovechamiento funciones kernel no bloqueadas | DONE — parse tipado con valores (LuaAppliableParser), validación kernel-exacta (LuaKernelValidator, reglas verificadas en LuaConfig.cpp+Numbers.cpp), surfacing editor Builds + i18n ×30, modelo veraz-por-construcción (solo líneas que el kernel aplicará) |
-| LT-DL-TOKEN-001 | investigar si la vía DepotDownloader puede consumir depot tokens de las luas | OPEN — hoy no los usa; evidencia necesaria antes de scope |
+| LT-DL-TOKEN-001 | depot tokens en la vía de descarga | DONE — evidencia: DepotDownloaderMod soporta -apptoken (TokenCFG → PICSRequest.AccessToken, misma inyección que Hooks_NetPacket del kernel); el fallo sin token es 'is not available from this account'/'Insufficient privileges'. Implementado retry-evidencia: primer intento anónimo exactamente igual que siempre (cero regresión), retry único con -apptoken solo cuando el propio tool reporta access-denied Y la lua instalada lleva token kernel-válido. Nativa cubierta por la cadena de fallback (null→externa). 6 tests |
 | LT-DOC-001..004 | Guías usuario/arquitectura/devs/privacidad | [x] RUNBOOK/CONTRIBUTING/SECURITY/THREATMODEL/PORTABILITY + PRIVACY.md (egress real: sin telemetría remota, donación de claves opt-in, credenciales DPAPI/stdin, exclusiones de diagnóstico) + sección Documentation en README enlazándolos |
 
 ## Mods-manager — descartado

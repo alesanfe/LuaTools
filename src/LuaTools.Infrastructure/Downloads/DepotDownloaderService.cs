@@ -370,6 +370,24 @@ public partial class DepotDownloaderService(
         _keyResolver.Resolve(appId).Keys;
 
     /// <summary>
+    /// LT-DL-TOKEN-001: the PICS access token the installed lua carries for this app, or null.
+    /// Same source the kernel reads (addtoken in config/stplug-in/&lt;appid&gt;.lua), same semantics:
+    /// injected into product-info requests for apps whose metadata anonymous PICS won't serve.
+    /// Only kernel-valid tokens surface — LuaAppliableParser already filtered the dead lines.
+    /// </summary>
+    public ulong? ResolveAppToken(long appId) =>
+        LuaAppTokenResolver.Resolve(_fs, steam.StPlugInDir, appId);
+
+    /// <summary>Access-denied signatures in the mod's output, from its source
+    /// (ContentDownloader.cs / Steam3Session.cs): the depot or app isn't visible to anonymous
+    /// PICS — precisely the failure the lua's app token exists to fix. Exact substrings pinned
+    /// by the upstream messages; a reworded upstream release should update these together.
+    /// </summary>
+    public static bool IsAccessDeniedLine(string line) =>
+        line.Contains("is not available from this account", StringComparison.Ordinal)
+        || line.Contains("Insufficient privileges", StringComparison.Ordinal);
+
+    /// <summary>
     /// Same resolution with the audit trail attached: which source supplied which keys, which were
     /// unavailable/disabled/malformed. Diagnostics never carry key material.
     /// </summary>
@@ -491,7 +509,7 @@ public partial class DepotDownloaderService(
     public async Task<DepotRunResult> RunAsync(
         long appId, DepotSelection sel, string keysFile, string outDir, bool validate,
         IProgress<double>? depotFraction, CancellationToken ct, IProgress<DepotPhase>? phase = null,
-        IProgress<string>? createdFile = null)
+        IProgress<string>? createdFile = null, ulong? appToken = null)
     {
         string? exe = await EnsureToolAsync(null, ct).ConfigureAwait(false);
         if (exe is null) return new DepotRunResult(false, "tool");
@@ -508,48 +526,101 @@ public partial class DepotDownloaderService(
         {
             _fs.CreateDirectory(outDir);
 
-            var psi = BuildDepotStartInfo(exe, appId, sel, keysFile, outDir, validate);
-
-            using var proc = Process.Start(psi);
-            if (proc is null) return new DepotRunResult(false, "spawn");
-
-            long lastOutput = _clock.UtcNow.Ticks;
-            string? lastError = null;
-            string? lastLine = null;
-
-            DepotPhase? lastPhase = null;
-            proc.OutputDataReceived += (_, e) =>
+            // LT-DL-TOKEN-001: two attempts at most. The first runs exactly as it always has —
+            // anonymous, no token — so nothing that works today can regress. Only when the tool
+            // itself reports the access failure (PICS won't serve this app to anonymous) AND the
+            // installed lua carries a kernel-valid token do we retry once with -apptoken, the
+            // mod's documented flag for the same injection BST's kernel does in-process.
+            for (int attempt = 0; attempt < 2; attempt++)
             {
-                if (e.Data is null) return;
-                Interlocked.Exchange(ref lastOutput, _clock.UtcNow.Ticks);
-                HandleDepotOutputLine(e.Data, depotFraction, phase, createdFile, ref lastPhase, ref lastLine);
-            };
-            proc.ErrorDataReceived += (_, e) =>
-            {
-                if (e.Data is null) return;
-                Interlocked.Exchange(ref lastOutput, _clock.UtcNow.Ticks);
-                lastError = e.Data;
-            };
-            proc.BeginOutputReadLine();
-            proc.BeginErrorReadLine();
+                bool withToken = attempt == 1;
+                var result = await RunDepotAttemptAsync(
+                    exe, appId, sel, keysFile, outDir, validate, withToken ? appToken : null,
+                    depotFraction, phase, createdFile, ct).ConfigureAwait(false);
 
-            bool timedOut = await AwaitDepotExitAsync(proc, () => Interlocked.Read(ref lastOutput), ct).ConfigureAwait(false);
-
-            if (timedOut) return new DepotRunResult(false, "timeout");
-            if (proc.ExitCode != 0) return ResolveExitFailure(proc, sel.DepotId, lastError, lastLine);
-
-            depotFraction?.Report(1d);
-            return new DepotRunResult(true, null);
+                if (result.Outcome == DepotAttemptOutcome.Success)
+                {
+                    depotFraction?.Report(1d);
+                    return new DepotRunResult(true, null);
+                }
+                if (result.Outcome == DepotAttemptOutcome.AccessDenied && !withToken && appToken.HasValue)
+                {
+                    log.LogInformation(
+                        "Depot {Depot} invisible to anonymous PICS — retrying once with the lua's app token",
+                        sel.DepotId);
+                    validate = true; // the retry must not trust whatever the failed attempt left
+                    continue;
+                }
+                return result.Failure ?? new DepotRunResult(false, "unknown");
+            }
+            return new DepotRunResult(false, "unreachable — the loop always returns");
         }
         finally { _runGate.Release(); }
     }
+
+    /// <summary>One external-tool attempt. Interprets the exit into a tri-state outcome so the
+    /// caller can tell "failed because anonymous can't see this app" (retryable with the lua's
+    /// token) apart from every other failure (terminal).</summary>
+    private async Task<DepotAttemptResult> RunDepotAttemptAsync(
+        string exe, long appId, DepotSelection sel, string keysFile, string outDir, bool validate,
+        ulong? appToken, IProgress<double>? depotFraction, IProgress<DepotPhase>? phase,
+        IProgress<string>? createdFile, CancellationToken ct)
+    {
+        var psi = BuildDepotStartInfo(exe, appId, sel, keysFile, outDir, validate, appToken);
+
+        using var proc = Process.Start(psi);
+        if (proc is null) return new DepotAttemptResult(DepotAttemptOutcome.Failure, new DepotRunResult(false, "spawn"));
+
+        long lastOutput = _clock.UtcNow.Ticks;
+        string? lastError = null;
+        string? lastLine = null;
+        bool accessDenied = false;
+
+        DepotPhase? lastPhase = null;
+        proc.OutputDataReceived += (_, e) =>
+        {
+            if (e.Data is null) return;
+            Interlocked.Exchange(ref lastOutput, _clock.UtcNow.Ticks);
+            // Access-denied signatures from the mod's source (ContentDownloader.cs): the depot
+            // isn't visible to anonymous PICS — precisely what the token fixes.
+            if (IsAccessDeniedLine(e.Data)) accessDenied = true;
+            HandleDepotOutputLine(e.Data, depotFraction, phase, createdFile, ref lastPhase, ref lastLine);
+        };
+        proc.ErrorDataReceived += (_, e) =>
+        {
+            if (e.Data is null) return;
+            Interlocked.Exchange(ref lastOutput, _clock.UtcNow.Ticks);
+            lastError = e.Data;
+        };
+        proc.BeginOutputReadLine();
+        proc.BeginErrorReadLine();
+
+        bool timedOut = await AwaitDepotExitAsync(proc, () => Interlocked.Read(ref lastOutput), ct).ConfigureAwait(false);
+
+        if (timedOut) return new DepotAttemptResult(DepotAttemptOutcome.Failure, new DepotRunResult(false, "timeout"));
+        if (proc.ExitCode != 0)
+        {
+            // The failure detail is captured EITHER way: access-denied decides the retry, but when
+            // the retry itself is denied the user still deserves the real error, not "unknown".
+            var failure = ResolveExitFailure(proc, sel.DepotId, lastError, lastLine);
+            return new DepotAttemptResult(
+                accessDenied ? DepotAttemptOutcome.AccessDenied : DepotAttemptOutcome.Failure, failure);
+        }
+        return new DepotAttemptResult(DepotAttemptOutcome.Success, null);
+    }
+
+    /// <summary>Tri-state result of one external-tool attempt.</summary>
+    private sealed record DepotAttemptResult(DepotAttemptOutcome Outcome, DepotRunResult? Failure);
+
+    private enum DepotAttemptOutcome { Success, Failure, AccessDenied }
 
     /// <summary>
     /// The command line for one depot run: <paramref name="exe"/> plus the full
     /// -app/-depot/-manifest/-dir argument set.
     /// </summary>
     private static ProcessStartInfo BuildDepotStartInfo(
-        string exe, long appId, DepotSelection sel, string keysFile, string outDir, bool validate)
+        string exe, long appId, DepotSelection sel, string keysFile, string outDir, bool validate,
+        ulong? appToken = null)
     {
         var psi = new ProcessStartInfo(exe)
         {
@@ -578,6 +649,14 @@ public partial class DepotDownloaderService(
             "-dir", outDir,
             "-max-downloads", MaxChunkDownloads.ToString(),
         }) psi.ArgumentList.Add(a);
+
+        // LT-DL-TOKEN-001: only present on the access-denied retry — the mod applies it as
+        // PICSRequest.AccessToken, the same injection Hooks_NetPacket performs in the client.
+        if (appToken is { } token)
+        {
+            psi.ArgumentList.Add("-apptoken");
+            psi.ArgumentList.Add(token.ToString(CultureInfo.InvariantCulture));
+        }
 
         // Mandatory on a resume: without it the tool short-circuits and reports success over a
         // partially-written file. See class remarks.

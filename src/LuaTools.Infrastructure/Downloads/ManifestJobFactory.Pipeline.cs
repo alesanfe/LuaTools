@@ -190,8 +190,12 @@ public partial class ManifestJobFactory {
             return native;
 
         await EnsureDepotToolAsync(item, progress, ct, baseBytes, totalSize).ConfigureAwait(false);
+        // LT-DL-TOKEN-001: the token is resolved here, at the external boundary, rather than threaded
+        // from the job layer — resolution is one small lua parse, and the native path needs no token:
+        // when it can't serve a depot it returns null and this same fallback chain takes over.
         return await depotTool.RunAsync(
-            appId, ready, keysFile, outDir, validate, relay, ct, phases, created).ConfigureAwait(false);
+            appId, ready, keysFile, outDir, validate, relay, ct, phases, created,
+            depotTool.ResolveAppToken(appId)).ConfigureAwait(false);
     }
 
     // The phase is PARSED from the downloader's own output rather than guessed. A big depot
