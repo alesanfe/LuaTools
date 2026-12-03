@@ -105,8 +105,8 @@
                                             <views:StatusBadge
                                                 Margin="10,0,0,0"
                                                 VerticalAlignment="Center"
-                                                Color="{StaticResource SuccessBrush}"
-                                                Fill="{StaticResource SuccessTint20Brush}"
+                                                Color="SuccessBrush"
+                                                Fill="SuccessTint20Brush"
                                                 Glyph="Checkmark24"
                                                 Text="{x:Static res:Strings.Mode_Active}"
                                                 Visibility="{Binding IsActive, Converter={StaticResource BoolToVis}}" />
@@ -114,8 +114,8 @@
                                             <views:StatusBadge
                                                 Margin="6,0,0,0"
                                                 VerticalAlignment="Center"
-                                                Color="{StaticResource InfoBrush}"
-                                                Fill="{StaticResource InfoDeepTint20Brush}"
+                                                Color="InfoBrush"
+                                                Fill="InfoDeepTint20Brush"
                                                 Glyph="Star24"
                                                 Text="{x:Static res:Strings.Mode_Recommended}"
                                                 ToolTip="{x:Static res:Strings.Mode_Recommended_Tip}"
@@ -124,8 +124,8 @@
                                             <views:StatusBadge
                                                 Margin="6,0,0,0"
                                                 VerticalAlignment="Center"
-                                                Color="{StaticResource WarningBrush}"
-                                                Fill="{StaticResource AmberTint20Brush}"
+                                                Color="WarningBrush"
+                                                Fill="AmberTint20Brush"
                                                 Glyph="Warning24"
                                                 Text="{x:Static res:Strings.Mode_Experimental}"
                                                 ToolTip="{x:Static res:Strings.Mode_Experimental_Tip}"
@@ -134,8 +134,8 @@
                                             <views:StatusBadge
                                                 Margin="6,0,0,0"
                                                 VerticalAlignment="Center"
-                                                Color="{StaticResource AccentLightBrush}"
-                                                Fill="{StaticResource AccentWashBrush}"
+                                                Color="AccentLightBrush"
+                                                Fill="AccentWashBrush"
                                                 Glyph="Cloud24"
                                                 Text="{x:Static res:Strings.Mode_CloudRedirectSupport}"
                                                 Visibility="{Binding SupportsCloudRedirect, Converter={StaticResource BoolToVis}}" />
@@ -157,7 +157,7 @@
                                                 <DataTemplate>
                                                     <views:StatusBadge
                                                         Margin="0,0,6,4"
-                                                        Color="{StaticResource MutedTextBrush}"
+                                                        Color="MutedTextBrush"
                                                         Text="{Binding}"
                                                         Tone="Neutral" />
                                                 </DataTemplate>

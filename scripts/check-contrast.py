@@ -2,8 +2,9 @@
 """WCAG 2.1 contrast audit for dark AND light themes (UX-THEME-002).
 
 Reads the app brushes from App.xaml. Brush colors are either literal hex or
-{DynamicResource LuaThemeX} — the latter resolve through Theme/DarkThemeColors.xaml
-and Theme/LightThemeColors.xaml (hot-swapped at runtime by ThemeModeService).
+{DynamicResource LuaThemeX} — the latter resolve through the Dark/Light blocks of
+Theme/LuaThemePalette.cs (compiled code — BAML-deferred XAML palettes deliver raw
+strings to freezable contexts, which rendered brushes transparent).
 Each theme's text brushes are audited against that theme's surfaces: alpha-blended
 surfaces are composited over the theme's Mica base first.
 
@@ -20,9 +21,10 @@ THEME_DIR = PRES / "Theme"
 
 # WPF-UI theme + Mica backdrop effective page bases (from the vendor theme
 # dictionaries: SolidBackgroundFillColorBase dark=#202020, light=#F3F3F3).
+PALETTE_CS = THEME_DIR / "LuaThemePalette.cs"
 THEMES = {
-    "dark":  {"mica": (0x20, 0x20, 0x20, 255), "colors": THEME_DIR / "DarkThemeColors.xaml"},
-    "light": {"mica": (0xF3, 0xF3, 0xF3, 255), "colors": THEME_DIR / "LightThemeColors.xaml"},
+    "dark":  {"mica": (0x20, 0x20, 0x20, 255), "palette": "Dark"},
+    "light": {"mica": (0xF3, 0xF3, 0xF3, 255), "palette": "Light"},
 }
 
 # Vendor theme colors referenced via DynamicResource (not LuaTheme*). Values
@@ -39,20 +41,24 @@ def parse_hex(hexv):
         return (int(hexv[0:2], 16), int(hexv[2:4], 16), int(hexv[4:6], 16), 255)
     return (int(hexv[2:4], 16), int(hexv[4:6], 16), int(hexv[6:8], 16), int(hexv[0:2], 16))
 
-def parse_color_dict(path):
-    """<Color x:Key=K>#AARRGGBB</Color> -> {K: (r,g,b,a)}"""
+def parse_color_dict(palette):
+    """[K] = Color.FromArgb(0xAA,0xRR,0xGG,0xBB) inside the named block -> {K: (r,g,b,a)}"""
     out = {}
-    if not path.exists():
-        return out
-    for m in re.finditer(r'<Color\s+x:Key="(\w+)">#([0-9a-fA-F]{6,8})</Color>', path.read_text("utf-8")):
-        out[m.group(1)] = parse_hex(m.group(2))
+    src = PALETTE_CS.read_text("utf-8") if PALETTE_CS.exists() else ""
+    block = re.search(palette + r'\s*\{\s*get;\s*\}\s*=.*?\{(?P<body>.*?)\};', src, re.S)
+    for m in re.finditer(
+        r'\["(\w+)"\]\s*=\s*Color\.FromArgb\(0x([0-9a-fA-F]{2}),\s*0x([0-9a-fA-F]{2}),\s*0x([0-9a-fA-F]{2}),\s*0x([0-9a-fA-F]{2})\)',
+        block.group("body") if block else "",
+    ):
+        a, r, g, b = (int(m.group(i), 16) for i in range(2, 6))
+        out[m.group(1)] = (r, g, b, a)
     return out
 
 def parse_brushes():
     """name -> ("hex", rgba) | ("dyn", key). DynamicResource keys resolve per theme."""
     brushes = {}
     for m in re.finditer(
-        r'<SolidColorBrush\s+x:Key="(\w+)"\s+Color="(?:#([0-9a-fA-F]{6,8})|\{DynamicResource (\w+)\})"',
+        r'<SolidColorBrush\s+x:Key="(\w+)"[^>]*?Color="(?:#([0-9a-fA-F]{6,8})|\{DynamicResource (\w+)\})"',
         APP_XAML.read_text("utf-8"),
     ):
         name, hexv, dyn = m.group(1), m.group(2), m.group(3)
@@ -86,7 +92,7 @@ def ratio(a, b):
 
 def main():
     brushes = parse_brushes()
-    color_tables = {t: parse_color_dict(cfg["colors"]) for t, cfg in THEMES.items()}
+    color_tables = {t: parse_color_dict(cfg["palette"]) for t, cfg in THEMES.items()}
 
     # Find every brush used as Foreground= — attributes often span lines, so scan
     # per-line for the attr and recover the owning tag from a small look-behind.

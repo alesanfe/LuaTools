@@ -8,8 +8,9 @@ namespace LuaTools.Presentation.Views;
 /// <summary>
 /// UI-001/UI-0203: the ONE status chip — a small pill of colored text (+ optional glyph) so
 /// status chips stop being ad-hoc Border+TextBlock recipes. <see cref="Tone"/> applies the
-/// semantic brush triple; <see cref="Color"/>/<see cref="Fill"/>/<see cref="BorderBrush"/>
-/// accept a <see cref="Brush"/> or hex string (what the VMs already expose) and override it.
+/// semantic brush triple; <see cref="Color"/>/<see cref="Fill"/> accept a <see cref="Brush"/>,
+/// a hex string, a semantic token ("muted", "success", …) or a brush RESOURCE KEY — keys bind
+/// live via SetResourceReference (the only safe way to consume the shared theme brushes).
 /// Anything unparseable falls back to the muted default so a bad VM color can never blank
 /// the badge.
 /// </summary>
@@ -55,12 +56,15 @@ public partial class StatusBadge : UserControl
         new PropertyMetadata(false, OnVisualChanged));
 
     public string? Text { get => (string?)GetValue(TextProperty); set => SetValue(TextProperty, value); }
-    /// <summary>Foreground of text and glyph — a <see cref="Brush"/> (e.g. a semantic
-    /// StaticResource) or a hex string like "#4ade80" (what the VMs expose).</summary>
+    /// <summary>Foreground of text and glyph — a <see cref="Brush"/> for a concrete color, or a
+    /// string: hex like "#4ade80", a semantic token ("muted"), or a brush resource key like
+    /// "MutedTextBrush" (prefer this over {StaticResource …Brush} — theme brushes must bind
+    /// by key, not be passed as objects).</summary>
     public object? Color { get => GetValue(ColorProperty); set => SetValue(ColorProperty, value); }
     public SymbolRegular Glyph { get => (SymbolRegular)GetValue(GlyphProperty); set => SetValue(GlyphProperty, value); }
-    /// <summary>Optional pill background override — Brush or hex; defaults to translucent white
-    /// (<see cref="BadgeTone.None"/>) or the tone's tint.</summary>
+    /// <summary>Optional pill background override — Brush, hex, token or brush key like
+    /// <see cref="Color"/>; defaults to translucent white (<see cref="BadgeTone.None"/>) or
+    /// the tone's tint.</summary>
     public object? Fill { get => GetValue(FillProperty); set => SetValue(FillProperty, value); }
     public BadgeTone Tone { get => (BadgeTone)GetValue(ToneProperty); set => SetValue(ToneProperty, value); }
     /// <summary>Pill border — a <see cref="Brush"/>; pairs with the tone when unset.</summary>
@@ -83,17 +87,22 @@ public partial class StatusBadge : UserControl
             s.TextElement.ClearValue(System.Windows.Controls.TextBlock.FontFamilyProperty);
 
         var (bgKey, borderKey, fgKey) = ToneKeys(s.Tone);
-        var fg = Parse(s.Color) ?? (fgKey is null ? null : s.TryFindResource(fgKey) as Brush)
-                 ?? (Brush)s.FindResource("MutedTextBrush");
-        s.TextElement.Foreground = fg;
-        s.GlyphElement.Foreground = fg;
+        // Keys bind via SetResourceReference — an element-anchored live expression. NEVER hand the
+        // shared theme-brush OBJECT to another element in code: its inner DynamicResource is anchored
+        // to whichever context first claimed it (a sealed Setter or a detached element → Transparent
+        // forever — that's what rendered the Mode chips as empty purple pills).
+        ApplyBrushOrKey(s.TextElement, System.Windows.Controls.TextBlock.ForegroundProperty,
+            s.Color, fgKey ?? "MutedTextBrush");
+        ApplyBrushOrKey(s.GlyphElement, Control.ForegroundProperty, s.Color, fgKey ?? "MutedTextBrush");
         s.GlyphElement.Symbol = s.Glyph;
         s.GlyphElement.Visibility = s.Glyph == SymbolRegular.Empty
             ? Visibility.Collapsed : Visibility.Visible;
 
-        var fill = Parse(s.Fill);
-        if (fill is not null)
-            s.Root.Background = fill;
+        var (fillBrush, fillKey) = Resolve(s.Fill);
+        if (fillKey is not null)
+            s.Root.SetResourceReference(Border.BackgroundProperty, fillKey);
+        else if (fillBrush is not null)
+            s.Root.Background = fillBrush;
         else if (bgKey is not null)
             s.Root.SetResourceReference(Border.BackgroundProperty, bgKey);
 
@@ -122,14 +131,35 @@ public partial class StatusBadge : UserControl
         _ => (null, null, null),
     };
 
-    private static Brush? Parse(object? value)
+    /// <summary>Applies an explicit Color/Fill to <paramref name="property"/> — a concrete
+    /// <see cref="Brush"/> assigns directly; a key (token, hex, or resource name) binds live via
+    /// <see cref="FrameworkElement.SetResourceReference"/> — or the tone/fallback key when unset.</summary>
+    private static void ApplyBrushOrKey(FrameworkElement target, DependencyProperty property,
+        object? explicitValue, string fallbackKey)
     {
-        if (value is Brush b) return b;
-        if (value is not string text || string.IsNullOrWhiteSpace(text)) return null;
-        // Semantic token first ("muted", "warning", …) → live theme brush; hex still parses.
-        if (SemanticColors.TokenBrush(text) is { } themed) return themed;
-        try { return (Brush?)BrushConv.ConvertFromString(text); }
-        catch (System.FormatException) { return null; }
-        catch (System.NotSupportedException) { return null; }
+        var (brush, key) = Resolve(explicitValue);
+        if (brush is not null)
+        {
+            target.SetValue(property, brush);
+            return;
+        }
+        if (key is null || target.TryFindResource(key) is not Brush)
+            key = fallbackKey;
+        target.SetResourceReference(property, key);
+    }
+
+    /// <summary>Splits a Color/Fill value into a concrete <see cref="Brush"/> (assignable) or a
+    /// resource KEY (bindable): semantic token ("muted") → token key; hex → concrete brush;
+    /// anything else → treated as a resource key.</summary>
+    private static (Brush? Brush, string? Key) Resolve(object? value)
+    {
+        if (value is Brush b) return (b, null);
+        if (value is not string text || string.IsNullOrWhiteSpace(text)) return (null, null);
+        if (SemanticColors.TokenKey(text) is { } tokenKey) return (null, tokenKey);
+        try { return ((Brush?)BrushConv.ConvertFromString(text), null); }
+        catch (System.Exception ex) when (ex is System.FormatException or System.NotSupportedException)
+        {
+            return (null, text);   // not a brush literal — treat the string as a resource key
+        }
     }
 }

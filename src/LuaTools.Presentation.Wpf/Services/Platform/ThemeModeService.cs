@@ -25,20 +25,10 @@ namespace LuaTools.Presentation.Services.Platform;
 /// </summary>
 public sealed class ThemeModeService
 {
-    // The pack URI must name the EXECUTING assembly ("LuaTools"), not the project name —
-    // a stale name here crashes every startup inside ResourceDictionary.Source resolution.
-    private static readonly string SelfAssembly =
-        System.Reflection.Assembly.GetExecutingAssembly().GetName().Name!;
-    private static readonly Uri DarkColorsUri = new(
-        $"pack://application:,,,/{SelfAssembly};component/Theme/DarkThemeColors.xaml",
-        UriKind.Absolute);
-    private static readonly Uri LightColorsUri = new(
-        $"pack://application:,,,/{SelfAssembly};component/Theme/LightThemeColors.xaml",
-        UriKind.Absolute);
-
     private readonly SettingsService _settings;
     private readonly IUiMarshaller _ui;
     private readonly ResourceDictionary _luaColors = new();
+    private bool? _luaColorsDark;
     private Window? _window;
 
     public ThemeModeService(SettingsService settings, IUiMarshaller ui)
@@ -106,10 +96,24 @@ public sealed class ThemeModeService
     private void SyncThemeChrome(ApplicationTheme theme)
     {
         bool dark = IsDarkSurface(theme);
-        var uri = dark ? DarkColorsUri : LightColorsUri;
-        if (_luaColors.Source != uri)
-            _luaColors.Source = uri;
+        LoadLuaColors(dark);
         ApplyAccentText(dark);
+    }
+
+    /// <summary>Swaps the palette in place on the ALREADY-MERGED dictionary so every
+    /// DynamicResource consumer re-resolves live. The colors come from compiled code
+    /// (<see cref="LuaThemePalette"/>), never a .Source-loaded dictionary: BAML keeps
+    /// values deferred, and a SolidColorBrush's inner DynamicResource evaluated in a
+    /// context that can't inflate them (sealed Setter, detached element) receives the
+    /// raw "#AARRGGBB" string — the Color DP rejects it and the brush renders
+    /// Transparent forever. That is what made the Mode chips empty purple pills.</summary>
+    private void LoadLuaColors(bool dark)
+    {
+        if (_luaColorsDark == dark) return;
+        _luaColorsDark = dark;
+        _luaColors.Clear();
+        foreach (var (key, color) in dark ? LuaThemePalette.Dark : LuaThemePalette.Light)
+            _luaColors[key] = color;
     }
 
     /// <summary>HCBlack keeps the dark palette (light text on black); every other

@@ -230,9 +230,7 @@
                                                       already installed, its fixes apply directly.  -->
                                                 <views:StatusBadge
                                                     Margin="0,0,6,6"
-                                                    BorderBrush="{StaticResource SuccessBrush}"
-                                                    Color="{StaticResource SuccessBrush}"
-                                                    Fill="{StaticResource MintTint14Brush}"
+                                                    Tone="Success"
                                                     HorizontalAlignment="Right"
                                                     InnerPadding="5,1"
                                                     Text="{x:Static res:Strings.Fixes_Chip_InLibrary}"

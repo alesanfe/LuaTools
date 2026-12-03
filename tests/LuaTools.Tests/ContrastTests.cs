@@ -87,7 +87,7 @@ public class ContrastTests
         var repo = RepoRoot();
         var appXaml = Path.Combine(repo, "src", "LuaTools.Presentation.Wpf", "App.xaml");
         var brushes = LoadAppBrushes(appXaml,
-            Path.Combine(repo, "src", "LuaTools.Presentation.Wpf", "Theme", "DarkThemeColors.xaml"));
+            Path.Combine(repo, "src", "LuaTools.Presentation.Wpf", "Theme", "LuaThemePalette.cs"));
 
         // Rebuild the real merge context: theme + controls dictionaries are siblings
         // under Application.Resources (exactly like App.xaml). Standalone enumeration of
@@ -202,21 +202,22 @@ public class ContrastTests
     /// <summary>App brushes: regex the palette out of App.xaml — identical values to
     /// what check-contrast.py sees, so the two gates can never silently disagree.
     /// UX-THEME-002: theme-dependent brushes carry Color="{DynamicResource LuaThemeX}"
-    /// — resolved here against DarkThemeColors.xaml (this gate audits the dark theme;
-    /// scripts/check-contrast.py covers light). Vendor DynamicResource keys resolve
-    /// to their wpf-ui dark values.</summary>
+    /// — resolved here against the DARK half of LuaThemePalette.cs (compiled code —
+    /// BAML-deferred XAML palettes deliver raw strings to freezable contexts, which is
+    /// what rendered brushes transparent). Vendor DynamicResource keys resolve to their
+    /// wpf-ui dark values.</summary>
     private static readonly IReadOnlyDictionary<string, Color> VendorDarkColors =
         new Dictionary<string, Color>
         {
             ["AccentFillColorDisabled"] = Color.FromArgb(0x28, 0xFF, 0xFF, 0xFF),
         };
 
-    private static Dictionary<string, Color> LoadAppBrushes(string appXamlPath, string darkColorsPath)
+    private static Dictionary<string, Color> LoadAppBrushes(string appXamlPath, string palettePath)
     {
-        var themeColors = LoadThemeColors(darkColorsPath);
+        var themeColors = LoadThemePalette(palettePath, "Dark");
         var brushes = new Dictionary<string, Color>();
         foreach (Match m in Regex.Matches(File.ReadAllText(appXamlPath),
-            @"<SolidColorBrush\s+x:Key=""(?<k>\w+)""\s+Color=""(?<v>#[0-9a-fA-F]{6,8}|\{DynamicResource\s+(?<d>\w+)\})"""))
+            @"<SolidColorBrush\s+x:Key=""(?<k>\w+)""[^>]*?Color=""(?<v>#[0-9a-fA-F]{6,8}|\{DynamicResource\s+(?<d>\w+)\})"""))
         {
             var k = m.Groups["k"].Value;
             var v = m.Groups["v"].Value;
@@ -241,22 +242,26 @@ public class ContrastTests
     /// <summary>Brush keys defined in App.xaml regardless of color form (hex or DynamicResource).</summary>
     private static HashSet<string> LoadAppBrushKeys(string appXamlPath) =>
         Regex.Matches(File.ReadAllText(appXamlPath),
-                @"<SolidColorBrush\s+x:Key=""(?<k>\w+)""\s+Color=""")
+                @"<SolidColorBrush\s+x:Key=""(?<k>\w+)""[^>]*?Color=""")
             .Select(m => m.Groups["k"].Value)
             .ToHashSet(StringComparer.Ordinal);
 
-    /// <summary>&lt;Color x:Key="K"&gt;#AARRGGBB|#RRGGBB&lt;/Color&gt; from a theme color dictionary.</summary>
-    private static Dictionary<string, Color> LoadThemeColors(string path)
+    /// <summary>["K"] = Color.FromArgb(0xAA, 0xRR, 0xGG, 0xBB) entries from the named
+    /// palette block (Dark or Light) inside Theme/LuaThemePalette.cs.</summary>
+    private static Dictionary<string, Color> LoadThemePalette(string path, string palette)
     {
         var colors = new Dictionary<string, Color>();
         if (!File.Exists(path)) return colors;
-        foreach (Match m in Regex.Matches(File.ReadAllText(path),
-            @"<Color\s+x:Key=""(?<k>\w+)"">#(?<v>[0-9a-fA-F]{6,8})</Color>"))
+        var src = File.ReadAllText(path);
+        var block = Regex.Match(src,
+            palette + @"\s*\{\s*get;\s*\}\s*=\s*new\s+Dictionary<string,\s*Color>\([^)]*\)\s*\{(?<body>.*?)\};",
+            RegexOptions.Singleline);
+        foreach (Match m in Regex.Matches(block.Groups["body"].Value,
+            @"\[""(?<k>\w+)""\]\s*=\s*Color\.FromArgb\(0x(?<a>[0-9a-fA-F]{2}),\s*0x(?<r>[0-9a-fA-F]{2}),\s*0x(?<g>[0-9a-fA-F]{2}),\s*0x(?<b>[0-9a-fA-F]{2})\)"))
         {
-            var v = m.Groups["v"].Value;
-            colors[m.Groups["k"].Value] = v.Length == 6
-                ? Color.FromRgb(Hex(v, 0), Hex(v, 2), Hex(v, 4))
-                : Color.FromArgb(Hex(v, 0), Hex(v, 2), Hex(v, 4), Hex(v, 6));
+            colors[m.Groups["k"].Value] = Color.FromArgb(
+                Hex(m.Groups["a"].Value, 0), Hex(m.Groups["r"].Value, 0),
+                Hex(m.Groups["g"].Value, 0), Hex(m.Groups["b"].Value, 0));
         }
         return colors;
     }

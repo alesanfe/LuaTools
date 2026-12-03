@@ -80,7 +80,7 @@
                                     <TextBlock Style="{StaticResource RowTitle}" Foreground="{StaticResource WarningBrush}" Text="{Binding LatestVersion}" />
                                 </StackPanel>
                                 <!-- Up to date pill, green. -->
-                                <views:StatusBadge Margin="8,0,0,0" Fill="{StaticResource SuccessTint20Brush}" Color="{StaticResource SuccessBrush}"
+                                <views:StatusBadge Margin="8,0,0,0" Fill="SuccessTint20Brush" Color="SuccessBrush"
                                         Text="{x:Static res:Strings.Plugin_Status_UpToDate}"
                                         Visibility="{Binding ShowUpToDate, Converter={StaticResource BoolToVis}}" />
                             </StackPanel>

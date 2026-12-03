@@ -17,7 +17,7 @@
 
             <!-- TECH-002: visual tokens — the palette used across every view lives here once.
                  App is dark-only (ThemesDictionary Theme=Dark above), so StaticResource is fine. -->
-            <SolidColorBrush x:Key="AccentBrush" Color="{DynamicResource LuaThemeAccent}" />
+            <SolidColorBrush x:Key="AccentBrush" x:Shared="false" Color="{DynamicResource LuaThemeAccent}" />
 
             <!-- UI-0101: ONE accent. WPF-UI ships its own blue accent family — the actual
                  retint happens at runtime in App.xaml.cs via ApplicationAccentColorManager
@@ -45,10 +45,10 @@
             <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#7c3aed" />
             <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#E67c3aed" />
             <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#CC7c3aed" />
-            <SolidColorBrush x:Key="AccentFillColorDisabledBrush" Color="{DynamicResource AccentFillColorDisabled}" />
-            <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="{DynamicResource LuaThemeAccentTextPrimary}" />
-            <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="{DynamicResource LuaThemeAccentTextSecondary}" />
-            <SolidColorBrush x:Key="AccentTextFillColorTertiaryBrush" Color="{DynamicResource LuaThemeAccentTextTertiary}" />
+            <SolidColorBrush x:Key="AccentFillColorDisabledBrush" x:Shared="false" Color="{DynamicResource AccentFillColorDisabled}" />
+            <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" x:Shared="false" Color="{DynamicResource LuaThemeAccentTextPrimary}" />
+            <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" x:Shared="false" Color="{DynamicResource LuaThemeAccentTextSecondary}" />
+            <SolidColorBrush x:Key="AccentTextFillColorTertiaryBrush" x:Shared="false" Color="{DynamicResource LuaThemeAccentTextTertiary}" />
             <SolidColorBrush x:Key="AccentFillColorSelectedTextBackgroundBrush" Color="#66a78bfa" />
             <SolidColorBrush x:Key="TextOnAccentFillColorPrimaryBrush" Color="#FFFFFF" />
             <SolidColorBrush x:Key="TextOnAccentFillColorSecondaryBrush" Color="#B3FFFFFF" />
@@ -66,41 +66,41 @@
             <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#FFFFFF" />
             <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="#406d28d9" />
             <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="#FFFFFF" />
-            <SolidColorBrush x:Key="MutedTextBrush" Color="{DynamicResource LuaThemeMutedText}" />
-            <SolidColorBrush x:Key="BodyTextBrush" Color="{DynamicResource LuaThemeBodyText}" />
-            <SolidColorBrush x:Key="CardBgBrush" Color="{DynamicResource LuaThemeCardBg}" />
-            <SolidColorBrush x:Key="CardBorderBrush" Color="{DynamicResource LuaThemeCardBorder}" />
-            <SolidColorBrush x:Key="SubtleBgBrush" Color="{DynamicResource LuaThemeSubtleBg}" />
-            <SolidColorBrush x:Key="SubtleBorderBrush" Color="{DynamicResource LuaThemeSubtleBorder}" />
-            <SolidColorBrush x:Key="HoverBgBrush" Color="{DynamicResource LuaThemeHoverBg}" />
-            <SolidColorBrush x:Key="CardBorderStrongBrush" Color="{DynamicResource LuaThemeCardBorderStrong}" />
-            <SolidColorBrush x:Key="HeadingTextBrush" Color="{DynamicResource LuaThemeHeadingText}" />
-            <SolidColorBrush x:Key="AccentLightBrush" Color="{DynamicResource LuaThemeAccentLight}" />
-            <SolidColorBrush x:Key="ChipBgBrush" Color="{DynamicResource LuaThemeChipBg}" />
-            <SolidColorBrush x:Key="FlyoutBgBrush" Color="{DynamicResource LuaThemeFlyoutBg}" />
+            <SolidColorBrush x:Key="MutedTextBrush" x:Shared="false" Color="{DynamicResource LuaThemeMutedText}" />
+            <SolidColorBrush x:Key="BodyTextBrush" x:Shared="false" Color="{DynamicResource LuaThemeBodyText}" />
+            <SolidColorBrush x:Key="CardBgBrush" x:Shared="false" Color="{DynamicResource LuaThemeCardBg}" />
+            <SolidColorBrush x:Key="CardBorderBrush" x:Shared="false" Color="{DynamicResource LuaThemeCardBorder}" />
+            <SolidColorBrush x:Key="SubtleBgBrush" x:Shared="false" Color="{DynamicResource LuaThemeSubtleBg}" />
+            <SolidColorBrush x:Key="SubtleBorderBrush" x:Shared="false" Color="{DynamicResource LuaThemeSubtleBorder}" />
+            <SolidColorBrush x:Key="HoverBgBrush" x:Shared="false" Color="{DynamicResource LuaThemeHoverBg}" />
+            <SolidColorBrush x:Key="CardBorderStrongBrush" x:Shared="false" Color="{DynamicResource LuaThemeCardBorderStrong}" />
+            <SolidColorBrush x:Key="HeadingTextBrush" x:Shared="false" Color="{DynamicResource LuaThemeHeadingText}" />
+            <SolidColorBrush x:Key="AccentLightBrush" x:Shared="false" Color="{DynamicResource LuaThemeAccentLight}" />
+            <SolidColorBrush x:Key="ChipBgBrush" x:Shared="false" Color="{DynamicResource LuaThemeChipBg}" />
+            <SolidColorBrush x:Key="FlyoutBgBrush" x:Shared="false" Color="{DynamicResource LuaThemeFlyoutBg}" />
             <SolidColorBrush x:Key="ScrimBrush" Color="#80000000" />
             <!-- AA-compliant faint text (#9aa1ab ≈ 4.6:1 on every surface — replaces the
                  old #4b5563 which sat at ~2:1). Decorative-only icons use GhostIconBrush. -->
-            <SolidColorBrush x:Key="FaintTextBrush" Color="{DynamicResource LuaThemeFaintText}" />
-            <SolidColorBrush x:Key="GhostIconBrush" Color="{DynamicResource LuaThemeGhostIcon}" />
-            <SolidColorBrush x:Key="SuccessBrush" Color="{DynamicResource LuaThemeSuccessText}" />
-            <SolidColorBrush x:Key="WarningBrush" Color="{DynamicResource LuaThemeWarningText}" />
-            <SolidColorBrush x:Key="DangerBrush" Color="{DynamicResource LuaThemeDangerText}" />
-            <SolidColorBrush x:Key="InfoBrush" Color="{DynamicResource LuaThemeInfoText}" />
-            <SolidColorBrush x:Key="MediaSlotBrush" Color="{DynamicResource LuaThemeMediaSlot}" />
+            <SolidColorBrush x:Key="FaintTextBrush" x:Shared="false" Color="{DynamicResource LuaThemeFaintText}" />
+            <SolidColorBrush x:Key="GhostIconBrush" x:Shared="false" Color="{DynamicResource LuaThemeGhostIcon}" />
+            <SolidColorBrush x:Key="SuccessBrush" x:Shared="false" Color="{DynamicResource LuaThemeSuccessText}" />
+            <SolidColorBrush x:Key="WarningBrush" x:Shared="false" Color="{DynamicResource LuaThemeWarningText}" />
+            <SolidColorBrush x:Key="DangerBrush" x:Shared="false" Color="{DynamicResource LuaThemeDangerText}" />
+            <SolidColorBrush x:Key="InfoBrush" x:Shared="false" Color="{DynamicResource LuaThemeInfoText}" />
+            <SolidColorBrush x:Key="MediaSlotBrush" x:Shared="false" Color="{DynamicResource LuaThemeMediaSlot}" />
             <SolidColorBrush x:Key="AccentWashBrush" Color="#207c3aed" />
 
             <!-- E-01: alpha-tint family — every former literal wash, named once. The suffix
                  is the alpha byte so the translucency stays readable at a glance. -->
-            <SolidColorBrush x:Key="WhiteTint0ABrush" Color="{DynamicResource LuaThemeWhiteTint0A}" />
-            <SolidColorBrush x:Key="WhiteTint0FBrush" Color="{DynamicResource LuaThemeWhiteTint0F}" />
-            <SolidColorBrush x:Key="WhiteTint10Brush" Color="{DynamicResource LuaThemeWhiteTint10}" />
-            <SolidColorBrush x:Key="WhiteTint18Brush" Color="{DynamicResource LuaThemeWhiteTint18}" />
-            <SolidColorBrush x:Key="WhiteTint1ABrush" Color="{DynamicResource LuaThemeWhiteTint1A}" />
-            <SolidColorBrush x:Key="WhiteTint20Brush" Color="{DynamicResource LuaThemeWhiteTint20}" />
-            <SolidColorBrush x:Key="WhiteTint22Brush" Color="{DynamicResource LuaThemeWhiteTint22}" />
-            <SolidColorBrush x:Key="WhiteTint28Brush" Color="{DynamicResource LuaThemeWhiteTint28}" />
-            <SolidColorBrush x:Key="WhiteTint33Brush" Color="{DynamicResource LuaThemeWhiteTint33}" />
+            <SolidColorBrush x:Key="WhiteTint0ABrush" x:Shared="false" Color="{DynamicResource LuaThemeWhiteTint0A}" />
+            <SolidColorBrush x:Key="WhiteTint0FBrush" x:Shared="false" Color="{DynamicResource LuaThemeWhiteTint0F}" />
+            <SolidColorBrush x:Key="WhiteTint10Brush" x:Shared="false" Color="{DynamicResource LuaThemeWhiteTint10}" />
+            <SolidColorBrush x:Key="WhiteTint18Brush" x:Shared="false" Color="{DynamicResource LuaThemeWhiteTint18}" />
+            <SolidColorBrush x:Key="WhiteTint1ABrush" x:Shared="false" Color="{DynamicResource LuaThemeWhiteTint1A}" />
+            <SolidColorBrush x:Key="WhiteTint20Brush" x:Shared="false" Color="{DynamicResource LuaThemeWhiteTint20}" />
+            <SolidColorBrush x:Key="WhiteTint22Brush" x:Shared="false" Color="{DynamicResource LuaThemeWhiteTint22}" />
+            <SolidColorBrush x:Key="WhiteTint28Brush" x:Shared="false" Color="{DynamicResource LuaThemeWhiteTint28}" />
+            <SolidColorBrush x:Key="WhiteTint33Brush" x:Shared="false" Color="{DynamicResource LuaThemeWhiteTint33}" />
             <SolidColorBrush x:Key="BlackTint14Brush" Color="#14000000" />
             <SolidColorBrush x:Key="BlackTint66Brush" Color="#66000000" />
             <SolidColorBrush x:Key="BlackTint99Brush" Color="#99000000" />
@@ -130,18 +130,18 @@
             <SolidColorBrush x:Key="SkyTint14Brush" Color="#141a78bf" />
 
             <!-- E-01: solid semantic colors formerly literal per view. -->
-            <SolidColorBrush x:Key="WarningCardBgBrush" Color="{DynamicResource LuaThemeWarningCardBg}" />
-            <SolidColorBrush x:Key="SuccessCardBgBrush" Color="{DynamicResource LuaThemeSuccessCardBg}" />
-            <SolidColorBrush x:Key="SuccessCardMutedBgBrush" Color="{DynamicResource LuaThemeSuccessCardMutedBg}" />
-            <SolidColorBrush x:Key="DangerCardBgBrush" Color="{DynamicResource LuaThemeDangerCardBg}" />
-            <SolidColorBrush x:Key="PanelBgBrush" Color="{DynamicResource LuaThemePanelBg}" />
-            <SolidColorBrush x:Key="OverlayCardBgBrush" Color="{DynamicResource LuaThemeOverlayCardBg}" />
-            <SolidColorBrush x:Key="SoftTextBrush" Color="{DynamicResource LuaThemeSoftText}" />
-            <SolidColorBrush x:Key="GoldTextBrush" Color="{DynamicResource LuaThemeGoldText}" />
-            <SolidColorBrush x:Key="GoldLightBrush" Color="{DynamicResource LuaThemeGoldLight}" />
-            <SolidColorBrush x:Key="PeachTextBrush" Color="{DynamicResource LuaThemePeachText}" />
-            <SolidColorBrush x:Key="MintTextBrush" Color="{DynamicResource LuaThemeMintText}" />
-            <SolidColorBrush x:Key="OrangeTextBrush" Color="{DynamicResource LuaThemeOrangeText}" />
+            <SolidColorBrush x:Key="WarningCardBgBrush" x:Shared="false" Color="{DynamicResource LuaThemeWarningCardBg}" />
+            <SolidColorBrush x:Key="SuccessCardBgBrush" x:Shared="false" Color="{DynamicResource LuaThemeSuccessCardBg}" />
+            <SolidColorBrush x:Key="SuccessCardMutedBgBrush" x:Shared="false" Color="{DynamicResource LuaThemeSuccessCardMutedBg}" />
+            <SolidColorBrush x:Key="DangerCardBgBrush" x:Shared="false" Color="{DynamicResource LuaThemeDangerCardBg}" />
+            <SolidColorBrush x:Key="PanelBgBrush" x:Shared="false" Color="{DynamicResource LuaThemePanelBg}" />
+            <SolidColorBrush x:Key="OverlayCardBgBrush" x:Shared="false" Color="{DynamicResource LuaThemeOverlayCardBg}" />
+            <SolidColorBrush x:Key="SoftTextBrush" x:Shared="false" Color="{DynamicResource LuaThemeSoftText}" />
+            <SolidColorBrush x:Key="GoldTextBrush" x:Shared="false" Color="{DynamicResource LuaThemeGoldText}" />
+            <SolidColorBrush x:Key="GoldLightBrush" x:Shared="false" Color="{DynamicResource LuaThemeGoldLight}" />
+            <SolidColorBrush x:Key="PeachTextBrush" x:Shared="false" Color="{DynamicResource LuaThemePeachText}" />
+            <SolidColorBrush x:Key="MintTextBrush" x:Shared="false" Color="{DynamicResource LuaThemeMintText}" />
+            <SolidColorBrush x:Key="OrangeTextBrush" x:Shared="false" Color="{DynamicResource LuaThemeOrangeText}" />
 
             <!-- TECH-002: shape tokens — the corner-radius scale every card/chip/pill shares.
                  Asymmetric radii (10,10,0,0 flyout tops) stay literal: they're one-off shapes,
