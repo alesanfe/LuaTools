@@ -184,10 +184,9 @@
 
             <!-- Page chrome — the ONE container contract every tab shares (replaces the
                  per-view literals: Grid-roots use PageMargin, ScrollViewer pages wrap a
-                 MaxWidth column in PageScrollMargin, header→content gap is PageHeaderGap). -->
+                 stretch column in PageScrollMargin, header→content gap is PageHeaderGap). -->
             <Thickness x:Key="PageMargin">8,16,16,8</Thickness>
             <Thickness x:Key="PageScrollMargin">8,16,16,24</Thickness>
-            <sys:Double x:Key="PageContentMaxWidth">760</sys:Double>
             <!-- Gap between the page header row and the content beneath it — a Thickness
                  because Setters/attributes can't embed a StaticResource mid-literal. -->
             <Thickness x:Key="PageContentTopMargin">0,14,0,0</Thickness>
@@ -499,12 +498,11 @@
                 <Setter Property="CornerRadius" Value="{StaticResource RadiusPanel}" />
             </Style>
 
-            <!-- Form-style page column — constrained width, left-anchored so its
-                 title aligns with the full-width pages. Override Margin per page
-                 (PageScrollMargin for scrolling forms, PageMargin in fixed layouts). -->
+            <!-- Form-style page column — stretches to the viewport like the grid pages;
+                 a fixed cap here left a dead half-window on wide screens. Override Margin
+                 per page (PageScrollMargin for scrolling forms, PageMargin in fixed layouts). -->
             <Style x:Key="FormPageColumn" TargetType="StackPanel">
-                <Setter Property="HorizontalAlignment" Value="Left" />
-                <Setter Property="MaxWidth" Value="{StaticResource PageContentMaxWidth}" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
                 <Setter Property="Margin" Value="{StaticResource PageScrollMargin}" />
             </Style>
 
