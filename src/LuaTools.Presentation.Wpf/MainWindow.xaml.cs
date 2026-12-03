@@ -67,6 +67,23 @@ public sealed partial class MainWindow : Wpf.Ui.Controls.FluentWindow, LuaTools.
         Loaded += (_, _) => _ = OnLoadedAsync(viewModel);
     }
 
+    /// <summary>Clamp the startup size to the work area — on small/HiDPI screens the fixed
+    /// 1080x720 default can be taller than the usable space (864px at 125% DPI ≈ 690 logical),
+    /// leaving the window's bottom — nav footer, dialog buttons — off-screen and unreachable.
+    /// Runs before first show so CenterScreen re-centers against the clamped size.</summary>
+    protected override void OnSourceInitialized(EventArgs e)
+    {
+        base.OnSourceInitialized(e);
+        var wa = SystemParameters.WorkArea;
+        if (Width > wa.Width || Height > wa.Height)
+        {
+            Width = Math.Min(Width, wa.Width);
+            Height = Math.Min(Height, wa.Height);
+            Left = wa.Left + (wa.Width - Width) / 2;
+            Top = wa.Top + (wa.Height - Height) / 2;
+        }
+    }
+
     /// <summary>Multiply <see cref="System.Windows.Controls.Control.FontSize"/> /
     /// <see cref="System.Windows.Controls.TextBlock.FontSize"/> once per element —
     /// the <paramref name="seen"/> set keeps the periodic re-walk idempotent.</summary>
