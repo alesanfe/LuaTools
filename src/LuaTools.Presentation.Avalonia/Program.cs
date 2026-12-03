@@ -7,8 +7,15 @@ namespace LuaTools.Linux;
 internal static class Program
 {
     [STAThread]
-    public static void Main(string[] args) => BuildAvaloniaApp()
-        .StartWithClassicDesktopLifetime(args);
+    public static int Main(string[] args)
+    {
+        // headless verification path — no window, no display needed (WSL/CI parity-matrix harness)
+        if (args is ["--smoke", ..])
+            return SmokeTest.Run(args is [_, var root, ..] ? root : null);
+
+        BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+        return 0;
+    }
 
     public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<App>()
         .UsePlatformDetect()
