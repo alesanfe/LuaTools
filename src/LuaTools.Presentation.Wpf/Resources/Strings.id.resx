@@ -943,4 +943,19 @@ Batal - lanjutkan mengunduh</value></data>
   <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} ulasan</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>Sudah ditambahkan</value></data>
   <data name="Add_Metacritic" xml:space="preserve"><value>Metakritik {0}</value></data>
+  <data name="Add_PercentPositive" xml:space="preserve"><value>{0}% positif</value></data>
+  <data name="Add_DlcCount" xml:space="preserve"><value>{0}DLC</value></data>
+  <data name="GameMode_SinglePlayer" xml:space="preserve"><value>Pemain tunggal</value></data>
+  <data name="GameMode_Multiplayer" xml:space="preserve"><value>Multipemain</value></data>
+  <data name="GameMode_Coop" xml:space="preserve"><value>Kerja sama</value></data>
+  <data name="GameMode_OnlineCoop" xml:space="preserve"><value>Koperasi online</value></data>
+  <data name="GameMode_SharedSplit" xml:space="preserve"><value>Layar bersama/terpisah</value></data>
+  <data name="GameMode_PvP" xml:space="preserve"><value>PvP</value></data>
+  <data name="GameMode_OnlinePvP" xml:space="preserve"><value>PvP daring</value></data>
+  <data name="GameMode_CrossPlatform" xml:space="preserve"><value>Lintas platform</value></data>
+  <data name="GameMode_MMO" xml:space="preserve"><value>MMO</value></data>
+  <data name="Add_Stat_Playing" xml:space="preserve"><value>bermain sekarang</value></data>
+  <data name="Add_Stat_Positive" xml:space="preserve"><value>positif</value></data>
+  <data name="Add_Stat_Reviews" xml:space="preserve"><value>ulasan</value></data>
+  <data name="Add_Stat_Metacritic" xml:space="preserve"><value>metakritik</value></data>
 </root>

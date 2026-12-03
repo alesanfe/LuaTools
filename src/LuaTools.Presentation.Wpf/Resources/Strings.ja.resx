@@ -943,4 +943,19 @@ Steam\config\stplug-in から .lua ファイルを削除します。</value></da
   <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} のレビュー</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>すでに追加されています</value></data>
   <data name="Add_Metacritic" xml:space="preserve"><value>メタクリティック {0}</value></data>
+  <data name="Add_PercentPositive" xml:space="preserve"><value>{0}% が肯定的</value></data>
+  <data name="Add_DlcCount" xml:space="preserve"><value>{0} DLC</value></data>
+  <data name="GameMode_SinglePlayer" xml:space="preserve"><value>シングルプレイヤー</value></data>
+  <data name="GameMode_Multiplayer" xml:space="preserve"><value>マルチプレイヤー</value></data>
+  <data name="GameMode_Coop" xml:space="preserve"><value>生協</value></data>
+  <data name="GameMode_OnlineCoop" xml:space="preserve"><value>オンライン協力プレイ</value></data>
+  <data name="GameMode_SharedSplit" xml:space="preserve"><value>共有/分割画面</value></data>
+  <data name="GameMode_PvP" xml:space="preserve"><value>PvP</value></data>
+  <data name="GameMode_OnlinePvP" xml:space="preserve"><value>オンラインPvP</value></data>
+  <data name="GameMode_CrossPlatform" xml:space="preserve"><value>クロスプラットフォーム</value></data>
+  <data name="GameMode_MMO" xml:space="preserve"><value>MMO</value></data>
+  <data name="Add_Stat_Playing" xml:space="preserve"><value>今遊んでいます</value></data>
+  <data name="Add_Stat_Positive" xml:space="preserve"><value>ポジティブな</value></data>
+  <data name="Add_Stat_Reviews" xml:space="preserve"><value>レビュー</value></data>
+  <data name="Add_Stat_Metacritic" xml:space="preserve"><value>メタクリティック</value></data>
 </root>

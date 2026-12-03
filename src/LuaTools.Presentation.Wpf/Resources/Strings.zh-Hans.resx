@@ -963,4 +963,19 @@
   <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} 条评论</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>已添加</value></data>
   <data name="Add_Metacritic" xml:space="preserve"><value>元评论家{0}</value></data>
+  <data name="Add_PercentPositive" xml:space="preserve"><value>{0}% 阳性</value></data>
+  <data name="Add_DlcCount" xml:space="preserve"><value>{0} DLC</value></data>
+  <data name="GameMode_SinglePlayer" xml:space="preserve"><value>单人游戏</value></data>
+  <data name="GameMode_Multiplayer" xml:space="preserve"><value>多人游戏</value></data>
+  <data name="GameMode_Coop" xml:space="preserve"><value>合作社</value></data>
+  <data name="GameMode_OnlineCoop" xml:space="preserve"><value>在线合作</value></data>
+  <data name="GameMode_SharedSplit" xml:space="preserve"><value>共享/分屏</value></data>
+  <data name="GameMode_PvP" xml:space="preserve"><value>玩家对战</value></data>
+  <data name="GameMode_OnlinePvP" xml:space="preserve"><value>在线玩家对战</value></data>
+  <data name="GameMode_CrossPlatform" xml:space="preserve"><value>跨平台</value></data>
+  <data name="GameMode_MMO" xml:space="preserve"><value>大型多人在线游戏</value></data>
+  <data name="Add_Stat_Playing" xml:space="preserve"><value>正在播放</value></data>
+  <data name="Add_Stat_Positive" xml:space="preserve"><value>积极的</value></data>
+  <data name="Add_Stat_Reviews" xml:space="preserve"><value>评论</value></data>
+  <data name="Add_Stat_Metacritic" xml:space="preserve"><value>元评论家</value></data>
 </root>

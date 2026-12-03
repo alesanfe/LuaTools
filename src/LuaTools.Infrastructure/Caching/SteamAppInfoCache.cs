@@ -448,6 +448,36 @@ public sealed class SteamAppInfoCache : IDisposable
         return list;
     }
 
+    /// <summary>price_overview as (final formatted, initial formatted, discount %) — the initial
+    /// price only matters when there's a discount, but the caller applies that rule.</summary>
+    private static (string? Final, string? Initial, int Discount) ReadPrice(JsonElement d)
+    {
+        if (!d.TryGetProperty("price_overview", out var po) || po.ValueKind != JsonValueKind.Object)
+            return (null, null, 0);
+        string? final = po.TryGetProperty("final_formatted", out var pf) ? pf.GetString() : null;
+        string? initial = po.TryGetProperty("initial_formatted", out var pi) ? pi.GetString() : null;
+        int discount = po.TryGetProperty("discount_percent", out var pd) && pd.TryGetInt32(out int dp) ? dp : 0;
+        return (final, initial, discount);
+    }
+
+    /// <summary>First few screenshot thumbnails from the blob's screenshots array — capped at 5,
+    /// they are only a visual strip on the Add card, not a gallery.</summary>
+    private static List<string> ReadScreenshots(JsonElement d)
+    {
+        var list = new List<string>();
+        if (!d.TryGetProperty("screenshots", out var arr) || arr.ValueKind != JsonValueKind.Array) return list;
+#pragma warning disable IDISP004 // JsonElement enumerators are value-type no-op disposables; the parent JsonDocument is disposed
+        foreach (var item in arr.EnumerateArray())
+#pragma warning restore IDISP004
+        {
+            if (list.Count >= 5) break;
+            if (item.TryGetProperty("path_thumbnail", out var th) && th.GetString() is { } url
+                && url.StartsWith("https://", StringComparison.Ordinal))
+                list.Add(url);
+        }
+        return list;
+    }
+
     /// <summary>Fetch (if needed) + build the app's <see cref="GameDetails"/> straight from Steam's
     /// appdetails. Replacing the old lua.tools/api/steam/details proxy, which was just this endpoint with
     /// 7 fields mapped. Interactive priority (beats the Manage backfill). Null if delisted/unavailable.</summary>
@@ -486,14 +516,7 @@ public sealed class SteamAppInfoCache : IDisposable
             string? blurb = d.TryGetProperty("short_description", out var sd) ? sd.GetString() : null;
             if (!string.IsNullOrWhiteSpace(blurb)) blurb = WebUtility.HtmlDecode(blurb).Trim();
 
-            string? priceText = null, initialPriceText = null;
-            int discount = 0;
-            if (d.TryGetProperty("price_overview", out var po) && po.ValueKind == JsonValueKind.Object)
-            {
-                if (po.TryGetProperty("final_formatted", out var pf)) priceText = pf.GetString();
-                if (po.TryGetProperty("initial_formatted", out var pi)) initialPriceText = pi.GetString();
-                if (po.TryGetProperty("discount_percent", out var pd) && pd.TryGetInt32(out int dp)) discount = dp;
-            }
+            var (priceText, initialPriceText, discount) = ReadPrice(d);
 
             return new GameDetails
             {
@@ -517,6 +540,10 @@ public sealed class SteamAppInfoCache : IDisposable
                 RecommendationsTotal = d.TryGetProperty("recommendations", out var rec)
                     && rec.ValueKind == JsonValueKind.Object
                     && rec.TryGetProperty("total", out var rt) && rt.TryGetInt64(out long rtv) ? rtv : null,
+                Categories = ReadDescriptions(d, "categories"),
+                DlcCount = d.TryGetProperty("dlc", out var dl) && dl.ValueKind == JsonValueKind.Array
+                    ? dl.GetArrayLength() : 0,
+                Screenshots = ReadScreenshots(d),
             };
         }
         catch { return null; }

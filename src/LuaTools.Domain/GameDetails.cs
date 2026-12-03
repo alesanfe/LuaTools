@@ -30,5 +30,14 @@ public class GameDetails
     /// <summary>Total Steam reviews — social proof, not a score.</summary>
     [JsonPropertyName("recommendationsTotal")] public long? RecommendationsTotal { get; set; }
 
+    /// <summary>Gameplay-mode categories in Steam's wording ("Single-player", "Co-op", …) —
+    /// English because the blob is pinned to l=english; the UI localizes the ones it knows.</summary>
+    [JsonPropertyName("categories")] public List<string> Categories { get; set; } = [];
+    /// <summary>Count of DLC entries Steam lists for the game — for an unlocker tool this is
+    /// sizing information, not trivia. 0 when there are none.</summary>
+    [JsonPropertyName("dlcCount")] public int DlcCount { get; set; }
+    /// <summary>Store screenshot thumbnail URLs (first few) — the card renders them as a strip.</summary>
+    [JsonPropertyName("screenshots")] public List<string> Screenshots { get; set; } = [];
+
     [JsonIgnore] public bool IsDlc => string.Equals(Type, "dlc", StringComparison.OrdinalIgnoreCase);
 }

@@ -943,4 +943,19 @@ Anulare - continuă descărcarea</value></data>
   <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} recenzii</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>Deja adăugată</value></data>
   <data name="Add_Metacritic" xml:space="preserve"><value>Metacritic {0}</value></data>
+  <data name="Add_PercentPositive" xml:space="preserve"><value>{0}% pozitiv</value></data>
+  <data name="Add_DlcCount" xml:space="preserve"><value>{0} DLC</value></data>
+  <data name="GameMode_SinglePlayer" xml:space="preserve"><value>Single-player</value></data>
+  <data name="GameMode_Multiplayer" xml:space="preserve"><value>Multiplayer</value></data>
+  <data name="GameMode_Coop" xml:space="preserve"><value>Cooperativ</value></data>
+  <data name="GameMode_OnlineCoop" xml:space="preserve"><value>Cooperare online</value></data>
+  <data name="GameMode_SharedSplit" xml:space="preserve"><value>Ecran partajat/divizat</value></data>
+  <data name="GameMode_PvP" xml:space="preserve"><value>PvP</value></data>
+  <data name="GameMode_OnlinePvP" xml:space="preserve"><value>PvP online</value></data>
+  <data name="GameMode_CrossPlatform" xml:space="preserve"><value>Multiplatformă</value></data>
+  <data name="GameMode_MMO" xml:space="preserve"><value>MMO</value></data>
+  <data name="Add_Stat_Playing" xml:space="preserve"><value>jucând acum</value></data>
+  <data name="Add_Stat_Positive" xml:space="preserve"><value>pozitiv</value></data>
+  <data name="Add_Stat_Reviews" xml:space="preserve"><value>recenzii</value></data>
+  <data name="Add_Stat_Metacritic" xml:space="preserve"><value>metacritic</value></data>
 </root>

@@ -943,4 +943,19 @@ Peruuta - jatka lataamista</value></data>
   <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} arvostelua</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>Lisätty jo</value></data>
   <data name="Add_Metacritic" xml:space="preserve"><value>Metakriittinen {0}</value></data>
+  <data name="Add_PercentPositive" xml:space="preserve"><value>{0} % positiivista</value></data>
+  <data name="Add_DlcCount" xml:space="preserve"><value>{0} DLC</value></data>
+  <data name="GameMode_SinglePlayer" xml:space="preserve"><value>Yksinpeli</value></data>
+  <data name="GameMode_Multiplayer" xml:space="preserve"><value>Moninpeli</value></data>
+  <data name="GameMode_Coop" xml:space="preserve"><value>Co-op</value></data>
+  <data name="GameMode_OnlineCoop" xml:space="preserve"><value>Verkko-osuuskunta</value></data>
+  <data name="GameMode_SharedSplit" xml:space="preserve"><value>Jaettu/jaettu näyttö</value></data>
+  <data name="GameMode_PvP" xml:space="preserve"><value>PvP</value></data>
+  <data name="GameMode_OnlinePvP" xml:space="preserve"><value>Online PvP</value></data>
+  <data name="GameMode_CrossPlatform" xml:space="preserve"><value>Cross-platform</value></data>
+  <data name="GameMode_MMO" xml:space="preserve"><value>MMO</value></data>
+  <data name="Add_Stat_Playing" xml:space="preserve"><value>pelaa nyt</value></data>
+  <data name="Add_Stat_Positive" xml:space="preserve"><value>positiivinen</value></data>
+  <data name="Add_Stat_Reviews" xml:space="preserve"><value>arvosteluja</value></data>
+  <data name="Add_Stat_Metacritic" xml:space="preserve"><value>metakriittinen</value></data>
 </root>

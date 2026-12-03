@@ -969,4 +969,19 @@
   <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} تعليق</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>تمت إضافتها بالفعل</value></data>
   <data name="Add_Metacritic" xml:space="preserve"><value>ميتاكريتيك {0}</value></data>
+  <data name="Add_PercentPositive" xml:space="preserve"><value>{0}% إيجابية</value></data>
+  <data name="Add_DlcCount" xml:space="preserve"><value>{0} المحتوى القابل للتنزيل</value></data>
+  <data name="GameMode_SinglePlayer" xml:space="preserve"><value>لاعب واحد</value></data>
+  <data name="GameMode_Multiplayer" xml:space="preserve"><value>متعددة اللاعبين</value></data>
+  <data name="GameMode_Coop" xml:space="preserve"><value>تعاونية</value></data>
+  <data name="GameMode_OnlineCoop" xml:space="preserve"><value>التعاون عبر الإنترنت</value></data>
+  <data name="GameMode_SharedSplit" xml:space="preserve"><value>شاشة مشتركة/مقسمة</value></data>
+  <data name="GameMode_PvP" xml:space="preserve"><value>حماية الأصناف النباتية</value></data>
+  <data name="GameMode_OnlinePvP" xml:space="preserve"><value>حماية الأصناف النباتية عبر الإنترنت</value></data>
+  <data name="GameMode_CrossPlatform" xml:space="preserve"><value>عبر منصة</value></data>
+  <data name="GameMode_MMO" xml:space="preserve"><value>لعبة MMO</value></data>
+  <data name="Add_Stat_Playing" xml:space="preserve"><value>اللعب الآن</value></data>
+  <data name="Add_Stat_Positive" xml:space="preserve"><value>إيجابي</value></data>
+  <data name="Add_Stat_Reviews" xml:space="preserve"><value>مراجعات</value></data>
+  <data name="Add_Stat_Metacritic" xml:space="preserve"><value>ميتاكريتيك</value></data>
 </root>

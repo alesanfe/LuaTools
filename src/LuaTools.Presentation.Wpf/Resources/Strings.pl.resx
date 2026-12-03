@@ -943,4 +943,19 @@ Anuluj - kontynuuj pobieranie</value></data>
   <data name="Add_ReviewsCount" xml:space="preserve"><value>Recenzje: {0:N0}</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>Już dodano</value></data>
   <data name="Add_Metacritic" xml:space="preserve"><value>Metakrytyczny {0}</value></data>
+  <data name="Add_PercentPositive" xml:space="preserve"><value>{0}% pozytywnych</value></data>
+  <data name="Add_DlcCount" xml:space="preserve"><value>{0} DLC</value></data>
+  <data name="GameMode_SinglePlayer" xml:space="preserve"><value>Tryb dla jednego gracza</value></data>
+  <data name="GameMode_Multiplayer" xml:space="preserve"><value>Tryb wieloosobowy</value></data>
+  <data name="GameMode_Coop" xml:space="preserve"><value>Kooperacja</value></data>
+  <data name="GameMode_OnlineCoop" xml:space="preserve"><value>Kooperacja online</value></data>
+  <data name="GameMode_SharedSplit" xml:space="preserve"><value>Udostępniony/podzielony ekran</value></data>
+  <data name="GameMode_PvP" xml:space="preserve"><value>PvP</value></data>
+  <data name="GameMode_OnlinePvP" xml:space="preserve"><value>PvP online</value></data>
+  <data name="GameMode_CrossPlatform" xml:space="preserve"><value>Wieloplatformowy</value></data>
+  <data name="GameMode_MMO" xml:space="preserve"><value>MMO</value></data>
+  <data name="Add_Stat_Playing" xml:space="preserve"><value>gram teraz</value></data>
+  <data name="Add_Stat_Positive" xml:space="preserve"><value>pozytywne</value></data>
+  <data name="Add_Stat_Reviews" xml:space="preserve"><value>recenzje</value></data>
+  <data name="Add_Stat_Metacritic" xml:space="preserve"><value>metakrytyczny</value></data>
 </root>

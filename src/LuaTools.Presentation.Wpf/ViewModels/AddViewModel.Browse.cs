@@ -94,6 +94,21 @@ public sealed partial class AddViewModel : ObservableObject, IDisposable {
         }
     }
 
+    /// <summary>"Larian Studios · Lanzado el Aug 3, 2023" — one meta line, either piece dropped
+    /// when absent. Null when neither exists so the row collapses.</summary>
+    public string? MetaText
+    {
+        get
+        {
+            if (Details is null) return null;
+            var parts = new List<string>(2);
+            if (StudiosText is { } s) parts.Add(s);
+            if (Details.ReleaseDate is { } rd)
+                parts.Add(string.Format(CultureInfo.CurrentCulture, Resources.Strings.Add_Released, rd));
+            return parts.Count == 0 ? null : string.Join(" · ", parts);
+        }
+    }
+
     /// <summary>Live "playing now" count for the card's game — the same keyless endpoint the
     /// Fixes flyout uses. Null until the probe lands (or if it fails) — the row stays hidden.</summary>
     [ObservableProperty]
@@ -107,19 +122,99 @@ public sealed partial class AddViewModel : ObservableObject, IDisposable {
     [ObservableProperty] private bool _luaAlreadyInstalled;
 
     public bool HasDiscount => Details?.DiscountPercent > 0;
+    public bool HasScreenshots => Details?.Screenshots.Count > 0;
+    public bool HasDlcCount => Details?.DlcCount > 0;
+
+    /// <summary>Percentage of positive Steam reviews (store endpoint, keyless). Null until the
+    /// probe lands — the stats row cell stays hidden meanwhile.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasReviewPercent))]
+    private long? _reviewPercentPositive;
+
+    public bool HasReviewPercent => ReviewPercentPositive is not null;
+
+    /// <summary>Latest Steam news for the card's game (title + date, clickable). Empty until the
+    /// keyless probe lands — the section just doesn't render.</summary>
+    public ObservableCollection<NewsRow> News { get; } = [];
+    public bool HasNews => News.Count > 0;
+
+    /// <summary>One news headline as the card renders it — date preformatted, culture-aware.</summary>
+    public sealed record NewsRow(string Title, string? Url, string DateText);
+
+    /// <summary>Gameplay modes as localized chips, from Steam's English category descriptions —
+    /// unknown/niche ones are dropped rather than shown in English. Rebuilt in OnDetailsChanged.</summary>
+    public IReadOnlyList<string> CategoryList => _categoryList;
+    private IReadOnlyList<string> _categoryList = [];
+
+    public bool HasCategories => CategoryList.Count > 0;
+
+    /// <summary>The stat tiles under the description — number over caption, rebuilt as each probe
+    /// lands so they pop in progressively instead of waiting for the slowest.</summary>
+    public ObservableCollection<StatTile> StatTiles { get; } = [];
+    public bool HasStatTiles => StatTiles.Count > 0;
+
+    /// <summary>One stat tile: big number, micro caption ("21.432" / "jugando ahora").</summary>
+    public sealed record StatTile(string Number, string Caption);
+
+    private void RebuildStatTiles()
+    {
+        StatTiles.Clear();
+        if (PlayersNow is { } p)
+            StatTiles.Add(new StatTile(p.ToString("N0", CultureInfo.CurrentCulture), Resources.Strings.Add_Stat_Playing));
+        if (ReviewPercentPositive is { } pct)
+            StatTiles.Add(new StatTile(pct.ToString(CultureInfo.CurrentCulture) + "%", Resources.Strings.Add_Stat_Positive));
+        if (Details?.RecommendationsTotal is { } r)
+            StatTiles.Add(new StatTile(r.ToString("N0", CultureInfo.CurrentCulture), Resources.Strings.Add_Stat_Reviews));
+        if (Details?.Metacritic is { } mc)
+            StatTiles.Add(new StatTile(mc.ToString(CultureInfo.CurrentCulture), Resources.Strings.Add_Stat_Metacritic));
+        if (Details?.DlcCount > 0)
+            StatTiles.Add(new StatTile(Details.DlcCount.ToString(CultureInfo.CurrentCulture), "DLC"));
+        OnPropertyChanged(nameof(HasStatTiles));
+    }
+
+    private static string? LocalizeCategory(string en) => en switch
+    {
+        "Single-player" => Resources.Strings.GameMode_SinglePlayer,
+        "Multi-player" => Resources.Strings.GameMode_Multiplayer,
+        "Co-op" => Resources.Strings.GameMode_Coop,
+        "Online Co-op" => Resources.Strings.GameMode_OnlineCoop,
+        "Shared/Split Screen" or "Shared/Split Screen Co-op" => Resources.Strings.GameMode_SharedSplit,
+        "PvP" => Resources.Strings.GameMode_PvP,
+        "Online PvP" => Resources.Strings.GameMode_OnlinePvP,
+        "Cross-Platform Multiplayer" => Resources.Strings.GameMode_CrossPlatform,
+        "MMO" or "Massively Multiplayer" => Resources.Strings.GameMode_MMO,
+        _ => null,
+    };
 
     /// <summary>Generated-property hook: whenever a different game lands on the card, refresh the
-    /// derived texts, fire the live player probe and re-check the lua-on-disk state. Null clears.</summary>
+    /// derived texts, fire the keyless probes (players / reviews / news) and re-check the
+    /// lua-on-disk state. Null clears everything.</summary>
     partial void OnDetailsChanged(GameDetails? value)
     {
         PlayersNow = null;
+        ReviewPercentPositive = null;
         LuaAlreadyInstalled = false;
+        News.Clear();
+        _categoryList = value?.Categories.Select(LocalizeCategory)
+            .OfType<string>().Distinct(StringComparer.Ordinal).ToList() ?? [];
         OnPropertyChanged(nameof(GenresText));
         OnPropertyChanged(nameof(StudiosText));
+        OnPropertyChanged(nameof(MetaText));
         OnPropertyChanged(nameof(HasDiscount));
+        OnPropertyChanged(nameof(HasScreenshots));
+        OnPropertyChanged(nameof(HasDlcCount));
+        OnPropertyChanged(nameof(CategoryList));
+        OnPropertyChanged(nameof(HasCategories));
+        OnPropertyChanged(nameof(HasNews));
+        RebuildStatTiles();
         if (value is null) return;
         LuaAlreadyInstalled = CheckLuaInstalled(value.AppId);
-        if (_steamApi is not null) _ = LoadPlayersNowAsync(value.AppId);
+        if (_steamApi is not null)
+        {
+            _ = LoadPlayersNowAsync(value.AppId);
+            _ = LoadReviewSummaryAsync(value.AppId);
+            _ = LoadNewsAsync(value.AppId);
+        }
     }
 
     private bool CheckLuaInstalled(long appId)
@@ -139,9 +234,64 @@ public sealed partial class AddViewModel : ObservableObject, IDisposable {
         try
         {
             var players = await _steamApi!.GetCurrentPlayersAsync(appId);
-            if (Details?.AppId == appId) PlayersNow = players; // user may have moved on mid-fetch
+            if (Details?.AppId != appId) return; // user may have moved on mid-fetch
+            PlayersNow = players;
+            RebuildStatTiles();
         }
         catch { /* the live count is a nicety — the row just stays hidden */ }
+    }
+
+    private async Task LoadReviewSummaryAsync(long appId)
+    {
+        try
+        {
+            var summary = await _steamApi!.GetReviewSummaryAsync(appId);
+            if (Details?.AppId != appId || summary?.PercentPositive is not { } pct) return;
+            ReviewPercentPositive = pct;
+            RebuildStatTiles();
+        }
+        catch { /* same — optional stats cell */ }
+    }
+
+    private async Task LoadNewsAsync(long appId)
+    {
+        try
+        {
+            // Over-fetch: GetNewsForApp mixes every regional fan feed into one stream (a Russian
+            // fan group alone can fill the top slots for a Spanish user), and there is no server
+            // language filter — so foreign-script titles are dropped client-side instead.
+            var items = await _steamApi!.GetNewsAsync(appId, 8);
+            if (Details?.AppId != appId || items is null) return;
+            foreach (var n in items.Where(n => !IsForeignScript(n.Title)).Take(3))
+                News.Add(new NewsRow(n.Title, n.Url,
+                    DateTimeOffset.FromUnixTimeSeconds(n.Date).LocalDateTime.ToString(
+                        "d MMM yyyy", CultureInfo.CurrentCulture)));
+            OnPropertyChanged(nameof(HasNews));
+        }
+        catch { /* news is a nicety — the section just stays hidden */ }
+    }
+
+    /// <summary>True when the title is written in a script the UI culture doesn't use — Cyrillic
+    /// for a Spanish/English user, CJK outside zh/ja/ko, etc. Crude but honest: steam feeds are
+    /// per-language fan groups, so a script mismatch is always a language mismatch.</summary>
+    private static bool IsForeignScript(string title)
+    {
+        bool cyrillic = false, cjk = false;
+        foreach (var c in title)
+        {
+            if (c is >= 'Ѐ' and <= 'ӿ') cyrillic = true;
+            else if (c is >= '一' and <= '鿿' or >= '぀' and <= 'ヿ' or >= '가' and <= '힯') cjk = true;
+        }
+        var culture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        return (cyrillic && culture is not ("ru" or "uk" or "bg" or "be" or "sr" or "mk"))
+            || (cjk && culture is not ("zh" or "ja" or "ko"));
+    }
+
+    /// <summary>Open a news item's Steam page in the browser — links never render in-app.</summary>
+    [RelayCommand]
+    private static void OpenNews(NewsRow? item)
+    {
+        if (item?.Url is { Length: > 0 } url) Infrastructure.Platform.SteamService.OpenUrl(url);
     }
 
     [ObservableProperty]

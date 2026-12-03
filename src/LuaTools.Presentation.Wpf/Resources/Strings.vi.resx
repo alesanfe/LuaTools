@@ -943,4 +943,19 @@ Hủy - tiếp tục tải</value></data>
   <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} bài đánh giá</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>Đã thêm</value></data>
   <data name="Add_Metacritic" xml:space="preserve"><value>Metacritic {0}</value></data>
+  <data name="Add_PercentPositive" xml:space="preserve"><value>{0}% tích cực</value></data>
+  <data name="Add_DlcCount" xml:space="preserve"><value>{0} DLC</value></data>
+  <data name="GameMode_SinglePlayer" xml:space="preserve"><value>Người chơi đơn</value></data>
+  <data name="GameMode_Multiplayer" xml:space="preserve"><value>Nhiều người chơi</value></data>
+  <data name="GameMode_Coop" xml:space="preserve"><value>hợp tác</value></data>
+  <data name="GameMode_OnlineCoop" xml:space="preserve"><value>Hợp tác trực tuyến</value></data>
+  <data name="GameMode_SharedSplit" xml:space="preserve"><value>Chia sẻ/chia đôi màn hình</value></data>
+  <data name="GameMode_PvP" xml:space="preserve"><value>PvP</value></data>
+  <data name="GameMode_OnlinePvP" xml:space="preserve"><value>PvP trực tuyến</value></data>
+  <data name="GameMode_CrossPlatform" xml:space="preserve"><value>Đa nền tảng</value></data>
+  <data name="GameMode_MMO" xml:space="preserve"><value>MMO</value></data>
+  <data name="Add_Stat_Playing" xml:space="preserve"><value>đang chơi</value></data>
+  <data name="Add_Stat_Positive" xml:space="preserve"><value>tích cực</value></data>
+  <data name="Add_Stat_Reviews" xml:space="preserve"><value>đánh giá</value></data>
+  <data name="Add_Stat_Metacritic" xml:space="preserve"><value>siêu phê bình</value></data>
 </root>

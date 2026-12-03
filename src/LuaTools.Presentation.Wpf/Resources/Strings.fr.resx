@@ -943,4 +943,19 @@ Annuler - continuer le téléchargement</value></data>
   <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} avis</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>Déjà ajouté</value></data>
   <data name="Add_Metacritic" xml:space="preserve"><value>Métacritique {0}</value></data>
+  <data name="Add_PercentPositive" xml:space="preserve"><value>{0} % de positifs</value></data>
+  <data name="Add_DlcCount" xml:space="preserve"><value>{0} DLC</value></data>
+  <data name="GameMode_SinglePlayer" xml:space="preserve"><value>Un joueur</value></data>
+  <data name="GameMode_Multiplayer" xml:space="preserve"><value>Multijoueur</value></data>
+  <data name="GameMode_Coop" xml:space="preserve"><value>Coopérative</value></data>
+  <data name="GameMode_OnlineCoop" xml:space="preserve"><value>Coopération en ligne</value></data>
+  <data name="GameMode_SharedSplit" xml:space="preserve"><value>Écran partagé/divisé</value></data>
+  <data name="GameMode_PvP" xml:space="preserve"><value>PvP</value></data>
+  <data name="GameMode_OnlinePvP" xml:space="preserve"><value>JcJ en ligne</value></data>
+  <data name="GameMode_CrossPlatform" xml:space="preserve"><value>Multiplateforme</value></data>
+  <data name="GameMode_MMO" xml:space="preserve"><value>MMO</value></data>
+  <data name="Add_Stat_Playing" xml:space="preserve"><value>je joue maintenant</value></data>
+  <data name="Add_Stat_Positive" xml:space="preserve"><value>positif</value></data>
+  <data name="Add_Stat_Reviews" xml:space="preserve"><value>avis</value></data>
+  <data name="Add_Stat_Metacritic" xml:space="preserve"><value>métacritique</value></data>
 </root>

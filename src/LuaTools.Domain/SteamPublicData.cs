@@ -100,6 +100,32 @@ public sealed class SteamOwnedGamesResponse
     }
 }
 
+// ── Review summary (IUserReviewsService/GetAppReviews — keyless WebAPI; replaced the retired
+//    store /appreviews JSON in Oct 2026) ──
+
+public sealed class SteamReviewSummaryResponse
+{
+    [JsonPropertyName("response")] public SteamReviewSummaryBody? Response { get; set; }
+}
+
+public sealed class SteamReviewSummaryBody
+{
+    [JsonPropertyName("query_summary")] public SteamReviewSummary? QuerySummary { get; set; }
+}
+
+/// <summary>Steam's verdict over all reviews. <c>ScoreDesc</c> is "Very Positive"-style in whatever
+/// language was requested — display the computed positive percentage instead (locale-independent).</summary>
+public sealed class SteamReviewSummary
+{
+    [JsonPropertyName("total_positive")] public long TotalPositive { get; set; }
+    [JsonPropertyName("total_negative")] public long TotalNegative { get; set; }
+    [JsonPropertyName("total_reviews")] public long TotalReviews { get; set; }
+
+    /// <summary>Percentage of positive reviews, null when there are none to divide by.</summary>
+    public long? PercentPositive =>
+        TotalReviews > 0 ? (long)Math.Round(100.0 * TotalPositive / TotalReviews) : null;
+}
+
 // ── PCGamingWiki profile (parsed from page wikitext — cargoquery is gated) ──
 
 /// <summary>What a PCGamingWiki game page reports. Fields are strings because wikitext values are

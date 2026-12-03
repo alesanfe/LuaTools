@@ -77,6 +77,20 @@ public sealed class SteamPublicApi : IDisposable
         return data?.Response is { Result: 1 } r ? r.PlayerCount : null;
     }
 
+    /// <summary>Store review verdict — keyless: positive/total counts over every review, all
+    /// languages. Uses IUserReviewsService/GetAppReviews: Valve retired the store's /appreviews
+    /// JSON in Oct 2026 (302 → storefront). Params ride in input_json with numeric enums —
+    /// filter=1 (recent), purchase_type=1 (steam), one review is enough since only the summary
+    /// counts matter. Null on any failure; one tiny call per view.</summary>
+    public async Task<SteamReviewSummary?> GetReviewSummaryAsync(long appId, CancellationToken ct = default)
+    {
+        var input = $"{{\"appid\":{appId},\"filter\":1,\"languages\":[\"all\"],\"purchase_type\":1,\"num_per_page\":1}}";
+        var data = await GetJsonAsync<SteamReviewSummaryResponse>(
+            $"{Base}/IUserReviewsService/GetAppReviews/v1/?input_json={Uri.EscapeDataString(input)}", ct)
+            .ConfigureAwait(false);
+        return data?.Response?.QuerySummary;
+    }
+
     /// <summary>The player's owned library — KEYED (IPlayerService needs the caller's own
     /// steam-webapi key + steamid64; works for the key owner's library regardless of profile
     /// visibility). Null on any failure: the "your games" strip simply doesn't render.</summary>

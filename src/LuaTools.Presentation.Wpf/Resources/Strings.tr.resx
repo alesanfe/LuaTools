@@ -943,4 +943,19 @@ Hayır - durdur ama dosyaları koru
   <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} yorum</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>Zaten eklendi</value></data>
   <data name="Add_Metacritic" xml:space="preserve"><value>Metakritik {0}</value></data>
+  <data name="Add_PercentPositive" xml:space="preserve"><value>%{0} olumlu</value></data>
+  <data name="Add_DlcCount" xml:space="preserve"><value>{0} DLC</value></data>
+  <data name="GameMode_SinglePlayer" xml:space="preserve"><value>Tek oyunculu</value></data>
+  <data name="GameMode_Multiplayer" xml:space="preserve"><value>Çok Oyunculu</value></data>
+  <data name="GameMode_Coop" xml:space="preserve"><value>İşbirliği</value></data>
+  <data name="GameMode_OnlineCoop" xml:space="preserve"><value>Çevrimiçi işbirliği</value></data>
+  <data name="GameMode_SharedSplit" xml:space="preserve"><value>Paylaşılan/bölünmüş ekran</value></data>
+  <data name="GameMode_PvP" xml:space="preserve"><value>PvP</value></data>
+  <data name="GameMode_OnlinePvP" xml:space="preserve"><value>Çevrimiçi PvP</value></data>
+  <data name="GameMode_CrossPlatform" xml:space="preserve"><value>Çapraz platform</value></data>
+  <data name="GameMode_MMO" xml:space="preserve"><value>MMO</value></data>
+  <data name="Add_Stat_Playing" xml:space="preserve"><value>şimdi oynuyorum</value></data>
+  <data name="Add_Stat_Positive" xml:space="preserve"><value>pozitif</value></data>
+  <data name="Add_Stat_Reviews" xml:space="preserve"><value>yorumlar</value></data>
+  <data name="Add_Stat_Metacritic" xml:space="preserve"><value>metakritik</value></data>
 </root>

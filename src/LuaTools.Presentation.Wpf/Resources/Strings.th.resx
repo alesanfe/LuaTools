@@ -943,4 +943,19 @@
   <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} บทวิจารณ์</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>เพิ่มแล้ว</value></data>
   <data name="Add_Metacritic" xml:space="preserve"><value>ริติค {0}</value></data>
+  <data name="Add_PercentPositive" xml:space="preserve"><value>บวก {0}%</value></data>
+  <data name="Add_DlcCount" xml:space="preserve"><value>{0} เนื้อหาดาวน์โหลด</value></data>
+  <data name="GameMode_SinglePlayer" xml:space="preserve"><value>ผู้เล่นคนเดียว</value></data>
+  <data name="GameMode_Multiplayer" xml:space="preserve"><value>ผู้เล่นหลายคน</value></data>
+  <data name="GameMode_Coop" xml:space="preserve"><value>สหกรณ์</value></data>
+  <data name="GameMode_OnlineCoop" xml:space="preserve"><value>สหกรณ์ออนไลน์</value></data>
+  <data name="GameMode_SharedSplit" xml:space="preserve"><value>หน้าจอที่ใช้ร่วมกัน/แยก</value></data>
+  <data name="GameMode_PvP" xml:space="preserve"><value>พีวีพี</value></data>
+  <data name="GameMode_OnlinePvP" xml:space="preserve"><value>พีวีพีออนไลน์</value></data>
+  <data name="GameMode_CrossPlatform" xml:space="preserve"><value>ข้ามแพลตฟอร์ม</value></data>
+  <data name="GameMode_MMO" xml:space="preserve"><value>เกมส์ออนไลน์</value></data>
+  <data name="Add_Stat_Playing" xml:space="preserve"><value>กำลังเล่นอยู่</value></data>
+  <data name="Add_Stat_Positive" xml:space="preserve"><value>บวก</value></data>
+  <data name="Add_Stat_Reviews" xml:space="preserve"><value>ความคิดเห็น</value></data>
+  <data name="Add_Stat_Metacritic" xml:space="preserve"><value>ริติค</value></data>
 </root>

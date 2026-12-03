@@ -943,4 +943,19 @@
   <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} αξιολογήσεις</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>Προστέθηκε ήδη</value></data>
   <data name="Add_Metacritic" xml:space="preserve"><value>Metacritic {0}</value></data>
+  <data name="Add_PercentPositive" xml:space="preserve"><value>{0}% θετικό</value></data>
+  <data name="Add_DlcCount" xml:space="preserve"><value>{0} DLC</value></data>
+  <data name="GameMode_SinglePlayer" xml:space="preserve"><value>Single-player</value></data>
+  <data name="GameMode_Multiplayer" xml:space="preserve"><value>Multiplayer</value></data>
+  <data name="GameMode_Coop" xml:space="preserve"><value>Co-op</value></data>
+  <data name="GameMode_OnlineCoop" xml:space="preserve"><value>Διαδικτυακός συνεταιρισμός</value></data>
+  <data name="GameMode_SharedSplit" xml:space="preserve"><value>Κοινόχρηστη/διαχωρισμένη οθόνη</value></data>
+  <data name="GameMode_PvP" xml:space="preserve"><value>PvP</value></data>
+  <data name="GameMode_OnlinePvP" xml:space="preserve"><value>Διαδικτυακό PvP</value></data>
+  <data name="GameMode_CrossPlatform" xml:space="preserve"><value>Cross-platform</value></data>
+  <data name="GameMode_MMO" xml:space="preserve"><value>MMO</value></data>
+  <data name="Add_Stat_Playing" xml:space="preserve"><value>παίζοντας τώρα</value></data>
+  <data name="Add_Stat_Positive" xml:space="preserve"><value>θετική</value></data>
+  <data name="Add_Stat_Reviews" xml:space="preserve"><value>κριτικές</value></data>
+  <data name="Add_Stat_Metacritic" xml:space="preserve"><value>μετακριτικό</value></data>
 </root>

@@ -943,4 +943,19 @@
   <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} отзывов</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>Уже добавлено</value></data>
   <data name="Add_Metacritic" xml:space="preserve"><value>Метакритик {0}</value></data>
+  <data name="Add_PercentPositive" xml:space="preserve"><value>{0}% положительных результатов</value></data>
+  <data name="Add_DlcCount" xml:space="preserve"><value>{0} дополнение</value></data>
+  <data name="GameMode_SinglePlayer" xml:space="preserve"><value>Одиночная игра</value></data>
+  <data name="GameMode_Multiplayer" xml:space="preserve"><value>Мультиплеер</value></data>
+  <data name="GameMode_Coop" xml:space="preserve"><value>Кооператив</value></data>
+  <data name="GameMode_OnlineCoop" xml:space="preserve"><value>Онлайн-кооператив</value></data>
+  <data name="GameMode_SharedSplit" xml:space="preserve"><value>Общий/разделенный экран</value></data>
+  <data name="GameMode_PvP" xml:space="preserve"><value>ПвП</value></data>
+  <data name="GameMode_OnlinePvP" xml:space="preserve"><value>Онлайн ПвП</value></data>
+  <data name="GameMode_CrossPlatform" xml:space="preserve"><value>Кросс-платформенный</value></data>
+  <data name="GameMode_MMO" xml:space="preserve"><value>ММО</value></data>
+  <data name="Add_Stat_Playing" xml:space="preserve"><value>играю сейчас</value></data>
+  <data name="Add_Stat_Positive" xml:space="preserve"><value>позитивный</value></data>
+  <data name="Add_Stat_Reviews" xml:space="preserve"><value>обзоры</value></data>
+  <data name="Add_Stat_Metacritic" xml:space="preserve"><value>метакритик</value></data>
 </root>

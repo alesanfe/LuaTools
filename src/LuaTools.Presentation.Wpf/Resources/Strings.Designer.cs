@@ -706,6 +706,12 @@ public static class Strings
     public static string Add_ReviewsCount => Get(nameof(Add_ReviewsCount));
     public static string Add_AlreadyAdded => Get(nameof(Add_AlreadyAdded));
     public static string Add_Metacritic => Get(nameof(Add_Metacritic));
+    public static string Add_Stat_Playing => Get(nameof(Add_Stat_Playing));
+    public static string Add_Stat_Positive => Get(nameof(Add_Stat_Positive));
+    public static string Add_Stat_Reviews => Get(nameof(Add_Stat_Reviews));
+    public static string Add_Stat_Metacritic => Get(nameof(Add_Stat_Metacritic));
+    public static string Add_PercentPositive => Get(nameof(Add_PercentPositive));
+    public static string Add_DlcCount => Get(nameof(Add_DlcCount));
     public static string Add_Released => Get(nameof(Add_Released));
     public static string Add_Fetch => Get(nameof(Add_Fetch));
     public static string Add_Checking => Get(nameof(Add_Checking));
@@ -747,6 +753,17 @@ public static class Strings
     public static string Add_FastFetch_Hint => Get(nameof(Add_FastFetch_Hint));
     public static string Add_FastFetch_NoSource => Get(nameof(Add_FastFetch_NoSource));
     public static string Add_FastFetch_Via => Get(nameof(Add_FastFetch_Via));
+
+    // ── GameMode ──
+    public static string GameMode_SinglePlayer => Get(nameof(GameMode_SinglePlayer));
+    public static string GameMode_Multiplayer => Get(nameof(GameMode_Multiplayer));
+    public static string GameMode_Coop => Get(nameof(GameMode_Coop));
+    public static string GameMode_OnlineCoop => Get(nameof(GameMode_OnlineCoop));
+    public static string GameMode_SharedSplit => Get(nameof(GameMode_SharedSplit));
+    public static string GameMode_PvP => Get(nameof(GameMode_PvP));
+    public static string GameMode_OnlinePvP => Get(nameof(GameMode_OnlinePvP));
+    public static string GameMode_CrossPlatform => Get(nameof(GameMode_CrossPlatform));
+    public static string GameMode_MMO => Get(nameof(GameMode_MMO));
 
     // ── Confirm overlay ──
     public static string Confirm_OpenSteamDb => Get(nameof(Confirm_OpenSteamDb));

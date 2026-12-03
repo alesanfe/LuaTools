@@ -172,7 +172,8 @@ public sealed partial class AddViewModel : ObservableObject, IDisposable {
             foreach (var g in local.Where(g => !NonGameAppIds.Contains(g.AppId)
                 && !_hardware.IsBlacklisted(g.AppId) && seen.Add(g.AppId)))
                 LibraryMissing.Add(new FeaturedItem(g.AppId, g.Name,
-                    Infrastructure.Caching.SteamAppInfoCache.GuessHeaderImageUrl(g.AppId)));
+                    Infrastructure.Caching.SteamAppInfoCache.GuessHeaderImageUrl(g.AppId),
+                    LibrarySubtitle(g)));
 
             var key = _settings.KeyFor("steam-webapi");
             var steamId = _steam?.TryGetMostRecentSteamId64();
@@ -192,6 +193,26 @@ public sealed partial class AddViewModel : ObservableObject, IDisposable {
             OnPropertyChanged(nameof(ShowFeatured));
         }
         catch { /* opportunistic strip — failure just leaves it hidden */ }
+    }
+
+    /// <summary>"45 GB · 12 nov 2025" under a library card — install size plus the last-played date,
+    /// both straight from the appmanifest. Either piece drops out when the manifest doesn't carry it
+    /// (size unknown / never played), and both missing means no subtitle at all.</summary>
+    private static string? LibrarySubtitle(Infrastructure.Platform.SteamLibraryService.InstalledGame g)
+    {
+        string? size = g.SizeOnDiskBytes > 0
+            ? string.Format(CultureInfo.CurrentCulture, "{0:0.#} GB", g.SizeOnDiskBytes / (1024.0 * 1024 * 1024))
+            : null;
+        string? played = g.LastPlayedUnix > 0
+            ? DateTimeOffset.FromUnixTimeSeconds(g.LastPlayedUnix).LocalDateTime.ToString("d MMM yyyy", CultureInfo.CurrentCulture)
+            : null;
+        return (size, played) switch
+        {
+            (not null, not null) => $"{size} · {played}",
+            (not null, null) => size,
+            (null, not null) => played,
+            _ => null,
+        };
     }
 
     /// <summary>Fetch the Steam featured strips once (top sellers + new releases). Best-effort: on failure

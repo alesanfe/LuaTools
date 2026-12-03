@@ -29,8 +29,16 @@ public partial class SteamLibraryService(SteamService steam, IFileSystem? fs = n
     [GeneratedRegex(@"""name""\s*""(?<name>[^""]*)""", RegexOptions.IgnoreCase, 500)]
     private static partial Regex NameRegex();
 
-    /// <summary>An installed game, as its appmanifest describes it.</summary>
-    public record InstalledGame(long AppId, string Name, string InstallDir);
+    [GeneratedRegex(@"""SizeOnDisk""\s*""(?<size>\d+)""", RegexOptions.IgnoreCase, 500)]
+    private static partial Regex SizeRegex();
+
+    [GeneratedRegex(@"""LastPlayed""\s*""(?<played>\d+)""", RegexOptions.IgnoreCase, 500)]
+    private static partial Regex LastPlayedRegex();
+
+    /// <summary>An installed game, as its appmanifest describes it. <c>SizeOnDiskBytes</c> and
+    /// <c>LastPlayedUnix</c> are 0 when the manifest doesn't carry them (never played / old format).</summary>
+    public record InstalledGame(long AppId, string Name, string InstallDir,
+        long SizeOnDiskBytes = 0, long LastPlayedUnix = 0);
 
     /// <summary>
     /// Full path to the game's install folder (…\steamapps\common\&lt;installdir&gt;) if it exists on
@@ -123,7 +131,11 @@ public partial class SteamLibraryService(SteamService steam, IFileSystem? fs = n
                     if (!_fs.DirectoryExists(full)) continue;
 
                     var nm = NameRegex().Match(text);
-                    game = new InstalledGame(appId, nm.Success ? nm.Groups["name"].Value : appId.ToString(CultureInfo.InvariantCulture), full);
+                    var sm = SizeRegex().Match(text);
+                    var pm = LastPlayedRegex().Match(text);
+                    long size = sm.Success && long.TryParse(sm.Groups["size"].Value, CultureInfo.InvariantCulture, out long sz) ? sz : 0;
+                    long played = pm.Success && long.TryParse(pm.Groups["played"].Value, CultureInfo.InvariantCulture, out long pl) ? pl : 0;
+                    game = new InstalledGame(appId, nm.Success ? nm.Groups["name"].Value : appId.ToString(CultureInfo.InvariantCulture), full, size, played);
                 }
                 catch { /* unreadable or malformed acf: skip this one, not the whole library */ }
 

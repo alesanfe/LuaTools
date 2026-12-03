@@ -448,6 +448,21 @@
   <data name="Add_ReviewsCount" xml:space="preserve"><value>⟦···· {0:Ñ0} řévíéwš ····⟧</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>⟦···· Áľřéáðý áððéð ····⟧</value></data>
   <data name="Add_Metacritic" xml:space="preserve"><value>⟦···· Méţáçříţíç {0} ····⟧</value></data>
+  <data name="Add_Stat_Playing" xml:space="preserve"><value>⟦··· pľáýíñg ñów ···⟧</value></data>
+  <data name="Add_Stat_Positive" xml:space="preserve"><value>⟦·· póšíţívé ··⟧</value></data>
+  <data name="Add_Stat_Reviews" xml:space="preserve"><value>⟦·· řévíéwš ··⟧</value></data>
+  <data name="Add_Stat_Metacritic" xml:space="preserve"><value>⟦··· méţáçříţíç ···⟧</value></data>
+  <data name="Add_PercentPositive" xml:space="preserve"><value>⟦···· {0}% póšíţívé ····⟧</value></data>
+  <data name="Add_DlcCount" xml:space="preserve"><value>⟦·· {0} ÐĽÇ ··⟧</value></data>
+  <data name="GameMode_SinglePlayer" xml:space="preserve"><value>⟦···· Šíñgľé-pľáýéř ····⟧</value></data>
+  <data name="GameMode_Multiplayer" xml:space="preserve"><value>⟦··· Múľţípľáýéř ···⟧</value></data>
+  <data name="GameMode_Coop" xml:space="preserve"><value>⟦·· Çó-óp ··⟧</value></data>
+  <data name="GameMode_OnlineCoop" xml:space="preserve"><value>⟦···· Óñľíñé çó-óp ····⟧</value></data>
+  <data name="GameMode_SharedSplit" xml:space="preserve"><value>⟦······ Šhářéð/špľíţ šçřééñ ······⟧</value></data>
+  <data name="GameMode_PvP" xml:space="preserve"><value>⟦·· PvP ··⟧</value></data>
+  <data name="GameMode_OnlinePvP" xml:space="preserve"><value>⟦··· Óñľíñé PvP ···⟧</value></data>
+  <data name="GameMode_CrossPlatform" xml:space="preserve"><value>⟦···· Çřóšš-pľáţfóřm ····⟧</value></data>
+  <data name="GameMode_MMO" xml:space="preserve"><value>⟦·· MMÓ ··⟧</value></data>
   <data name="Add_Released" xml:space="preserve"><value>⟦···· Řéľéášéð {0} ····⟧</value></data>
   <data name="Add_Fetch" xml:space="preserve"><value>⟦·· Féţçh ··⟧</value></data>
   <data name="Add_Checking" xml:space="preserve"><value>⟦··· Çhéçkíñg… ···⟧</value></data>

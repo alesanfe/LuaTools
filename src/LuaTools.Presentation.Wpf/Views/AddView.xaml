@@ -57,6 +57,13 @@
                                     local:TrimmedTooltip.Enabled="True"
                                     TextTrimming="CharacterEllipsis"
                                     TextWrapping="Wrap" />
+                                <TextBlock
+                                    Margin="8,-5,8,7"
+                                    FontSize="{StaticResource FontCaption}"
+                                    Foreground="{StaticResource FaintTextBrush}"
+                                    Text="{Binding Subtitle}"
+                                    TextTrimming="CharacterEllipsis"
+                                    Visibility="{Binding Subtitle, Converter={StaticResource NullToCollapsed}}" />
                             </StackPanel>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -283,114 +290,185 @@
                         CornerRadius="{StaticResource RadiusCardInnerTop}">
                         <Image Source="{Binding Details.HeaderImage}" Stretch="UniformToFill"  AutomationProperties.Name="{Binding Details.Name}" />
                     </Border>
+                    <!-- store screenshot strip — thumbnails straight from the cached appdetails blob -->
+                    <ItemsControl
+                        Margin="10,6,10,0"
+                        HorizontalAlignment="Center"
+                        ItemsSource="{Binding Details.Screenshots}"
+                        Visibility="{Binding HasScreenshots, Converter={StaticResource BoolToVis}}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="3,0" CornerRadius="{StaticResource RadiusBadge}" ClipToBounds="True">
+                                    <Image
+                                        Height="62"
+                                        Source="{Binding}"
+                                        Stretch="UniformToFill" />
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
                     <StackPanel Margin="12,8,12,10">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock
-                                Style="{StaticResource DialogTitle}"
-                                local:TrimmedTooltip.Enabled="True"
-                                Text="{Binding Details.Name}"
-                                TextTrimming="CharacterEllipsis" />
-                            <Border
-                                Margin="8,0,0,0"
-                                Padding="6,1.5"
-                                VerticalAlignment="Center"
-                                Background="{StaticResource AccentTint26Brush}"
-                                BorderBrush="{StaticResource AccentTint40Brush}"
-                                BorderThickness="1"
-                                CornerRadius="{StaticResource RadiusBadge}"
-                                Visibility="{Binding Details.IsDlc, Converter={StaticResource BoolToVis}}">
+                        <!-- title row: name + DLC chip left, price right-aligned -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom">
                                 <TextBlock
+                                    Style="{StaticResource DialogTitle}"
+                                    local:TrimmedTooltip.Enabled="True"
+                                    Text="{Binding Details.Name}"
+                                    TextTrimming="CharacterEllipsis" />
+                                <Border
+                                    Margin="8,0,0,0"
+                                    Padding="6,1.5"
+                                    VerticalAlignment="Center"
+                                    Background="{StaticResource AccentTint26Brush}"
+                                    BorderBrush="{StaticResource AccentTint40Brush}"
+                                    BorderThickness="1"
+                                    CornerRadius="{StaticResource RadiusBadge}"
+                                    Visibility="{Binding Details.IsDlc, Converter={StaticResource BoolToVis}}">
+                                    <TextBlock
+                                        FontSize="{StaticResource FontCaption}"
+                                        FontWeight="SemiBold"
+                                        Foreground="{StaticResource AccentBrush}"
+                                        Text="{x:Static res:Strings.Tag_Dlc}" />
+                                </Border>
+                            </StackPanel>
+                            <StackPanel
+                                Grid.Column="1"
+                                HorizontalAlignment="Right"
+                                Orientation="Horizontal"
+                                VerticalAlignment="Bottom">
+                                <TextBlock
+                                    Margin="0,0,6,2"
+                                    VerticalAlignment="Bottom"
                                     FontSize="{StaticResource FontCaption}"
+                                    Foreground="{StaticResource FaintTextBrush}"
+                                    Text="{Binding Details.InitialPriceText}"
+                                    TextDecorations="Strikethrough"
+                                    Visibility="{Binding Details.InitialPriceText, Converter={StaticResource NullToCollapsed}}" />
+                                <TextBlock
+                                    FontSize="15"
                                     FontWeight="SemiBold"
-                                    Foreground="{StaticResource AccentBrush}"
-                                    Text="{x:Static res:Strings.Tag_Dlc}" />
-                            </Border>
-                        </StackPanel>
+                                    Text="{Binding Details.PriceText}"
+                                    Visibility="{Binding Details.PriceText, Converter={StaticResource NullToCollapsed}}" />
+                                <Border
+                                    Margin="6,0,0,0"
+                                    Padding="5,1"
+                                    VerticalAlignment="Center"
+                                    Background="{StaticResource AccentTint26Brush}"
+                                    BorderBrush="{StaticResource AccentTint40Brush}"
+                                    BorderThickness="1"
+                                    CornerRadius="{StaticResource RadiusBadge}"
+                                    Visibility="{Binding HasDiscount, Converter={StaticResource BoolToVis}}">
+                                    <TextBlock
+                                        FontSize="{StaticResource FontCaption}"
+                                        FontWeight="SemiBold"
+                                        Foreground="{StaticResource AccentBrush}"
+                                        Text="{Binding Details.DiscountPercent, StringFormat=-{0}%}" />
+                                </Border>
+                                <TextBlock
+                                    FontSize="15"
+                                    FontWeight="SemiBold"
+                                    Foreground="{StaticResource SuccessBrush}"
+                                    Text="{x:Static res:Strings.Manage_Opt_Free}"
+                                    Visibility="{Binding Details.IsFree, Converter={StaticResource BoolToVis}}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- meta line: studio · release — one caption row instead of two stacked -->
                         <TextBlock
                             Margin="0,3,0,0"
-                            Style="{StaticResource CaptionText}">
+                            Style="{StaticResource CaptionText}"
+                            Text="{Binding MetaText, Mode=OneWay}"
+                            Visibility="{Binding MetaText, Converter={StaticResource NullToCollapsed}}" />
+                        <TextBlock
+                            Style="{StaticResource CaptionText}"
+                            Foreground="{StaticResource FaintTextBrush}">
                             <Run Text="{Binding Details.AppId, Mode=OneWay}" />
                             <Run Text=" · " />
                             <Run Text="{Binding GenresText, Mode=OneWay}" />
                         </TextBlock>
-                        <TextBlock
-                            FontSize="{StaticResource FontSmall}"
-                            Foreground="{StaticResource FaintTextBrush}"
-                            Text="{Binding Details.ReleaseDate, StringFormat={x:Static res:Strings.Add_Released}}"
-                            Visibility="{Binding Details.ReleaseDate, Converter={StaticResource NullToCollapsed}}" />
-                        <TextBlock
-                            Style="{StaticResource CaptionText}"
-                            Text="{Binding StudiosText, Mode=OneWay}"
-                            Visibility="{Binding StudiosText, Converter={StaticResource NullToCollapsed}}" />
-                        <TextBlock
+
+                        <!-- gameplay-mode chips -->
+                        <ItemsControl
                             Margin="0,6,0,0"
+                            ItemsSource="{Binding CategoryList}"
+                            Visibility="{Binding HasCategories, Converter={StaticResource BoolToVis}}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border
+                                        Margin="0,0,5,4"
+                                        Padding="6,1.5"
+                                        Background="{StaticResource AccentTint26Brush}"
+                                        BorderBrush="{StaticResource AccentTint40Brush}"
+                                        BorderThickness="1"
+                                        CornerRadius="{StaticResource RadiusBadge}">
+                                        <TextBlock
+                                            FontSize="{StaticResource FontCaption}"
+                                            Foreground="{StaticResource AccentBrush}"
+                                            Text="{Binding}" />
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock
+                            Margin="0,4,0,0"
                             FontSize="{StaticResource FontSmall}"
                             Foreground="{StaticResource MutedTextBrush}"
                             Text="{Binding Details.ShortDescription}"
                             TextWrapping="Wrap"
                             Visibility="{Binding Details.ShortDescription, Converter={StaticResource NullToCollapsed}}" />
 
-                        <!-- live stats row: players now · reviews · metacritic -->
-                        <StackPanel
-                            Margin="0,7,0,0"
-                            Orientation="Horizontal">
-                            <TextBlock
-                                FontSize="{StaticResource FontCaption}"
-                                Foreground="{StaticResource SuccessBrush}"
-                                Text="{Binding PlayersNow, StringFormat={x:Static res:Strings.GameInfo_Players}}"
-                                Visibility="{Binding HasPlayersNow, Converter={StaticResource BoolToVis}}" />
-                            <TextBlock
-                                Margin="10,0,0,0"
-                                FontSize="{StaticResource FontCaption}"
-                                Foreground="{StaticResource FaintTextBrush}"
-                                Text="{Binding Details.RecommendationsTotal, StringFormat={x:Static res:Strings.Add_ReviewsCount}}"
-                                Visibility="{Binding Details.RecommendationsTotal, Converter={StaticResource NullToCollapsed}}" />
-                            <TextBlock
-                                Margin="10,0,0,0"
-                                FontSize="{StaticResource FontCaption}"
-                                Foreground="{StaticResource FaintTextBrush}"
-                                Text="{Binding Details.Metacritic, StringFormat={x:Static res:Strings.Add_Metacritic}}"
-                                Visibility="{Binding Details.Metacritic, Converter={StaticResource NullToCollapsed}}" />
-                        </StackPanel>
-
-                        <!-- price row: final + struck-through original + discount / free -->
-                        <StackPanel
-                            Margin="0,5,0,0"
-                            Orientation="Horizontal">
-                            <TextBlock
-                                FontSize="{StaticResource FontSmall}"
-                                FontWeight="SemiBold"
-                                Text="{Binding Details.PriceText}"
-                                Visibility="{Binding Details.PriceText, Converter={StaticResource NullToCollapsed}}" />
-                            <TextBlock
-                                Margin="6,0,0,0"
-                                FontSize="{StaticResource FontCaption}"
-                                Foreground="{StaticResource FaintTextBrush}"
-                                Text="{Binding Details.InitialPriceText}"
-                                TextDecorations="Strikethrough"
-                                Visibility="{Binding Details.InitialPriceText, Converter={StaticResource NullToCollapsed}}" />
-                            <Border
-                                Margin="6,0,0,0"
-                                Padding="5,1"
-                                VerticalAlignment="Center"
-                                Background="{StaticResource AccentTint26Brush}"
-                                BorderBrush="{StaticResource AccentTint40Brush}"
-                                BorderThickness="1"
-                                CornerRadius="{StaticResource RadiusBadge}"
-                                Visibility="{Binding HasDiscount, Converter={StaticResource BoolToVis}}">
-                                <TextBlock
-                                    FontSize="{StaticResource FontCaption}"
-                                    FontWeight="SemiBold"
-                                    Foreground="{StaticResource AccentBrush}"
-                                    Text="{Binding Details.DiscountPercent, StringFormat=-{0}%}" />
-                            </Border>
-                            <TextBlock
-                                FontSize="{StaticResource FontSmall}"
-                                FontWeight="SemiBold"
-                                Foreground="{StaticResource SuccessBrush}"
-                                Text="{x:Static res:Strings.Manage_Opt_Free}"
-                                Visibility="{Binding Details.IsFree, Converter={StaticResource BoolToVis}}" />
-                        </StackPanel>
+                        <!-- stat tiles: number over caption, pop in as probes land -->
+                        <ItemsControl
+                            Margin="0,8,0,0"
+                            ItemsSource="{Binding StatTiles}"
+                            Visibility="{Binding HasStatTiles, Converter={StaticResource BoolToVis}}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border
+                                        Margin="0,0,6,4"
+                                        Padding="10,5"
+                                        MinWidth="84"
+                                        Background="{StaticResource WhiteTint1ABrush}"
+                                        BorderBrush="{StaticResource SubtleBorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="{StaticResource RadiusBadge}">
+                                        <StackPanel>
+                                            <TextBlock
+                                                HorizontalAlignment="Center"
+                                                FontSize="13"
+                                                FontWeight="SemiBold"
+                                                Text="{Binding Number}" />
+                                            <TextBlock
+                                                HorizontalAlignment="Center"
+                                                FontSize="{StaticResource FontCaption}"
+                                                Foreground="{StaticResource FaintTextBrush}"
+                                                Text="{Binding Caption}" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
 
                         <!-- already-added chip: warns before re-downloading something on disk -->
                         <Border
@@ -408,6 +486,51 @@
                                 Foreground="{StaticResource SuccessBrush}"
                                 Text="{x:Static res:Strings.Add_AlreadyAdded}" />
                         </Border>
+
+                        <!-- latest news — keyless GetNewsForApp; rows open the Steam page -->
+                        <TextBlock
+                            Margin="0,9,0,0"
+                            Style="{StaticResource MutedBodyText}"
+                            Text="{x:Static res:Strings.GameInfo_News}"
+                            Visibility="{Binding HasNews, Converter={StaticResource BoolToVis}}" />
+                        <ItemsControl
+                            ItemsSource="{Binding News}"
+                            Visibility="{Binding HasNews, Converter={StaticResource BoolToVis}}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button
+                                        Margin="0,3,0,0"
+                                        Padding="0"
+                                        HorizontalContentAlignment="Stretch"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        Command="{Binding DataContext.OpenNewsCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                        CommandParameter="{Binding}"
+                                        Cursor="Hand"
+                                        ToolTip="{Binding Title}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock
+                                                VerticalAlignment="Center"
+                                                FontSize="{StaticResource FontSmall}"
+                                                Foreground="{StaticResource AccentBrush}"
+                                                Text="{Binding Title}"
+                                                TextTrimming="CharacterEllipsis" />
+                                            <TextBlock
+                                                Grid.Column="1"
+                                                Margin="10,0,0,0"
+                                                VerticalAlignment="Center"
+                                                FontSize="{StaticResource FontCaption}"
+                                                Foreground="{StaticResource FaintTextBrush}"
+                                                Text="{Binding DateText}" />
+                                        </Grid>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
                     </StackPanel>
                 </StackPanel>
             </Border>
