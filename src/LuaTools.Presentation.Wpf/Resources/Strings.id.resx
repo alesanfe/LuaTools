@@ -939,4 +939,8 @@ Batal - lanjutkan mengunduh</value></data>
   <data name="Err_Validation" xml:space="preserve"><value>Masukannya tidak diterima. Periksa nilainya dan coba lagi.</value></data>
   <data name="Err_Io" xml:space="preserve"><value>Operasi file gagal — periksa izin dan ruang disk yang tersedia.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Ada yang tidak beres.</value></data>
+  <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Game Anda yang belum ditambahkan</value></data>
+  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} ulasan</value></data>
+  <data name="Add_AlreadyAdded" xml:space="preserve"><value>Sudah ditambahkan</value></data>
+  <data name="Add_Metacritic" xml:space="preserve"><value>Metakritik {0}</value></data>
 </root>

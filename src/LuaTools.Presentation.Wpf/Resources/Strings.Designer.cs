@@ -703,6 +703,9 @@ public static class Strings
     public static string Add_Featured_TopSellers => Get(nameof(Add_Featured_TopSellers));
     public static string Add_Featured_NewReleases => Get(nameof(Add_Featured_NewReleases));
     public static string Add_Featured_YourLibrary => Get(nameof(Add_Featured_YourLibrary));
+    public static string Add_ReviewsCount => Get(nameof(Add_ReviewsCount));
+    public static string Add_AlreadyAdded => Get(nameof(Add_AlreadyAdded));
+    public static string Add_Metacritic => Get(nameof(Add_Metacritic));
     public static string Add_Released => Get(nameof(Add_Released));
     public static string Add_Fetch => Get(nameof(Add_Fetch));
     public static string Add_Checking => Get(nameof(Add_Checking));

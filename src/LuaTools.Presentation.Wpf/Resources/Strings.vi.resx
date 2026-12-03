@@ -939,4 +939,8 @@ Hủy - tiếp tục tải</value></data>
   <data name="Err_Validation" xml:space="preserve"><value>Đầu vào không được chấp nhận. Hãy kiểm tra các giá trị và thử lại.</value></data>
   <data name="Err_Io" xml:space="preserve"><value>Thao tác với tệp không thành công - kiểm tra quyền và dung lượng đĩa trống.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Đã xảy ra lỗi.</value></data>
+  <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Trò chơi chưa được thêm của bạn</value></data>
+  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} bài đánh giá</value></data>
+  <data name="Add_AlreadyAdded" xml:space="preserve"><value>Đã thêm</value></data>
+  <data name="Add_Metacritic" xml:space="preserve"><value>Metacritic {0}</value></data>
 </root>

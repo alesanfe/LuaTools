@@ -939,4 +939,8 @@ Zrušit - pokračovat ve stahování</value></data>
   <data name="Err_Validation" xml:space="preserve"><value>Vstup nebyl přijat. Zkontrolujte hodnoty a zkuste to znovu.</value></data>
   <data name="Err_Io" xml:space="preserve"><value>Operace se souborem se nezdařila – zkontrolujte oprávnění a dostupné místo na disku.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Něco se pokazilo.</value></data>
+  <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Vaše nepřidané hry</value></data>
+  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} recenzí</value></data>
+  <data name="Add_AlreadyAdded" xml:space="preserve"><value>Již přidáno</value></data>
+  <data name="Add_Metacritic" xml:space="preserve"><value>Metacritic {0}</value></data>
 </root>

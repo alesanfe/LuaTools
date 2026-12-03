@@ -939,4 +939,8 @@
   <data name="Err_Validation" xml:space="preserve"><value>Въведеното не беше прието. Проверете стойностите и опитайте отново.</value></data>
   <data name="Err_Io" xml:space="preserve"><value>Неуспешна файлова операция — проверете разрешенията и наличното дисково пространство.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Нещо се обърка.</value></data>
+  <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Вашите недобавени игри</value></data>
+  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} отзива</value></data>
+  <data name="Add_AlreadyAdded" xml:space="preserve"><value>Вече е добавено</value></data>
+  <data name="Add_Metacritic" xml:space="preserve"><value>Metacritic {0}</value></data>
 </root>

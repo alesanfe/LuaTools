@@ -939,4 +939,8 @@
   <data name="Err_Validation" xml:space="preserve"><value>Вхід не прийнято. Перевірте значення та повторіть спробу.</value></data>
   <data name="Err_Io" xml:space="preserve"><value>Не вдалося виконати операцію з файлом — перевірте дозволи та доступний простір на диску.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Щось пішло не так.</value></data>
+  <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Ваші недодані ігри</value></data>
+  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} відгуків</value></data>
+  <data name="Add_AlreadyAdded" xml:space="preserve"><value>Вже додано</value></data>
+  <data name="Add_Metacritic" xml:space="preserve"><value>Metacritic {0}</value></data>
 </root>

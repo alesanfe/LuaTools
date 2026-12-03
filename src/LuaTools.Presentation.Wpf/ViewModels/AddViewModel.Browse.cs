@@ -79,6 +79,71 @@ public sealed partial class AddViewModel : ObservableObject, IDisposable {
     public bool HasDetails => Details is not null;
     public string GenresText => Details is null ? "" : string.Join(", ", Details.Genres);
 
+    /// <summary>"Larian Studios" or "dev / publisher" when they differ. Null when neither —
+    /// the card's visibility binding collapses it.</summary>
+    public string? StudiosText
+    {
+        get
+        {
+            if (Details is null) return null;
+            var devs = string.Join(", ", Details.Developers);
+            var pubs = string.Join(", ", Details.Publishers);
+            if (devs.Length == 0) return pubs.Length == 0 ? null : pubs;
+            if (pubs.Length == 0 || string.Equals(pubs, devs, StringComparison.Ordinal)) return devs;
+            return $"{devs} / {pubs}";
+        }
+    }
+
+    /// <summary>Live "playing now" count for the card's game — the same keyless endpoint the
+    /// Fixes flyout uses. Null until the probe lands (or if it fails) — the row stays hidden.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasPlayersNow))]
+    private long? _playersNow;
+
+    public bool HasPlayersNow => PlayersNow is not null;
+
+    /// <summary>A lua for this appid already sits in stplug-in — the card warns before the user
+    /// re-downloads something they have (the overwrite confirm only fires at install time).</summary>
+    [ObservableProperty] private bool _luaAlreadyInstalled;
+
+    public bool HasDiscount => Details?.DiscountPercent > 0;
+
+    /// <summary>Generated-property hook: whenever a different game lands on the card, refresh the
+    /// derived texts, fire the live player probe and re-check the lua-on-disk state. Null clears.</summary>
+    partial void OnDetailsChanged(GameDetails? value)
+    {
+        PlayersNow = null;
+        LuaAlreadyInstalled = false;
+        OnPropertyChanged(nameof(GenresText));
+        OnPropertyChanged(nameof(StudiosText));
+        OnPropertyChanged(nameof(HasDiscount));
+        if (value is null) return;
+        LuaAlreadyInstalled = CheckLuaInstalled(value.AppId);
+        if (_steamApi is not null) _ = LoadPlayersNowAsync(value.AppId);
+    }
+
+    private bool CheckLuaInstalled(long appId)
+    {
+        try
+        {
+            var dir = _steam?.StPlugInDir;
+            return dir is not null
+                && _fs.FileExists(System.IO.Path.Combine(dir,
+                    appId.ToString(CultureInfo.InvariantCulture) + ".lua"));
+        }
+        catch { return false; }
+    }
+
+    private async Task LoadPlayersNowAsync(long appId)
+    {
+        try
+        {
+            var players = await _steamApi!.GetCurrentPlayersAsync(appId);
+            if (Details?.AppId == appId) PlayersNow = players; // user may have moved on mid-fetch
+        }
+        catch { /* the live count is a nicety — the row just stays hidden */ }
+    }
+
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(FetchCommand))]
     private bool _isChecking;

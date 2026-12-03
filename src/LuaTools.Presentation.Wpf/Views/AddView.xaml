@@ -318,6 +318,96 @@
                             Foreground="{StaticResource FaintTextBrush}"
                             Text="{Binding Details.ReleaseDate, StringFormat={x:Static res:Strings.Add_Released}}"
                             Visibility="{Binding Details.ReleaseDate, Converter={StaticResource NullToCollapsed}}" />
+                        <TextBlock
+                            Style="{StaticResource CaptionText}"
+                            Text="{Binding StudiosText, Mode=OneWay}"
+                            Visibility="{Binding StudiosText, Converter={StaticResource NullToCollapsed}}" />
+                        <TextBlock
+                            Margin="0,6,0,0"
+                            FontSize="{StaticResource FontSmall}"
+                            Foreground="{StaticResource MutedTextBrush}"
+                            Text="{Binding Details.ShortDescription}"
+                            TextWrapping="Wrap"
+                            Visibility="{Binding Details.ShortDescription, Converter={StaticResource NullToCollapsed}}" />
+
+                        <!-- live stats row: players now · reviews · metacritic -->
+                        <StackPanel
+                            Margin="0,7,0,0"
+                            Orientation="Horizontal">
+                            <TextBlock
+                                FontSize="{StaticResource FontCaption}"
+                                Foreground="{StaticResource SuccessBrush}"
+                                Text="{Binding PlayersNow, StringFormat={x:Static res:Strings.GameInfo_Players}}"
+                                Visibility="{Binding HasPlayersNow, Converter={StaticResource BoolToVis}}" />
+                            <TextBlock
+                                Margin="10,0,0,0"
+                                FontSize="{StaticResource FontCaption}"
+                                Foreground="{StaticResource FaintTextBrush}"
+                                Text="{Binding Details.RecommendationsTotal, StringFormat={x:Static res:Strings.Add_ReviewsCount}}"
+                                Visibility="{Binding Details.RecommendationsTotal, Converter={StaticResource NullToCollapsed}}" />
+                            <TextBlock
+                                Margin="10,0,0,0"
+                                FontSize="{StaticResource FontCaption}"
+                                Foreground="{StaticResource FaintTextBrush}"
+                                Text="{Binding Details.Metacritic, StringFormat={x:Static res:Strings.Add_Metacritic}}"
+                                Visibility="{Binding Details.Metacritic, Converter={StaticResource NullToCollapsed}}" />
+                        </StackPanel>
+
+                        <!-- price row: final + struck-through original + discount / free -->
+                        <StackPanel
+                            Margin="0,5,0,0"
+                            Orientation="Horizontal">
+                            <TextBlock
+                                FontSize="{StaticResource FontSmall}"
+                                FontWeight="SemiBold"
+                                Text="{Binding Details.PriceText}"
+                                Visibility="{Binding Details.PriceText, Converter={StaticResource NullToCollapsed}}" />
+                            <TextBlock
+                                Margin="6,0,0,0"
+                                FontSize="{StaticResource FontCaption}"
+                                Foreground="{StaticResource FaintTextBrush}"
+                                Text="{Binding Details.InitialPriceText}"
+                                TextDecorations="Strikethrough"
+                                Visibility="{Binding Details.InitialPriceText, Converter={StaticResource NullToCollapsed}}" />
+                            <Border
+                                Margin="6,0,0,0"
+                                Padding="5,1"
+                                VerticalAlignment="Center"
+                                Background="{StaticResource AccentTint26Brush}"
+                                BorderBrush="{StaticResource AccentTint40Brush}"
+                                BorderThickness="1"
+                                CornerRadius="{StaticResource RadiusBadge}"
+                                Visibility="{Binding HasDiscount, Converter={StaticResource BoolToVis}}">
+                                <TextBlock
+                                    FontSize="{StaticResource FontCaption}"
+                                    FontWeight="SemiBold"
+                                    Foreground="{StaticResource AccentBrush}"
+                                    Text="{Binding Details.DiscountPercent, StringFormat=-{0}%}" />
+                            </Border>
+                            <TextBlock
+                                FontSize="{StaticResource FontSmall}"
+                                FontWeight="SemiBold"
+                                Foreground="{StaticResource SuccessBrush}"
+                                Text="{x:Static res:Strings.Manage_Opt_Free}"
+                                Visibility="{Binding Details.IsFree, Converter={StaticResource BoolToVis}}" />
+                        </StackPanel>
+
+                        <!-- already-added chip: warns before re-downloading something on disk -->
+                        <Border
+                            Margin="0,7,0,0"
+                            Padding="8,3"
+                            HorizontalAlignment="Left"
+                            Background="{StaticResource SuccessCardMutedBgBrush}"
+                            BorderBrush="{StaticResource SuccessBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource RadiusBadge}"
+                            Visibility="{Binding LuaAlreadyInstalled, Converter={StaticResource BoolToVis}}">
+                            <TextBlock
+                                FontSize="{StaticResource FontCaption}"
+                                FontWeight="SemiBold"
+                                Foreground="{StaticResource SuccessBrush}"
+                                Text="{x:Static res:Strings.Add_AlreadyAdded}" />
+                        </Border>
                     </StackPanel>
                 </StackPanel>
             </Border>

@@ -965,4 +965,8 @@
   <data name="Err_Validation" xml:space="preserve"><value>لم يتم قبول الإدخال. تحقق من القيم وحاول مرة أخرى.</value></data>
   <data name="Err_Io" xml:space="preserve"><value>فشلت عملية الملف — تحقق من الأذونات ومساحة القرص المتوفرة.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>حدث خطأ ما.</value></data>
+  <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>ألعابك غير المضافة</value></data>
+  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} تعليق</value></data>
+  <data name="Add_AlreadyAdded" xml:space="preserve"><value>تمت إضافتها بالفعل</value></data>
+  <data name="Add_Metacritic" xml:space="preserve"><value>ميتاكريتيك {0}</value></data>
 </root>

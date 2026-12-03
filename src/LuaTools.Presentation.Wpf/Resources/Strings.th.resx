@@ -939,4 +939,8 @@
   <data name="Err_Validation" xml:space="preserve"><value>ข้อมูลเข้าไม่ได้รับการยอมรับ ตรวจสอบค่าแล้วลองอีกครั้ง</value></data>
   <data name="Err_Io" xml:space="preserve"><value>การดำเนินการไฟล์ล้มเหลว — ตรวจสอบสิทธิ์และพื้นที่ว่างในดิสก์</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>มีบางอย่างผิดพลาด</value></data>
+  <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>เกมที่ยังไม่ได้เพิ่มของคุณ</value></data>
+  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} บทวิจารณ์</value></data>
+  <data name="Add_AlreadyAdded" xml:space="preserve"><value>เพิ่มแล้ว</value></data>
+  <data name="Add_Metacritic" xml:space="preserve"><value>ริติค {0}</value></data>
 </root>

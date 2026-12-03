@@ -939,4 +939,8 @@ Cancelar - continuar a transferir</value></data>
   <data name="Err_Validation" xml:space="preserve"><value>A entrada não foi aceite. Verifique os valores e tente novamente.</value></data>
   <data name="Err_Io" xml:space="preserve"><value>Uma operação de ficheiro falhou — verifique as permissões e o espaço disponível em disco.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Algo correu mal.</value></data>
+  <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Os seus jogos não adicionados</value></data>
+  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} avaliações</value></data>
+  <data name="Add_AlreadyAdded" xml:space="preserve"><value>Já adicionado</value></data>
+  <data name="Add_Metacritic" xml:space="preserve"><value>Metacrítico {0}</value></data>
 </root>

@@ -939,4 +939,8 @@ Annuleren - doorgaan met downloaden</value></data>
   <data name="Err_Validation" xml:space="preserve"><value>De invoer is niet geaccepteerd. Controleer de waarden en probeer het opnieuw.</value></data>
   <data name="Err_Io" xml:space="preserve"><value>Een bestandsbewerking is mislukt. Controleer de machtigingen en beschikbare schijfruimte.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Er is iets misgegaan.</value></data>
+  <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Je niet-toegevoegde games</value></data>
+  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} recensies</value></data>
+  <data name="Add_AlreadyAdded" xml:space="preserve"><value>Al toegevoegd</value></data>
+  <data name="Add_Metacritic" xml:space="preserve"><value>Metacritisch {0}</value></data>
 </root>

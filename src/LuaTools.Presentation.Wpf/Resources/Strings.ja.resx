@@ -939,4 +939,8 @@ Steam\config\stplug-in から .lua ファイルを削除します。</value></da
   <data name="Err_Validation" xml:space="preserve"><value>入力は受け付けられませんでした。値を確認して再試行してください。</value></data>
   <data name="Err_Io" xml:space="preserve"><value>ファイル操作が失敗しました - 権限と利用可能なディスク容量を確認してください。</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>何か問題が発生しました。</value></data>
+  <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>追加されていないゲーム</value></data>
+  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} のレビュー</value></data>
+  <data name="Add_AlreadyAdded" xml:space="preserve"><value>すでに追加されています</value></data>
+  <data name="Add_Metacritic" xml:space="preserve"><value>メタクリティック {0}</value></data>
 </root>

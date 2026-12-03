@@ -939,4 +939,8 @@
   <data name="Err_Validation" xml:space="preserve"><value>Ввод не был принят. Проверьте значения и повторите попытку.</value></data>
   <data name="Err_Io" xml:space="preserve"><value>Не удалось выполнить файловую операцию — проверьте разрешения и доступное место на диске.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Что-то пошло не так.</value></data>
+  <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Ваши недобавленные игры</value></data>
+  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} отзывов</value></data>
+  <data name="Add_AlreadyAdded" xml:space="preserve"><value>Уже добавлено</value></data>
+  <data name="Add_Metacritic" xml:space="preserve"><value>Метакритик {0}</value></data>
 </root>

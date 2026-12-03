@@ -939,4 +939,8 @@ Mégse - letöltés folytatása</value></data>
   <data name="Err_Validation" xml:space="preserve"><value>A bevitelt nem fogadták el. Ellenőrizze az értékeket, és próbálja újra.</value></data>
   <data name="Err_Io" xml:space="preserve"><value>A fájlművelet meghiúsult – ellenőrizze az engedélyeket és a szabad lemezterületet.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Valami elromlott.</value></data>
+  <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>A hozzáadatlan játékaid</value></data>
+  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} vélemény</value></data>
+  <data name="Add_AlreadyAdded" xml:space="preserve"><value>Már hozzáadva</value></data>
+  <data name="Add_Metacritic" xml:space="preserve"><value>Metakritikus {0}</value></data>
 </root>

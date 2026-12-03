@@ -939,4 +939,8 @@ Annuller - fortsæt download</value></data>
   <data name="Err_Validation" xml:space="preserve"><value>Inputtet blev ikke accepteret. Tjek værdierne og prøv igen.</value></data>
   <data name="Err_Io" xml:space="preserve"><value>En filhandling mislykkedes — kontroller tilladelser og ledig diskplads.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Noget gik galt.</value></data>
+  <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Dine ikke-tilføjede spil</value></data>
+  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} anmeldelser</value></data>
+  <data name="Add_AlreadyAdded" xml:space="preserve"><value>Allerede tilføjet</value></data>
+  <data name="Add_Metacritic" xml:space="preserve"><value>Metakritisk {0}</value></data>
 </root>

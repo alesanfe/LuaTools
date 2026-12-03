@@ -939,4 +939,8 @@
   <data name="Err_Validation" xml:space="preserve"><value>Η εισαγωγή δεν έγινε αποδεκτή. Ελέγξτε τις τιμές και δοκιμάστε ξανά.</value></data>
   <data name="Err_Io" xml:space="preserve"><value>Μια λειτουργία αρχείου απέτυχε — ελέγξτε τα δικαιώματα και τον διαθέσιμο χώρο στο δίσκο.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Κάτι πήγε στραβά.</value></data>
+  <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Τα παιχνίδια που δεν έχουν προστεθεί</value></data>
+  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} αξιολογήσεις</value></data>
+  <data name="Add_AlreadyAdded" xml:space="preserve"><value>Προστέθηκε ήδη</value></data>
+  <data name="Add_Metacritic" xml:space="preserve"><value>Metacritic {0}</value></data>
 </root>

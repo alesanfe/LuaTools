@@ -939,4 +939,8 @@ Peruuta - jatka lataamista</value></data>
   <data name="Err_Validation" xml:space="preserve"><value>Syöttöä ei hyväksytty. Tarkista arvot ja yritä uudelleen.</value></data>
   <data name="Err_Io" xml:space="preserve"><value>Tiedostotoiminto epäonnistui – tarkista käyttöoikeudet ja käytettävissä oleva levytila.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Jotain meni pieleen.</value></data>
+  <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Lisäämättömät pelisi</value></data>
+  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} arvostelua</value></data>
+  <data name="Add_AlreadyAdded" xml:space="preserve"><value>Lisätty jo</value></data>
+  <data name="Add_Metacritic" xml:space="preserve"><value>Metakriittinen {0}</value></data>
 </root>

@@ -939,4 +939,8 @@ Hayır - durdur ama dosyaları koru
   <data name="Err_Validation" xml:space="preserve"><value>Giriş kabul edilmedi. Değerleri kontrol edip tekrar deneyin.</value></data>
   <data name="Err_Io" xml:space="preserve"><value>Bir dosya işlemi başarısız oldu; izinleri ve kullanılabilir disk alanını kontrol edin.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Bir şeyler ters gitti.</value></data>
+  <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Eklenmemiş oyunlarınız</value></data>
+  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} yorum</value></data>
+  <data name="Add_AlreadyAdded" xml:space="preserve"><value>Zaten eklendi</value></data>
+  <data name="Add_Metacritic" xml:space="preserve"><value>Metakritik {0}</value></data>
 </root>

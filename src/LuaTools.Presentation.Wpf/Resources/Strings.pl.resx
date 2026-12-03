@@ -939,4 +939,8 @@ Anuluj - kontynuuj pobieranie</value></data>
   <data name="Err_Validation" xml:space="preserve"><value>Dane wejściowe nie zostały zaakceptowane. Sprawdź wartości i spróbuj ponownie.</value></data>
   <data name="Err_Io" xml:space="preserve"><value>Operacja na pliku nie powiodła się — sprawdź uprawnienia i dostępne miejsce na dysku.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Coś poszło nie tak.</value></data>
+  <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Twoje niedodane gry</value></data>
+  <data name="Add_ReviewsCount" xml:space="preserve"><value>Recenzje: {0:N0}</value></data>
+  <data name="Add_AlreadyAdded" xml:space="preserve"><value>Już dodano</value></data>
+  <data name="Add_Metacritic" xml:space="preserve"><value>Metakrytyczny {0}</value></data>
 </root>

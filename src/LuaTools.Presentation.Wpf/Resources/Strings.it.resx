@@ -939,4 +939,8 @@ Annulla - continua a scaricare</value></data>
   <data name="Err_Validation" xml:space="preserve"><value>L'input non è stato accettato. Controlla i valori e riprova.</value></data>
   <data name="Err_Io" xml:space="preserve"><value>Un'operazione su un file non è riuscita: controlla le autorizzazioni e lo spazio su disco disponibile.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Qualcosa è andato storto.</value></data>
+  <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>I tuoi giochi non aggiunti</value></data>
+  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} recensioni</value></data>
+  <data name="Add_AlreadyAdded" xml:space="preserve"><value>Già aggiunto</value></data>
+  <data name="Add_Metacritic" xml:space="preserve"><value>Metacritico {0}</value></data>
 </root>

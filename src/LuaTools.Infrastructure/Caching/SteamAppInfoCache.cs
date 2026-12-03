@@ -483,6 +483,18 @@ public sealed class SteamAppInfoCache : IDisposable
                 && fg.TryGetProperty("appid", out var fa))
                 baseApp = fa.ValueKind == JsonValueKind.String ? fa.GetString() : fa.GetRawText();
 
+            string? blurb = d.TryGetProperty("short_description", out var sd) ? sd.GetString() : null;
+            if (!string.IsNullOrWhiteSpace(blurb)) blurb = WebUtility.HtmlDecode(blurb).Trim();
+
+            string? priceText = null, initialPriceText = null;
+            int discount = 0;
+            if (d.TryGetProperty("price_overview", out var po) && po.ValueKind == JsonValueKind.Object)
+            {
+                if (po.TryGetProperty("final_formatted", out var pf)) priceText = pf.GetString();
+                if (po.TryGetProperty("initial_formatted", out var pi)) initialPriceText = pi.GetString();
+                if (po.TryGetProperty("discount_percent", out var pd) && pd.TryGetInt32(out int dp)) discount = dp;
+            }
+
             return new GameDetails
             {
                 Name = name,
@@ -493,6 +505,18 @@ public sealed class SteamAppInfoCache : IDisposable
                 HeaderImage = d.TryGetProperty("header_image", out var hi) ? hi.GetString() : null,
                 ReleaseDate = d.TryGetProperty("release_date", out var rd)
                     && rd.TryGetProperty("date", out var dt) ? dt.GetString() : null,
+                ShortDescription = string.IsNullOrWhiteSpace(blurb) ? null : blurb,
+                Developers = ReadStringArray(d, "developers"),
+                Publishers = ReadStringArray(d, "publishers"),
+                PriceText = priceText,
+                InitialPriceText = discount > 0 ? initialPriceText : null, // only meaningful when discounted
+                DiscountPercent = discount,
+                IsFree = d.TryGetProperty("is_free", out var fr) && fr.ValueKind == JsonValueKind.True,
+                Metacritic = d.TryGetProperty("metacritic", out var mc) && mc.ValueKind == JsonValueKind.Object
+                    && mc.TryGetProperty("score", out var ms) && ms.TryGetInt32(out int msv) ? msv : null,
+                RecommendationsTotal = d.TryGetProperty("recommendations", out var rec)
+                    && rec.ValueKind == JsonValueKind.Object
+                    && rec.TryGetProperty("total", out var rt) && rt.TryGetInt64(out long rtv) ? rtv : null,
             };
         }
         catch { return null; }

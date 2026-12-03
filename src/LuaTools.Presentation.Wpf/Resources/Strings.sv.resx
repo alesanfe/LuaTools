@@ -939,4 +939,8 @@ Avbryt - fortsätt hämta</value></data>
   <data name="Err_Validation" xml:space="preserve"><value>Inmatningen accepterades inte. Kontrollera värdena och försök igen.</value></data>
   <data name="Err_Io" xml:space="preserve"><value>En filåtgärd misslyckades — kontrollera behörigheter och tillgängligt diskutrymme.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Något gick fel.</value></data>
+  <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Dina otillagda spel</value></data>
+  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} recensioner</value></data>
+  <data name="Add_AlreadyAdded" xml:space="preserve"><value>Redan lagt till</value></data>
+  <data name="Add_Metacritic" xml:space="preserve"><value>Metacritic {0}</value></data>
 </root>

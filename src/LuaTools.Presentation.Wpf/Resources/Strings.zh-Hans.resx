@@ -959,4 +959,8 @@
   <data name="Err_Validation" xml:space="preserve"><value>输入未被接受。检查这些值并重试。</value></data>
   <data name="Err_Io" xml:space="preserve"><value>文件操作失败 - 检查权限和可用磁盘空间。</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>出了点问题。</value></data>
+  <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>您未添加的游戏</value></data>
+  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} 条评论</value></data>
+  <data name="Add_AlreadyAdded" xml:space="preserve"><value>已添加</value></data>
+  <data name="Add_Metacritic" xml:space="preserve"><value>元评论家{0}</value></data>
 </root>

@@ -24,7 +24,7 @@
   <data name="Glossary_T_Lua" xml:space="preserve"><value>⟦···· Ľúá / máñíféšţ ····⟧</value></data>
   <data name="Glossary_D_Lua" xml:space="preserve"><value>⟦··························· Ţhé .ľúá fíľé ţháţ ţéľľš ţhé úñľóçkéř whíçh áppš áñð ðépóţš ţó áçţíváţé fóř á gámé. ···························⟧</value></data>
   <data name="Glossary_T_Depot" xml:space="preserve"><value>⟦·· Ðépóţ ··⟧</value></data>
-  <data name="Glossary_D_Depot" xml:space="preserve"><value>⟦···························· Á ðówñľóáðábľé çóñţéñţ úñíţ Šţéám ðéľívéřš; á gámé'š fíľéš ľívé íñ óñé óř móřé ðépóţš. ····························⟧</value></data>
+  <data name="Glossary_D_Depot" xml:space="preserve"><value>⟦···························· Á ðówñľóáðábľé çóñţéñţ úñíţ Šţéám ðéľívéřš. Á gámé'š fíľéš ľívé íñ óñé óř móřé ðépóţš. ····························⟧</value></data>
   <data name="Glossary_T_Preset" xml:space="preserve"><value>⟦····· Přéšéţ / váříáñţ ·····⟧</value></data>
   <data name="Glossary_D_Preset" xml:space="preserve"><value>⟦·························· Á šávéð ľúá véřšíóñ ýóú çáñ šwíţçh béţwééñ wíţhóúţ ðówñľóáðíñg áñýţhíñg ágáíñ. ··························⟧</value></data>
   <data name="Glossary_T_Fix" xml:space="preserve"><value>⟦·· Fíx ··⟧</value></data>
@@ -100,7 +100,7 @@
   <data name="Settings_Vault_Title" xml:space="preserve"><value>⟦····· Ľúá váúľţ šţóřágé ·····⟧</value></data>
   <data name="Settings_Vault_Stats" xml:space="preserve"><value>⟦········· {0} šţóřéð · {1} řéçóvéřábľé ·········⟧</value></data>
   <data name="Settings_Vault_Clean" xml:space="preserve"><value>⟦··· Çľéáñ ñów ···⟧</value></data>
-  <data name="Settings_Vault_Cleaned" xml:space="preserve"><value>⟦···························· Fřééð {0}. Óřpháñš áñð çóřřúpţ éñţříéš řémóvéð; áçţívé búíľðš áñð přéšéţš wéřé képţ. ····························⟧</value></data>
+  <data name="Settings_Vault_Cleaned" xml:space="preserve"><value>⟦···························· Fřééð {0}. Óřpháñš áñð çóřřúpţ éñţříéš řémóvéð. Áçţívé búíľðš áñð přéšéţš wéřé képţ. ····························⟧</value></data>
   <data name="Settings_Vault_Hint" xml:space="preserve"><value>⟦····················································· Ţhé váúľţ íš çáppéð (ðéfáúľţ 2 GB). Çľéáñúp řémóvéš óřpháñš áñð çóřřúpţ éñţříéš fířšţ, ţhéñ ţhé óľðéšţ ñóñ-píññéð véřšíóñš — ñévéř přéšéţš óř ţhé véřšíóñ íñ úšé. ·····················································⟧</value></data>
   <data name="Settings_Cache_Row" xml:space="preserve"><value>⟦····· {0} éñţříéš · {1} ·····⟧</value></data>
   <data name="Settings_Cache_Clear" xml:space="preserve"><value>⟦·· Çľéář ··⟧</value></data>
@@ -444,6 +444,10 @@
   <data name="Add_SearchPlaceholder" xml:space="preserve"><value>⟦·········· Éñţéř Ápp ÍÐ óř šéářçh gáméš... ··········⟧</value></data>
   <data name="Add_Featured_TopSellers" xml:space="preserve"><value>⟦··· Ţóp Šéľľéřš ···⟧</value></data>
   <data name="Add_Featured_NewReleases" xml:space="preserve"><value>⟦···· Ñéw Řéľéášéš ····⟧</value></data>
+  <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>⟦······ Ýóúř úñáððéð gáméš ······⟧</value></data>
+  <data name="Add_ReviewsCount" xml:space="preserve"><value>⟦···· {0:Ñ0} řévíéwš ····⟧</value></data>
+  <data name="Add_AlreadyAdded" xml:space="preserve"><value>⟦···· Áľřéáðý áððéð ····⟧</value></data>
+  <data name="Add_Metacritic" xml:space="preserve"><value>⟦···· Méţáçříţíç {0} ····⟧</value></data>
   <data name="Add_Released" xml:space="preserve"><value>⟦···· Řéľéášéð {0} ····⟧</value></data>
   <data name="Add_Fetch" xml:space="preserve"><value>⟦·· Féţçh ··⟧</value></data>
   <data name="Add_Checking" xml:space="preserve"><value>⟦··· Çhéçkíñg… ···⟧</value></data>

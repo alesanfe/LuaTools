@@ -939,4 +939,8 @@ Annuler - continuer le téléchargement</value></data>
   <data name="Err_Validation" xml:space="preserve"><value>La contribution n'a pas été acceptée. Vérifiez les valeurs et réessayez.</value></data>
   <data name="Err_Io" xml:space="preserve"><value>Une opération sur un fichier a échoué : vérifiez les autorisations et l’espace disque disponible.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Quelque chose s'est mal passé.</value></data>
+  <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Vos jeux non ajoutés</value></data>
+  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} avis</value></data>
+  <data name="Add_AlreadyAdded" xml:space="preserve"><value>Déjà ajouté</value></data>
+  <data name="Add_Metacritic" xml:space="preserve"><value>Métacritique {0}</value></data>
 </root>

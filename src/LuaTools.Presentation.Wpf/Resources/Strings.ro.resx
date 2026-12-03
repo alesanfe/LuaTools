@@ -939,4 +939,8 @@ Anulare - continuă descărcarea</value></data>
   <data name="Err_Validation" xml:space="preserve"><value>Intrarea nu a fost acceptată. Verificați valorile și încercați din nou.</value></data>
   <data name="Err_Io" xml:space="preserve"><value>O operațiune cu fișierul a eșuat — verificați permisiunile și spațiul disponibil pe disc.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Ceva a mers prost.</value></data>
+  <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Jocurile tale neadăugate</value></data>
+  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} recenzii</value></data>
+  <data name="Add_AlreadyAdded" xml:space="preserve"><value>Deja adăugată</value></data>
+  <data name="Add_Metacritic" xml:space="preserve"><value>Metacritic {0}</value></data>
 </root>

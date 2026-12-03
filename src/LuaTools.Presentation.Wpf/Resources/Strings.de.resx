@@ -939,4 +939,8 @@ Abbrechen - weiter herunterladen</value></data>
   <data name="Err_Validation" xml:space="preserve"><value>Die Eingabe wurde nicht akzeptiert. Überprüfen Sie die Werte und versuchen Sie es erneut.</value></data>
   <data name="Err_Io" xml:space="preserve"><value>Ein Dateivorgang ist fehlgeschlagen. Überprüfen Sie die Berechtigungen und den verfügbaren Speicherplatz.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Etwas ist schief gelaufen.</value></data>
+  <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Deine nicht hinzugefügten Spiele</value></data>
+  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} Bewertungen</value></data>
+  <data name="Add_AlreadyAdded" xml:space="preserve"><value>Bereits hinzugefügt</value></data>
+  <data name="Add_Metacritic" xml:space="preserve"><value>Metakritisch {0}</value></data>
 </root>
