@@ -75,6 +75,19 @@ public class SettingsService : IProviderSecrets
         set { _settings.LocalDepotKeys = value; Save(); }
     }
 
+    // ── LT-UNLOCK-013 flags: read-only here, default OFF, surfaced in diagnostics ──
+    // Diagnostics reflect over these properties (CollectConfig) — booleans only, no secrets.
+    // None of them can lift an LT-UNLOCK-016 application block.
+    public bool UnlockTicketInspection => _settings.UnlockTicketInspection == true;
+    public bool UnlockTicketExtraction => _settings.UnlockTicketExtraction == true;
+    public bool UnlockDenuvoCompatibility => _settings.UnlockDenuvoCompatibility == true;
+    public bool UnlockSteamStubCompatibility => _settings.UnlockSteamStubCompatibility == true;
+    public bool UnlockFamilySharing => _settings.UnlockFamilySharing == true;
+    public bool UnlockOnlineFix => _settings.UnlockOnlineFix == true;
+    public bool LuaSetAppTicket => _settings.LuaSetAppTicket == true;
+    public bool LuaSetLegacyCdKey => _settings.LuaSetLegacyCdKey == true;
+    public bool LuaRestrictedRoundTrip => _settings.LuaRestrictedRoundTrip == true;
+
     /// <summary>Global download cap: how many items may be in Downloading at once. 0 = unlimited
     /// (default — the historical no-cap behavior).</summary>
     public int MaxConcurrentDownloads

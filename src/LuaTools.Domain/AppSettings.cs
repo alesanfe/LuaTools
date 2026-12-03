@@ -46,6 +46,21 @@ public class AppSettings
     /// <summary>UX-THEME-001: "system" (default) | "light" | "dark". See <see cref="ThemeModes"/>.</summary>
     public string? ThemeMode { get; set; }
 
+    // ── LT-UNLOCK-013 feature flags ──────────────────────────────────
+    // Independent per capability, ALL default-off. A flag only gates inspection/
+    // recognition surfaces — no flag can lift an LT-UNLOCK-016 application block,
+    // and no user setting bypasses a compile/distribution-level block. The
+    // effective state surfaces in diagnostics without revealing secrets.
+    public bool? UnlockTicketInspection { get; set; }
+    public bool? UnlockTicketExtraction { get; set; }
+    public bool? UnlockDenuvoCompatibility { get; set; }
+    public bool? UnlockSteamStubCompatibility { get; set; }
+    public bool? UnlockFamilySharing { get; set; }
+    public bool? UnlockOnlineFix { get; set; }
+    public bool? LuaSetAppTicket { get; set; }
+    public bool? LuaSetLegacyCdKey { get; set; }
+    public bool? LuaRestrictedRoundTrip { get; set; }
+
     // The user's own Hubcap (hubcapmanifest.com) API key ("smm_…"). Null = not configured; key-gated
     // sources stay locked until set. Stored locally. The app calls Hubcap directly with it.
     public string? HubcapApiKey { get; set; }

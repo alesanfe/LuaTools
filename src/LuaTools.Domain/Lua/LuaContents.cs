@@ -18,8 +18,13 @@ public record LuaContents(
     IReadOnlyList<LuaEntry> Entries,
     IReadOnlyDictionary<long, string> ActivePins,
     IReadOnlyDictionary<long, string> CommentedPins,
-    IReadOnlyList<LuaEntry> DisabledEntries)
+    IReadOnlyList<LuaEntry> DisabledEntries,
+    IReadOnlyList<RestrictedCall>? RestrictedCalls = null)
 {
+    /// <summary>LT-UNLOCK-011/012: restricted/unknown calls (setAppTicket, setlegacycdkey,
+    /// unknowns…), metadata only. Empty when the file carries none.</summary>
+    public IReadOnlyList<RestrictedCall> Restricted { get; } = RestrictedCalls ?? [];
+
     public int DepotCount => Entries.Count(e => e.HasKey);
     public int DlcCount => Entries.Count(e => !e.HasKey && e.Id != BaseAppId);
 
