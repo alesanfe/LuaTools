@@ -21,8 +21,16 @@ public interface IPackCatalog
     void Reload(IReadOnlyCollection<string> reservedNames);
 }
 
-/// <summary>Availability probe for pack-declared sources. Any failure answers "no", never an error.</summary>
+/// <summary>Availability probe for pack-declared sources. Never throws: an inconclusive probe
+/// (network failure, timed-out budget, keyed source without the key) answers
+/// <see cref="PackProbeResult.Unknown"/>, which the selector treats as "no row" rather than
+/// claiming the source lacks the game.</summary>
 public interface IPackProber
 {
-    Task<bool> HasGameAsync(PackSource source, long appId, CancellationToken ct = default);
+    Task<PackProbeResult> HasGameAsync(PackSource source, long appId, CancellationToken ct = default);
 }
+
+/// <summary>Tri-state outcome of probing one pack source for one appid. Only every url answering a
+/// definitive 404 yields <see cref="NotFound"/> — a single inconclusive url means the game could
+/// still live there, so the overall result is <see cref="Unknown"/>.</summary>
+public enum PackProbeResult { Found, NotFound, Unknown }

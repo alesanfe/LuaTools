@@ -37,18 +37,21 @@ public class PackSourceService(GithubProxy gh, IAppStrings? strings = null, ILog
     private readonly ILogger<PackSourceService>? _log = log;
     private readonly IProviderSecrets? _secrets = secrets;
 
-    /// <summary>Does this source have the game? Any failure answers "no", never an error.</summary>
-    public async Task<bool> HasGameAsync(PackSource source, long appId, CancellationToken ct = default)
+    /// <summary>Does this source have the game? <see cref="PackProbeResult.NotFound"/> only when every
+    /// url answered a definitive 404 — a single inconclusive url means the game may still live there,
+    /// so the result degrades to <see cref="PackProbeResult.Unknown"/>. Never throws.</summary>
+    public async Task<PackProbeResult> HasGameAsync(PackSource source, long appId, CancellationToken ct = default)
     {
         try
         {
             var auth = ResolveAuth(source);
-            if (auth.Locked) return false; // keyed source, no key — can't probe, not "doesn't have it"
+            if (auth.Locked) return PackProbeResult.Unknown; // keyed source, no key — can't probe
 
             using var budget = CancellationTokenSource.CreateLinkedTokenSource(ct);
             budget.CancelAfter(ProbeBudget);
             var probe = budget.Token;
 
+            bool anyUnknown = false;
             foreach (string url in Urls(source, appId, auth))
             {
                 // Mirror candidates exist for reachability, not content: a definitive answer from any
@@ -71,16 +74,17 @@ public class PackSourceService(GithubProxy gh, IAppStrings? strings = null, ILog
                     catch { outcome = ProbeOutcome.Unknown; /* this candidate is out; the next one may answer */ }
                     if (outcome != ProbeOutcome.Unknown) break;
                 }
-                if (outcome == ProbeOutcome.Found) return true;
+                if (outcome == ProbeOutcome.Found) return PackProbeResult.Found;
+                if (outcome == ProbeOutcome.Unknown) anyUnknown = true;
             }
 
-            return false;
+            return anyUnknown ? PackProbeResult.Unknown : PackProbeResult.NotFound;
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
         catch (Exception ex)
         {
             _log?.LogDebug(ex, "Pack source {Source} probe for {AppId} failed", source.Name, appId);
-            return false;
+            return PackProbeResult.Unknown;
         }
     }
 

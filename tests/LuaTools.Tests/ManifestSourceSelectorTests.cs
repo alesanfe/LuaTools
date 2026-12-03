@@ -141,10 +141,10 @@ public class ManifestSourceSelectorTests
         public void Reload(IReadOnlyCollection<string> reservedNames) { }
     }
 
-    private sealed class FakeProber(bool has) : IPackProber
+    private sealed class FakeProber(PackProbeResult result) : IPackProber
     {
-        public Task<bool> HasGameAsync(PackSource source, long appId, CancellationToken ct = default)
-            => Task.FromResult(has);
+        public Task<PackProbeResult> HasGameAsync(PackSource source, long appId, CancellationToken ct = default)
+            => Task.FromResult(result);
     }
 
     private static PackSource Pack(string name) =>
@@ -156,7 +156,7 @@ public class ManifestSourceSelectorTests
         var h = new FakeHubcap { HasManifest = true };
         var s = new FakeSources { Statuses = { ["Ryuu"] = "available" } };
         var sel = new ManifestSourceSelector(h, s, new FakeSecrets("key"),
-            packs: new FakePacks(Pack("mirror")), packProber: new FakeProber(true));
+            packs: new FakePacks(Pack("mirror")), packProber: new FakeProber(PackProbeResult.Found));
         var res = await sel.ResolveAsync(730);
 
         Assert.Equal("Sadie (Morrenus)", res.Rows[0].Name);   // keyed still first
@@ -171,11 +171,35 @@ public class ManifestSourceSelectorTests
         var h = new FakeHubcap();
         var s = new FakeSources { Statuses = { ["Ryuu"] = "available" } };
         var sel = new ManifestSourceSelector(h, s, new FakeSecrets(null),
-            packs: new FakePacks(Pack("mirror")), packProber: new FakeProber(true));
+            packs: new FakePacks(Pack("mirror")), packProber: new FakeProber(PackProbeResult.Found));
         var pick = await sel.FastPickAsync(await sel.ResolveAsync(730));
 
         Assert.NotNull(pick);
         Assert.Equal("mirror", pick.Pick.Name);               // quota-free source wins the fetch
+    }
+
+    [Fact]
+    public async Task Resolve_PackNotFound_ShowsUnavailableRowLikeBuiltIns()
+    {
+        var s = new FakeSources { Statuses = { ["Ryuu"] = "available" } };
+        var sel = new ManifestSourceSelector(new FakeHubcap(), s, new FakeSecrets(null),
+            packs: new FakePacks(Pack("mirror")), packProber: new FakeProber(PackProbeResult.NotFound));
+        var res = await sel.ResolveAsync(730);
+
+        var row = Assert.Single(res.Rows, r => r.Name == "mirror");
+        Assert.False(row.Available);
+        Assert.False(row.CanDownload);
+    }
+
+    [Fact]
+    public async Task Resolve_PackProbeInconclusive_NoRow()
+    {
+        var s = new FakeSources { Statuses = { ["Ryuu"] = "available" } };
+        var sel = new ManifestSourceSelector(new FakeHubcap(), s, new FakeSecrets(null),
+            packs: new FakePacks(Pack("mirror")), packProber: new FakeProber(PackProbeResult.Unknown));
+        var res = await sel.ResolveAsync(730);
+
+        Assert.DoesNotContain(res.Rows, r => r.Name == "mirror");
     }
 
     // ── Keyed pack rows: the user's own credential unlocks them ─────
@@ -188,7 +212,7 @@ public class ManifestSourceSelectorTests
     public async Task Resolve_KeyedPackRow_LockedWithoutTheKey()
     {
         var sel = new ManifestSourceSelector(new FakeHubcap(), new FakeSources(), new FakeSecrets(null),
-            packs: new FakePacks(KeyedPack("ryuu-pack")), packProber: new FakeProber(true));
+            packs: new FakePacks(KeyedPack("ryuu-pack")), packProber: new FakeProber(PackProbeResult.Found));
         var res = await sel.ResolveAsync(730);
 
         var row = Assert.Single(res.Rows, r => r.Name == "ryuu-pack");
@@ -203,7 +227,7 @@ public class ManifestSourceSelectorTests
         var secrets = new FakeSecrets(null);
         secrets.Keys["ryuu"] = "user-key";
         var sel = new ManifestSourceSelector(new FakeHubcap(), new FakeSources(), secrets,
-            packs: new FakePacks(KeyedPack("ryuu-pack")), packProber: new FakeProber(true));
+            packs: new FakePacks(KeyedPack("ryuu-pack")), packProber: new FakeProber(PackProbeResult.Found));
         var res = await sel.ResolveAsync(730);
 
         var row = Assert.Single(res.Rows, r => r.Name == "ryuu-pack");

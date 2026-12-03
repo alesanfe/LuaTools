@@ -311,8 +311,8 @@ public class BackendDecouplingTests
     {
         var svc = new PackSourceService(new GithubProxy(), secrets: new StubSecrets(null));
 
-        // Can't probe a host that wants a key we don't have — "no", never a thrown error.
-        Assert.False(await svc.HasGameAsync(KeyedSource(), 730, CancellationToken.None));
+        // Can't probe a host that wants a key we don't have — "unknown", never a thrown error.
+        Assert.Equal(PackProbeResult.Unknown, await svc.HasGameAsync(KeyedSource(), 730, CancellationToken.None));
     }
 
     // ── Ryuu fixes catalog (keyless index, keyed download) ──────────

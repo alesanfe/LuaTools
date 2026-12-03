@@ -131,8 +131,11 @@ public sealed class ManifestSourceSelector
         var probes = sources.Select(src => (Source: src, Has: _packProber.HasGameAsync(src, appId, ct))).ToList();
         await Task.WhenAll(probes.Select(p => p.Has)).ConfigureAwait(false);
 
+        // Found → "available" row; NotFound → "unavailable" row (same pattern as the built-in
+        // keyless sources, so a game every source lacks still lists them); Unknown → no row,
+        // because the probe couldn't actually check and claiming "unavailable" would be a guess.
         return probes
-            .Where(p => p.Has is { IsCompletedSuccessfully: true, Result: true })
+            .Where(p => p.Has is { IsCompletedSuccessfully: true, Result: not PackProbeResult.Unknown })
             .Select(p =>
             {
                 // A keyed pack source (auth block in the file) needs the user's own credential for
@@ -140,7 +143,8 @@ public sealed class ManifestSourceSelector
                 bool needsKey = p.Source.Auth is not null;
                 bool locked = needsKey
                     && string.IsNullOrWhiteSpace(_secrets.KeyFor(p.Source.Auth!.KeyId));
-                return new SourceCandidate(p.Source.Name, p.Source.DisplayName, "available",
+                return new SourceCandidate(p.Source.Name, p.Source.DisplayName,
+                    p.Has.Result == PackProbeResult.Found ? "available" : "unavailable",
                     needsKey, locked, Badge: p.Source.Badge, IsPack: true);
             })
             .ToList();
