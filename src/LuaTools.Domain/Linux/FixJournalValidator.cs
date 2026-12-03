@@ -1,6 +1,6 @@
 using LuaTools.Domain;
 
-namespace LuaTools.Infrastructure.Platform;
+namespace LuaTools.Domain.Linux;
 
 /// <summary>
 /// Validation and planning for reversible game fixes. Pure logic — every filesystem fact arrives

@@ -1,0 +1,56 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:LuaTools.Linux"
+        x:Class="LuaTools.Linux.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="LuaTools" Width="760" Height="560"
+        MinWidth="640" MinHeight="480">
+  <ScrollViewer>
+    <StackPanel Margin="20" Spacing="16">
+
+      <TextBlock Text="LuaTools for Linux" FontSize="22" FontWeight="SemiBold"/>
+
+      <!-- Steam detection -->
+      <Border Padding="14" CornerRadius="8" BorderThickness="1" BorderBrush="#444">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Steam installation" FontWeight="SemiBold"/>
+          <TextBlock Text="{Binding SteamStatus}" TextWrapping="Wrap"/>
+          <ItemsControl ItemsSource="{Binding SteamCandidates}" IsVisible="{Binding ShowCandidates}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <TextBlock Text="{Binding}" FontFamily="Consolas" FontSize="11" Opacity="0.7"/>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="Detect again" Command="{Binding DetectSteamCommand}"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- Depot keys -->
+      <Border Padding="14" CornerRadius="8" BorderThickness="1" BorderBrush="#444">
+        <StackPanel Spacing="8">
+          <TextBlock Text="Depot keys (config.vdf)" FontWeight="SemiBold"/>
+          <TextBlock Text="{Binding KeySyncStatus}" TextWrapping="Wrap"/>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="Preview sync" Command="{Binding PreviewKeySyncCommand}"/>
+            <Button Content="Apply sync" Command="{Binding ApplyKeySyncCommand}"
+                    IsEnabled="{Binding CanApplyKeySync}"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- SLSsteam -->
+      <Border Padding="14" CornerRadius="8" BorderThickness="1" BorderBrush="#444">
+        <StackPanel Spacing="8">
+          <TextBlock Text="SLSsteam integration" FontWeight="SemiBold"/>
+          <TextBlock Text="{Binding SlsStatus}" TextWrapping="Wrap"/>
+          <TextBlock Text="License writing is gated behind the Linux.SlssteamIntegration flag (default off)."
+                     FontSize="11" Opacity="0.7" TextWrapping="Wrap"/>
+        </StackPanel>
+      </Border>
+
+    </StackPanel>
+  </ScrollViewer>
+</Window>

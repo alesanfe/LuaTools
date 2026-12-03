@@ -1,6 +1,6 @@
 using System.IO;
 
-namespace LuaTools.Infrastructure.Platform;
+namespace LuaTools.Domain.Linux;
 
 /// <summary>
 /// Locates the Steam installation root on Linux. Pure logic with injected seams — no direct filesystem

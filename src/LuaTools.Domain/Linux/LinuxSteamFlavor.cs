@@ -1,4 +1,4 @@
-namespace LuaTools.Infrastructure.Platform;
+namespace LuaTools.Domain.Linux;
 
 /// <summary>Which Linux Steam installation a candidate path represents.</summary>
 public enum LinuxSteamFlavor

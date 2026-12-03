@@ -1,4 +1,4 @@
-namespace LuaTools.Infrastructure.Platform;
+namespace LuaTools.Domain.Linux;
 
 /// <summary>Outcome of a depot-key sync computation. Pure data — no IO happened yet.</summary>
 /// <param name="Added">Keys missing from config.vdf that the modified text includes.</param>

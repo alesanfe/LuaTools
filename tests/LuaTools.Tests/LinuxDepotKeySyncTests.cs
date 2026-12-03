@@ -1,5 +1,5 @@
 using System.IO;
-using LuaTools.Infrastructure.Platform;
+using LuaTools.Domain.Linux;
 using Xunit;
 
 namespace LuaTools.Tests;

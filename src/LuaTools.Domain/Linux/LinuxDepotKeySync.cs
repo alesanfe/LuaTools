@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace LuaTools.Infrastructure.Platform;
+namespace LuaTools.Domain.Linux;
 
 /// <summary>
 /// Linux depot-key sync: merges decryption keys collected from imported lua files into Steam's

@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Linux desktop host — ADR-0018 slice 5. Reuses Domain + the platform-neutral Infrastructure
+    target; the WPF presentation stays Windows-only by design. Avalonia version pinned to the
+    same one Kanax01's reference port validated (11.3.x), never floating.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <AssemblyName>LuaTools</AssemblyName>
+    <RootNamespace>LuaTools.Linux</RootNamespace>
+    <!-- this host is Linux-first; analyzers about Windows-only APIs don't apply to our own code here,
+         but the platform boundary is still enforced by the Infrastructure references themselves -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <PackageReference Include="Avalonia.Diagnostics" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LuaTools.Domain\LuaTools.Domain.csproj" />
+    <ProjectReference Include="..\LuaTools.Infrastructure\LuaTools.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

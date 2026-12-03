@@ -1,4 +1,4 @@
-namespace LuaTools.Infrastructure.Platform;
+namespace LuaTools.Domain.Linux;
 
 /// <summary>A located Linux Steam root, or a negative result the UI can act on.</summary>
 /// <param name="Found">False when no candidate validated — the caller should prompt for a manual path.</param>

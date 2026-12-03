@@ -1,0 +1,4 @@
+
+
+# shell scripts must stay LF or bash chokes on CRLF
+*.sh text eol=lf

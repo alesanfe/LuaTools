@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text;
 
-namespace LuaTools.Infrastructure.Platform;
+namespace LuaTools.Domain.Linux;
 
 /// <summary>
 /// Pure text surgery on SLSsteam's <c>config.yaml</c> <c>AdditionalApps</c> list — the entries
