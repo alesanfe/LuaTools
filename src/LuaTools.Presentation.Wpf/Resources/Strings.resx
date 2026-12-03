@@ -526,6 +526,7 @@ This deletes the .lua files from Steam\config\stplug-in.</value></data>
   <data name="Add_SearchPlaceholder" xml:space="preserve"><value>Enter App ID or search games...</value></data>
   <data name="Add_Featured_TopSellers" xml:space="preserve"><value>Top Sellers</value></data>
   <data name="Add_Featured_NewReleases" xml:space="preserve"><value>New Releases</value></data>
+  <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Your unadded games</value></data>
   <data name="Add_Released" xml:space="preserve"><value>Released {0}</value></data>
   <data name="Add_Fetch" xml:space="preserve"><value>Fetch</value></data>
   <data name="Add_Checking" xml:space="preserve"><value>Checking…</value></data>

@@ -253,6 +253,12 @@
                 Visibility="{Binding ShowFeatured, Converter={StaticResource BoolToVis}}">
 
                 <views:FeaturedStrip
+                    Title="{x:Static res:Strings.Add_Featured_YourLibrary}"
+                    ItemTemplate="{StaticResource FeaturedCardTemplate}"
+                    ItemsSource="{Binding LibraryMissing}"
+                    Visibility="{Binding HasLibraryMissing, Converter={StaticResource BoolToVis}}" />
+                <views:FeaturedStrip
+                    Margin="0,16,0,0"
                     Title="{x:Static res:Strings.Add_Featured_TopSellers}"
                     ItemTemplate="{StaticResource FeaturedCardTemplate}"
                     ItemsSource="{Binding TopSellers}"

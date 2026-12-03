@@ -77,6 +77,19 @@ public sealed class SteamPublicApi : IDisposable
         return data?.Response is { Result: 1 } r ? r.PlayerCount : null;
     }
 
+    /// <summary>The player's owned library — KEYED (IPlayerService needs the caller's own
+    /// steam-webapi key + steamid64; works for the key owner's library regardless of profile
+    /// visibility). Null on any failure: the "your games" strip simply doesn't render.</summary>
+    public async Task<IReadOnlyList<SteamOwnedGame>?> GetOwnedGamesAsync(
+        string key, string steamId64, CancellationToken ct = default)
+    {
+        var data = await GetJsonAsync<SteamOwnedGamesResponse>(
+            $"{Base}/IPlayerService/GetOwnedGames/v1/?key={Uri.EscapeDataString(key)}" +
+            $"&steamid={Uri.EscapeDataString(steamId64)}&include_appinfo=1&include_played_free_games=1&format=json",
+            ct).ConfigureAwait(false);
+        return data?.Response?.Games;
+    }
+
     /// <summary>Anonymous capability discovery: without a key this returns exactly the interfaces +
     /// methods Steam serves without credentials — the ground truth for what other features can call.</summary>
     public async Task<SteamApiListResponse?> GetSupportedApiListAsync(CancellationToken ct = default) =>

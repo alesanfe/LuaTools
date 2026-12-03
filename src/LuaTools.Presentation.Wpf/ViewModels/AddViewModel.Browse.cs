@@ -20,14 +20,25 @@ public sealed partial class AddViewModel : ObservableObject, IDisposable {
     public ObservableCollection<FeaturedItem> TopSellers { get; } = [];
     public ObservableCollection<FeaturedItem> NewReleases { get; } = [];
 
+    /// <summary>"Your games not yet added" — owned minus installed, powered by the user's own
+    /// steam-webapi key (GetOwnedGames). Empty until a key + steamid64 resolve, or after a
+    /// failed fetch — the strip just doesn't render then.</summary>
+    public ObservableCollection<FeaturedItem> LibraryMissing { get; } = [];
+
     // Per-row visibility so an empty category collapses (raised in LoadFeaturedAsync).
     public bool HasTopSellers => TopSellers.Count > 0;
     public bool HasNewReleases => NewReleases.Count > 0;
+    public bool HasLibraryMissing => LibraryMissing.Count > 0;
+    private bool _libraryMissingTried; // once per session — no re-fetch on every idle visit
+
+    /// <summary>Non-game manifests that ship with (nearly) every Steam library — always noise in the
+    /// "your games" strip. 228980 = Steamworks Common Redistributables (pulled in by most games).</summary>
+    private static readonly HashSet<long> NonGameAppIds = [228980];
 
     /// <summary>Show the featured strips only when the user hasn't started anything, no text typed, no
     /// results open, no game loaded, no install banner. Once they search or pick a game, the strips hide.</summary>
     public bool ShowFeatured =>
-        (TopSellers.Count > 0 || NewReleases.Count > 0)
+        (TopSellers.Count > 0 || NewReleases.Count > 0 || LibraryMissing.Count > 0)
         && string.IsNullOrWhiteSpace(SearchText)
         && !HasDetails && !HasSources && !HasInstallResult;
 
@@ -235,8 +246,14 @@ public sealed partial class AddViewModel : ObservableObject, IDisposable {
         LuaTools.Application.Abstractions.IUiMarshaller? ui = null,
         LuaTools.Application.Abstractions.IFileSystem? fs = null,
         Infrastructure.Network.ConnectivityService? connectivity = null,
-        Infrastructure.Caching.LocalUsageService? usage = null)
+        Infrastructure.Caching.LocalUsageService? usage = null,
+        Infrastructure.Network.SteamPublicApi? steamApi = null,
+        Infrastructure.Platform.SteamService? steam = null,
+        Infrastructure.Platform.SteamLibraryService? lib = null)
     {
+        _steamApi = steamApi;
+        _steam = steam;
+        _lib = lib;
         _ui = ui ?? new Services.Platform.WpfUiMarshaller();
         _fs = fs ?? LuaTools.Infrastructure.FileSystem.PhysicalFileSystem.Instance;
         _net = new ConnectivityGate(connectivity, _ui, () => { }); // search checks BackendReachable inline — no CanExecute to refresh
@@ -256,6 +273,10 @@ public sealed partial class AddViewModel : ObservableObject, IDisposable {
         Drop = drop;
         _fastFetch = settings.FastFetch;
     }
+
+    private readonly Infrastructure.Network.SteamPublicApi? _steamApi;
+    private readonly Infrastructure.Platform.SteamService? _steam;
+    private readonly Infrastructure.Platform.SteamLibraryService? _lib;
 
     /// <summary>
     /// Pre-fill from the Manage page "Update" action and fetch the app's details directly. The appid

@@ -79,6 +79,27 @@ public sealed class SteamAppEntry
     [JsonPropertyName("name")] public string Name { get; set; } = "";
 }
 
+// ── Keyed WebAPI DTOs (IPlayerService — need the user's own steam-webapi key) ──
+
+/// <summary>One game in a GetOwnedGames response. <c>PlaytimeForeverMin</c> sorts the
+/// "your library" strips — the games the user actually plays surface first.</summary>
+public sealed class SteamOwnedGame
+{
+    [JsonPropertyName("appid")] public long AppId { get; set; }
+    [JsonPropertyName("name")] public string Name { get; set; } = "";
+    [JsonPropertyName("playtime_forever")] public long PlaytimeForeverMin { get; set; }
+}
+
+public sealed class SteamOwnedGamesResponse
+{
+    [JsonPropertyName("response")] public SteamOwnedGamesBody? Response { get; set; }
+    public sealed class SteamOwnedGamesBody
+    {
+        [JsonPropertyName("game_count")] public int GameCount { get; set; }
+        [JsonPropertyName("games")] public List<SteamOwnedGame> Games { get; set; } = [];
+    }
+}
+
 // ── PCGamingWiki profile (parsed from page wikitext — cargoquery is gated) ──
 
 /// <summary>What a PCGamingWiki game page reports. Fields are strings because wikitext values are

@@ -151,11 +151,55 @@ public sealed partial class AddViewModel : ObservableObject, IDisposable {
         catch { Details = null; /* details are a cosmetic side-panel — a failed fetch just stays empty */ }
     }
 
+    /// <summary>"Your games not yet added": locally-INSTALLED games first (from the appmanifests —
+    /// the actionable set: no key, no network, instant), then owned-not-installed from GetOwnedGames
+    /// when a steam-webapi key + steamid64 resolve, sorted by lifetime playtime. Opportunistic:
+    /// no sources/failure → the strip just doesn't render.</summary>
+    public async Task LoadLibraryMissingAsync()
+    {
+        if (LibraryMissing.Count > 0 || _libraryMissingTried) return; // once per session
+        _libraryMissingTried = true;
+        try
+        {
+            var dir = _steam?.StPlugInDir;
+            var luas = dir is null || !_fs.DirectoryExists(dir) ? new HashSet<long>()
+                : await Task.Run(() => LuaInstaller.EnumerateInstalled(dir).Select(i => i.AppId).ToHashSet());
+            var local = await Task.Run(() =>
+                _lib?.EnumerateInstalled().Where(g => !luas.Contains(g.AppId)).ToList() ?? []);
+            await _hardware.EnsureFreshAsync();
+
+            var seen = new HashSet<long>();
+            foreach (var g in local.Where(g => !NonGameAppIds.Contains(g.AppId)
+                && !_hardware.IsBlacklisted(g.AppId) && seen.Add(g.AppId)))
+                LibraryMissing.Add(new FeaturedItem(g.AppId, g.Name,
+                    Infrastructure.Caching.SteamAppInfoCache.GuessHeaderImageUrl(g.AppId)));
+
+            var key = _settings.KeyFor("steam-webapi");
+            var steamId = _steam?.TryGetMostRecentSteamId64();
+            if (_steamApi is not null && !string.IsNullOrEmpty(key) && steamId is not null
+                && await _steamApi.GetOwnedGamesAsync(key, steamId) is { Count: > 0 } owned)
+            {
+                foreach (var g in owned
+                    .Where(g => !luas.Contains(g.AppId) && !seen.Contains(g.AppId) && !_hardware.IsBlacklisted(g.AppId))
+                    .OrderByDescending(g => g.PlaytimeForeverMin)
+                    .Take(60)) // cap the API tail — a huge library doesn't need hundreds of cards
+                {
+                    LibraryMissing.Add(new FeaturedItem(g.AppId, g.Name,
+                        Infrastructure.Caching.SteamAppInfoCache.GuessHeaderImageUrl(g.AppId)));
+                }
+            }
+            OnPropertyChanged(nameof(HasLibraryMissing));
+            OnPropertyChanged(nameof(ShowFeatured));
+        }
+        catch { /* opportunistic strip — failure just leaves it hidden */ }
+    }
+
     /// <summary>Fetch the Steam featured strips once (top sellers + new releases). Best-effort: on failure
     /// the collections stay empty and the strips simply don't render. Steam hardware (Deck, Index, …) is
     /// filtered out via the hardware blacklist.</summary>
     public async Task LoadFeaturedAsync()
     {
+        _ = LoadLibraryMissingAsync(); // same idle trigger; independent fetch
         if (TopSellers.Count > 0 || NewReleases.Count > 0) return; // already loaded
         // ADD-002: track the load so the idle page can show progress + a retryable failure instead of
         // looking empty. Best-effort: a failure only empties the strips, it never blocks the page.

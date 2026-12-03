@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.IO;
+using System.Text.RegularExpressions;
 using Microsoft.Win32;
 
 namespace LuaTools.Infrastructure.Platform;
@@ -76,6 +77,33 @@ public class SteamService(SettingsService settings, IRegistryService? registry =
     /// <summary>Full path to config\stplug-in, or null if Steam isn't located.</summary>
     public string? StPlugInDir =>
         EffectivePath is { } p ? Path.Combine(p, "config", "stplug-in") : null;
+
+    /// <summary>The signed-in account's SteamID64, parsed from <c>config/loginusers.vdf</c> — the
+    /// entry flagged <c>MostRecent=1</c>, else the first block. Keyed WebAPI features
+    /// (GetOwnedGames) need it; null when Steam or the file can't be read.</summary>
+    public string? TryGetMostRecentSteamId64()
+    {
+        try
+        {
+            if (EffectivePath is not { } path) return null;
+            var file = Path.Combine(path, "config", "loginusers.vdf");
+            if (!_fs.FileExists(file)) return null;
+            var text = _fs.ReadAllText(file);
+            var blocks = LoginUserBlockRegex.Matches(text);
+            return blocks
+                .Where(m => MostRecentRegex.IsMatch(m.Groups["body"].Value))
+                .Select(m => m.Groups["id"].Value)
+                .FirstOrDefault()
+                ?? blocks.Select(m => m.Groups["id"].Value).FirstOrDefault();
+        }
+        catch { return null; }
+    }
+
+    // loginusers.vdf: "<steamid64>" { "AccountName" … "MostRecent" "1" … } — flat blocks, no nesting.
+    private static readonly Regex LoginUserBlockRegex =
+        new("\"(?<id>\\d{17})\"\\s*\\{(?<body>[^}]*)\\}", RegexOptions.None, TimeSpan.FromMilliseconds(200));
+    private static readonly Regex MostRecentRegex =
+        new("\"MostRecent\"\\s+\"1\"", RegexOptions.None, TimeSpan.FromMilliseconds(200));
 
     /// <summary>
     /// Full path to depotcache (where .manifest files go), or null if Steam isn't located.
