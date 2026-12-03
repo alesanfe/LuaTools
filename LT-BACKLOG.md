@@ -47,6 +47,7 @@
 | LT-UNLOCK-002 | Modelo tipado de tickets | [x] `Domain/Tickets/TicketRecord` — mecanismo/ids long/sha256/origen, `JsonExtensionData` round-trip de campos desconocidos, precision test steamid-scale |
 | LT-UNLOCK-003 | Inspección segura | [x] `TicketInspector` — metadata-only desde lua parseado, hashes nunca valores, `FindDuplicates` por hash |
 | LT-UNLOCK-004 | extract_tickets | [!] **bloqueada tras puerta LT-UNLOCK-016** — scaffolding de flags/estados presente, cero implementación activa |
+| LT-TEST-FLAKE-2 | ManifestFetchChainWireTests.Primary_Up: carrera de timing bajo carga paralela (13s/retry-dependent, 3/3 aislado) — misma clase que AppFailureTests |
 | LT-UNLOCK-005 | Denuvo tickets | [~] detección+inspección hechas (`TicketFormatDetection` — ambigüedad explícita, nunca compatibilidad adivinada); aplicación bloqueada |
 | LT-UNLOCK-006 | SteamStub | [~] detección read-only `.bind` PE (`SteamStubDetection` — truncado→ambiguo, nunca negativo falso); apply path sigue siendo Steamless externo |
 | LT-UNLOCK-007 | Family sharing | [!] bloqueada — decisiones de alcance sin resolver, registrada |

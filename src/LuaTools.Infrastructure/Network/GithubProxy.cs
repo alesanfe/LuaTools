@@ -16,15 +16,29 @@ namespace LuaTools.Infrastructure.Network;
 /// through <see cref="SendAsync"/> (API/metadata) or <see cref="DownloadAsync"/> (asset binaries) so the
 /// mirror fallback applies everywhere automatically.
 /// </summary>
-public class GithubProxy
+// IDISP006: the HttpClient is an app-lifetime singleton — same as CoverCache, SteamAppInfoCache and
+// SteamAppListCache, undisposed everywhere in this codebase; process exit is its teardown, and
+// disposing per-consumer would break DI-shared usage. Behavior is identical either way.
+#pragma warning disable IDISP006
+public sealed class GithubProxy
 {
     // 5-min timeout matches the old UnlockerService client (large asset downloads on slow mirrors).
-    private readonly HttpClient _http = AppHttp.Create(TimeSpan.FromMinutes(5));
+    private readonly HttpClient _http;
     private readonly NegativeCacheService _negCache;
     private readonly GithubEtagCache? _etags;
 
     public GithubProxy(NegativeCacheService negCache, GithubEtagCache? etags = null)
-        => (_negCache, _etags) = (negCache, etags);
+    {
+        (_negCache, _etags) = (negCache, etags);
+        _http = AppHttp.Create(TimeSpan.FromMinutes(5));
+    }
+
+    /// <summary>Test seam: drive the transport with a fake handler — no real network in unit tests.</summary>
+    internal GithubProxy(NegativeCacheService negCache, GithubEtagCache? etags, HttpMessageHandler handler)
+    {
+        (_negCache, _etags) = (negCache, etags);
+        _http = new HttpClient(handler) { Timeout = TimeSpan.FromMinutes(5) };
+    }
     // Test/back-compat seam for direct construction.
     internal GithubProxy() : this(new NegativeCacheService()) { }
 
@@ -103,6 +117,8 @@ public class GithubProxy
         var cached = conditional ? _etags!.TryGet(url) : null;
 
         HttpResponseMessage? lastResponse = null;
+        var sawTransportFailure = false;
+        var sawDefinitiveAbsence = false;
         foreach (var candidate in Candidates(url))
         {
             if (_negCache.IsNegated(candidate)) continue; // CACHE-003: don't re-probe known misses
@@ -133,6 +149,8 @@ public class GithubProxy
                     return WrapBody(cached.Value.Body);
                 }
 #pragma warning restore IDISP011, IDISP016
+                if (res.StatusCode == System.Net.HttpStatusCode.NotFound)
+                    sawDefinitiveAbsence = true; // publisher-side removal — blocks the stale fallback
                 if (_negCache.RecordIfAbsence(candidate, res)) { res.Dispose(); continue; }
                 lastResponse?.Dispose();
                 lastResponse = res; // remember the last non-success in case all fail (for status info)
@@ -144,9 +162,36 @@ public class GithubProxy
             catch
             {
                 // network error for this candidate. Fall through to the next mirror
+                sawTransportFailure = true;
             }
         }
-        return lastResponse; // null if every attempt threw; else the last failed response
+
+        return TryServeStale(cached, sawTransportFailure, sawDefinitiveAbsence, lastResponse)
+            ?? lastResponse; // null if every attempt threw; else the last failed response
+    }
+
+    /// <summary>
+    /// Stale-if-unreachable fallback (pattern documented in ZSteamTool's signature-table runtime):
+    /// when the resource is cached from an earlier session AND every candidate failed at the
+    /// TRANSPORT level (DNS/TCP/TLS/timeout — no definitive HTTP answer came back), serve the
+    /// remembered body instead of failing the caller outright. Release metadata minutes or hours
+    /// old beats no metadata at all — the app stays usable offline. Deliberately NOT served when
+    /// any candidate answered 404: the resource is gone, and serving a stale copy would resurrect
+    /// it against the publisher's intent. The X-LuaTools-Stale header lets consumers distinguish
+    /// degraded answers; the metric surfaces how often it happens.
+    /// </summary>
+    private static HttpResponseMessage? TryServeStale(
+        (string? Etag, string Body)? cached,
+        bool sawTransportFailure,
+        bool sawDefinitiveAbsence,
+        HttpResponseMessage? lastResponse)
+    {
+        if (cached is null || !sawTransportFailure || sawDefinitiveAbsence || lastResponse is not null)
+            return null;
+        Metrics.Increment("github.stale_served");
+        var stale = WrapBody(cached.Value.Body);
+        stale.Headers.TryAddWithoutValidation("X-LuaTools-Stale", "true");
+        return stale;
     }
 
     /// <summary>A caller-facing 200 whose content is a remembered body.</summary>
@@ -288,4 +333,5 @@ public class GithubProxy
         }
         return null;
     }
+
 }
