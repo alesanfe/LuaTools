@@ -89,7 +89,9 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel> {
                 return;
             }
 
-            await _appList.EnsureLoadedAsync();
+            // Same non-blocking pattern as Manage/Home: the bulk name list is a warm cache, not a
+            // gate. Tiles resolve missing names via appdetails when they become visible.
+            _ = _appList.EnsureLoadedAsync();
 
             var games = await Task.Run(() => BuildGameList(dir));
 

@@ -284,7 +284,10 @@ public partial class HomeViewModel : ObservableObject
             return;
         }
 
-        await _appList.EnsureLoadedAsync();
+        // Don't await the bulk name list: when its disk cache is stale this is a ~10 MB download
+        // that would hold the whole page. Tiles build with whatever names are already cached and
+        // each visible tile resolves its own name via appdetails (LuaTileViewModel).
+        _ = _appList.EnsureLoadedAsync();
 
         var tiles = await Task.Run(() =>
             Directory.EnumerateFiles(dir, "*.lua")

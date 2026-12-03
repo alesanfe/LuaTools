@@ -649,6 +649,11 @@ public sealed partial class App : System.Windows.Application, IDisposable
         // Warm the hardware-appid blacklist (refreshes from GitHub if the cache is stale). Fire-and-forget.
         _ = _host.Services.GetRequiredService<HardwareAppIdService>().EnsureFreshAsync();
 
+        // Warm the bulk appid→name list at launch so page loads don't stall on the ~10 MB download
+        // when the 14-day disk cache is stale. Pages build tiles with whatever is already cached
+        // and let LuaTileViewModel resolve names lazily via appdetails.
+        _ = _host.Services.GetRequiredService<SteamAppListCache>().EnsureLoadedAsync();
+
         // Rescue manifests this app used to write into config\depotcache, which Steam never reads. Silent,
         // idempotent, and costs nothing once the folder is gone. See DepotCacheMigrationService.
         _ = _host.Services.GetRequiredService<DepotCacheMigrationService>().RunAsync();

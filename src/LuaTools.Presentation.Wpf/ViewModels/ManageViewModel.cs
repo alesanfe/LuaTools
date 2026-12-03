@@ -577,12 +577,11 @@ public sealed partial class ManageViewModel : PagedListViewModel<LuaTileViewMode
                 return;
             }
 
-            // Bulk game-name list (downloaded once, cached). Gives every game a name with no rate limit.
-            // This is the only leg that can take real time (network on first run) — name the phase.
-            LoadingPhase = Resources.Strings.Manage_Loading_Names;
-            await _appList.EnsureLoadedAsync();
-
+            // Bulk game-name list (downloaded once, cached). Don't await it: a stale cache means a
+            // ~10 MB download that would hold the whole scan. Tiles fall back to the lua-parsed
+            // name / appdetails per visible tile, and names fill in as the list lands.
             LoadingPhase = Resources.Strings.Manage_LoadingGames;
+            _ = _appList.EnsureLoadedAsync();
             var tiles = await BuildTilesAsync(dir);
 
             foreach (var t in tiles) t.SelectionChanged = RecountSelection;
