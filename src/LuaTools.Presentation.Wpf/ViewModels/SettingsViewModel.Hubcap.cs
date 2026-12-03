@@ -37,7 +37,14 @@ public partial class SettingsViewModel : ObservableObject {
 
     public bool CanEditHubcapKey => !IsValidatingHubcapKey;
 
-    [ObservableProperty] private bool _isRefreshingHubcapStats;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HubcapStatsPending))]
+    [NotifyPropertyChangedFor(nameof(HubcapStatsText))]
+    private bool _isRefreshingHubcapStats;
+
+    /// <summary>A stats fetch has been attempted for the saved key — distinguishes "still
+    /// loading" from "fetch failed", so a dead host doesn't read as an endless load.</summary>
+    private bool _hubcapStatsAttempted;
 
     /// <summary>Latest stats for the saved key. Null = not loaded / no key / error.</summary>
     [ObservableProperty]
@@ -61,11 +68,18 @@ public partial class SettingsViewModel : ObservableObject {
     /// transient failure (the key input is collapsed once configured, so this card is the only content).</summary>
     public bool ShowHubcapStats => HubcapIsKeyConfigured;
 
-    /// <summary>Stats not yet loaded for a configured key → show the "Loading…" placeholder + indeterminate bar.</summary>
-    public bool HubcapStatsPending => HubcapIsKeyConfigured && HubcapStats is null;
+    /// <summary>Stats not yet loaded for a configured key AND a fetch hasn't failed → show the
+    /// "Loading…" placeholder + indeterminate bar. Once a fetch has run and returned nothing the
+    /// card shows the error line instead of pretending to still be loading.</summary>
+    public bool HubcapStatsPending =>
+        HubcapIsKeyConfigured && HubcapStats is null && (!_hubcapStatsAttempted || IsRefreshingHubcapStats);
 
-    /// <summary>Placeholder text shown until real stats load.</summary>
-    public string HubcapStatsText => HubcapStatsDisplay ?? Resources.Strings.Common_Loading;
+    /// <summary>Placeholder text: "Loading…" while a fetch may still deliver stats, the key-error
+    /// line once one has failed — never stuck on "Cargando…" after a dead-host timeout.</summary>
+    public string HubcapStatsText =>
+        HubcapStatsDisplay ?? (HubcapStatsPending
+            ? Resources.Strings.Common_Loading
+            : Resources.Strings.Settings_HubcapKeyError);
 
     /// <summary>Set by App so the guest "Sign in" button can run the Discord flow.</summary>
     public Func<Task>? RequestSignIn { get; set; }

@@ -12,7 +12,7 @@
     Icon="icon.ico"
     Width="1080"
     Height="720"
-    MinWidth="760"
+    MinWidth="860"
     MinHeight="560"
     d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
     ExtendsContentIntoTitleBar="True"

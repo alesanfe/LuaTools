@@ -67,6 +67,7 @@ public partial class SettingsViewModel : ObservableObject {
         }
         finally
         {
+            _hubcapStatsAttempted = true;
             IsRefreshingHubcapStats = false;
         }
     }
