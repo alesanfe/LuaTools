@@ -73,6 +73,7 @@ public static class ServiceCollectionExtensions
         .AddSingleton<LuaTools.Infrastructure.Network.SteamToolsService>()
         .AddSingleton<LuaTools.Application.Sources.IKeylessRegistryApi>(sp => sp.GetRequiredService<LuaTools.Infrastructure.Network.SteamToolsService>())
         .AddSingleton<LuaTools.Infrastructure.Sources.RyuuService>()
+        .AddSingleton<LuaTools.Application.Sources.IRyuuStatusApi>(sp => sp.GetRequiredService<LuaTools.Infrastructure.Sources.RyuuService>())
         .AddSingleton<LuaTools.Infrastructure.Sources.ManifestDexService>()
         .AddSingleton<LuaTools.Infrastructure.Network.SteamPublicApi>()
         .AddSingleton<LuaTools.Infrastructure.Network.SteamCapabilityService>()

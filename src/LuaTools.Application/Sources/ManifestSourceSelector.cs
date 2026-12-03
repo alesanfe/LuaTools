@@ -25,6 +25,10 @@ public sealed class ManifestSourceSelector
     /// <c>LocalFolderService.SourceName</c> and the reserved <see cref="SourceMeta"/> key).</summary>
     public const string LocalSourceName = "local-files";
 
+    /// <summary>Ryuu's Manifests — keyed as <c>RyuuService.SourceName</c> / <c>SourceMeta</c>.
+    /// With the user's own key its row is probed directly; keyless it keeps the backend verdict.</summary>
+    public const string RyuuSourceName = "Ryuu";
+
     private readonly IHubcapApi _hubcap;
     private readonly ISourceStatusApi _api;
     private readonly IProviderSecrets _secrets;
@@ -33,12 +37,13 @@ public sealed class ManifestSourceSelector
     private readonly IPackCatalog? _packs;
     private readonly IPackProber? _packProber;
     private readonly ILocalFolderSource? _local;
+    private readonly IRyuuStatusApi? _ryuu;
 
     public ManifestSourceSelector(IHubcapApi hubcap, ISourceStatusApi api, IProviderSecrets secrets,
         IManiLuaHubApi? maniluahub = null, IPackCatalog? packs = null, IPackProber? packProber = null,
-        IKeylessRegistryApi? steamTools = null, ILocalFolderSource? local = null)
-        => (_hubcap, _api, _secrets, _maniluahub, _steamTools, _packs, _packProber, _local) =
-            (hubcap, api, secrets, maniluahub, steamTools, packs, packProber, local);
+        IKeylessRegistryApi? steamTools = null, ILocalFolderSource? local = null, IRyuuStatusApi? ryuu = null)
+        => (_hubcap, _api, _secrets, _maniluahub, _steamTools, _packs, _packProber, _local, _ryuu) =
+            (hubcap, api, secrets, maniluahub, steamTools, packs, packProber, local, ryuu);
 
     /// <summary>
     /// Resolve availability for one appid into an ordered candidate list:
@@ -62,6 +67,13 @@ public sealed class ManifestSourceSelector
         var stTask = _steamTools?.CheckStatusAsync(appid, ct);
         var packsTask = ResolvePackRowsAsync(appId, ct);
 
+        // Keyed Ryuu probe: with the user's X-Auth-Key the backend's guest-level verdict
+        // ("error 403" — its proxy credential rejects guests) is noise; ask Ryuu directly.
+        string? ryuuKey = _secrets.KeyFor("ryuu");
+        var ryuuTask = _ryuu is not null && !string.IsNullOrEmpty(ryuuKey)
+            ? _ryuu.CheckStatusAsync(ryuuKey, appid, ct)
+            : null;
+
         bool hubcapAvailable = (await hubcapTask.ConfigureAwait(false))?.ManifestFileExists == true;
 
         var statuses = new Dictionary<string, string>(await sourcesTask.ConfigureAwait(false), StringComparer.Ordinal);
@@ -79,6 +91,11 @@ public sealed class ManifestSourceSelector
         {
             bool? st = await stTask.ConfigureAwait(false);
             statuses["SteamTools"] = st == true ? "available" : st == false ? "unavailable" : "unknown";
+        }
+        if (ryuuTask is not null)
+        {
+            bool? ryuu = await ryuuTask.ConfigureAwait(false);
+            statuses[RyuuSourceName] = ryuu == true ? "available" : ryuu == false ? "unavailable" : "unknown";
         }
 
         var rows = statuses

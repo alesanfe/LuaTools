@@ -147,6 +147,12 @@ public class ManifestSourceSelectorTests
             => Task.FromResult(result);
     }
 
+    private sealed class FakeRyuu(bool? result) : IRyuuStatusApi
+    {
+        public Task<bool?> CheckStatusAsync(string apiKey, string appid, CancellationToken ct = default)
+            => Task.FromResult(result);
+    }
+
     private static PackSource Pack(string name) =>
         new(name, name, SourceKind.LuaFile, "https://example.com/{appid}.lua", [], "test");
 
@@ -234,5 +240,60 @@ public class ManifestSourceSelectorTests
         Assert.True(row.NeedsKey);
         Assert.False(row.Locked);
         Assert.True(row.CanDownload);   // own quota, direct fetch — no lua.tools round-trip
+    }
+
+    // ── Ryuu row with the user's own key: probe overrides the backend's guest verdict ─────
+
+    private static (ManifestSourceSelector, FakeSecrets) RyuuSelector(Dictionary<string, string> statuses, bool? probe)
+    {
+        var secrets = new FakeSecrets(null);
+        secrets.Keys["ryuu"] = "user-key";
+        var sel = new ManifestSourceSelector(new FakeHubcap(), new FakeSources { Statuses = statuses },
+            secrets, ryuu: new FakeRyuu(probe));
+        return (sel, secrets);
+    }
+
+    [Fact]
+    public async Task Resolve_KeyedRyuu_ProbeOverridesBackend403()
+    {
+        var (sel, _) = RyuuSelector(new() { ["Ryuu"] = "error 403" }, probe: true);
+        var res = await sel.ResolveAsync(730);
+
+        var row = Assert.Single(res.Rows, r => r.Name == "Ryuu");
+        Assert.Equal("available", row.Status);   // key holder sees their real availability
+        Assert.True(row.CanDownload);
+    }
+
+    [Fact]
+    public async Task Resolve_KeyedRyuu_GameMissing_ShowsUnavailable()
+    {
+        var (sel, _) = RyuuSelector(new() { ["Ryuu"] = "error 403" }, probe: false);
+        var res = await sel.ResolveAsync(730);
+
+        var row = Assert.Single(res.Rows, r => r.Name == "Ryuu");
+        Assert.Equal("unavailable", row.Status);
+        Assert.False(row.CanDownload);
+    }
+
+    [Fact]
+    public async Task Resolve_KeyedRyuu_ProbeInconclusive_ShowsUnknown()
+    {
+        var (sel, _) = RyuuSelector(new() { ["Ryuu"] = "error 403" }, probe: null);
+        var res = await sel.ResolveAsync(730);
+
+        var row = Assert.Single(res.Rows, r => r.Name == "Ryuu");
+        Assert.Equal("unknown", row.Status);     // honest — not the backend's stale guest 403
+    }
+
+    [Fact]
+    public async Task Resolve_KeylessRyuu_KeepsBackendVerdict()
+    {
+        var s = new FakeSources { Statuses = { ["Ryuu"] = "error 403" } };
+        var sel = new ManifestSourceSelector(new FakeHubcap(), s, new FakeSecrets(null),
+            ryuu: new FakeRyuu(true));
+        var res = await sel.ResolveAsync(730);
+
+        var row = Assert.Single(res.Rows, r => r.Name == "Ryuu");
+        Assert.Equal("error 403", row.Status);   // no key → the guest-level status is honest
     }
 }
