@@ -61,6 +61,19 @@ public class GithubProxy
     /// github-prefixing mirrors above, so it rides as the last candidate. Only raw URLs map
     /// (codeload/archive/releases aren't repo files and would 404 anyway).
     /// </summary>
+    /// <remarks>
+    /// REL-007 audit (ported from BetterSteamTools' jsDelivr purge bug): jsDelivr caches
+    /// BRANCH refs for ~12h edge-side and treats tag/commit refs as immutable — there is no
+    /// cache-bypass, and purging requires hitting purge.jsdelivr.net explicitly. Two rules
+    /// follow: (1) never route a freshness-critical mutable pointer (a "latest" marker file)
+    /// through here expecting real-time truth — staleness up to 12h is the price of the
+    /// fallback, acceptable because jsDelivr is the LAST candidate after direct+proxies;
+    /// (2) if LuaTools ever publishes its own mutable files consumed this way, the release
+    /// pipeline needs a purge step like BST's main.yml has. Current consumers audited:
+    /// hardware list (staleness dominated by its own 14-day local cache — unaffected) and
+    /// ManifestHub branch-per-appid packs (worst case: hours-old lua/manifest when every
+    /// fresher path is blocked — graceful degradation, accepted).
+    /// </remarks>
     private static bool TryJsdelivr(string url, out string mapped)
     {
         mapped = "";

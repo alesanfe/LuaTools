@@ -6,6 +6,13 @@
        already satisfies; widening the set is its own cleanup task). -->
   <PropertyGroup>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- REL-006 (ported from BetterSteamTools /Brepro): path normalization is
+         the .NET half of reproducible builds — PDBs embed normalized source
+         paths so the binary does not depend on the checkout directory. The
+         verification job in release.yml rebuilds the tagged commit and
+         compares hashes against the published artifacts. -->
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <Deterministic>true</Deterministic>
     <!-- Analyzer findings stay VISIBLE warnings and also fail the build (BACKLOG §7
          finished working the last deferred IDs down to zero — MA0051 via real
          decomposition, S1075 via AppConfig centralization + documented protocol-endpoint

@@ -44,7 +44,14 @@ jobs:
         run: dotnet build LuaTools.sln --no-restore -c Release
 
       - name: Test
-        run: dotnet test tests/LuaTools.Tests/LuaTools.Tests.csproj --no-build -c Release
+        run: dotnet test tests/LuaTools.Tests/LuaTools.Tests.csproj --no-build -c Release `
+          --logger "trx;LogFileName=results.trx" --results-directory testresults
+        shell: pwsh
+
+      # CI-001/005 port: fail when discovery silently breaks — zero tests
+      # discovered or a big drop vs the floor means this green is meaningless.
+      - name: Test-count guard
+        run: python scripts/check-testcount.py testresults/results.trx
 
       # TEST-005: collect coverage and gate it — floors ratchet, they never drop.
       - name: Coverage

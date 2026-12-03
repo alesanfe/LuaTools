@@ -87,6 +87,55 @@ jobs:
               gh release upload $env:GITHUB_REF_NAME $f.FullName --clobber
           }
 
+
+  # REL-006 (ported from BetterSteamTools PORT-002): reproducibility evidence.
+  # Rebuilds the tagged commit in CI and compares SHA-256 hashes against the
+  # binaries the maintainer uploaded. Deterministic+ContinuousIntegrationBuild
+  # (Directory.Build.props) make bit-exactness achievable; mismatches usually
+  # mean environment drift (SDK patch, unsigned-vs-signed rewrite) or tampering.
+  # Report-only until baseline evidence exists — flip repo variable
+  # REPRO_BLOCKING=true to make a mismatch fail the pipeline (ratchet pattern,
+  # same as clang-tidy in BST).
+  reproducibility:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout (tagged ref)
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore
+        run: dotnet restore LuaTools.sln
+
+      - name: Build (Release)
+        run: dotnet build LuaTools.sln --no-restore -c Release
+
+      - name: Download release assets
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $assets = gh release view $tag --json assets --jq '.assets[].name' | Where-Object { $_ -match '\.(exe|dll|zip)$' }
+          if ($assets.Count -eq 0) { Write-Host 'No comparable assets yet.'; exit 0 }
+          gh release download $tag --dir released --clobber --pattern ($assets -join ',')
+
+      - name: Compare hashes and write evidence
+        shell: pwsh
+        run: |
+          python scripts/check-repro.py released src/LuaTools.Presentation.Wpf/bin/Release repro-evidence.json
+          if ($LASTEXITCODE -ne 0 -and "${{ vars.REPRO_BLOCKING }}" -eq 'true') { exit 1 }
+          exit 0
+
+      - name: Upload evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: repro-evidence
+          path: repro-evidence.json
+
   # SUP-004 alternative: SignPath Foundation (free OV signing for approved OSS).
   # Dormant until the maintainer: registers the repo at signpath.io, adds the
   # artifact-configuration from signing/artifact-configuration.xml, and sets
