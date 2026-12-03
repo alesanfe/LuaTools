@@ -162,10 +162,10 @@
                                         local:TrimmedTooltip.Enabled="True"
                                         TextTrimming="CharacterEllipsis">
                                         <Run Text="{Binding NamePrefix, Mode=OneWay}" /><Run
-                                            Text="{Binding NameMatch}"
+                                            Text="{Binding NameMatch, Mode=OneWay}"
                                             FontWeight="SemiBold"
                                             Foreground="{StaticResource AccentLightBrush}" /><Run
-                                            Text="{Binding NameSuffix}" />
+                                            Text="{Binding NameSuffix, Mode=OneWay}" />
                                     </TextBlock>
                                     <TextBlock
                                         Grid.Column="2"

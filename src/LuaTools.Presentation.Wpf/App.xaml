@@ -340,6 +340,18 @@
                 <Setter Property="Margin" Value="{StaticResource PageContentTopMargin}" />
             </Style>
 
+            <local:InverseBoolConverter x:Key="InverseBool" />
+            <local:InverseBoolToVisibilityConverter x:Key="InverseBoolToVis" />
+            <local:NullToCollapsedConverter x:Key="NullToCollapsed" />
+            <local:StatusToBrushConverter x:Key="StatusToBrush" />
+            <local:ThemeColorConverter x:Key="ThemeColor" />
+            <local:ImagePathToSourceConverter x:Key="ImagePathToSource" />
+            <local:EqualityMultiConverter x:Key="EqualityMulti" />
+            <local:MinHeightToVisibilityConverter x:Key="MinHeightToVis" />
+            <local:FilterOptionDisplayConverter x:Key="FilterOptionDisplay" />
+            <local:FractionSizeConverter x:Key="FractionSize" />
+            <BooleanToVisibilityConverter x:Key="BoolToVis" />
+
             <!-- Diff row (add-confirm listing): one clickable row → SteamDB with title,
                  meta line and DLC/SHARED badges. Used by AddView and ConfirmOverlay;
                  the command resolves through the hosting view's DataContext. -->
@@ -406,18 +418,6 @@
                     </Button.Template>
                 </Button>
             </DataTemplate>
-
-            <local:InverseBoolConverter x:Key="InverseBool" />
-            <local:InverseBoolToVisibilityConverter x:Key="InverseBoolToVis" />
-            <local:NullToCollapsedConverter x:Key="NullToCollapsed" />
-            <local:StatusToBrushConverter x:Key="StatusToBrush" />
-            <local:ThemeColorConverter x:Key="ThemeColor" />
-            <local:ImagePathToSourceConverter x:Key="ImagePathToSource" />
-            <local:EqualityMultiConverter x:Key="EqualityMulti" />
-            <local:MinHeightToVisibilityConverter x:Key="MinHeightToVis" />
-            <local:FilterOptionDisplayConverter x:Key="FilterOptionDisplay" />
-            <local:FractionSizeConverter x:Key="FractionSize" />
-            <BooleanToVisibilityConverter x:Key="BoolToVis" />
 
             <!-- UI-0202: filter/page-size ComboBox item — shows the localized label while
                  the bound value stays the English key PagedListViewModel parses. Was a

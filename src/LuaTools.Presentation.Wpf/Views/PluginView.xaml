@@ -240,7 +240,7 @@
                                             Style="{StaticResource ValueText}"
 >
                                             <Run Text="{Binding Title, Mode=OneWay}" />
-                                            <Run Foreground="{StaticResource MutedTextBrush}" Text="{Binding SubTitle}" />
+                                            <Run Foreground="{StaticResource MutedTextBrush}" Text="{Binding SubTitle, Mode=OneWay}" />
                                         </TextBlock>
                                         <TextBlock
                                             Grid.Column="2"
