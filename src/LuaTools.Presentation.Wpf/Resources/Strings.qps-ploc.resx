@@ -900,4 +900,11 @@
   <data name="Settings_SteamWebApiKeySaved" xml:space="preserve"><value>⟦······················· Kéý šávéð — émúľáţóř šéţúpš wíľľ féţçh řéáľ gámé ðáţá whéñ áváíľábľé. ·······················⟧</value></data>
   <data name="Settings_Providers_Hint" xml:space="preserve"><value>⟦·························· Héáľţh óf évéřý řémóţé přóvíðéř ţhé ápp háš ţáľkéð ţó ţhíš šéššíóñ, wóřšţ fířšţ. ··························⟧</value></data>
   <data name="Settings_Providers_None" xml:space="preserve"><value>⟦······················ Ñó přóvíðéř çáľľš ýéţ — féţçh á máñíféšţ óř břówšé á ľíšţíñg fířšţ. ······················⟧</value></data>
+  <data name="Builds_Restricted_Toggle" xml:space="preserve"><value>⟦····· Řéšţříçţéð çáľľš ·····⟧</value></data>
+  <data name="Builds_Restricted_Hint" xml:space="preserve"><value>⟦············································· BŠŢ íñšţřúçţíóñš řéçógñíšéð áñð přéšéřvéð íñ ţhíš ľúá. ĽúáŢóóľš ðóéš ñóţ áppľý ţhém — šţáţéš šhów wháţ éáçh çáľľ íš, váľúéš ñévéř řéñðéř. ·············································⟧</value></data>
+  <data name="LuaState_EditableRestricted" xml:space="preserve"><value>⟦······· řéçógñíšéð · éðíţábľé ·······⟧</value></data>
+  <data name="LuaState_ConservedRestricted" xml:space="preserve"><value>⟦··· çóñšéřvéð ···⟧</value></data>
+  <data name="LuaState_Blocked" xml:space="preserve"><value>⟦·· bľóçkéð ··⟧</value></data>
+  <data name="LuaState_Unknown" xml:space="preserve"><value>⟦·· úñkñówñ ··⟧</value></data>
+  <data name="LuaState_Incompatible" xml:space="preserve"><value>⟦···· íñçómpáţíbľé ····⟧</value></data>
 </root>

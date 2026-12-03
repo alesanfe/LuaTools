@@ -844,6 +844,8 @@ public static class Strings
     public static string Builds_Select_SignIn => Get(nameof(Builds_Select_SignIn));
     public static string Builds_Select_NoKey => Get(nameof(Builds_Select_NoKey));
     public static string Builds_Select_SharedHint => Get(nameof(Builds_Select_SharedHint));
+    public static string Builds_Restricted_Toggle => Get(nameof(Builds_Restricted_Toggle));
+    public static string Builds_Restricted_Hint => Get(nameof(Builds_Restricted_Hint));
 
     // ── Launch options ──
     public static string Launch_Title => Get(nameof(Launch_Title));
@@ -982,5 +984,12 @@ public static class Strings
     public static string GameInfo_Diff_Removed => Get(nameof(GameInfo_Diff_Removed));
     public static string GameInfo_Diff_Modified => Get(nameof(GameInfo_Diff_Modified));
     public static string GameInfo_Diff_More => Get(nameof(GameInfo_Diff_More));
+
+    // ── LuaState ──
+    public static string LuaState_EditableRestricted => Get(nameof(LuaState_EditableRestricted));
+    public static string LuaState_ConservedRestricted => Get(nameof(LuaState_ConservedRestricted));
+    public static string LuaState_Blocked => Get(nameof(LuaState_Blocked));
+    public static string LuaState_Unknown => Get(nameof(LuaState_Unknown));
+    public static string LuaState_Incompatible => Get(nameof(LuaState_Incompatible));
 
 }

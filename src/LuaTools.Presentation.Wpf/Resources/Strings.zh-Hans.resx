@@ -978,4 +978,11 @@
   <data name="Add_Stat_Positive" xml:space="preserve"><value>积极的</value></data>
   <data name="Add_Stat_Reviews" xml:space="preserve"><value>评论</value></data>
   <data name="Add_Stat_Metacritic" xml:space="preserve"><value>元评论家</value></data>
+  <data name="Builds_Restricted_Toggle" xml:space="preserve"><value>通话受限</value></data>
+  <data name="Builds_Restricted_Hint" xml:space="preserve"><value>BST指令被识别并保存在这个lua中。 LuaTools 不应用它们——状态显示每次调用是什么，值从不渲染。</value></data>
+  <data name="LuaState_EditableRestricted" xml:space="preserve"><value>已识别·可编辑</value></data>
+  <data name="LuaState_ConservedRestricted" xml:space="preserve"><value>保守的</value></data>
+  <data name="LuaState_Blocked" xml:space="preserve"><value>被阻止</value></data>
+  <data name="LuaState_Unknown" xml:space="preserve"><value>未知</value></data>
+  <data name="LuaState_Incompatible" xml:space="preserve"><value>不相容的</value></data>
 </root>

@@ -79,7 +79,16 @@ public sealed class AppFailureTests : IDisposable
             for (int i = 0; i < 400 && item.IsActive; i++) await Task.Delay(15);
             Assert.Equal(DownloadStatus.Failed, item.Status);
 
-            var entry = Assert.Single(q.History, h => h.Id == item.Id); // real downloads.json loads too
+            // In production every state write lands on the WPF dispatcher; in tests there is none,
+            // so the pump's history insert races this enumeration — poll until it lands instead of
+            // assuming synchronous settlement (flaky: Collection-modified mid-Single()).
+            DownloadHistoryEntry? entry = null;
+            for (int i = 0; i < 200 && entry is null; i++)
+            {
+                entry = q.History.ToList().FirstOrDefault(h => h.Id == item.Id);
+                if (entry is null) await Task.Delay(15);
+            }
+            Assert.NotNull(entry);
             Assert.Equal("error.unexpected", entry.Record.FailureCode);
             Assert.NotNull(item.Failure); // the typed failure stays attached to the row
         }

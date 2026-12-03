@@ -958,4 +958,11 @@ Hayır - durdur ama dosyaları koru
   <data name="Add_Stat_Positive" xml:space="preserve"><value>pozitif</value></data>
   <data name="Add_Stat_Reviews" xml:space="preserve"><value>yorumlar</value></data>
   <data name="Add_Stat_Metacritic" xml:space="preserve"><value>metakritik</value></data>
+  <data name="Builds_Restricted_Toggle" xml:space="preserve"><value>Kısıtlı aramalar</value></data>
+  <data name="Builds_Restricted_Hint" xml:space="preserve"><value>Bu lua'da tanınan ve korunan BST talimatları. LuaTools bunları uygulamaz; durumlar her çağrının ne olduğunu gösterir, değerler asla oluşturulmaz.</value></data>
+  <data name="LuaState_EditableRestricted" xml:space="preserve"><value>tanınmış · düzenlenebilir</value></data>
+  <data name="LuaState_ConservedRestricted" xml:space="preserve"><value>korunmuş</value></data>
+  <data name="LuaState_Blocked" xml:space="preserve"><value>engellendi</value></data>
+  <data name="LuaState_Unknown" xml:space="preserve"><value>bilinmiyor</value></data>
+  <data name="LuaState_Incompatible" xml:space="preserve"><value>uyumsuz</value></data>
 </root>

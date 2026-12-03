@@ -958,4 +958,11 @@ Annuller - fortsæt download</value></data>
   <data name="Add_Stat_Positive" xml:space="preserve"><value>positiv</value></data>
   <data name="Add_Stat_Reviews" xml:space="preserve"><value>anmeldelser</value></data>
   <data name="Add_Stat_Metacritic" xml:space="preserve"><value>metakritisk</value></data>
+  <data name="Builds_Restricted_Toggle" xml:space="preserve"><value>Begrænsede opkald</value></data>
+  <data name="Builds_Restricted_Hint" xml:space="preserve"><value>BST instruktioner anerkendt og bevaret i denne lua. LuaTools anvender dem ikke - tilstande viser, hvad hvert kald er, værdier gengives aldrig.</value></data>
+  <data name="LuaState_EditableRestricted" xml:space="preserve"><value>anerkendt · redigerbar</value></data>
+  <data name="LuaState_ConservedRestricted" xml:space="preserve"><value>bevaret</value></data>
+  <data name="LuaState_Blocked" xml:space="preserve"><value>blokeret</value></data>
+  <data name="LuaState_Unknown" xml:space="preserve"><value>ukendt</value></data>
+  <data name="LuaState_Incompatible" xml:space="preserve"><value>uforenelig</value></data>
 </root>

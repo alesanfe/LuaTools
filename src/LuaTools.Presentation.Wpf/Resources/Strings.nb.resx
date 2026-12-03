@@ -958,4 +958,11 @@ Avbryt - fortsett nedlastingen</value></data>
   <data name="Add_Stat_Positive" xml:space="preserve"><value>positivt</value></data>
   <data name="Add_Stat_Reviews" xml:space="preserve"><value>anmeldelser</value></data>
   <data name="Add_Stat_Metacritic" xml:space="preserve"><value>metakritisk</value></data>
+  <data name="Builds_Restricted_Toggle" xml:space="preserve"><value>Begrensede samtaler</value></data>
+  <data name="Builds_Restricted_Hint" xml:space="preserve"><value>BST-instruksjoner gjenkjent og bevart i denne lua. LuaTools bruker dem ikke - tilstander viser hva hvert kall er, verdier gjengis aldri.</value></data>
+  <data name="LuaState_EditableRestricted" xml:space="preserve"><value>gjenkjent · redigerbar</value></data>
+  <data name="LuaState_ConservedRestricted" xml:space="preserve"><value>bevart</value></data>
+  <data name="LuaState_Blocked" xml:space="preserve"><value>blokkert</value></data>
+  <data name="LuaState_Unknown" xml:space="preserve"><value>ukjent</value></data>
+  <data name="LuaState_Incompatible" xml:space="preserve"><value>uforenlig</value></data>
 </root>

@@ -714,6 +714,55 @@
                                 </StackPanel>
                             </StackPanel>
 
+                            <!-- LT-UNLOCK-012: restricted/unknown lua calls — metadata only.
+                                 Recognition surface: the user sees what BST instructions their lua
+                                 carries and in which state; values never render. -->
+                            <StackPanel Margin="0,8,0,12" Visibility="{Binding HasRestrictedCalls, Converter={StaticResource BoolToVis}}">
+                                <Button
+                                    Padding="0"
+                                    HorizontalContentAlignment="Left"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Command="{Binding ToggleRestrictedCommand}"
+                                    Cursor="Hand">
+                                    <TextBlock
+                                        Style="{StaticResource EmphasisText}"
+                                        Foreground="{StaticResource MutedTextBrush}">
+                                        <Run Text="{Binding RestrictedToggleLabel, Mode=OneWay}" />
+                                        <Run Foreground="{StaticResource MutedTextBrush}" Text="{Binding RestrictedCount, StringFormat='({0})', Mode=OneWay}" />
+                                    </TextBlock>
+                                </Button>
+                                <StackPanel Visibility="{Binding IsRestrictedExpanded, Converter={StaticResource BoolToVis}}">
+                                    <TextBlock
+                                        Margin="0,2,0,0"
+                                        Style="{StaticResource MetaText}"
+                                        Text="{x:Static res:Strings.Builds_Restricted_Hint}"
+                                        TextWrapping="Wrap" />
+                                    <ItemsControl Margin="0,8,0,0" ItemsSource="{Binding RestrictedCalls}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Margin="0,3">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock VerticalAlignment="Center">
+                                                        <Run Text="{Binding Function}" FontFamily="Consolas" />
+                                                        <Run Foreground="{StaticResource MutedTextBrush}" Text="{Binding Line, StringFormat=' · {0}', Mode=OneWay}" />
+                                                        <Run Foreground="{StaticResource MutedTextBrush}" Text="{Binding ArgCount, StringFormat=' · {0} arg', Mode=OneWay}" />
+                                                    </TextBlock>
+                                                    <TextBlock
+                                                        Grid.Column="1"
+                                                        FontSize="{StaticResource FontCaption}"
+                                                        Foreground="{StaticResource InfoBrush}"
+                                                        Text="{Binding State}" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </StackPanel>
+
                             <!-- Unknown: unnamed DLC, 0-byte/broken depots, shared redists -->
                             <StackPanel Margin="0,8,0,12" Visibility="{Binding HasUnknown, Converter={StaticResource BoolToVis}}">
                                 <Button

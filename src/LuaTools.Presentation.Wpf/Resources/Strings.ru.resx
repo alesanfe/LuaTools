@@ -958,4 +958,11 @@
   <data name="Add_Stat_Positive" xml:space="preserve"><value>позитивный</value></data>
   <data name="Add_Stat_Reviews" xml:space="preserve"><value>обзоры</value></data>
   <data name="Add_Stat_Metacritic" xml:space="preserve"><value>метакритик</value></data>
+  <data name="Builds_Restricted_Toggle" xml:space="preserve"><value>Ограниченные звонки</value></data>
+  <data name="Builds_Restricted_Hint" xml:space="preserve"><value>Инструкции BST распознаются и сохраняются в этом Lua. LuaTools их не применяет — состояния показывают, что представляет собой каждый вызов, значения никогда не отображаются.</value></data>
+  <data name="LuaState_EditableRestricted" xml:space="preserve"><value>признанный · редактируемый</value></data>
+  <data name="LuaState_ConservedRestricted" xml:space="preserve"><value>сохраненный</value></data>
+  <data name="LuaState_Blocked" xml:space="preserve"><value>заблокирован</value></data>
+  <data name="LuaState_Unknown" xml:space="preserve"><value>неизвестно</value></data>
+  <data name="LuaState_Incompatible" xml:space="preserve"><value>несовместимый</value></data>
 </root>

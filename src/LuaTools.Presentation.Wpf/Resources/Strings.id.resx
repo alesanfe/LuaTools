@@ -958,4 +958,11 @@ Batal - lanjutkan mengunduh</value></data>
   <data name="Add_Stat_Positive" xml:space="preserve"><value>positif</value></data>
   <data name="Add_Stat_Reviews" xml:space="preserve"><value>ulasan</value></data>
   <data name="Add_Stat_Metacritic" xml:space="preserve"><value>metakritik</value></data>
+  <data name="Builds_Restricted_Toggle" xml:space="preserve"><value>Panggilan terbatas</value></data>
+  <data name="Builds_Restricted_Hint" xml:space="preserve"><value>Instruksi BST dikenali dan disimpan dalam lua ini. LuaTools tidak menerapkannya — status menunjukkan setiap panggilan, nilai tidak pernah dirender.</value></data>
+  <data name="LuaState_EditableRestricted" xml:space="preserve"><value>dikenali · dapat diedit</value></data>
+  <data name="LuaState_ConservedRestricted" xml:space="preserve"><value>dilestarikan</value></data>
+  <data name="LuaState_Blocked" xml:space="preserve"><value>diblokir</value></data>
+  <data name="LuaState_Unknown" xml:space="preserve"><value>tidak diketahui</value></data>
+  <data name="LuaState_Incompatible" xml:space="preserve"><value>tidak kompatibel</value></data>
 </root>

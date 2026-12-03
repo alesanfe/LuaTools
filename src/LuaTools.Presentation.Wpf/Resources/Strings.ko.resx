@@ -958,4 +958,11 @@ Steam\config\stplug-in에서 .lua 파일을 삭제합니다.</value></data>
   <data name="Add_Stat_Positive" xml:space="preserve"><value>긍정적인</value></data>
   <data name="Add_Stat_Reviews" xml:space="preserve"><value>리뷰</value></data>
   <data name="Add_Stat_Metacritic" xml:space="preserve"><value>메타크리틱</value></data>
+  <data name="Builds_Restricted_Toggle" xml:space="preserve"><value>제한된 통화</value></data>
+  <data name="Builds_Restricted_Hint" xml:space="preserve"><value>이 lua에서는 BST 명령이 인식되고 보존됩니다. LuaTools는 이를 적용하지 않습니다. 상태는 각 호출이 무엇인지 표시하고 값은 렌더링되지 않습니다.</value></data>
+  <data name="LuaState_EditableRestricted" xml:space="preserve"><value>인식됨 · 편집 가능</value></data>
+  <data name="LuaState_ConservedRestricted" xml:space="preserve"><value>보존된</value></data>
+  <data name="LuaState_Blocked" xml:space="preserve"><value>차단됨</value></data>
+  <data name="LuaState_Unknown" xml:space="preserve"><value>알 수 없음</value></data>
+  <data name="LuaState_Incompatible" xml:space="preserve"><value>호환되지 않는</value></data>
 </root>

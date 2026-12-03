@@ -958,4 +958,11 @@
   <data name="Add_Stat_Positive" xml:space="preserve"><value>θετική</value></data>
   <data name="Add_Stat_Reviews" xml:space="preserve"><value>κριτικές</value></data>
   <data name="Add_Stat_Metacritic" xml:space="preserve"><value>μετακριτικό</value></data>
+  <data name="Builds_Restricted_Toggle" xml:space="preserve"><value>Περιορισμένες κλήσεις</value></data>
+  <data name="Builds_Restricted_Hint" xml:space="preserve"><value>Οι οδηγίες BST αναγνωρίζονται και διατηρούνται σε αυτό το lua. Το LuaTools δεν τα εφαρμόζει — οι καταστάσεις δείχνουν τι είναι κάθε κλήση, οι τιμές δεν αποδίδονται ποτέ.</value></data>
+  <data name="LuaState_EditableRestricted" xml:space="preserve"><value>αναγνωρισμένο · επεξεργάσιμο</value></data>
+  <data name="LuaState_ConservedRestricted" xml:space="preserve"><value>συντηρημένο</value></data>
+  <data name="LuaState_Blocked" xml:space="preserve"><value>μπλοκαριστεί</value></data>
+  <data name="LuaState_Unknown" xml:space="preserve"><value>άγνωστο</value></data>
+  <data name="LuaState_Incompatible" xml:space="preserve"><value>ασυμβίβαστο</value></data>
 </root>

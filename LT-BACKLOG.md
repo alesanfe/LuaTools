@@ -53,7 +53,7 @@
 | LT-UNLOCK-008 | Online-fix | [!] bloqueada — diseño condicionado a la puerta, registrada |
 | LT-UNLOCK-009/010 | setAppTicket/setlegacycdkey fases A | [x] reconocimiento+clasificación en parser (`LuaCallScanner`), metadata-only (sha256+shape, valores jamás en modelo), case-insensitive como BST. Fases B/C bloqueadas |
 | LT-UNLOCK-011 | Round-trip compatibilidad | [x] golden tests: editar pins/depots preserva líneas restringidas+desconocidas+comentarios+CRLF, reparse conserva inventario, exactamente-una-línea-cambia |
-| LT-UNLOCK-012 | Modo compatibilidad restringida | [~] `LuaFunctionState`×6 + `LuaFunctionCatalog` hechos (blocked≠descartada, `MayApply` choke-point); resta la superficie XAML del editor (i18n ×30) |
+| LT-UNLOCK-012 | Modo compatibilidad restringida | [x] `LuaFunctionState`×6 + `LuaFunctionCatalog` hechos (blocked≠descartada, `MayApply` choke-point); superficie XAML en Builds: sección plegable con función/estado/línea/shape, i18n ×30 + pseudoloc, gates i18n+a11y verdes |
 | LT-UNLOCK-013 | Feature flags | [x] 9 flags en AppSettings default-off nullable + `UnlockFlags` resolver; independencia y round-trip testeados |
 | LT-UNLOCK-014 | Permisos y confirmaciones | [x] `UnlockPermission`×8 niveles ordenados + reglas en ADR-0017 §2 |
 | LT-UNLOCK-015 | Fixtures sintéticos | [x] corpus inline en `UnlockEpicTests` — procedencia documentada por fixture, PE sintético byte-a-byte, hex filler, cero material real; 23 tests |

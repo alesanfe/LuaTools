@@ -958,4 +958,11 @@ Peruuta - jatka lataamista</value></data>
   <data name="Add_Stat_Positive" xml:space="preserve"><value>positiivinen</value></data>
   <data name="Add_Stat_Reviews" xml:space="preserve"><value>arvosteluja</value></data>
   <data name="Add_Stat_Metacritic" xml:space="preserve"><value>metakriittinen</value></data>
+  <data name="Builds_Restricted_Toggle" xml:space="preserve"><value>Rajoitetut puhelut</value></data>
+  <data name="Builds_Restricted_Hint" xml:space="preserve"><value>BST-ohjeet tunnistetaan ja säilytetään tässä luassa. LuaTools ei käytä niitä – tilat näyttävät, mikä kukin puhelu on, arvoja ei koskaan hahmonneta.</value></data>
+  <data name="LuaState_EditableRestricted" xml:space="preserve"><value>tunnistettu · muokattavissa</value></data>
+  <data name="LuaState_ConservedRestricted" xml:space="preserve"><value>säilynyt</value></data>
+  <data name="LuaState_Blocked" xml:space="preserve"><value>tukossa</value></data>
+  <data name="LuaState_Unknown" xml:space="preserve"><value>tuntematon</value></data>
+  <data name="LuaState_Incompatible" xml:space="preserve"><value>yhteensopimaton</value></data>
 </root>

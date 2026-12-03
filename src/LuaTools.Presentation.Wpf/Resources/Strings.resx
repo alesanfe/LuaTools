@@ -993,4 +993,11 @@ Cancel - keep downloading</value></data>
   <data name="Settings_SteamWebApiKeySaved" xml:space="preserve"><value>Key saved — emulator setups will fetch real game data when available.</value></data>
   <data name="Settings_Providers_Hint" xml:space="preserve"><value>Health of every remote provider the app has talked to this session, worst first.</value></data>
   <data name="Settings_Providers_None" xml:space="preserve"><value>No provider calls yet — fetch a manifest or browse a listing first.</value></data>
+  <data name="Builds_Restricted_Toggle" xml:space="preserve"><value>Restricted calls</value></data>
+  <data name="Builds_Restricted_Hint" xml:space="preserve"><value>BST instructions recognised and preserved in this lua. LuaTools does not apply them — states show what each call is, values never render.</value></data>
+  <data name="LuaState_EditableRestricted" xml:space="preserve"><value>recognised · editable</value></data>
+  <data name="LuaState_ConservedRestricted" xml:space="preserve"><value>conserved</value></data>
+  <data name="LuaState_Blocked" xml:space="preserve"><value>blocked</value></data>
+  <data name="LuaState_Unknown" xml:space="preserve"><value>unknown</value></data>
+  <data name="LuaState_Incompatible" xml:space="preserve"><value>incompatible</value></data>
 </root>

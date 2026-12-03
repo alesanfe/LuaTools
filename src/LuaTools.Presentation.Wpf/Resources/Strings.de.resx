@@ -958,4 +958,11 @@ Abbrechen - weiter herunterladen</value></data>
   <data name="Add_Stat_Positive" xml:space="preserve"><value>positiv</value></data>
   <data name="Add_Stat_Reviews" xml:space="preserve"><value>Bewertungen</value></data>
   <data name="Add_Stat_Metacritic" xml:space="preserve"><value>metakritisch</value></data>
+  <data name="Builds_Restricted_Toggle" xml:space="preserve"><value>Eingeschränkte Anrufe</value></data>
+  <data name="Builds_Restricted_Hint" xml:space="preserve"><value>BST-Anweisungen werden in dieser Lua erkannt und beibehalten. LuaTools wendet sie nicht an – Zustände zeigen, was jeder Aufruf ist, Werte werden nie gerendert.</value></data>
+  <data name="LuaState_EditableRestricted" xml:space="preserve"><value>erkannt · editierbar</value></data>
+  <data name="LuaState_ConservedRestricted" xml:space="preserve"><value>konserviert</value></data>
+  <data name="LuaState_Blocked" xml:space="preserve"><value>blockiert</value></data>
+  <data name="LuaState_Unknown" xml:space="preserve"><value>unbekannt</value></data>
+  <data name="LuaState_Incompatible" xml:space="preserve"><value>inkompatibel</value></data>
 </root>

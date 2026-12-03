@@ -958,4 +958,11 @@ Annuleren - doorgaan met downloaden</value></data>
   <data name="Add_Stat_Positive" xml:space="preserve"><value>positief</value></data>
   <data name="Add_Stat_Reviews" xml:space="preserve"><value>beoordelingen</value></data>
   <data name="Add_Stat_Metacritic" xml:space="preserve"><value>metakritisch</value></data>
+  <data name="Builds_Restricted_Toggle" xml:space="preserve"><value>Beperkte oproepen</value></data>
+  <data name="Builds_Restricted_Hint" xml:space="preserve"><value>BST-instructies herkend en bewaard in deze lua. LuaTools past ze niet toe: staten laten zien wat elke oproep is, waarden worden nooit weergegeven.</value></data>
+  <data name="LuaState_EditableRestricted" xml:space="preserve"><value>herkend · bewerkbaar</value></data>
+  <data name="LuaState_ConservedRestricted" xml:space="preserve"><value>geconserveerd</value></data>
+  <data name="LuaState_Blocked" xml:space="preserve"><value>geblokkeerd</value></data>
+  <data name="LuaState_Unknown" xml:space="preserve"><value>onbekend</value></data>
+  <data name="LuaState_Incompatible" xml:space="preserve"><value>onverenigbaar</value></data>
 </root>

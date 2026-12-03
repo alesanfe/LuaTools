@@ -958,4 +958,11 @@ Cancelar: seguir descargando</value></data>
   <data name="Err_Validation" xml:space="preserve"><value>La entrada no fue aceptada. Verifique los valores y vuelva a intentarlo.</value></data>
   <data name="Err_Io" xml:space="preserve"><value>Falló una operación de archivo: verifique los permisos y el espacio disponible en el disco.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Algo salió mal.</value></data>
+  <data name="Builds_Restricted_Toggle" xml:space="preserve"><value>llamadas restringidas</value></data>
+  <data name="Builds_Restricted_Hint" xml:space="preserve"><value>Instrucciones BST reconocidas y conservadas en este lua. LuaTools no los aplica: los estados muestran cuál es cada llamada, los valores nunca se representan.</value></data>
+  <data name="LuaState_EditableRestricted" xml:space="preserve"><value>reconocido · editable</value></data>
+  <data name="LuaState_ConservedRestricted" xml:space="preserve"><value>conservado</value></data>
+  <data name="LuaState_Blocked" xml:space="preserve"><value>bloqueado</value></data>
+  <data name="LuaState_Unknown" xml:space="preserve"><value>desconocido</value></data>
+  <data name="LuaState_Incompatible" xml:space="preserve"><value>incompatible</value></data>
 </root>

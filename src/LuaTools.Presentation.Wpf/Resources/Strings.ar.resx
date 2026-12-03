@@ -984,4 +984,11 @@
   <data name="Add_Stat_Positive" xml:space="preserve"><value>إيجابي</value></data>
   <data name="Add_Stat_Reviews" xml:space="preserve"><value>مراجعات</value></data>
   <data name="Add_Stat_Metacritic" xml:space="preserve"><value>ميتاكريتيك</value></data>
+  <data name="Builds_Restricted_Toggle" xml:space="preserve"><value>مكالمات مقيدة</value></data>
+  <data name="Builds_Restricted_Hint" xml:space="preserve"><value>تم التعرف على تعليمات BST وحفظها في هذا اللوا. لا يطبقها LuaTools — توضح الحالات ماهية كل مكالمة، ولا يتم عرض القيم أبدًا.</value></data>
+  <data name="LuaState_EditableRestricted" xml:space="preserve"><value>معترف بها · قابلة للتحرير</value></data>
+  <data name="LuaState_ConservedRestricted" xml:space="preserve"><value>محفوظ</value></data>
+  <data name="LuaState_Blocked" xml:space="preserve"><value>محظور</value></data>
+  <data name="LuaState_Unknown" xml:space="preserve"><value>غير معروف</value></data>
+  <data name="LuaState_Incompatible" xml:space="preserve"><value>غير متوافق</value></data>
 </root>

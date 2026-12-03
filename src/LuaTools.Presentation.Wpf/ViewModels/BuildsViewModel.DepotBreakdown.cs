@@ -32,6 +32,8 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel> {
     private IReadOnlyList<DepotRow> _allUnknown = [];
 
     [ObservableProperty] private IReadOnlyList<DepotRow> _inLua = [];
+    [ObservableProperty] private IReadOnlyList<RestrictedCallRow> _restrictedCalls = [];
+    [ObservableProperty] private bool _isRestrictedExpanded;
     [ObservableProperty] private IReadOnlyList<DepotRow> _missing = [];
     [ObservableProperty] private IReadOnlyList<DepotRow> _unknown = [];
 
@@ -90,6 +92,13 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel> {
     { OnPropertyChanged(nameof(UnknownCount)); OnPropertyChanged(nameof(HasUnknown)); }
 
     [RelayCommand] private void ToggleInLua() => IsInLuaExpanded = !IsInLuaExpanded;
+
+    /// <summary>LT-UNLOCK-012 surface: count + visibility of the restricted-calls section.</summary>
+    public bool HasRestrictedCalls => RestrictedCalls.Count > 0;
+    public string RestrictedCount => RestrictedCalls.Count.ToString(CultureInfo.InvariantCulture);
+    public string RestrictedToggleLabel =>
+        $"{(IsRestrictedExpanded ? "▾" : "▸")} {Resources.Strings.Builds_Restricted_Toggle}";
+    [RelayCommand] private void ToggleRestricted() => IsRestrictedExpanded = !IsRestrictedExpanded;
     [RelayCommand] private void ToggleMissing() => IsMissingExpanded = !IsMissingExpanded;
     [RelayCommand] private void ToggleUnknown() => IsUnknownExpanded = !IsUnknownExpanded;
 
@@ -450,6 +459,21 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel> {
     /// </summary>
     private void BuildRows(AppDepotInfo info, LuaContents? lua)
     {
+        // LT-UNLOCK-012 surface: every restricted/unknown call the lua carries, metadata only —
+        // function, state, line, arg shape. Values never leave the file (the model never had them).
+        RestrictedCalls = lua?.Restricted
+            .Select(c => new RestrictedCallRow(
+                c.Function,
+                StateLabel(c.State),
+                c.Line,
+                c.ArgCount,
+                c.ArgsSha256 is { Length: >= 12 } h ? h[..12] : null,
+                c.Commented))
+            .ToList() ?? [];
+        OnPropertyChanged(nameof(HasRestrictedCalls));
+        OnPropertyChanged(nameof(RestrictedCount));
+        OnPropertyChanged(nameof(RestrictedToggleLabel));
+
         var declared = Declarations(lua);
         var active = lua?.Entries.Select(e => e.Id).ToHashSet() ?? [];
         long baseAppId = lua?.BaseAppId ?? info.AppId;
@@ -561,4 +585,14 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel> {
     }
 
     private void OnUi(Action action) => _ui.Post(action);
+
+    private static string StateLabel(LuaFunctionState state) => state switch
+    {
+        LuaFunctionState.EditableRestricted => Resources.Strings.LuaState_EditableRestricted,
+        LuaFunctionState.ConservedRestricted => Resources.Strings.LuaState_ConservedRestricted,
+        LuaFunctionState.Blocked => Resources.Strings.LuaState_Blocked,
+        LuaFunctionState.Unknown => Resources.Strings.LuaState_Unknown,
+        LuaFunctionState.Incompatible => Resources.Strings.LuaState_Incompatible,
+        _ => Resources.Strings.LuaState_Unknown,
+    };
 }

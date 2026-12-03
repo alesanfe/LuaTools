@@ -958,4 +958,11 @@
   <data name="Add_Stat_Positive" xml:space="preserve"><value>บวก</value></data>
   <data name="Add_Stat_Reviews" xml:space="preserve"><value>ความคิดเห็น</value></data>
   <data name="Add_Stat_Metacritic" xml:space="preserve"><value>ริติค</value></data>
+  <data name="Builds_Restricted_Toggle" xml:space="preserve"><value>การโทรที่ถูกจำกัด</value></data>
+  <data name="Builds_Restricted_Hint" xml:space="preserve"><value>คำแนะนำ BST ได้รับการยอมรับและเก็บรักษาไว้ใน lua นี้ LuaTools ไม่ได้ใช้สิ่งเหล่านี้ — สถานะแสดงว่าการโทรแต่ละครั้งคืออะไร ค่าต่างๆ จะไม่แสดงผล</value></data>
+  <data name="LuaState_EditableRestricted" xml:space="preserve"><value>ได้รับการยอมรับ · แก้ไขได้</value></data>
+  <data name="LuaState_ConservedRestricted" xml:space="preserve"><value>อนุรักษ์</value></data>
+  <data name="LuaState_Blocked" xml:space="preserve"><value>ถูกบล็อก</value></data>
+  <data name="LuaState_Unknown" xml:space="preserve"><value>ไม่ทราบ</value></data>
+  <data name="LuaState_Incompatible" xml:space="preserve"><value>เข้ากันไม่ได้</value></data>
 </root>
