@@ -153,14 +153,12 @@
   <data name="Mode_Desc_Bst" xml:space="preserve"><value>Az OpenSteamTools nyílt forráskódú forkja, amelyet a LuaTools csapata aktívan karbantart. Javításokkal és új funkciókkal!</value></data>
   <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>Kezelés</value></data>
   <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>A CloudRedirect letöltése vagy indítása nem sikerült.</value></data>
-  <data name="Mode_Desc_Ost" xml:space="preserve"><value>A OpenSteamTools éjszakai buildje a legújabb forrásból. A legfrissebb javítások, de kevésbé lehet stabil.</value></data>
   <data name="Mode_UserManaged" xml:space="preserve"><value>Innentől a tiéd a pálya</value></data>
   <data name="Mode_Desc_Custom" xml:space="preserve"><value>Használd a saját feloldó megoldásodat, nem nyúlunk hozzá</value></data>
   <data name="Mode_Name_Custom" xml:space="preserve"><value>Saját feloldó</value></data>
-  <data name="Mode_Experimental" xml:space="preserve"><value>KÍSÉRLETI</value></data>
   <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>CLOUDREDIRECT TÁMOGATÁS</value></data>
-  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Visszahozza a natív Steam Cloud támogatást külső tárhelyszolgáltatókon keresztül, mint a Google Drive / OneDrive / Cloudflare R2 és mások. Jelenleg csak a OpenSteamTools / BetterSteamTools móddal kompatibilis. Ne feledd bekapcsolás után a "Kezelés" gombra kattintva beállítani, majd indítsd újra a Steamet!</value></data>
-  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Válaszd a OpenSteamTools / BetterSteamTools módot a CloudRedirect használatához.</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Visszahozza a natív Steam Cloud támogatást külső tárhelyszolgáltatókon keresztül, mint a Google Drive / OneDrive / Cloudflare R2 és mások. Jelenleg csak a BetterSteamTools móddal kompatibilis. Ne feledd bekapcsolás után a "Kezelés" gombra kattintva beállítani, majd indítsd újra a Steamet!</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Válaszd a BetterSteamTools módot a CloudRedirect használatához.</value></data>
   <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>Bekapcsolás</value></data>
   <data name="Mode_CloudRedirect_Disable" xml:space="preserve"><value>Kikapcsolás</value></data>
   <data name="Mode_CloudRedirect_Status_Enabled" xml:space="preserve"><value>Bekapcsolva.</value></data>
@@ -681,9 +679,7 @@ Mégse - letöltés folytatása</value></data>
   <data name="Home_DownloadsActive" xml:space="preserve"><value>{0} letöltés folyamatban</value></data>
   <data name="Home_UpdatedAt" xml:space="preserve"><value>Frissítve: {0}</value></data>
   <data name="Mode_Recommended_Tip" xml:space="preserve"><value>A stabilitás és a funkciók legjobb egyensúlya a legtöbb beállításhoz</value></data>
-  <data name="Mode_Experimental_Tip" xml:space="preserve"><value>Éjszakai építés – a legújabb funkciók, de kevésbé tesztelték, és értesítés nélkül változhatnak</value></data>
   <data name="Mode_Cmp_Bst" xml:space="preserve"><value>Stabil csatorna · CloudRedirect · Automatikus frissítés</value></data>
-  <data name="Mode_Cmp_Ost" xml:space="preserve"><value>Éjszakai csatorna · CloudRedirect · Automatikus frissítés</value></data>
   <data name="Mode_Cmp_Custom" xml:space="preserve"><value>Felhasználó által kezelt · Nincs automatikus frissítés · Teljes vezérlés</value></data>
   <data name="Mode_CloudRedirect_NotAvailable" xml:space="preserve"><value>Ezzel a móddal nem érhető el</value></data>
   <data name="Mode_OfflineHint" xml:space="preserve"><value>Offline – egy mód telepítéséhez vagy a frissítések kereséséhez kapcsolat szükséges.</value></data>
@@ -1016,4 +1012,11 @@ Mégse - letöltés folytatása</value></data>
     <data name="GameTools_SaveFailed" xml:space="preserve"><value>Nem sikerült menteni: {0}</value></data>
     <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Játszott órák</value></data>
     <data name="GameTools_Playtime_None" xml:space="preserve"><value>A Steam még nem rögzített játékidőt ehhez a játékhoz.</value></data>
+      <data name="Launch_Edit" xml:space="preserve"><value>Szerkesztés</value></data>
+    <data name="Launch_AllOverrides" xml:space="preserve"><value>Összes módosítás</value></data>
+    <data name="Launch_NoOverrides" xml:space="preserve"><value>Ennek a játéknak az indítási beállításai nem változtak.</value></data>
+      <data name="Launch_RestoreAll_Body" xml:space="preserve"><value>Ez mind a(z) {0} játéknál visszaállítja a Steam eredeti indítási beállításait, és elveti az összes módosításodat. A Steam bezárul, majd újraindul. Folytatod?</value></data>
+    <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>Visszaállítod az összes indítási beállítást?</value></data>
+      <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>Még egyetlen játék indítási beállításait sem módosítottad.</value></data>
+    <data name="Launch_RestoreAll" xml:space="preserve"><value>Összes visszaállítása</value></data>
   </root>

@@ -33,15 +33,6 @@ public partial class UnlockerService {
             return new ModeState(mode, ManifestStatus(manifest, root), active, manifest.Version);
         }
 
-        // OST: recognise BOTH channels. An exact match against the nightly release means up to date;
-        // an exact match against the stable "ost-" mirror means the user is on stable OST, which is
-        // still OST, but this mode ships nightly, so offer them the move.
-        if (mode == UnlockerMode.Ost)
-        {
-            var (ostStatus, latestTag) = await OstStatusAsync(def, root, forceRefresh, ct).ConfigureAwait(false);
-            return new ModeState(mode, ostStatus, active, latestTag);
-        }
-
         return new ModeState(mode, ModeStatus.Unknown, active, null);
     }
 
@@ -62,59 +53,4 @@ public partial class UnlockerService {
         };
     }
 
-    /// <summary>
-    /// OST status across both channels. Nightly builds differ per build in OpenSteamTool.dll, so that's
-    /// the nightly indicator; stable OST is detected via the mendy-tools "ost-" mirror's per-DLL hashes
-    /// (upstream only publishes a zip digest, not per-file ones).
-    /// </summary>
-    private async Task<(ModeStatus status, string? latestTag)> OstStatusAsync(
-        ModeDefinition def, string root, bool forceRefresh, CancellationToken ct)
-    {
-        var nightly = await FetchReleaseAsync(def, forceRefresh, ct).ConfigureAwait(false);
-        string ostDll = Path.Combine(root, "OpenSteamTool.dll");
-
-        if (nightly is not null && _fs.FileExists(ostDll)
-            && string.Equals(AssetDigest(nightly, "OpenSteamTool.dll"), AssetHash.OfFile(ostDll)))
-            return (ModeStatus.UpToDate, nightly.TagName);
-
-        // Not the current nightly. Fall back to the stable mirror to tell "on stable OST" apart from
-        // "nothing installed": both end up as UpdateAvailable, but only the former is really OST.
-        var (mirrorStatus, mirrorTag) = await OstMirrorStatusAsync(root, ct).ConfigureAwait(false);
-        string? tag = nightly?.TagName ?? mirrorTag;
-
-        if (mirrorStatus == ModeStatus.NotInstalled && !_fs.FileExists(ostDll))
-            return (ModeStatus.NotInstalled, tag);
-        if (nightly is null && mirrorStatus == ModeStatus.Unknown)
-            return (ModeStatus.Unknown, tag);
-        return (ModeStatus.UpdateAvailable, tag);
-    }
-
-    private const string MirrorRepoOwner = "mendy-tools";
-    private const string MirrorRepo = "verynotsusdllsthataredefnotstrelated";
-
-    /// <summary>
-    /// OpenSteamTools status via the mendy-tools "ost-" mirror (real per-DLL hashes). Hash the on-disk
-    /// dwmapi.dll against the mirror: matches the LATEST ost- release (by published_at) → UpToDate;
-    /// matches an older ost- release (or files present but no match) → UpdateAvailable; absent → NotInstalled.
-    /// Returns the latest ost- tag for display.
-    /// </summary>
-    private async Task<(ModeStatus status, string? latestTag)> OstMirrorStatusAsync(string root, CancellationToken ct)
-    {
-        string dwmapi = Path.Combine(root, "dwmapi.dll");
-        if (!_fs.FileExists(dwmapi)) return (ModeStatus.NotInstalled, null);
-
-        var releases = await FetchAllReleasesAsync(MirrorRepoOwner, MirrorRepo, null, ct).ConfigureAwait(false);
-        if (releases is null) return (ModeStatus.Unknown, null);
-
-        var ost = releases.Where(r => r.TagName.StartsWith("ost-", StringComparison.OrdinalIgnoreCase))
-            .OrderByDescending(r => r.PublishedAt ?? DateTimeOffset.MinValue).ToList();
-        if (ost.Count == 0) return (ModeStatus.Unknown, null);
-
-        var latest = ost[0];
-        string? dwmHash = AssetHash.TryOfFile(dwmapi);
-
-        if (string.Equals(AssetDigest(latest, "dwmapi.dll"), dwmHash)) return (ModeStatus.UpToDate, latest.TagName);
-        // Matches an older ost- release, or is present but unrecognized → an update exists.
-        return (ModeStatus.UpdateAvailable, latest.TagName);
-    }
 }

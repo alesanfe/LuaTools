@@ -171,13 +171,11 @@ public partial class UnlockerService {
     // ── First-run auto-detect ────────────────────────────────────────
 
     /// <summary>
-    /// One-time detection of an already-installed mode when none is selected yet. Hashes the on-disk
-    /// DLLs against published digests, in priority order:
-    ///   1. Bst: OpenSteamTool.dll vs the BST update manifest's sha256.
-    ///   2. Ost (nightly): OpenSteamTool.dll vs any madoiscool/OST-Nightly release asset.
-    ///   3. Ost (stable): dwmapi.dll AND xinput1_4.dll vs mendy-tools tag "ost-" (loose-DLL mirror;
-    ///      OST ships a zip whose API digest isn't per-DLL, so we mirror the DLLs for hash-matching).
-    ///      Still OST, just the other channel: GetStateAsync will offer the move to nightly.
+    /// One-time detection of an already-installed mode when none is selected yet: OpenSteamTool.dll
+    /// vs the BST update manifest's sha256. OST is retired — ex-OST installs arrive through the stored
+    /// "Ost" setting instead (ModeMigration rewrites it to Bst, MigrateLegacyOstAsync swaps the files),
+    /// and an OST build that somehow predates both simply hash-matches nothing here, exactly like any
+    /// other foreign unlocker.
     ///
     /// EVERY branch requires an EXACT hash match. Do not relax this to "the file exists": SteamTools
     /// shipped the same dwmapi.dll / xinput1_4.dll filenames, so a presence check would silently claim
@@ -207,35 +205,6 @@ public partial class UnlockerService {
                 && ostHash.Equals(bstManifest.Sha256, StringComparison.OrdinalIgnoreCase))
                 detected = UnlockerMode.Bst;
 
-            if (detected is null)
-            {
-                var nightly = await FetchAllReleasesAsync("madoiscool", "OST-Nightly", null, ct).ConfigureAwait(false);
-                if (nightly is not null && nightly.Any(r => string.Equals(AssetDigest(r, "OpenSteamTool.dll"), ostHash)))
-                    detected = UnlockerMode.Ost;
-            }
-        }
-
-        // Stable OST via the loose-DLL mirror. Both DLLs must be present and each must hash-match SOME
-        // ost- release. The two ship in SEPARATE releases, so they're matched independently.
-        if (detected is null)
-        {
-            string dwmapi = Path.Combine(root, "dwmapi.dll");
-            string xinput = Path.Combine(root, "xinput1_4.dll");
-            if (_fs.FileExists(dwmapi) && _fs.FileExists(xinput))
-            {
-                var mirror = await FetchAllReleasesAsync(MirrorRepoOwner, MirrorRepo, null, ct).ConfigureAwait(false);
-                var tagged = mirror?
-                    .Where(r => r.TagName.StartsWith("ost-", StringComparison.OrdinalIgnoreCase))
-                    .ToList();
-                if (tagged is { Count: > 0 })
-                {
-                    string? dwmHash = AssetHash.TryOfFile(dwmapi);
-                    string? xinHash = AssetHash.TryOfFile(xinput);
-                    if (tagged.Any(r => string.Equals(AssetDigest(r, "dwmapi.dll"), dwmHash))
-                        && tagged.Any(r => string.Equals(AssetDigest(r, "xinput1_4.dll"), xinHash)))
-                        detected = UnlockerMode.Ost;
-                }
-            }
         }
 
         if (detected is { } m) settings.SelectedMode = m.ToString();
@@ -250,29 +219,4 @@ public partial class UnlockerService {
     private static GithubAsset? FindAsset(GithubRelease r, string assetName) =>
         r.Assets.FirstOrDefault(a => a.Name.Equals(assetName, StringComparison.OrdinalIgnoreCase));
 
-    /// <summary>Fetch every release for a repo (per_page=100). If <paramref name="tag"/> is set, only
-    /// that one release (wrapped in a list). Null on failure/offline.</summary>
-    private async Task<List<GithubRelease>?> FetchAllReleasesAsync(string owner, string repo, string? tag, CancellationToken ct)
-    {
-        string url = tag is not null
-            ? $"https://api.github.com/repos/{owner}/{repo}/releases/tags/{tag}"
-            : $"https://api.github.com/repos/{owner}/{repo}/releases?per_page=100";
-        try
-        {
-            // Routed via GithubProxy: direct, then mirrors (for blocked/throttled regions).
-            using var res = await gh.SendAsync(url, ct).ConfigureAwait(false);
-            if (res is null || !res.IsSuccessStatusCode) return null;
-            string body = await res.Content.ReadAsStringAsync(ct).ConfigureAwait(false);
-            if (tag is not null)
-            {
-                var one = JsonSerializer.Deserialize<GithubRelease>(body, JsonOpts);
-                return one is null ? null : [one];
-            }
-            return JsonSerializer.Deserialize<List<GithubRelease>>(body, JsonOpts);
-        }
-        catch
-        {
-            return null;
-        }
-    }
 }

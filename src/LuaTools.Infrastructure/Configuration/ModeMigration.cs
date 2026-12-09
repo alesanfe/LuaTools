@@ -51,6 +51,10 @@ public static class ModeMigration
             // Both were branded "BetterSteamTools" in the UI, so BST is what these users think they run.
             "OpenSteamTools" or "OpenSteamToolsNightly" => (UnlockerMode.Bst.ToString(), false),
 
+            // OST-Nightly, retired when upstream OST died. BST is its maintained fork; App sets
+            // CacheService.OstMigrationPending so UnlockerService.MigrateLegacyOstAsync swaps the files.
+            "Ost" => (UnlockerMode.Bst.ToString(), false),
+
             // SteamTools and the CloudRedirect fix are retired with nothing to map onto. Clear the mode
             // and send them back through onboarding to choose deliberately. Anything else unrecognised
             // (hand-edited, or from a build we don't know) lands here too. Safer than guessing.

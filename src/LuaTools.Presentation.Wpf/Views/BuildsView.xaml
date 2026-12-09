@@ -13,6 +13,80 @@
     mc:Ignorable="d">
 
     <UserControl.Resources>
+        <!-- Game-tools tabs (ported from upstream): plain list rows, hint text, underline tab strip. -->
+        <Style x:Key="PlainRow" TargetType="ListBoxItem">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <!-- Right margin keeps the scrollbar clear of the switches and boxes. -->
+                        <ContentPresenter Margin="0,0,20,0" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="#6b7280" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <!-- The tab switcher: text with an accent underline on the selected one (WinUI SelectorBar look). -->
+        <Style x:Key="UnderlineTab" TargetType="TabItem">
+            <Setter Property="Margin" Value="0,0,18,0" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Grid x:Name="HeaderRoot" Background="Transparent" Cursor="Hand">
+                            <ContentPresenter
+                                x:Name="HeaderText"
+                                Margin="2,4,2,9"
+                                ContentSource="Header"
+                                TextElement.FontSize="13"
+                                TextElement.FontWeight="SemiBold"
+                                TextElement.Foreground="#9ca3af" />
+                            <Border
+                                x:Name="Bar"
+                                Height="2"
+                                VerticalAlignment="Bottom"
+                                Background="#a78bfa"
+                                CornerRadius="1"
+                                Visibility="Hidden" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger SourceName="HeaderRoot" Property="IsMouseOver" Value="True">
+                                <Setter TargetName="HeaderText" Property="TextElement.Foreground" Value="#d1d5db" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="HeaderText" Property="TextElement.Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+                                <Setter TargetName="Bar" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="UnderlineTabs" TargetType="TabControl">
+            <Setter Property="ItemContainerStyle" Value="{StaticResource UnderlineTab}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabControl">
+                        <DockPanel>
+                            <Border
+                                BorderBrush="#1FFFFFFF"
+                                BorderThickness="0,0,0,1"
+                                DockPanel.Dock="Top">
+                                <WrapPanel IsItemsHost="True" />
+                            </Border>
+                            <ContentPresenter ContentSource="SelectedContent" />
+                        </DockPanel>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
         <!-- Results-per-page item display: shows the localized label while the bound value stays the
              English key ("All"), which PagedListViewModel parses. Same as Manage. -->
 
@@ -420,6 +494,19 @@
                         Style="{StaticResource CaptionText}"
                         Text="{Binding LatestBuildLabel}"
                         Visibility="{Binding LatestBuildLabel, Converter={StaticResource NullToCollapsed}}" />
+
+                    <TabControl
+                        Grid.Row="1"
+                        Grid.RowSpan="2"
+                        SelectedIndex="{Binding SelectedTab}"
+                        Style="{StaticResource UnderlineTabs}">
+                        <TabItem Header="{x:Static res:Strings.Nav_Builds}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
 
                     <!-- Switcher + actions -->
                     <Border
@@ -1023,6 +1110,332 @@
                         </StackPanel>
                     </Grid>
                     </Grid>
+                            </Grid>
+                        </TabItem>
+                    <TabItem Header="{x:Static res:Strings.GameTools_Tab_Achievements}">
+                        <DockPanel Margin="0,12,0,0" DataContext="{Binding Tools}">
+                            <Grid DockPanel.Dock="Top">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    Foreground="#e8c07a"
+                                    Style="{StaticResource Hint}"
+                                    Text="{Binding StatsRestartNote}"
+                                    Visibility="{Binding StatsRestartNote, Converter={StaticResource NullToCollapsed}}" />
+                                <StackPanel Grid.Column="1" Margin="12,0,0,0" Orientation="Horizontal">
+                                    <ui:Button Command="{Binding UnlockAllCommand}" Content="{x:Static res:Strings.GameTools_UnlockAll}" />
+                                    <ui:Button
+                                        Margin="8,0,0,0"
+                                        Command="{Binding LockAllCommand}"
+                                        Content="{x:Static res:Strings.GameTools_LockAll}" />
+                                    <ui:Button Margin="8,0,0,0" Command="{Binding RevertStatsCommand}" Content="{x:Static res:Strings.Builds_Action_Cancel}" />
+                                    <ui:Button
+                                        Margin="8,0,0,0"
+                                        Appearance="Primary"
+                                        Command="{Binding SaveStatsCommand}"
+                                        Content="{x:Static res:Strings.Builds_Action_Save}" />
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- Search over every set at once, outside the list so it stays put while scrolling (as on Depots). -->
+                            <ui:TextBox
+                                Margin="0,12,0,0"
+                                DockPanel.Dock="Top"
+                                Icon="{ui:SymbolIcon Search24}"
+                                PlaceholderText="{x:Static res:Strings.GameTools_SearchAchievements}"
+                                Text="{Binding AchievementSearchText, UpdateSourceTrigger=PropertyChanged}"
+                                Visibility="{Binding HasAchievements, Converter={StaticResource BoolToVis}}" />
+
+                            <TextBlock
+                                Margin="0,24,0,0"
+                                DockPanel.Dock="Top"
+                                Style="{StaticResource Hint}"
+                                Text="{Binding AchievementsMessage}"
+                                Visibility="{Binding AchievementsMessage, Converter={StaticResource NullToCollapsed}}" />
+
+                            <TextBlock
+                                Margin="2,12,0,0"
+                                DockPanel.Dock="Top"
+                                Style="{StaticResource Hint}"
+                                Text="{x:Static res:Strings.GameTools_NoAchievementMatch}"
+                                Visibility="{Binding HasNoAchievementMatches, Converter={StaticResource BoolToVis}}" />
+
+                            <ListBox
+                                Margin="0,12,0,0"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                ItemContainerStyle="{StaticResource PlainRow}"
+                                ItemsSource="{Binding Achievements}"
+                                ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                VirtualizingPanel.IsVirtualizing="True"
+                                VirtualizingPanel.IsVirtualizingWhenGrouping="True"
+                                VirtualizingPanel.ScrollUnit="Pixel">
+                                <!-- One section per achievement set (base game, then each DLC). Headers only
+                                     when the game has DLC sets; the group's Name is its AchievementSetViewModel. -->
+                                <!-- One foldable section per achievement set (base game, then each DLC), with the
+                                     Depots page's header: "▾ Title (done/total)", click to fold. The group's Name is
+                                     its AchievementSetViewModel. Headers only when the game has DLC sets. -->
+                                <ListBox.GroupStyle>
+                                    <GroupStyle>
+                                        <GroupStyle.ContainerStyle>
+                                            <Style TargetType="GroupItem">
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="GroupItem">
+                                                            <StackPanel>
+                                                                <Button
+                                                                    Margin="0,6,0,10"
+                                                                    Padding="0"
+                                                                    HorizontalAlignment="Left"
+                                                                    HorizontalContentAlignment="Left"
+                                                                    Background="Transparent"
+                                                                    BorderThickness="0"
+                                                                    Command="{Binding Name.ToggleCommand}"
+                                                                    Cursor="Hand"
+                                                                    Visibility="{Binding DataContext.ShowsSets, RelativeSource={RelativeSource AncestorType=ListBox}, Converter={StaticResource BoolToVis}}">
+                                                                    <TextBlock
+                                                                        FontSize="13"
+                                                                        FontWeight="SemiBold"
+                                                                        Foreground="#d1d5db">
+                                                                        <Run Text="{Binding Name.ToggleLabel, Mode=OneWay}" />
+                                                                        <Run Foreground="#6b7280" Text="{Binding Name.Summary, StringFormat='({0})', Mode=OneWay}" />
+                                                                    </TextBlock>
+                                                                </Button>
+                                                                <ItemsPresenter Visibility="{Binding Name.IsExpanded, Converter={StaticResource BoolToVis}}" />
+                                                            </StackPanel>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </GroupStyle.ContainerStyle>
+                                    </GroupStyle>
+                                </ListBox.GroupStyle>
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,0,0,8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Border Width="44" Height="44" CornerRadius="4" ClipToBounds="True" Background="#14FFFFFF">
+                                                <Image Source="{Binding IconPath, Converter={StaticResource ImagePathToSource}}" />
+                                            </Border>
+                                            <StackPanel Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center">
+                                                <TextBlock FontSize="13" FontWeight="Medium" Text="{Binding Info.Name}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Margin="0,2,0,0" Style="{StaticResource Hint}" Text="{Binding Info.Description}" />
+                                                <StackPanel
+                                                    Margin="0,4,0,0"
+                                                    Orientation="Horizontal"
+                                                    Visibility="{Binding ShowProgress, Converter={StaticResource BoolToVis}}">
+                                                    <ProgressBar
+                                                        Width="160"
+                                                        Height="4"
+                                                        VerticalAlignment="Center"
+                                                        Maximum="{Binding ProgressMax, Mode=OneWay}"
+                                                        Minimum="{Binding ProgressMin, Mode=OneWay}"
+                                                        Value="{Binding ProgressValue, Mode=OneWay}" />
+                                                    <TextBlock
+                                                        Margin="8,0,0,0"
+                                                        VerticalAlignment="Center"
+                                                        Style="{StaticResource Hint}"
+                                                        Text="{Binding ProgressText}" />
+                                                </StackPanel>
+                                                <StackPanel Margin="0,2,0,0" Orientation="Horizontal">
+                                                    <TextBlock
+                                                        Margin="0,0,10,0"
+                                                        Foreground="#a78bfa"
+                                                        Style="{StaticResource Hint}"
+                                                        Text="{x:Static res:Strings.GameTools_Hidden}"
+                                                        Visibility="{Binding Info.Hidden, Converter={StaticResource BoolToVis}}" />
+                                                    <TextBlock
+                                                        Style="{StaticResource Hint}"
+                                                        Text="{Binding UnlockedText}"
+                                                        Visibility="{Binding UnlockedText, Converter={StaticResource NullToCollapsed}}" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                            <ui:ToggleSwitch
+                                                Grid.Column="2"
+                                                VerticalAlignment="Center"
+                                                IsChecked="{Binding Unlocked, Mode=TwoWay}"
+                                                IsEnabled="{Binding CanToggle}"
+                                                ToolTipService.ShowOnDisabled="True">
+                                                <ui:ToggleSwitch.Style>
+                                                    <Style TargetType="ui:ToggleSwitch" BasedOn="{StaticResource {x:Type ui:ToggleSwitch}}">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Info.Protected}" Value="True">
+                                                                <Setter Property="ToolTip" Value="{x:Static res:Strings.GameTools_Protected}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </ui:ToggleSwitch.Style>
+                                            </ui:ToggleSwitch>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </DockPanel>
+                    </TabItem>
+
+                    <!-- ── Stats ── -->
+                    <TabItem Header="{x:Static res:Strings.GameTools_Tab_Stats}">
+                        <DockPanel Margin="0,12,0,0" DataContext="{Binding Tools}">
+                            <Grid DockPanel.Dock="Top">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    Foreground="#e8c07a"
+                                    Style="{StaticResource Hint}"
+                                    Text="{Binding StatsRestartNote}"
+                                    Visibility="{Binding StatsRestartNote, Converter={StaticResource NullToCollapsed}}" />
+                                <StackPanel Grid.Column="1" Margin="12,0,0,0" Orientation="Horizontal">
+                                    <ui:Button Command="{Binding RevertStatsCommand}" Content="{x:Static res:Strings.Builds_Action_Cancel}" />
+                                    <ui:Button
+                                        Margin="8,0,0,0"
+                                        Appearance="Primary"
+                                        Command="{Binding SaveStatsCommand}"
+                                        Content="{x:Static res:Strings.Builds_Action_Save}" />
+                                </StackPanel>
+                            </Grid>
+
+                            <TextBlock
+                                Margin="0,24,0,0"
+                                DockPanel.Dock="Top"
+                                Style="{StaticResource Hint}"
+                                Text="{Binding StatsMessage}"
+                                Visibility="{Binding StatsMessage, Converter={StaticResource NullToCollapsed}}" />
+
+                            <ListBox
+                                Margin="0,12,0,0"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                ItemContainerStyle="{StaticResource PlainRow}"
+                                ItemsSource="{Binding Stats}"
+                                ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                VirtualizingPanel.IsVirtualizing="True"
+                                VirtualizingPanel.ScrollUnit="Pixel">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,0,0,8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="180" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock FontSize="13" FontWeight="Medium" Text="{Binding Info.Name}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Style="{StaticResource Hint}" Text="{Binding Info.ApiName}" />
+                                            </StackPanel>
+                                            <ui:TextBox
+                                                Grid.Column="1"
+                                                IsReadOnly="{Binding IsReadOnly}"
+                                                Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}"
+                                                ToolTipService.ShowOnDisabled="True">
+                                                <ui:TextBox.Style>
+                                                    <Style TargetType="ui:TextBox" BasedOn="{StaticResource {x:Type ui:TextBox}}">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsValid}" Value="False">
+                                                                <Setter Property="BorderBrush" Value="#f87171" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding IsReadOnly}" Value="True">
+                                                                <Setter Property="ToolTip" Value="{x:Static res:Strings.GameTools_Protected}" />
+                                                                <Setter Property="Opacity" Value="0.55" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </ui:TextBox.Style>
+                                            </ui:TextBox>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </DockPanel>
+                    </TabItem>
+
+                    <!-- ── Launch options: what was changed; editing happens in the popup Manage also opens ── -->
+                    <TabItem Header="{x:Static res:Strings.Launch_Title}">
+                        <DockPanel Margin="0,12,0,0" DataContext="{Binding Tools}">
+                            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                                <ui:Button
+                                    Appearance="Primary"
+                                    Command="{Binding EditLaunchOptionsCommand}"
+                                    Content="{x:Static res:Strings.Launch_Edit}" />
+                                <ui:Button
+                                    Margin="8,0,0,0"
+                                    Command="{Binding ShowAllLaunchOverridesCommand}"
+                                    Content="{x:Static res:Strings.Launch_AllOverrides}" />
+                            </StackPanel>
+
+                            <TextBlock
+                                Margin="0,14,0,0"
+                                DockPanel.Dock="Top"
+                                Style="{StaticResource Hint}"
+                                Text="{x:Static res:Strings.Launch_NoOverrides}"
+                                Visibility="{Binding HasLaunchOverrides, Converter={StaticResource InverseBoolToVis}}" />
+
+                            <Border
+                                Margin="0,12,0,0"
+                                Padding="12,8"
+                                VerticalAlignment="Top"
+                                Background="#0DFFFFFF"
+                                BorderBrush="#1FFFFFFF"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Visibility="{Binding HasLaunchOverrides, Converter={StaticResource BoolToVis}}">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                    <ItemsControl ItemsSource="{Binding LaunchOverrides}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Margin="0,4">
+                                                    <TextBlock
+                                                        FontSize="12.5"
+                                                        Text="{Binding Title}"
+                                                        TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock
+                                                        FontSize="10.5"
+                                                        Foreground="#6b7280"
+                                                        Text="{Binding Subtitle}"
+                                                        TextTrimming="CharacterEllipsis" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </Border>
+                        </DockPanel>
+                    </TabItem>
+
+                    <!-- ── Playtime ── -->
+                    <TabItem Header="{x:Static res:Strings.GameTools_Tab_Playtime}">
+                        <StackPanel Margin="0,16,0,0" HorizontalAlignment="Left" MinWidth="320" DataContext="{Binding Tools}">
+                            <TextBlock FontSize="13" FontWeight="Medium" Text="{x:Static res:Strings.GameTools_Playtime_Hours}" />
+                            <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
+                                <ui:TextBox Width="160" Text="{Binding PlaytimeHours, UpdateSourceTrigger=PropertyChanged}" />
+                                <ui:Button
+                                    Margin="8,0,0,0"
+                                    Appearance="Primary"
+                                    Command="{Binding SavePlaytimeCommand}"
+                                    Content="{x:Static res:Strings.Builds_Action_Save}" />
+                            </StackPanel>
+                            <TextBlock
+                                Margin="0,8,0,0"
+                                Style="{StaticResource Hint}"
+                                Text="{Binding PlaytimeMessage}"
+                                Visibility="{Binding PlaytimeMessage, Converter={StaticResource NullToCollapsed}}" />
+                            <TextBlock
+                                Margin="0,8,0,0"
+                                Foreground="#e8c07a"
+                                Style="{StaticResource Hint}"
+                                Text="{Binding PlaytimeRestartNote}"
+                                Visibility="{Binding PlaytimeRestartNote, Converter={StaticResource NullToCollapsed}}" />
+                        </StackPanel>
+                    </TabItem>
+                    </TabControl>
                 </Grid>
             </Grid>
         </Grid>

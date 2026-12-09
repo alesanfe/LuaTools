@@ -253,18 +253,14 @@
   <data name="Mode_Desc_Bst" xml:space="preserve"><value>An open source fork of OpenSteamTools actively maintained by the LuaTools team. Introducing fixes and new features!</value></data>
   <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>Manage</value></data>
   <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>Couldn't download or launch CloudRedirect.</value></data>
-  <data name="Mode_Desc_Ost" xml:space="preserve"><value>Nightly build of OpenSteamTools from the latest source. Newest fixes, but may be less stable.</value></data>
   <data name="Mode_Name_Custom" xml:space="preserve"><value>Custom Unlocker</value></data>
   <data name="Mode_Desc_Custom" xml:space="preserve"><value>Use your own unlocking solution, we will not mess with it</value></data>
   <data name="Mode_UserManaged" xml:space="preserve"><value>You're on your own</value></data>
-  <data name="Mode_Experimental" xml:space="preserve"><value>EXPERIMENTAL</value></data>
-  <data name="Mode_Experimental_Tip" xml:space="preserve"><value>Nightly build — newest features, but less tested and may change without notice</value></data>
   <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>CLOUDREDIRECT SUPPORT</value></data>
   <data name="Mode_Cmp_Bst" xml:space="preserve"><value>Stable channel · CloudRedirect · Auto-update</value></data>
-  <data name="Mode_Cmp_Ost" xml:space="preserve"><value>Nightly channel · CloudRedirect · Auto-update</value></data>
   <data name="Mode_Cmp_Custom" xml:space="preserve"><value>User-managed · No auto-update · Full control</value></data>
-  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Brings back native Steam Cloud support via third-party storage providers such as Google Drive / OneDrive / Cloudflare R2 + more. Only compatible with OpenSteamTools / BetterSteamTools at the moment. Don't forget to configure it by clicking "Manage" after enabling, then restart Steam!</value></data>
-  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Select OpenSteamTools / BetterSteamTools to use CloudRedirect.</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Brings back native Steam Cloud support via third-party storage providers such as Google Drive / OneDrive / Cloudflare R2 + more. Only compatible with BetterSteamTools at the moment. Don't forget to configure it by clicking "Manage" after enabling, then restart Steam!</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Select BetterSteamTools to use CloudRedirect.</value></data>
   <data name="Mode_CloudRedirect_NotAvailable" xml:space="preserve"><value>Unavailable with this mode</value></data>
   <data name="Mode_OfflineHint" xml:space="preserve"><value>Offline — installing a mode or checking for updates needs a connection.</value></data>
   <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>Enable</value></data>
@@ -1051,4 +1047,11 @@ Cancel - keep downloading</value></data>
     <data name="GameTools_SaveFailed" xml:space="preserve"><value>Couldn't save: {0}</value></data>
     <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Hours played</value></data>
     <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam has no playtime recorded for this game yet.</value></data>
+      <data name="Launch_Edit" xml:space="preserve"><value>Edit</value></data>
+    <data name="Launch_AllOverrides" xml:space="preserve"><value>All overrides</value></data>
+    <data name="Launch_NoOverrides" xml:space="preserve"><value>No launch options changed for this game.</value></data>
+      <data name="Launch_RestoreAll_Body" xml:space="preserve"><value>This puts back Steam's original launch options for all {0} games and forgets every change you made. Steam will be closed and reopened. Continue?</value></data>
+    <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>Restore all launch options?</value></data>
+      <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>No game has changed launch options yet.</value></data>
+    <data name="Launch_RestoreAll" xml:space="preserve"><value>Restore all</value></data>
   </root>

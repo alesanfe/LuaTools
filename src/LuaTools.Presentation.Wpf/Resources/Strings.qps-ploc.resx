@@ -186,15 +186,11 @@
   <data name="Mode_Desc_Bst" xml:space="preserve"><value>⟦······································ Áñ ópéñ šóúřçé fóřk óf ÓpéñŠţéámŢóóľš áçţívéľý máíñţáíñéð bý ţhé ĽúáŢóóľš ţéám. Íñţřóðúçíñg fíxéš áñð ñéw féáţúřéš! ······································⟧</value></data>
   <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>⟦·· Máñágé ··⟧</value></data>
   <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>⟦·············· Çóúľðñ'ţ ðówñľóáð óř ľáúñçh ÇľóúðŘéðířéçţ. ··············⟧</value></data>
-  <data name="Mode_Desc_Ost" xml:space="preserve"><value>⟦······························· Ñíghţľý búíľð óf ÓpéñŠţéámŢóóľš fřóm ţhé ľáţéšţ šóúřçé. Ñéwéšţ fíxéš, búţ máý bé ľéšš šţábľé. ·······························⟧</value></data>
   <data name="Mode_Name_Custom" xml:space="preserve"><value>⟦····· Çúšţóm Úñľóçkéř ·····⟧</value></data>
   <data name="Mode_Desc_Custom" xml:space="preserve"><value>⟦··················· Úšé ýóúř ówñ úñľóçkíñg šóľúţíóñ, wé wíľľ ñóţ méšš wíţh íţ ···················⟧</value></data>
   <data name="Mode_UserManaged" xml:space="preserve"><value>⟦······ Ýóú'řé óñ ýóúř ówñ ······⟧</value></data>
-  <data name="Mode_Experimental" xml:space="preserve"><value>⟦···· ÉXPÉŘÍMÉÑŢÁĽ ····⟧</value></data>
-  <data name="Mode_Experimental_Tip" xml:space="preserve"><value>⟦·························· Ñíghţľý búíľð — ñéwéšţ féáţúřéš, búţ ľéšš ţéšţéð áñð máý çháñgé wíţhóúţ ñóţíçé ··························⟧</value></data>
   <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>⟦······· ÇĽÓÚÐŘÉÐÍŘÉÇŢ ŠÚPPÓŘŢ ·······⟧</value></data>
   <data name="Mode_Cmp_Bst" xml:space="preserve"><value>⟦·············· Šţábľé çháññéľ · ÇľóúðŘéðířéçţ · Áúţó-úpðáţé ··············⟧</value></data>
-  <data name="Mode_Cmp_Ost" xml:space="preserve"><value>⟦··············· Ñíghţľý çháññéľ · ÇľóúðŘéðířéçţ · Áúţó-úpðáţé ···············⟧</value></data>
   <data name="Mode_Cmp_Custom" xml:space="preserve"><value>⟦·············· Úšéř-máñágéð · Ñó áúţó-úpðáţé · Fúľľ çóñţřóľ ··············⟧</value></data>
   <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>⟦······························································································ Bříñgš báçk ñáţívé Šţéám Çľóúð šúppóřţ víá ţhířð-pářţý šţóřágé přóvíðéřš šúçh áš Góógľé Ðřívé / ÓñéÐřívé / Çľóúðfľářé Ř2 + móřé. Óñľý çómpáţíbľé wíţh ÓpéñŠţéámŢóóľš / BéţţéřŠţéámŢóóľš áţ ţhé móméñţ. Ðóñ'ţ fóřgéţ ţó çóñfígúřé íţ bý çľíçkíñg "Máñágé" áfţéř éñábľíñg, ţhéñ řéšţářţ Šţéám! ······························································································⟧</value></data>
   <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>⟦···················· Šéľéçţ ÓpéñŠţéámŢóóľš / BéţţéřŠţéámŢóóľš ţó úšé ÇľóúðŘéðířéçţ. ····················⟧</value></data>
@@ -946,4 +942,11 @@
     <data name="GameTools_SaveFailed" xml:space="preserve"><value>Couldn't save: {0}</value></data>
     <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Hours played</value></data>
     <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam has no playtime recorded for this game yet.</value></data>
+      <data name="Launch_Edit" xml:space="preserve"><value>Edit</value></data>
+    <data name="Launch_AllOverrides" xml:space="preserve"><value>All overrides</value></data>
+    <data name="Launch_NoOverrides" xml:space="preserve"><value>No launch options changed for this game.</value></data>
+      <data name="Launch_RestoreAll_Body" xml:space="preserve"><value>This puts back Steam's original launch options for all {0} games and forgets every change you made. Steam will be closed and reopened. Continue?</value></data>
+    <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>Restore all launch options?</value></data>
+      <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>No game has changed launch options yet.</value></data>
+    <data name="Launch_RestoreAll" xml:space="preserve"><value>Restore all</value></data>
   </root>

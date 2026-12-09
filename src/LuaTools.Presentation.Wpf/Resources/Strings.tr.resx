@@ -153,14 +153,12 @@
   <data name="Mode_Desc_Bst" xml:space="preserve"><value>LuaTools ekibi tarafından aktif olarak geliştirilen açık kaynaklı bir OpenSteamTools fork'u. Düzeltmeler ve yeni özelliklerle!</value></data>
   <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>Yönet</value></data>
   <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>CloudRedirect indirilemedi veya başlatılamadı.</value></data>
-  <data name="Mode_Desc_Ost" xml:space="preserve"><value>OpenSteamTools'un en son kaynaktan alınan gecelik derlemesi. En yeni düzeltmeler, ancak daha az kararlı olabilir.</value></data>
   <data name="Mode_UserManaged" xml:space="preserve"><value>Gerisi sana kalmış</value></data>
   <data name="Mode_Desc_Custom" xml:space="preserve"><value>Kendi kilit açma çözümünü kullan, ona karışmayacağız</value></data>
   <data name="Mode_Name_Custom" xml:space="preserve"><value>Özel kilit açıcı</value></data>
-  <data name="Mode_Experimental" xml:space="preserve"><value>DENEYSEL</value></data>
   <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>CLOUDREDIRECT DESTEĞİ</value></data>
-  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Google Drive / OneDrive / Cloudflare R2 gibi üçüncü taraf depolama sağlayıcıları aracılığıyla yerleşik Steam Cloud desteğini geri getirir. Şu anda yalnızca OpenSteamTools / BetterSteamTools ile uyumludur. Etkinleştirdikten sonra "Yönet"e tıklayarak yapılandırmayı ve ardından Steam'i yeniden başlatmayı unutmayın!</value></data>
-  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>CloudRedirect'i kullanmak için OpenSteamTools / BetterSteamTools'u seçin.</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Google Drive / OneDrive / Cloudflare R2 gibi üçüncü taraf depolama sağlayıcıları aracılığıyla yerleşik Steam Cloud desteğini geri getirir. Şu anda yalnızca BetterSteamTools ile uyumludur. Etkinleştirdikten sonra "Yönet"e tıklayarak yapılandırmayı ve ardından Steam'i yeniden başlatmayı unutmayın!</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>CloudRedirect'i kullanmak için BetterSteamTools'u seçin.</value></data>
   <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>Etkinleştir</value></data>
   <data name="Mode_CloudRedirect_Disable" xml:space="preserve"><value>Devre dışı bırak</value></data>
   <data name="Mode_CloudRedirect_Status_Enabled" xml:space="preserve"><value>Etkin.</value></data>
@@ -681,9 +679,7 @@ Hayır - durdur ama dosyaları koru
   <data name="Home_DownloadsActive" xml:space="preserve"><value>{0} indirme işlemi devam ediyor</value></data>
   <data name="Home_UpdatedAt" xml:space="preserve"><value>{0} güncellendi</value></data>
   <data name="Mode_Recommended_Tip" xml:space="preserve"><value>Çoğu kurulum için en iyi kararlılık ve özellikler dengesi</value></data>
-  <data name="Mode_Experimental_Tip" xml:space="preserve"><value>Gecelik derleme — en yeni özellikler, ancak daha az test edilmiştir ve önceden haber verilmeden değiştirilebilir</value></data>
   <data name="Mode_Cmp_Bst" xml:space="preserve"><value>Kararlı kanal · CloudRedirect · Otomatik güncelleme</value></data>
-  <data name="Mode_Cmp_Ost" xml:space="preserve"><value>Gecelik kanal · CloudRedirect · Otomatik güncelleme</value></data>
   <data name="Mode_Cmp_Custom" xml:space="preserve"><value>Kullanıcı tarafından yönetilen · Otomatik güncelleme yok · Tam kontrol</value></data>
   <data name="Mode_CloudRedirect_NotAvailable" xml:space="preserve"><value>Bu modda kullanılamaz</value></data>
   <data name="Mode_OfflineHint" xml:space="preserve"><value>Çevrimdışı — bir modu yüklemek veya güncellemeleri kontrol etmek için bağlantı gerekir.</value></data>
@@ -1016,4 +1012,11 @@ Hayır - durdur ama dosyaları koru
     <data name="GameTools_SaveFailed" xml:space="preserve"><value>Kaydedilemedi: {0}</value></data>
     <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Oynanan saat</value></data>
     <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam bu oyun için henüz oynama süresi kaydetmedi.</value></data>
+      <data name="Launch_Edit" xml:space="preserve"><value>Düzenle</value></data>
+    <data name="Launch_AllOverrides" xml:space="preserve"><value>Tüm değişiklikler</value></data>
+    <data name="Launch_NoOverrides" xml:space="preserve"><value>Bu oyunun başlatma seçenekleri değiştirilmedi.</value></data>
+      <data name="Launch_RestoreAll_Body" xml:space="preserve"><value>Bu, {0} oyunun tümü için Steam'in orijinal başlatma seçeneklerini geri getirir ve yaptığın tüm değişiklikleri siler. Steam kapatılıp yeniden açılacak. Devam edilsin mi?</value></data>
+    <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>Tüm başlatma seçenekleri geri yüklensin mi?</value></data>
+      <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>Henüz hiçbir oyunun başlatma seçenekleri değiştirilmedi.</value></data>
+    <data name="Launch_RestoreAll" xml:space="preserve"><value>Tümünü geri yükle</value></data>
   </root>

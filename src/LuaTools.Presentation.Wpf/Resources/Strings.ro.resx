@@ -153,14 +153,12 @@
   <data name="Mode_Desc_Bst" xml:space="preserve"><value>Un fork open source al OpenSteamTools, întreținut activ de echipa LuaTools. Cu corecții și funcții noi!</value></data>
   <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>Gestionează</value></data>
   <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>Nu s-a putut descărca sau lansa CloudRedirect.</value></data>
-  <data name="Mode_Desc_Ost" xml:space="preserve"><value>Versiune nightly a OpenSteamTools din cel mai recent cod sursă. Cele mai noi remedieri, dar poate fi mai puțin stabilă.</value></data>
   <data name="Mode_UserManaged" xml:space="preserve"><value>De acum te descurci singur</value></data>
   <data name="Mode_Desc_Custom" xml:space="preserve"><value>Folosește-ți propria soluție de deblocare, nu ne atingem de ea</value></data>
   <data name="Mode_Name_Custom" xml:space="preserve"><value>Deblocator personalizat</value></data>
-  <data name="Mode_Experimental" xml:space="preserve"><value>EXPERIMENTAL</value></data>
   <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>SUPORT CLOUDREDIRECT</value></data>
-  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Readuce suportul nativ Steam Cloud prin furnizori de stocare terți precum Google Drive / OneDrive / Cloudflare R2 și altele. Momentan compatibil doar cu OpenSteamTools / BetterSteamTools. Nu uita să îl configurezi apăsând pe "Gestionează" după activare, apoi repornește Steam!</value></data>
-  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Selectează OpenSteamTools / BetterSteamTools pentru a folosi CloudRedirect.</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Readuce suportul nativ Steam Cloud prin furnizori de stocare terți precum Google Drive / OneDrive / Cloudflare R2 și altele. Momentan compatibil doar cu BetterSteamTools. Nu uita să îl configurezi apăsând pe "Gestionează" după activare, apoi repornește Steam!</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Selectează BetterSteamTools pentru a folosi CloudRedirect.</value></data>
   <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>Activează</value></data>
   <data name="Mode_CloudRedirect_Disable" xml:space="preserve"><value>Dezactivează</value></data>
   <data name="Mode_CloudRedirect_Status_Enabled" xml:space="preserve"><value>Activat.</value></data>
@@ -681,9 +679,7 @@ Anulare - continuă descărcarea</value></data>
   <data name="Home_DownloadsActive" xml:space="preserve"><value>{0} descărcare(e) în curs</value></data>
   <data name="Home_UpdatedAt" xml:space="preserve"><value>Actualizat {0}</value></data>
   <data name="Mode_Recommended_Tip" xml:space="preserve"><value>Cel mai bun echilibru între stabilitate și caracteristici pentru majoritatea setărilor</value></data>
-  <data name="Mode_Experimental_Tip" xml:space="preserve"><value>Construire nocturnă — cele mai noi funcții, dar mai puțin testate și se pot schimba fără notificare</value></data>
   <data name="Mode_Cmp_Bst" xml:space="preserve"><value>Canal stabil · CloudRedirect · Actualizare automată</value></data>
-  <data name="Mode_Cmp_Ost" xml:space="preserve"><value>Canal nocturn · CloudRedirect · Actualizare automată</value></data>
   <data name="Mode_Cmp_Custom" xml:space="preserve"><value>Gestionat de utilizator · Fără actualizare automată · Control total</value></data>
   <data name="Mode_CloudRedirect_NotAvailable" xml:space="preserve"><value>Indisponibil cu acest mod</value></data>
   <data name="Mode_OfflineHint" xml:space="preserve"><value>Offline — instalarea unui mod sau verificarea actualizărilor necesită o conexiune.</value></data>
@@ -1016,4 +1012,11 @@ Anulare - continuă descărcarea</value></data>
     <data name="GameTools_SaveFailed" xml:space="preserve"><value>Nu s-a putut salva: {0}</value></data>
     <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Ore jucate</value></data>
     <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam nu a înregistrat încă timp de joc pentru acest joc.</value></data>
+      <data name="Launch_Edit" xml:space="preserve"><value>Editează</value></data>
+    <data name="Launch_AllOverrides" xml:space="preserve"><value>Toate modificările</value></data>
+    <data name="Launch_NoOverrides" xml:space="preserve"><value>Opțiunile de lansare ale acestui joc nu au fost modificate.</value></data>
+      <data name="Launch_RestoreAll_Body" xml:space="preserve"><value>Astfel se readuc opțiunile de lansare originale Steam pentru toate cele {0} jocuri și se pierd toate modificările tale. Steam va fi închis și redeschis. Continui?</value></data>
+    <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>Restaurezi toate opțiunile de lansare?</value></data>
+      <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>Niciun joc nu are încă opțiuni de lansare modificate.</value></data>
+    <data name="Launch_RestoreAll" xml:space="preserve"><value>Restaurează tot</value></data>
   </root>

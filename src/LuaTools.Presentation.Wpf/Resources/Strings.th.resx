@@ -153,14 +153,12 @@
   <data name="Mode_Desc_Bst" xml:space="preserve"><value>ฟอร์กโอเพนซอร์สของ OpenSteamTools ที่ทีม LuaTools ดูแลอย่างต่อเนื่อง พร้อมการแก้ไขและฟีเจอร์ใหม่ ๆ!</value></data>
   <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>จัดการ</value></data>
   <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>ไม่สามารถดาวน์โหลดหรือเปิด CloudRedirect ได้</value></data>
-  <data name="Mode_Desc_Ost" xml:space="preserve"><value>บิลด์รายคืนของ OpenSteamTools จากซอร์สล่าสุด มีการแก้ไขล่าสุด แต่อาจเสถียรน้อยกว่า</value></data>
   <data name="Mode_UserManaged" xml:space="preserve"><value>จากนี้ไปตัวใครตัวมัน</value></data>
   <data name="Mode_Desc_Custom" xml:space="preserve"><value>ใช้วิธีปลดล็อกของคุณเองได้เลย เราจะไม่ไปยุ่งกับมัน</value></data>
   <data name="Mode_Name_Custom" xml:space="preserve"><value>ตัวปลดล็อกของคุณเอง</value></data>
-  <data name="Mode_Experimental" xml:space="preserve"><value>ทดลอง</value></data>
   <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>รองรับ CloudRedirect</value></data>
-  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>นำการรองรับ Steam Cloud ในตัวกลับมาผ่านผู้ให้บริการพื้นที่จัดเก็บภายนอก เช่น Google Drive / OneDrive / Cloudflare R2 และอื่น ๆ ขณะนี้ใช้ได้กับ OpenSteamTools / BetterSteamTools เท่านั้น อย่าลืมตั้งค่าด้วยการคลิก "จัดการ" หลังเปิดใช้งาน แล้วรีสตาร์ท Steam!</value></data>
-  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>เลือก OpenSteamTools / BetterSteamTools เพื่อใช้ CloudRedirect</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>นำการรองรับ Steam Cloud ในตัวกลับมาผ่านผู้ให้บริการพื้นที่จัดเก็บภายนอก เช่น Google Drive / OneDrive / Cloudflare R2 และอื่น ๆ ขณะนี้ใช้ได้กับ BetterSteamTools เท่านั้น อย่าลืมตั้งค่าด้วยการคลิก "จัดการ" หลังเปิดใช้งาน แล้วรีสตาร์ท Steam!</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>เลือก BetterSteamTools เพื่อใช้ CloudRedirect</value></data>
   <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>เปิดใช้งาน</value></data>
   <data name="Mode_CloudRedirect_Disable" xml:space="preserve"><value>ปิดใช้งาน</value></data>
   <data name="Mode_CloudRedirect_Status_Enabled" xml:space="preserve"><value>เปิดใช้งานอยู่</value></data>
@@ -681,9 +679,7 @@
   <data name="Home_DownloadsActive" xml:space="preserve"><value>กำลังดาวน์โหลด {0} รายการ</value></data>
   <data name="Home_UpdatedAt" xml:space="preserve"><value>อัปเดต {0}</value></data>
   <data name="Mode_Recommended_Tip" xml:space="preserve"><value>ความสมดุลระหว่างความเสถียรและฟีเจอร์ที่ดีที่สุดสำหรับการตั้งค่าส่วนใหญ่</value></data>
-  <data name="Mode_Experimental_Tip" xml:space="preserve"><value>สร้างขึ้นทุกคืน — คุณสมบัติใหม่ล่าสุด แต่มีการทดสอบน้อยและอาจเปลี่ยนแปลงได้โดยไม่ต้องแจ้งให้ทราบ</value></data>
   <data name="Mode_Cmp_Bst" xml:space="preserve"><value>ช่องทางที่เสถียร · CloudRedirect · อัปเดตอัตโนมัติ</value></data>
-  <data name="Mode_Cmp_Ost" xml:space="preserve"><value>ช่องทุกคืน · CloudRedirect · อัปเดตอัตโนมัติ</value></data>
   <data name="Mode_Cmp_Custom" xml:space="preserve"><value>จัดการโดยผู้ใช้ · ไม่มีการอัปเดตอัตโนมัติ · การควบคุมเต็มรูปแบบ</value></data>
   <data name="Mode_CloudRedirect_NotAvailable" xml:space="preserve"><value>ไม่สามารถใช้งานได้กับโหมดนี้</value></data>
   <data name="Mode_OfflineHint" xml:space="preserve"><value>ออฟไลน์ — การติดตั้งโหมดหรือการตรวจสอบการอัปเดตจำเป็นต้องมีการเชื่อมต่อ</value></data>
@@ -1016,4 +1012,11 @@
     <data name="GameTools_SaveFailed" xml:space="preserve"><value>บันทึกไม่สำเร็จ: {0}</value></data>
     <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>ชั่วโมงที่เล่น</value></data>
     <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam ยังไม่ได้บันทึกเวลาเล่นของเกมนี้</value></data>
+      <data name="Launch_Edit" xml:space="preserve"><value>แก้ไข</value></data>
+    <data name="Launch_AllOverrides" xml:space="preserve"><value>การเปลี่ยนแปลงทั้งหมด</value></data>
+    <data name="Launch_NoOverrides" xml:space="preserve"><value>ไม่มีการเปลี่ยนตัวเลือกการเปิดของเกมนี้</value></data>
+      <data name="Launch_RestoreAll_Body" xml:space="preserve"><value>การดำเนินการนี้จะคืนตัวเลือกการเปิดดั้งเดิมของ Steam ให้ทั้ง {0} เกม และลบการเปลี่ยนแปลงทั้งหมดของคุณ Steam จะถูกปิดและเปิดใหม่ ดำเนินการต่อหรือไม่?</value></data>
+    <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>คืนค่าตัวเลือกการเปิดทั้งหมดหรือไม่?</value></data>
+      <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>ยังไม่มีเกมใดที่เปลี่ยนตัวเลือกการเปิด</value></data>
+    <data name="Launch_RestoreAll" xml:space="preserve"><value>คืนค่าทั้งหมด</value></data>
   </root>

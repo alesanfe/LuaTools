@@ -36,6 +36,10 @@ public class CacheData
     // already set up. Kept in cache (not settings). It's app bookkeeping, not a user preference.
     public bool OnboardingComplete { get; set; }
 
+    // True from the moment a stored "Ost" mode is rewritten to Bst until BST's files are installed over
+    // the OST ones. Survives restarts so an offline launch retries.
+    public bool OstMigrationPending { get; set; }
+
     // ── Downloads tab history ────────────────────────────────────────
     // Finished downloads shown in the Downloads tab, newest first, capped. Records only: a queued job
     // holds delegates and can't be serialized, so nothing here is resumable.

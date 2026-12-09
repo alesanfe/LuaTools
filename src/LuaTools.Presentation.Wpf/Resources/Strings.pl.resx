@@ -153,14 +153,12 @@
   <data name="Mode_Desc_Bst" xml:space="preserve"><value>Otwartoźródłowy fork OpenSteamTools aktywnie rozwijany przez zespół LuaTools. Z poprawkami i nowymi funkcjami!</value></data>
   <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>Zarządzaj</value></data>
   <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>Nie udało się pobrać ani uruchomić CloudRedirect.</value></data>
-  <data name="Mode_Desc_Ost" xml:space="preserve"><value>Nocna kompilacja OpenSteamTools z najnowszego źródła. Najnowsze poprawki, ale może być mniej stabilna.</value></data>
   <data name="Mode_UserManaged" xml:space="preserve"><value>Radzisz sobie sam</value></data>
   <data name="Mode_Desc_Custom" xml:space="preserve"><value>Użyj własnego rozwiązania do odblokowania, nie będziemy w nim grzebać</value></data>
   <data name="Mode_Name_Custom" xml:space="preserve"><value>Własny unlocker</value></data>
-  <data name="Mode_Experimental" xml:space="preserve"><value>EKSPERYMENTALNE</value></data>
   <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>OBSŁUGA CLOUDREDIRECT</value></data>
-  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Przywraca natywną obsługę Steam Cloud za pośrednictwem zewnętrznych dostawców pamięci, takich jak Google Drive / OneDrive / Cloudflare R2 i inne. Obecnie zgodne tylko z OpenSteamTools / BetterSteamTools. Nie zapomnij skonfigurować go, klikając "Zarządzaj" po włączeniu, a następnie uruchom ponownie Steam!</value></data>
-  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Wybierz OpenSteamTools / BetterSteamTools, aby użyć CloudRedirect.</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Przywraca natywną obsługę Steam Cloud za pośrednictwem zewnętrznych dostawców pamięci, takich jak Google Drive / OneDrive / Cloudflare R2 i inne. Obecnie zgodne tylko z BetterSteamTools. Nie zapomnij skonfigurować go, klikając "Zarządzaj" po włączeniu, a następnie uruchom ponownie Steam!</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Wybierz BetterSteamTools, aby użyć CloudRedirect.</value></data>
   <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>Włącz</value></data>
   <data name="Mode_CloudRedirect_Disable" xml:space="preserve"><value>Wyłącz</value></data>
   <data name="Mode_CloudRedirect_Status_Enabled" xml:space="preserve"><value>Włączone.</value></data>
@@ -681,9 +679,7 @@ Anuluj - kontynuuj pobieranie</value></data>
   <data name="Home_DownloadsActive" xml:space="preserve"><value>Trwa pobieranie: {0}</value></data>
   <data name="Home_UpdatedAt" xml:space="preserve"><value>Zaktualizowano {0}</value></data>
   <data name="Mode_Recommended_Tip" xml:space="preserve"><value>Najlepsza równowaga stabilności i funkcji dla większości konfiguracji</value></data>
-  <data name="Mode_Experimental_Tip" xml:space="preserve"><value>Wersja nocna — najnowsze funkcje, ale mniej przetestowane i mogą ulec zmianie bez powiadomienia</value></data>
   <data name="Mode_Cmp_Bst" xml:space="preserve"><value>Stabilny kanał · CloudRedirect · Automatyczna aktualizacja</value></data>
-  <data name="Mode_Cmp_Ost" xml:space="preserve"><value>Kanał nocny · CloudRedirect · Automatyczna aktualizacja</value></data>
   <data name="Mode_Cmp_Custom" xml:space="preserve"><value>Zarządzane przez użytkownika · Brak automatycznej aktualizacji · Pełna kontrola</value></data>
   <data name="Mode_CloudRedirect_NotAvailable" xml:space="preserve"><value>Niedostępne w tym trybie</value></data>
   <data name="Mode_OfflineHint" xml:space="preserve"><value>Offline — instalacja trybu lub sprawdzanie dostępności aktualizacji wymaga połączenia.</value></data>
@@ -1016,4 +1012,11 @@ Anuluj - kontynuuj pobieranie</value></data>
     <data name="GameTools_SaveFailed" xml:space="preserve"><value>Nie udało się zapisać: {0}</value></data>
     <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Przegrane godziny</value></data>
     <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam nie zarejestrował jeszcze czasu gry w tej grze.</value></data>
+      <data name="Launch_Edit" xml:space="preserve"><value>Edytuj</value></data>
+    <data name="Launch_AllOverrides" xml:space="preserve"><value>Wszystkie zmiany</value></data>
+    <data name="Launch_NoOverrides" xml:space="preserve"><value>Nie zmieniono opcji uruchamiania tej gry.</value></data>
+      <data name="Launch_RestoreAll_Body" xml:space="preserve"><value>Spowoduje to przywrócenie oryginalnych opcji uruchamiania Steam dla wszystkich {0} gier i usunięcie wszystkich twoich zmian. Steam zostanie zamknięty i ponownie otwarty. Kontynuować?</value></data>
+    <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>Przywrócić wszystkie opcje uruchamiania?</value></data>
+      <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>Żadna gra nie ma jeszcze zmienionych opcji uruchamiania.</value></data>
+    <data name="Launch_RestoreAll" xml:space="preserve"><value>Przywróć wszystko</value></data>
   </root>

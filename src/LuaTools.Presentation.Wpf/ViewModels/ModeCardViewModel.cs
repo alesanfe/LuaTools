@@ -35,17 +35,15 @@ public partial class ModeCardViewModel(UnlockerMode mode, string title, string d
     public bool IsRecommended => Mode == UnlockerMode.Bst;
 
     /// <summary>OST is the nightly channel, so it carries the amber warning.</summary>
-    public bool IsExperimental => Mode == UnlockerMode.Ost;
 
-    /// <summary>Both OpenSteamTool-derived builds carry native CloudRedirect support.</summary>
-    public bool SupportsCloudRedirect => Mode is UnlockerMode.Ost or UnlockerMode.Bst;
+    /// <summary>BST carries native CloudRedirect support.</summary>
+    public bool SupportsCloudRedirect => Mode is UnlockerMode.Bst;
 
     /// <summary>MODE-004: comparison line — channel, CloudRedirect, update model — so the three
     /// cards can be told apart without knowing the project names.</summary>
     public string CompareLine => Mode switch
     {
         UnlockerMode.Bst => Resources.Strings.Mode_Cmp_Bst,
-        UnlockerMode.Ost => Resources.Strings.Mode_Cmp_Ost,
         _ => Resources.Strings.Mode_Cmp_Custom,
     };
 

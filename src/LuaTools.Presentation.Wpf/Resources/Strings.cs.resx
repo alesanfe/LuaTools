@@ -153,14 +153,12 @@
   <data name="Mode_Desc_Bst" xml:space="preserve"><value>Open source fork OpenSteamTools, který aktivně udržuje tým LuaTools. Přináší opravy a nové funkce!</value></data>
   <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>Spravovat</value></data>
   <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>Nepodařilo se stáhnout ani spustit CloudRedirect.</value></data>
-  <data name="Mode_Desc_Ost" xml:space="preserve"><value>Noční sestavení OpenSteamTools z nejnovějšího zdroje. Nejnovější opravy, ale může být méně stabilní.</value></data>
   <data name="Mode_UserManaged" xml:space="preserve"><value>Teď je to na tobě</value></data>
   <data name="Mode_Desc_Custom" xml:space="preserve"><value>Použij vlastní řešení odemykání, my do něj sahat nebudeme</value></data>
   <data name="Mode_Name_Custom" xml:space="preserve"><value>Vlastní odemykač</value></data>
-  <data name="Mode_Experimental" xml:space="preserve"><value>EXPERIMENTÁLNÍ</value></data>
   <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>PODPORA CLOUDREDIRECT</value></data>
-  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Vrací nativní podporu Steam Cloud přes poskytovatele úložišť třetích stran, jako jsou Google Drive / OneDrive / Cloudflare R2 a další. Zatím kompatibilní pouze s OpenSteamTools / BetterSteamTools. Nezapomeňte jej po zapnutí nastavit kliknutím na "Spravovat" a poté restartujte Steam!</value></data>
-  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Vyberte OpenSteamTools / BetterSteamTools, abyste mohli použít CloudRedirect.</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Vrací nativní podporu Steam Cloud přes poskytovatele úložišť třetích stran, jako jsou Google Drive / OneDrive / Cloudflare R2 a další. Zatím kompatibilní pouze s BetterSteamTools. Nezapomeňte jej po zapnutí nastavit kliknutím na "Spravovat" a poté restartujte Steam!</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Vyberte BetterSteamTools, abyste mohli použít CloudRedirect.</value></data>
   <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>Zapnout</value></data>
   <data name="Mode_CloudRedirect_Disable" xml:space="preserve"><value>Vypnout</value></data>
   <data name="Mode_CloudRedirect_Status_Enabled" xml:space="preserve"><value>Zapnuto.</value></data>
@@ -681,9 +679,7 @@ Zrušit - pokračovat ve stahování</value></data>
   <data name="Home_DownloadsActive" xml:space="preserve"><value>Probíhá stahování (celkem {0}).</value></data>
   <data name="Home_UpdatedAt" xml:space="preserve"><value>Aktualizováno {0}</value></data>
   <data name="Mode_Recommended_Tip" xml:space="preserve"><value>Nejlepší vyvážení stability a funkcí pro většinu nastavení</value></data>
-  <data name="Mode_Experimental_Tip" xml:space="preserve"><value>Noční sestavení – nejnovější funkce, ale méně testované a mohou se změnit bez upozornění</value></data>
   <data name="Mode_Cmp_Bst" xml:space="preserve"><value>Stabilní kanál · CloudRedirect · Automatická aktualizace</value></data>
-  <data name="Mode_Cmp_Ost" xml:space="preserve"><value>Noční kanál · CloudRedirect · Automatická aktualizace</value></data>
   <data name="Mode_Cmp_Custom" xml:space="preserve"><value>Spravováno uživatelem · Žádná automatická aktualizace · Plná kontrola</value></data>
   <data name="Mode_CloudRedirect_NotAvailable" xml:space="preserve"><value>V tomto režimu nedostupné</value></data>
   <data name="Mode_OfflineHint" xml:space="preserve"><value>Offline – instalace režimu nebo kontrola aktualizací vyžaduje připojení.</value></data>
@@ -1016,4 +1012,11 @@ Zrušit - pokračovat ve stahování</value></data>
     <data name="GameTools_SaveFailed" xml:space="preserve"><value>Nelze uložit: {0}</value></data>
     <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Odehrané hodiny</value></data>
     <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam pro tuto hru zatím nezaznamenal žádný herní čas.</value></data>
+      <data name="Launch_Edit" xml:space="preserve"><value>Upravit</value></data>
+    <data name="Launch_AllOverrides" xml:space="preserve"><value>Všechny změny</value></data>
+    <data name="Launch_NoOverrides" xml:space="preserve"><value>Možnosti spuštění této hry nebyly změněny.</value></data>
+      <data name="Launch_RestoreAll_Body" xml:space="preserve"><value>U všech her ({0}) se vrátí původní možnosti spuštění ze Steamu a všechny tvé změny budou zapomenuty. Steam se zavře a znovu otevře. Pokračovat?</value></data>
+    <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>Obnovit všechny možnosti spuštění?</value></data>
+      <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>Zatím žádná hra nemá změněné možnosti spuštění.</value></data>
+    <data name="Launch_RestoreAll" xml:space="preserve"><value>Obnovit vše</value></data>
   </root>

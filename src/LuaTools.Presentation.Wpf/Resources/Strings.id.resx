@@ -153,14 +153,12 @@
   <data name="Mode_Desc_Bst" xml:space="preserve"><value>Fork sumber terbuka dari OpenSteamTools yang dikelola secara aktif oleh tim LuaTools. Menghadirkan perbaikan dan fitur baru!</value></data>
   <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>Kelola</value></data>
   <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>Tidak dapat mengunduh atau menjalankan CloudRedirect.</value></data>
-  <data name="Mode_Desc_Ost" xml:space="preserve"><value>Build nightly OpenSteamTools dari sumber terbaru. Perbaikan terbaru, tetapi mungkin kurang stabil.</value></data>
   <data name="Mode_UserManaged" xml:space="preserve"><value>Selanjutnya urusanmu</value></data>
   <data name="Mode_Desc_Custom" xml:space="preserve"><value>Pakai solusi unlock milikmu sendiri, kami tidak akan mengutak-atiknya</value></data>
   <data name="Mode_Name_Custom" xml:space="preserve"><value>Unlocker sendiri</value></data>
-  <data name="Mode_Experimental" xml:space="preserve"><value>EKSPERIMENTAL</value></data>
   <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>DUKUNGAN CLOUDREDIRECT</value></data>
-  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Menghadirkan kembali dukungan Steam Cloud bawaan melalui penyedia penyimpanan pihak ketiga seperti Google Drive / OneDrive / Cloudflare R2 dan lainnya. Saat ini hanya kompatibel dengan OpenSteamTools / BetterSteamTools. Jangan lupa mengonfigurasinya dengan mengeklik "Kelola" setelah mengaktifkan, lalu mulai ulang Steam!</value></data>
-  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Pilih OpenSteamTools / BetterSteamTools untuk menggunakan CloudRedirect.</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Menghadirkan kembali dukungan Steam Cloud bawaan melalui penyedia penyimpanan pihak ketiga seperti Google Drive / OneDrive / Cloudflare R2 dan lainnya. Saat ini hanya kompatibel dengan BetterSteamTools. Jangan lupa mengonfigurasinya dengan mengeklik "Kelola" setelah mengaktifkan, lalu mulai ulang Steam!</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Pilih BetterSteamTools untuk menggunakan CloudRedirect.</value></data>
   <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>Aktifkan</value></data>
   <data name="Mode_CloudRedirect_Disable" xml:space="preserve"><value>Nonaktifkan</value></data>
   <data name="Mode_CloudRedirect_Status_Enabled" xml:space="preserve"><value>Aktif.</value></data>
@@ -681,9 +679,7 @@ Batal - lanjutkan mengunduh</value></data>
   <data name="Home_DownloadsActive" xml:space="preserve"><value>{0} unduhan sedang berlangsung</value></data>
   <data name="Home_UpdatedAt" xml:space="preserve"><value>Diperbarui {0}</value></data>
   <data name="Mode_Recommended_Tip" xml:space="preserve"><value>Keseimbangan stabilitas dan fitur terbaik untuk sebagian besar pengaturan</value></data>
-  <data name="Mode_Experimental_Tip" xml:space="preserve"><value>Nightly build — fitur terbaru, namun kurang teruji dan dapat berubah tanpa pemberitahuan</value></data>
   <data name="Mode_Cmp_Bst" xml:space="preserve"><value>Saluran stabil · CloudRedirect · Pembaruan otomatis</value></data>
-  <data name="Mode_Cmp_Ost" xml:space="preserve"><value>Saluran malam · CloudRedirect · Pembaruan otomatis</value></data>
   <data name="Mode_Cmp_Custom" xml:space="preserve"><value>Dikelola pengguna · Tidak ada pembaruan otomatis · Kontrol penuh</value></data>
   <data name="Mode_CloudRedirect_NotAvailable" xml:space="preserve"><value>Tidak tersedia dengan mode ini</value></data>
   <data name="Mode_OfflineHint" xml:space="preserve"><value>Offline — menginstal mode atau memeriksa pembaruan memerlukan koneksi.</value></data>
@@ -1016,4 +1012,11 @@ Batal - lanjutkan mengunduh</value></data>
     <data name="GameTools_SaveFailed" xml:space="preserve"><value>Gagal menyimpan: {0}</value></data>
     <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Jam bermain</value></data>
     <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam belum mencatat waktu bermain untuk game ini.</value></data>
+      <data name="Launch_Edit" xml:space="preserve"><value>Edit</value></data>
+    <data name="Launch_AllOverrides" xml:space="preserve"><value>Semua perubahan</value></data>
+    <data name="Launch_NoOverrides" xml:space="preserve"><value>Tidak ada opsi peluncuran yang diubah untuk game ini.</value></data>
+      <data name="Launch_RestoreAll_Body" xml:space="preserve"><value>Ini mengembalikan opsi peluncuran asli Steam untuk semua {0} game dan menghapus semua perubahan yang kamu buat. Steam akan ditutup dan dibuka kembali. Lanjutkan?</value></data>
+    <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>Pulihkan semua opsi peluncuran?</value></data>
+      <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>Belum ada game yang opsi peluncurannya diubah.</value></data>
+    <data name="Launch_RestoreAll" xml:space="preserve"><value>Pulihkan semua</value></data>
   </root>

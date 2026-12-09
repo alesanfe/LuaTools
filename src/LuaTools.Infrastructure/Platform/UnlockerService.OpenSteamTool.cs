@@ -313,6 +313,23 @@ public partial class UnlockerService {
             : $"CloudRedirect: migration to {AppConfig.CloudRedirectRepo} failed: {result.Error}");
     }
 
+    /// <summary>
+    /// OST is retired. A user whose stored mode was "Ost" lands here via ModeMigration (which rewrites it
+    /// to Bst) plus <see cref="CacheService.OstMigrationPending"/>: reinstall BST over the OST files — the
+    /// filenames are shared, so installing over IS the swap. Silent, retried every launch until it succeeds.
+    /// </summary>
+    public async Task MigrateLegacyOstAsync(CancellationToken ct = default)
+    {
+        if (!cache.OstMigrationPending) return;
+        if (SelectedMode is not UnlockerMode.Bst) { cache.OstMigrationPending = false; return; } // user moved on
+
+        var result = await InstallAsync(UnlockerMode.Bst, progress: null, ct).ConfigureAwait(false);
+        if (result.Success) cache.OstMigrationPending = false;
+        PluginLog.Log(result.Success
+            ? "OpenSteamTools: replaced with BetterSteamTools (loads on next Steam start)"
+            : $"OpenSteamTools: migration to BetterSteamTools failed: {result.Error}");
+    }
+
     /// <summary>Ensure opensteamtool.toml has an active [cloud] section with enabled = true|false. Mirrors
     /// EnsureOpenSteamToolLuaPath's targeted, comment-preserving editing.</summary>
     private void SetOpenSteamToolCloudEnabled(string steamRoot, bool enabled)

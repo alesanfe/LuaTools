@@ -153,14 +153,12 @@
   <data name="Mode_Desc_Bst" xml:space="preserve"><value>Avoimen lähdekoodin fork OpenSteamToolsista, jota LuaTools-tiimi ylläpitää aktiivisesti. Korjauksia ja uusia ominaisuuksia!</value></data>
   <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>Hallinta</value></data>
   <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>CloudRedirectin lataaminen tai käynnistäminen epäonnistui.</value></data>
-  <data name="Mode_Desc_Ost" xml:space="preserve"><value>OpenSteamToolsin yöllinen koontiversio uusimmasta lähdekoodista. Uusimmat korjaukset, mutta voi olla epävakaampi.</value></data>
   <data name="Mode_UserManaged" xml:space="preserve"><value>Nyt olet omillasi</value></data>
   <data name="Mode_Desc_Custom" xml:space="preserve"><value>Käytä omaa avausratkaisuasi, me emme koske siihen</value></data>
   <data name="Mode_Name_Custom" xml:space="preserve"><value>Oma unlocker</value></data>
-  <data name="Mode_Experimental" xml:space="preserve"><value>KOKEELLINEN</value></data>
   <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>CLOUDREDIRECT-TUKI</value></data>
-  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Palauttaa natiivin Steam Cloud -tuen kolmannen osapuolen tallennuspalveluiden, kuten Google Drive / OneDrive / Cloudflare R2 ja muiden, kautta. Toistaiseksi yhteensopiva vain OpenSteamTools / BetterSteamToolsin kanssa. Muista määrittää se napsauttamalla "Hallinta" käyttöönoton jälkeen ja käynnistä sitten Steam uudelleen!</value></data>
-  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Valitse OpenSteamTools / BetterSteamTools käyttääksesi CloudRedirectiä.</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Palauttaa natiivin Steam Cloud -tuen kolmannen osapuolen tallennuspalveluiden, kuten Google Drive / OneDrive / Cloudflare R2 ja muiden, kautta. Toistaiseksi yhteensopiva vain BetterSteamToolsin kanssa. Muista määrittää se napsauttamalla "Hallinta" käyttöönoton jälkeen ja käynnistä sitten Steam uudelleen!</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Valitse BetterSteamTools käyttääksesi CloudRedirectiä.</value></data>
   <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>Ota käyttöön</value></data>
   <data name="Mode_CloudRedirect_Disable" xml:space="preserve"><value>Poista käytöstä</value></data>
   <data name="Mode_CloudRedirect_Status_Enabled" xml:space="preserve"><value>Käytössä.</value></data>
@@ -681,9 +679,7 @@ Peruuta - jatka lataamista</value></data>
   <data name="Home_DownloadsActive" xml:space="preserve"><value>{0} latausta käynnissä</value></data>
   <data name="Home_UpdatedAt" xml:space="preserve"><value>Päivitetty {0}</value></data>
   <data name="Mode_Recommended_Tip" xml:space="preserve"><value>Paras tasapaino vakauden ja ominaisuuksien välillä useimmille asetuksille</value></data>
-  <data name="Mode_Experimental_Tip" xml:space="preserve"><value>Nightly build – uusimmat ominaisuudet, mutta vähemmän testattuja ja voivat muuttua ilman erillistä ilmoitusta</value></data>
   <data name="Mode_Cmp_Bst" xml:space="preserve"><value>Vakaa kanava · CloudRedirect · Automaattinen päivitys</value></data>
-  <data name="Mode_Cmp_Ost" xml:space="preserve"><value>Yökanava · CloudRedirect · Automaattinen päivitys</value></data>
   <data name="Mode_Cmp_Custom" xml:space="preserve"><value>Käyttäjän hallinnassa · Ei automaattista päivitystä · Täysi hallinta</value></data>
   <data name="Mode_CloudRedirect_NotAvailable" xml:space="preserve"><value>Ei käytettävissä tässä tilassa</value></data>
   <data name="Mode_OfflineHint" xml:space="preserve"><value>Offline — tilan asentaminen tai päivitysten tarkistaminen vaatii yhteyden.</value></data>
@@ -1016,4 +1012,11 @@ Peruuta - jatka lataamista</value></data>
     <data name="GameTools_SaveFailed" xml:space="preserve"><value>Tallennus epäonnistui: {0}</value></data>
     <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Pelatut tunnit</value></data>
     <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam ei ole vielä kirjannut peliaikaa tälle pelille.</value></data>
+      <data name="Launch_Edit" xml:space="preserve"><value>Muokkaa</value></data>
+    <data name="Launch_AllOverrides" xml:space="preserve"><value>Kaikki muutokset</value></data>
+    <data name="Launch_NoOverrides" xml:space="preserve"><value>Tämän pelin käynnistysasetuksia ei ole muutettu.</value></data>
+      <data name="Launch_RestoreAll_Body" xml:space="preserve"><value>Tämä palauttaa Steamin alkuperäiset käynnistysasetukset kaikille {0} pelille ja unohtaa kaikki tekemäsi muutokset. Steam suljetaan ja avataan uudelleen. Jatketaanko?</value></data>
+    <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>Palautetaanko kaikki käynnistysasetukset?</value></data>
+      <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>Minkään pelin käynnistysasetuksia ei ole vielä muutettu.</value></data>
+    <data name="Launch_RestoreAll" xml:space="preserve"><value>Palauta kaikki</value></data>
   </root>

@@ -153,14 +153,12 @@
   <data name="Mode_Desc_Bst" xml:space="preserve"><value>OpenSteamTools のオープンソースフォーク。LuaTools チームが積極的にメンテナンスし、修正や新機能を追加しています！</value></data>
   <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>管理</value></data>
   <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>CloudRedirect をダウンロードまたは起動できませんでした。</value></data>
-  <data name="Mode_Desc_Ost" xml:space="preserve"><value>最新ソースからビルドされた OpenSteamTools のナイトリー版。最新の修正が入りますが、安定性は低めの場合があります。</value></data>
   <data name="Mode_UserManaged" xml:space="preserve"><value>あとはお任せします</value></data>
   <data name="Mode_Desc_Custom" xml:space="preserve"><value>自分のアンロック方法を使ってください。こちらは一切手を出しません</value></data>
   <data name="Mode_Name_Custom" xml:space="preserve"><value>カスタムアンロッカー</value></data>
-  <data name="Mode_Experimental" xml:space="preserve"><value>実験的</value></data>
   <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>CloudRedirect 対応</value></data>
-  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Google Drive / OneDrive / Cloudflare R2 など、サードパーティのストレージを使ってネイティブの Steam Cloud サポートを復活させます。現在は OpenSteamTools / BetterSteamTools のみ対応。有効化後は「管理」をクリックして設定し、Steam を再起動するのを忘れずに！</value></data>
-  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>CloudRedirect を使うには OpenSteamTools / BetterSteamTools を選択してください。</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Google Drive / OneDrive / Cloudflare R2 など、サードパーティのストレージを使ってネイティブの Steam Cloud サポートを復活させます。現在は BetterSteamTools のみ対応。有効化後は「管理」をクリックして設定し、Steam を再起動するのを忘れずに！</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>CloudRedirect を使うには BetterSteamTools を選択してください。</value></data>
   <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>有効化</value></data>
   <data name="Mode_CloudRedirect_Disable" xml:space="preserve"><value>無効化</value></data>
   <data name="Mode_CloudRedirect_Status_Enabled" xml:space="preserve"><value>有効です。</value></data>
@@ -681,9 +679,7 @@ Steam\config\stplug-in から .lua ファイルを削除します。</value></da
   <data name="Home_DownloadsActive" xml:space="preserve"><value>{0} 件のダウンロードが進行中です</value></data>
   <data name="Home_UpdatedAt" xml:space="preserve"><value>{0}を更新しました</value></data>
   <data name="Mode_Recommended_Tip" xml:space="preserve"><value>ほとんどのセットアップに最適な安定性と機能のバランス</value></data>
-  <data name="Mode_Experimental_Tip" xml:space="preserve"><value>夜間ビルド — 最新の機能ですが、テストが不十分であり、予告なく変更される可能性があります</value></data>
   <data name="Mode_Cmp_Bst" xml:space="preserve"><value>安定したチャネル · CloudRedirect · 自動更新</value></data>
-  <data name="Mode_Cmp_Ost" xml:space="preserve"><value>夜間チャネル · CloudRedirect · 自動更新</value></data>
   <data name="Mode_Cmp_Custom" xml:space="preserve"><value>ユーザー管理 · 自動更新なし · フルコントロール</value></data>
   <data name="Mode_CloudRedirect_NotAvailable" xml:space="preserve"><value>このモードでは使用できません</value></data>
   <data name="Mode_OfflineHint" xml:space="preserve"><value>オフライン — モードのインストールまたはアップデートの確認には接続が必要です。</value></data>
@@ -1016,4 +1012,11 @@ Steam\config\stplug-in から .lua ファイルを削除します。</value></da
     <data name="GameTools_SaveFailed" xml:space="preserve"><value>保存できませんでした：{0}</value></data>
     <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>プレイ時間（時間）</value></data>
     <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam にはこのゲームのプレイ時間がまだ記録されていません。</value></data>
+      <data name="Launch_Edit" xml:space="preserve"><value>編集</value></data>
+    <data name="Launch_AllOverrides" xml:space="preserve"><value>すべての変更</value></data>
+    <data name="Launch_NoOverrides" xml:space="preserve"><value>このゲームの起動オプションは変更されていません。</value></data>
+      <data name="Launch_RestoreAll_Body" xml:space="preserve"><value>{0} 個すべてのゲームの起動オプションを Steam の元の状態に戻し、行ったすべての変更を破棄します。Steam は終了して再起動されます。続行しますか？</value></data>
+    <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>すべての起動オプションを元に戻しますか？</value></data>
+      <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>起動オプションを変更したゲームはまだありません。</value></data>
+    <data name="Launch_RestoreAll" xml:space="preserve"><value>すべて元に戻す</value></data>
   </root>

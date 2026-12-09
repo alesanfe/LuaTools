@@ -115,6 +115,16 @@ public class LaunchOptionsService
         return Apply(edits, restartSteam);
     }
 
+    /// <summary>Restore every game with a staged edit to its pre-edit launch options and clear the store.</summary>
+    public ApplyResult RestoreAll(bool restartSteam = true)
+    {
+        var mods = _store.GetAll();
+        var result = Apply(mods.ToDictionary(m => m.AppId, m => m.Original), restartSteam);
+        if (result.Ok)
+            foreach (var mod in mods) _store.Remove(mod.AppId);
+        return result;
+    }
+
     /// <summary>
     /// Write every staged edit into appinfo.vdf.
     ///

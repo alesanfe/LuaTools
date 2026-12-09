@@ -153,14 +153,12 @@
   <data name="Mode_Desc_Bst" xml:space="preserve"><value>Een opensource-fork van OpenSteamTools, actief onderhouden door het LuaTools-team. Met fixes en nieuwe functies!</value></data>
   <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>Beheren</value></data>
   <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>Kan CloudRedirect niet downloaden of starten.</value></data>
-  <data name="Mode_Desc_Ost" xml:space="preserve"><value>Nightly-build van OpenSteamTools uit de nieuwste broncode. De nieuwste fixes, maar mogelijk minder stabiel.</value></data>
   <data name="Mode_UserManaged" xml:space="preserve"><value>Je staat er alleen voor</value></data>
   <data name="Mode_Desc_Custom" xml:space="preserve"><value>Gebruik je eigen unlock-oplossing, wij blijven ervan af</value></data>
   <data name="Mode_Name_Custom" xml:space="preserve"><value>Eigen unlocker</value></data>
-  <data name="Mode_Experimental" xml:space="preserve"><value>EXPERIMENTEEL</value></data>
   <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>CLOUDREDIRECT-ONDERSTEUNING</value></data>
-  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Brengt native Steam Cloud-ondersteuning terug via externe opslagproviders zoals Google Drive / OneDrive / Cloudflare R2 en meer. Momenteel alleen compatibel met OpenSteamTools / BetterSteamTools. Vergeet niet om het na het inschakelen te configureren via "Beheren" en start daarna Steam opnieuw op!</value></data>
-  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Selecteer OpenSteamTools / BetterSteamTools om CloudRedirect te gebruiken.</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Brengt native Steam Cloud-ondersteuning terug via externe opslagproviders zoals Google Drive / OneDrive / Cloudflare R2 en meer. Momenteel alleen compatibel met BetterSteamTools. Vergeet niet om het na het inschakelen te configureren via "Beheren" en start daarna Steam opnieuw op!</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Selecteer BetterSteamTools om CloudRedirect te gebruiken.</value></data>
   <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>Inschakelen</value></data>
   <data name="Mode_CloudRedirect_Disable" xml:space="preserve"><value>Uitschakelen</value></data>
   <data name="Mode_CloudRedirect_Status_Enabled" xml:space="preserve"><value>Ingeschakeld.</value></data>
@@ -681,9 +679,7 @@ Annuleren - doorgaan met downloaden</value></data>
   <data name="Home_DownloadsActive" xml:space="preserve"><value>{0} download(s) bezig</value></data>
   <data name="Home_UpdatedAt" xml:space="preserve"><value>Bijgewerkt {0}</value></data>
   <data name="Mode_Recommended_Tip" xml:space="preserve"><value>Beste balans tussen stabiliteit en functies voor de meeste opstellingen</value></data>
-  <data name="Mode_Experimental_Tip" xml:space="preserve"><value>Nachtelijke build: de nieuwste functies, maar minder getest en kunnen zonder voorafgaande kennisgeving worden gewijzigd</value></data>
   <data name="Mode_Cmp_Bst" xml:space="preserve"><value>Stabiel kanaal · CloudRedirect · Automatische update</value></data>
-  <data name="Mode_Cmp_Ost" xml:space="preserve"><value>Nachtelijk kanaal · CloudRedirect · Automatische update</value></data>
   <data name="Mode_Cmp_Custom" xml:space="preserve"><value>Door gebruiker beheerd · Geen automatische update · Volledige controle</value></data>
   <data name="Mode_CloudRedirect_NotAvailable" xml:space="preserve"><value>Niet beschikbaar in deze modus</value></data>
   <data name="Mode_OfflineHint" xml:space="preserve"><value>Offline: voor het installeren van een modus of het controleren op updates is een verbinding vereist.</value></data>
@@ -1016,4 +1012,11 @@ Annuleren - doorgaan met downloaden</value></data>
     <data name="GameTools_SaveFailed" xml:space="preserve"><value>Opslaan mislukt: {0}</value></data>
     <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Gespeelde uren</value></data>
     <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam heeft nog geen speeltijd voor deze game geregistreerd.</value></data>
+      <data name="Launch_Edit" xml:space="preserve"><value>Bewerken</value></data>
+    <data name="Launch_AllOverrides" xml:space="preserve"><value>Alle wijzigingen</value></data>
+    <data name="Launch_NoOverrides" xml:space="preserve"><value>Geen startopties gewijzigd voor deze game.</value></data>
+      <data name="Launch_RestoreAll_Body" xml:space="preserve"><value>Hiermee worden de oorspronkelijke Steam-startopties voor alle {0} games teruggezet en al je wijzigingen vergeten. Steam wordt gesloten en opnieuw geopend. Doorgaan?</value></data>
+    <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>Alle startopties herstellen?</value></data>
+      <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>Nog geen enkele game heeft gewijzigde startopties.</value></data>
+    <data name="Launch_RestoreAll" xml:space="preserve"><value>Alles herstellen</value></data>
   </root>

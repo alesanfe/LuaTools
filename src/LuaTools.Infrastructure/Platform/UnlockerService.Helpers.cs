@@ -19,8 +19,8 @@ public partial class UnlockerService {
             && _clock.UtcNow.UtcDateTime - cached.fetchedAt < CacheTtl)
             return cached.release;
 
-        // SUP-003: per-mode pins key on the mode name ("ost"/"bst"); Custom manages its own.
-        string? pinKey = def.Mode is UnlockerMode.Ost or UnlockerMode.Bst
+        // SUP-003: per-mode pins key on the mode name; Custom manages its own.
+        string? pinKey = def.Mode is UnlockerMode.Bst
             ? def.Mode.ToString().ToLowerInvariant() : null;
         string? tag = def.FixedTag ?? (pinKey is null ? null : _pins.GetPin(pinKey));
         string url = tag is not null

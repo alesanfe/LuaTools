@@ -121,16 +121,7 @@
                                                 ToolTip="{x:Static res:Strings.Mode_Recommended_Tip}"
                                                 Visibility="{Binding IsRecommended, Converter={StaticResource BoolToVis}}" />
                                             <!-- Nightly: amber "Experimental" badge. -->
-                                            <views:StatusBadge
-                                                Margin="6,0,0,0"
-                                                VerticalAlignment="Center"
-                                                Color="WarningBrush"
-                                                Fill="AmberTint20Brush"
-                                                Glyph="Warning24"
-                                                Text="{x:Static res:Strings.Mode_Experimental}"
-                                                ToolTip="{x:Static res:Strings.Mode_Experimental_Tip}"
-                                                Visibility="{Binding IsExperimental, Converter={StaticResource BoolToVis}}" />
-                                            <!-- Nightly: purple "CloudRedirect Support" badge. -->
+                                            <!-- BST: purple "CloudRedirect Support" badge. -->
                                             <views:StatusBadge
                                                 Margin="6,0,0,0"
                                                 VerticalAlignment="Center"

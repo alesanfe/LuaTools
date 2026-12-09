@@ -153,14 +153,12 @@
   <data name="Mode_Desc_Bst" xml:space="preserve"><value>OpenSteamTools 的開源分支，由 LuaTools 團隊積極維護。帶來各種修正和新功能！</value></data>
   <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>管理</value></data>
   <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>無法下載或啟動 CloudRedirect。</value></data>
-  <data name="Mode_Desc_Ost" xml:space="preserve"><value>從最新原始碼建置的 OpenSteamTools 每夜版。包含最新修正，但可能較不穩定。</value></data>
   <data name="Mode_UserManaged" xml:space="preserve"><value>全靠你自己了</value></data>
   <data name="Mode_Desc_Custom" xml:space="preserve"><value>使用你自己的解鎖方案，我們不會插手</value></data>
   <data name="Mode_Name_Custom" xml:space="preserve"><value>自訂解鎖器</value></data>
-  <data name="Mode_Experimental" xml:space="preserve"><value>實驗性</value></data>
   <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>支援 CloudRedirect</value></data>
-  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>透過 Google Drive / OneDrive / Cloudflare R2 等第三方儲存服務，恢復原生 Steam 雲端存檔支援。目前僅相容於 OpenSteamTools / BetterSteamTools。啟用後別忘了點擊「管理」進行設定，然後重新啟動 Steam！</value></data>
-  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>選擇 OpenSteamTools / BetterSteamTools 以使用 CloudRedirect。</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>透過 Google Drive / OneDrive / Cloudflare R2 等第三方儲存服務，恢復原生 Steam 雲端存檔支援。目前僅相容於 BetterSteamTools。啟用後別忘了點擊「管理」進行設定，然後重新啟動 Steam！</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>選擇 BetterSteamTools 以使用 CloudRedirect。</value></data>
   <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>啟用</value></data>
   <data name="Mode_CloudRedirect_Disable" xml:space="preserve"><value>停用</value></data>
   <data name="Mode_CloudRedirect_Status_Enabled" xml:space="preserve"><value>已啟用。</value></data>
@@ -681,9 +679,7 @@
   <data name="Home_DownloadsActive" xml:space="preserve"><value>{0} 個下載正在進行中</value></data>
   <data name="Home_UpdatedAt" xml:space="preserve"><value>更新了{0}</value></data>
   <data name="Mode_Recommended_Tip" xml:space="preserve"><value>大多數設定的穩定性和功能的最佳平衡</value></data>
-  <data name="Mode_Experimental_Tip" xml:space="preserve"><value>每晚建置 - 最新功能，但測試較少，可能會更改，恕不另行通知</value></data>
   <data name="Mode_Cmp_Bst" xml:space="preserve"><value>頻道穩定 · CloudRedirect · 自動更新</value></data>
-  <data name="Mode_Cmp_Ost" xml:space="preserve"><value>夜間頻道·CloudRedirect·自動更新</value></data>
   <data name="Mode_Cmp_Custom" xml:space="preserve"><value>使用者管理 · 無自動更新 · 完全控制</value></data>
   <data name="Mode_CloudRedirect_NotAvailable" xml:space="preserve"><value>此模式不可用</value></data>
   <data name="Mode_OfflineHint" xml:space="preserve"><value>離線 — 安裝模式或檢查更新需要連線。</value></data>
@@ -1016,4 +1012,11 @@
     <data name="GameTools_SaveFailed" xml:space="preserve"><value>無法儲存：{0}</value></data>
     <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>遊玩時數（小時）</value></data>
     <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam 尚未記錄此遊戲的遊玩時數。</value></data>
+      <data name="Launch_Edit" xml:space="preserve"><value>編輯</value></data>
+    <data name="Launch_AllOverrides" xml:space="preserve"><value>全部覆寫</value></data>
+    <data name="Launch_NoOverrides" xml:space="preserve"><value>此遊戲的啟動選項未曾變更。</value></data>
+      <data name="Launch_RestoreAll_Body" xml:space="preserve"><value>這會將全部 {0} 個遊戲還原為 Steam 原本的啟動選項，並捨棄你做的所有變更。Steam 將關閉並重新開啟。要繼續嗎？</value></data>
+    <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>還原所有啟動選項？</value></data>
+      <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>還沒有任何遊戲變更過啟動選項。</value></data>
+    <data name="Launch_RestoreAll" xml:space="preserve"><value>全部還原</value></data>
   </root>

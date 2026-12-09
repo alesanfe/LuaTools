@@ -53,16 +53,6 @@ public partial class UnlockerService(SteamService steam, SettingsService setting
 
     private IReadOnlyList<ModeDefinition> BuildModes() =>
     [
-        // The nightly channel of upstream OpenSteamTool, built from main into our own OST-Nightly repo.
-        // Carries native CloudRedirect support (see the add-on below).
-        new ModeDefinition(UnlockerMode.Ost, "OpenSteamTools",
-            Description: _strings.Get(StringKey.Mode_Desc_Ost),
-            Kind: ModeKind.Zip,
-            Owner: "madoiscool", Repo: "OST-Nightly",
-            FixedTag: null,
-            PlaceFiles: ["dwmapi.dll", "xinput1_4.dll", "OpenSteamTool.dll"],
-            ZipAssetPattern: "OpenSteamTool-{version}-Release.zip"),
-
         // Our fork of OpenSteamTool. The dll/zip identifiers stay the upstream "OpenSteamTool" names.
         // They're real download and file targets inherited from the fork, and renaming them breaks
         // install. Only the mode's DisplayName is the new brand.
@@ -96,7 +86,7 @@ public partial class UnlockerService(SteamService steam, SettingsService setting
         SelectedMode is { } m ? Def(m).DisplayName : null;
 
     /// <summary>
-    /// Make sure the active OST/BST install is watching <c>config/stplug-in</c>, so luas written there
+    /// Make sure the active BST install is watching <c>config/stplug-in</c>, so luas written there
     /// hot-reload instead of needing a Steam restart.
     /// </summary>
     /// <remarks>
@@ -111,7 +101,7 @@ public partial class UnlockerService(SteamService steam, SettingsService setting
     /// </remarks>
     public void EnsureLuaPathRegistered()
     {
-        if (SelectedMode is not (UnlockerMode.Ost or UnlockerMode.Bst)) return;
+        if (SelectedMode is not UnlockerMode.Bst) return;
         if (steam.EffectivePath is not { } root) return;
         try { EnsureOpenSteamToolLuaPath(root); } catch { /* config tweak is best-effort */ }
     }

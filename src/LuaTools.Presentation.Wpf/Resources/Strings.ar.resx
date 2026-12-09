@@ -162,14 +162,12 @@
   <data name="Mode_Desc_Bst" xml:space="preserve"><value>نسخة مفتوحة المصدر من OpenSteamTools يطوّرها فريق LuaTools باستمرار. مع إصلاحات وميزات جديدة!</value></data>
   <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>إدارة</value></data>
   <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>تعذّر تنزيل CloudRedirect أو تشغيله.</value></data>
-  <data name="Mode_Desc_Ost" xml:space="preserve"><value>إصدار ليلي من OpenSteamTools مبني من أحدث المصادر. أحدث الإصلاحات، لكنه قد يكون أقل استقرارًا.</value></data>
   <data name="Mode_UserManaged" xml:space="preserve"><value>الأمر متروك لك الآن</value></data>
   <data name="Mode_Desc_Custom" xml:space="preserve"><value>استخدم حل فتح القفل الخاص بك، لن نتدخل فيه</value></data>
   <data name="Mode_Name_Custom" xml:space="preserve"><value>أداة فتح مخصصة</value></data>
-  <data name="Mode_Experimental" xml:space="preserve"><value>تجريبي</value></data>
   <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>دعم CloudRedirect</value></data>
-  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>يعيد دعم Steam Cloud الأصلي عبر مزوّدي تخزين خارجيين مثل Google Drive / OneDrive / Cloudflare R2 وغيرها. متوافق حاليًا مع OpenSteamTools / BetterSteamTools فقط. لا تنسَ إعداده بالضغط على "إدارة" بعد التفعيل، ثم أعد تشغيل Steam!</value></data>
-  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>اختر OpenSteamTools / BetterSteamTools لاستخدام CloudRedirect.</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>يعيد دعم Steam Cloud الأصلي عبر مزوّدي تخزين خارجيين مثل Google Drive / OneDrive / Cloudflare R2 وغيرها. متوافق حاليًا مع BetterSteamTools فقط. لا تنسَ إعداده بالضغط على "إدارة" بعد التفعيل، ثم أعد تشغيل Steam!</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>اختر BetterSteamTools لاستخدام CloudRedirect.</value></data>
   <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>تفعيل</value></data>
   <data name="Mode_CloudRedirect_Disable" xml:space="preserve"><value>تعطيل</value></data>
   <data name="Mode_CloudRedirect_Status_Enabled" xml:space="preserve"><value>مُفعَّل.</value></data>
@@ -707,9 +705,7 @@
   <data name="Home_DownloadsActive" xml:space="preserve"><value>{0} التنزيلات قيد التقدم</value></data>
   <data name="Home_UpdatedAt" xml:space="preserve"><value>تم التحديث {0}</value></data>
   <data name="Mode_Recommended_Tip" xml:space="preserve"><value>أفضل توازن بين الاستقرار والميزات لمعظم الإعدادات</value></data>
-  <data name="Mode_Experimental_Tip" xml:space="preserve"><value>الإصدار الليلي — أحدث الميزات، ولكنه أقل اختبارًا وقد يتغير دون سابق إنذار</value></data>
   <data name="Mode_Cmp_Bst" xml:space="preserve"><value>قناة مستقرة · CloudRedirect · التحديث التلقائي</value></data>
-  <data name="Mode_Cmp_Ost" xml:space="preserve"><value>قناة ليلية · CloudRedirect · التحديث التلقائي</value></data>
   <data name="Mode_Cmp_Custom" xml:space="preserve"><value>يديرها المستخدم · لا يوجد تحديث تلقائي · التحكم الكامل</value></data>
   <data name="Mode_CloudRedirect_NotAvailable" xml:space="preserve"><value>غير متوفر مع هذا الوضع</value></data>
   <data name="Mode_OfflineHint" xml:space="preserve"><value>غير متصل - يتطلب تثبيت الوضع أو البحث عن التحديثات اتصالاً.</value></data>
@@ -1042,4 +1038,11 @@
     <data name="GameTools_SaveFailed" xml:space="preserve"><value>تعذّر الحفظ: {0}</value></data>
     <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>ساعات اللعب</value></data>
     <data name="GameTools_Playtime_None" xml:space="preserve"><value>لم يسجّل Steam وقت لعب لهذه اللعبة بعد.</value></data>
+      <data name="Launch_Edit" xml:space="preserve"><value>تعديل</value></data>
+    <data name="Launch_AllOverrides" xml:space="preserve"><value>كل التغييرات</value></data>
+    <data name="Launch_NoOverrides" xml:space="preserve"><value>لم تُغيَّر خيارات التشغيل لهذه اللعبة.</value></data>
+      <data name="Launch_RestoreAll_Body" xml:space="preserve"><value>سيُعيد هذا خيارات التشغيل الأصلية من Steam لجميع الألعاب ({0}) ويتجاهل كل تغييراتك. سيُغلق Steam ثم يُعاد فتحه. هل تريد المتابعة؟</value></data>
+    <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>استعادة كل خيارات التشغيل؟</value></data>
+      <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>لا توجد لعبة بخيارات تشغيل مُغيّرة بعد.</value></data>
+    <data name="Launch_RestoreAll" xml:space="preserve"><value>استعادة الكل</value></data>
   </root>

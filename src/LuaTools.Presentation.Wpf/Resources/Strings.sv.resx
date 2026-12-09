@@ -153,14 +153,12 @@
   <data name="Mode_Desc_Bst" xml:space="preserve"><value>En fork med öppen källkod av OpenSteamTools som underhålls aktivt av LuaTools-teamet. Med fixar och nya funktioner!</value></data>
   <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>Hantera</value></data>
   <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>Det gick inte att ladda ner eller starta CloudRedirect.</value></data>
-  <data name="Mode_Desc_Ost" xml:space="preserve"><value>Nightly-bygge av OpenSteamTools från den senaste källkoden. De senaste fixarna, men kan vara mindre stabil.</value></data>
   <data name="Mode_UserManaged" xml:space="preserve"><value>Nu är du på egen hand</value></data>
   <data name="Mode_Desc_Custom" xml:space="preserve"><value>Använd din egen upplåsningslösning, vi rör den inte</value></data>
   <data name="Mode_Name_Custom" xml:space="preserve"><value>Egen unlocker</value></data>
-  <data name="Mode_Experimental" xml:space="preserve"><value>EXPERIMENTELL</value></data>
   <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>CLOUDREDIRECT-STÖD</value></data>
-  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Återinför inbyggt Steam Cloud-stöd via tredjeparts lagringsleverantörer som Google Drive / OneDrive / Cloudflare R2 med flera. För närvarande endast kompatibelt med OpenSteamTools / BetterSteamTools. Glöm inte att konfigurera det genom att klicka på "Hantera" efter aktivering och starta sedan om Steam!</value></data>
-  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Välj OpenSteamTools / BetterSteamTools för att använda CloudRedirect.</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Återinför inbyggt Steam Cloud-stöd via tredjeparts lagringsleverantörer som Google Drive / OneDrive / Cloudflare R2 med flera. För närvarande endast kompatibelt med BetterSteamTools. Glöm inte att konfigurera det genom att klicka på "Hantera" efter aktivering och starta sedan om Steam!</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Välj BetterSteamTools för att använda CloudRedirect.</value></data>
   <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>Aktivera</value></data>
   <data name="Mode_CloudRedirect_Disable" xml:space="preserve"><value>Inaktivera</value></data>
   <data name="Mode_CloudRedirect_Status_Enabled" xml:space="preserve"><value>Aktiverat.</value></data>
@@ -681,9 +679,7 @@ Avbryt - fortsätt hämta</value></data>
   <data name="Home_DownloadsActive" xml:space="preserve"><value>{0} nedladdning(ar) pågår</value></data>
   <data name="Home_UpdatedAt" xml:space="preserve"><value>Uppdaterade {0}</value></data>
   <data name="Mode_Recommended_Tip" xml:space="preserve"><value>Bästa balansen mellan stabilitet och funktioner för de flesta inställningar</value></data>
-  <data name="Mode_Experimental_Tip" xml:space="preserve"><value>Nattbyggd – de senaste funktionerna, men mindre testade och kan ändras utan föregående meddelande</value></data>
   <data name="Mode_Cmp_Bst" xml:space="preserve"><value>Stabil kanal · CloudRedirect · Automatisk uppdatering</value></data>
-  <data name="Mode_Cmp_Ost" xml:space="preserve"><value>Nattkanal · CloudRedirect · Automatisk uppdatering</value></data>
   <data name="Mode_Cmp_Custom" xml:space="preserve"><value>Användarhanterad · Ingen automatisk uppdatering · Full kontroll</value></data>
   <data name="Mode_CloudRedirect_NotAvailable" xml:space="preserve"><value>Ej tillgängligt med det här läget</value></data>
   <data name="Mode_OfflineHint" xml:space="preserve"><value>Offline – för att installera ett läge eller söka efter uppdateringar krävs en anslutning.</value></data>
@@ -1016,4 +1012,11 @@ Avbryt - fortsätt hämta</value></data>
     <data name="GameTools_SaveFailed" xml:space="preserve"><value>Det gick inte att spara: {0}</value></data>
     <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Spelade timmar</value></data>
     <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam har inte registrerat någon speltid för det här spelet ännu.</value></data>
+      <data name="Launch_Edit" xml:space="preserve"><value>Redigera</value></data>
+    <data name="Launch_AllOverrides" xml:space="preserve"><value>Alla ändringar</value></data>
+    <data name="Launch_NoOverrides" xml:space="preserve"><value>Inga startalternativ har ändrats för det här spelet.</value></data>
+      <data name="Launch_RestoreAll_Body" xml:space="preserve"><value>Detta återställer Steams ursprungliga startalternativ för alla {0} spel och glömmer alla dina ändringar. Steam stängs och öppnas igen. Fortsätta?</value></data>
+    <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>Återställa alla startalternativ?</value></data>
+      <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>Inget spel har ändrade startalternativ än.</value></data>
+    <data name="Launch_RestoreAll" xml:space="preserve"><value>Återställ alla</value></data>
   </root>

@@ -5,7 +5,6 @@ using CommunityToolkit.Mvvm.Input;
 using LuaTools.Domain;
 using LuaTools.Application.Abstractions;
 using LuaTools.Domain.Downloads;
-using System.Diagnostics;
 using LuaTools.Presentation.Services;
 
 namespace LuaTools.Presentation.ViewModels;
@@ -129,11 +128,7 @@ public partial class ModeViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void ManageLuaCloud()
-    {
-        try { using var proc = Process.Start(new ProcessStartInfo(Infrastructure.Configuration.AppConfig.LuaCloudUrl) { UseShellExecute = true }); }
-        catch { /* no default browser: nothing useful to do */ }
-    }
+    private void ManageLuaCloud() => SteamService.OpenUrl(Infrastructure.Configuration.AppConfig.LuaCloudUrl);
 
     private void ApplyLuaCloud(string token)
     {
@@ -222,7 +217,7 @@ public partial class ModeViewModel : ObservableObject
     /// update only when unlocked (Nightly active), respecting forceRefresh.</summary>
     private async Task RefreshCloudRedirectAsync(bool forceRefresh)
     {
-        CloudRedirectUnlocked = _unlocker.SelectedMode is UnlockerMode.Ost or UnlockerMode.Bst;
+        CloudRedirectUnlocked = _unlocker.SelectedMode is UnlockerMode.Bst;
         var s = await _unlocker.GetCloudRedirectStateAsync(checkUpdate: CloudRedirectUnlocked, forceRefresh);
         CloudRedirectEnabled = s.Enabled;
         CloudRedirectUpdateAvailable = s.UpdateAvailable;

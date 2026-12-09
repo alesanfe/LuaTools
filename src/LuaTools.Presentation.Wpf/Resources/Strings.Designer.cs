@@ -404,15 +404,11 @@ public static class Strings
     public static string Mode_Desc_Bst => Get(nameof(Mode_Desc_Bst));
     public static string Mode_CloudRedirect_Manage => Get(nameof(Mode_CloudRedirect_Manage));
     public static string Mode_CloudRedirect_LaunchFailed => Get(nameof(Mode_CloudRedirect_LaunchFailed));
-    public static string Mode_Desc_Ost => Get(nameof(Mode_Desc_Ost));
     public static string Mode_Name_Custom => Get(nameof(Mode_Name_Custom));
     public static string Mode_Desc_Custom => Get(nameof(Mode_Desc_Custom));
     public static string Mode_UserManaged => Get(nameof(Mode_UserManaged));
-    public static string Mode_Experimental => Get(nameof(Mode_Experimental));
-    public static string Mode_Experimental_Tip => Get(nameof(Mode_Experimental_Tip));
     public static string Mode_CloudRedirectSupport => Get(nameof(Mode_CloudRedirectSupport));
     public static string Mode_Cmp_Bst => Get(nameof(Mode_Cmp_Bst));
-    public static string Mode_Cmp_Ost => Get(nameof(Mode_Cmp_Ost));
     public static string Mode_Cmp_Custom => Get(nameof(Mode_Cmp_Custom));
     public static string Mode_CloudRedirect_AddonDesc => Get(nameof(Mode_CloudRedirect_AddonDesc));
     public static string Mode_CloudRedirect_Locked => Get(nameof(Mode_CloudRedirect_Locked));
@@ -887,6 +883,13 @@ public static class Strings
     public static string Launch_Drift_Body => Get(nameof(Launch_Drift_Body));
     public static string Launch_Drift_Action => Get(nameof(Launch_Drift_Action));
     public static string Launch_List => Get(nameof(Launch_List));
+    public static string Launch_Edit => Get(nameof(Launch_Edit));
+    public static string Launch_AllOverrides => Get(nameof(Launch_AllOverrides));
+    public static string Launch_NoOverrides => Get(nameof(Launch_NoOverrides));
+    public static string Launch_RestoreAll_Body => Get(nameof(Launch_RestoreAll_Body));
+    public static string Launch_RestoreAll_Title => Get(nameof(Launch_RestoreAll_Title));
+    public static string Launch_AllOverrides_Empty => Get(nameof(Launch_AllOverrides_Empty));
+    public static string Launch_RestoreAll => Get(nameof(Launch_RestoreAll));
 
     // ── Auth ──
     public static string Auth_Err_Timeout => Get(nameof(Auth_Err_Timeout));

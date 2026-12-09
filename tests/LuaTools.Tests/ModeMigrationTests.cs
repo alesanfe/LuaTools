@@ -19,6 +19,7 @@ public class ModeMigrationTests
     // they picked, and BST is what they should keep having.
     [InlineData("OpenSteamTools")]
     [InlineData("OpenSteamToolsNightly")]
+    [InlineData("Ost")] // OST-Nightly, retired when upstream OST died; BST is its maintained fork
     public void BetterSteamToolsBrandedModes_BecomeBst_WithoutReonboarding(string stored)
     {
         var (mode, reset) = ModeMigration.Migrate(stored);
@@ -41,7 +42,6 @@ public class ModeMigrationTests
     // ── Current values are left alone ────────────────────────────────
 
     [Theory]
-    [InlineData(UnlockerMode.Ost)]
     [InlineData(UnlockerMode.Bst)]
     [InlineData(UnlockerMode.Custom)]
     public void CurrentModes_AreUntouched(UnlockerMode mode)
@@ -61,6 +61,7 @@ public class ModeMigrationTests
     [InlineData("SteamTools")]
     [InlineData("OpenSteamTools")]
     [InlineData("OpenSteamToolsNightly")]
+    [InlineData("Ost")]
     [InlineData("CloudRedirect")]
     public void NoLegacyValueParsesAsACurrentMode(string legacy) =>
         Assert.False(Enum.TryParse<UnlockerMode>(legacy, out _));

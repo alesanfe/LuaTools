@@ -368,10 +368,15 @@ public sealed partial class App : System.Windows.Application, IDisposable
         // onboarding is forced back open: OnboardingComplete is a permanent flag that every existing
         // user already has set, and clearing SelectedMode alone would leave them with no mode AND no
         // overlay explaining why.
-        if (ModeMigration.Apply(_host.Services.GetRequiredService<SettingsService>()))
-            _host.Services.GetRequiredService<CacheService>().OnboardingComplete = false;
+        var startupSettings = _host.Services.GetRequiredService<SettingsService>();
+        var startupCache = _host.Services.GetRequiredService<CacheService>();
+        bool wasOst = string.Equals(startupSettings.SelectedMode, "Ost", StringComparison.Ordinal);
+        if (ModeMigration.Apply(startupSettings))
+            startupCache.OnboardingComplete = false;
+        // The mode now says Bst but OST's files are still in the Steam root; MigrateLegacyOstAsync swaps them.
+        if (wasOst) startupCache.OstMigrationPending = true;
 
-        // Point OST/BST at config\stplug-in so lua writes hot-reload. Must run AFTER the migration
+        // Point BST at config\stplug-in so lua writes hot-reload. Must run AFTER the migration
         // above, which is what makes SelectedMode parse. The app no longer tells anyone to restart
         // Steam for a lua change, so this registration is what makes that promise true — and it
         // previously only ever ran during a mode install through this app.
@@ -479,14 +484,26 @@ public sealed partial class App : System.Windows.Application, IDisposable
         manage.NavigateToBuilds = appId =>
             Ui.Post(() => { window.NavigateToBuilds(); _ = builds.SelectAppAsync(appId); });
 
-        // Manage flyout "Launch options…" → modal editor over Steam's appinfo cache.
-        manage.OpenLaunchOptions = (appId, name) => Ui.Post(() =>
+        // Manage flyout "Launch options…" and Game tools' Launch options tab → modal editor over Steam's
+        // appinfo cache. Owned by whichever window is active, so it stacks over the All overrides list too.
+        Action<long, string> openLaunch = (appId, name) => Ui.Post(() =>
         {
             var dialog = new LaunchOptionsDialog(
                 _host.Services.GetRequiredService<LaunchOptionsViewModel>(), appId, name)
-            { Owner = window };
+            { Owner = System.Windows.Application.Current.Windows.OfType<System.Windows.Window>().FirstOrDefault(w => w.IsActive) ?? window };
             dialog.ShowDialog();
         });
+        manage.OpenLaunchOptions = openLaunch;
+
+        var tools = _host.Services.GetRequiredService<GameToolsViewModel>();
+        tools.OpenLaunchOptions = openLaunch;
+        tools.OpenAllLaunchOverrides = () => Ui.Post(() =>
+            new LaunchOverridesDialog(
+                _host.Services.GetRequiredService<LuaTools.Infrastructure.Platform.LaunchOptionsService>(),
+                _host.Services.GetRequiredService<SteamAppListCache>(),
+                _host.Services.GetRequiredService<ToastService>(),
+                openLaunch)
+            { Owner = window }.ShowDialog());
 
         // Steam regenerates appinfo.vdf from PICS, wiping launch edits. Check once at startup and
         // OFFER to re-apply, never silently, since applying closes Steam.
@@ -623,7 +640,7 @@ public sealed partial class App : System.Windows.Application, IDisposable
         // Custom deliberately doesn't count: a first-run user can't meaningfully choose "I'll
         // manage it myself" before they've been shown what the options are.
         bool configured =
-            unlocker.SelectedMode is (UnlockerMode.Ost or UnlockerMode.Bst)
+            unlocker.SelectedMode is UnlockerMode.Bst
             && installer.IsInstalledLocally();
         if (configured) cache.OnboardingComplete = true;
         else main.Onboarding.IsOpen = true;
@@ -638,6 +655,7 @@ public sealed partial class App : System.Windows.Application, IDisposable
         {
             var unlocker = _host.Services.GetRequiredService<LuaTools.Infrastructure.Platform.UnlockerService>();
             await Task.Run(() => unlocker.MigrateLegacyCloudRedirectAsync());
+            await Task.Run(() => unlocker.MigrateLegacyOstAsync());
         }
         catch
         {
@@ -674,7 +692,7 @@ public sealed partial class App : System.Windows.Application, IDisposable
         // idempotent, and costs nothing once the folder is gone. See DepotCacheMigrationService.
         _ = _host.Services.GetRequiredService<DepotCacheMigrationService>().RunAsync();
 
-        // Upstream CloudRedirect builds only update from upstream, which doesn't sync on current Steam.
+        // OST is dead, and upstream CloudRedirect builds only update from upstream, which doesn't sync on current Steam.
         _ = MigrateCloudRedirectAsync();
 
         // LT-ACF-004: watch for Steam-side manifest drift (updates landing, installs/removals)

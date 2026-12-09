@@ -30,8 +30,8 @@ public class BacklogCandidateTests
     [Fact]
     public void Mode_Unknown_State_Shows_Unavailable_Not_NotInstalled()
     {
-        var card = new ModeCardViewModel(UnlockerMode.Ost, "OST", "desc");
-        ModeViewModel.Apply(card, new ModeState(UnlockerMode.Ost, ModeStatus.Unknown,
+        var card = new ModeCardViewModel(UnlockerMode.Bst, "BST", "desc");
+        ModeViewModel.Apply(card, new ModeState(UnlockerMode.Bst, ModeStatus.Unknown,
             IsActive: true, LatestVersion: null));
         Assert.Equal(Strings.Mode_StatusUnavailable, card.StatusText);
         Assert.NotEqual(Strings.Mode_NotInstalled, card.StatusText);
