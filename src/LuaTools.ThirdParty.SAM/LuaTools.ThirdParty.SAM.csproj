@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Vendored SAM.API / SAM.Game (Steam Achievement Manager, gibbed) as imported by upstream
+       madoiscool/LuaTools. Kept byte-close to upstream so future syncs stay trivial — for that
+       reason this project deliberately opts out of the analyzer stack the product projects use
+       (no analyzer PackageReferences, no NET analyzers): findings here would be "fixed" by
+       deviating from upstream, which makes the next import harder, not the code better.
+       Nullable/warnings stay off for the same reason: this is 2010s C# and it compiles as such. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableNETAnalyzers>false</EnableNETAnalyzers>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <NoWarn>$(NoWarn);CS0618;CS0649;CS0414;CS0169;CS0660;CS0661</NoWarn>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- GameStatsService parses Steam's stats files with SAM's KeyValue, which is internal in the
+         vendored source (upstream's single-assembly app never noticed). Friends, not a source edit. -->
+    <InternalsVisibleTo Include="LuaTools.Infrastructure" />
+    <InternalsVisibleTo Include="LuaTools.Tests" />
+  </ItemGroup>
+
+</Project>

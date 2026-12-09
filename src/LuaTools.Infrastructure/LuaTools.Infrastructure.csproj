@@ -65,6 +65,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\LuaTools.ThirdParty.SAM\LuaTools.ThirdParty.SAM.csproj" />
     <ProjectReference Include="..\LuaTools.Application\LuaTools.Application.csproj" />
     <ProjectReference Include="..\LuaTools.Domain\LuaTools.Domain.csproj" />
   </ItemGroup>

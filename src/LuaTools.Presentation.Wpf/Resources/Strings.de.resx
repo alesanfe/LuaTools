@@ -987,4 +987,33 @@ Abbrechen - weiter herunterladen</value></data>
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Das ist kein LuaCloud-Schlüssel. Kopiere ihn von lua.tools/cloud; er beginnt mit lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Melde dich zuerst bei LuaTools an oder füge deinen Schlüssel von lua.tools/cloud ein.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud ist eingerichtet. Starte Steam neu, um mit dem Synchronisieren zu beginnen.</value></data>
-</root>
+    <data name="Nav_GameTools" xml:space="preserve"><value>Werkzeuge</value></data>
+    <data name="GameTools_PickGame" xml:space="preserve"><value>Wähle links ein Spiel, um Depots, Errungenschaften, Statistiken, Startoptionen und Spielzeit zu verwalten.</value></data>
+    <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Errungenschaften</value></data>
+    <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Statistiken</value></data>
+    <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Spielzeit</value></data>
+    <data name="GameTools_Set_Base" xml:space="preserve"><value>Hauptspiel</value></data>
+    <data name="GameTools_SearchAchievements" xml:space="preserve"><value>Errungenschaften durchsuchen</value></data>
+    <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>Keine Errungenschaften passen zu deiner Suche.</value></data>
+    <data name="GameTools_NoSchema" xml:space="preserve"><value>Steam hat die Errungenschaftsliste dieses Spiels noch nicht geladen. Öffne Steam und komm zurück, dann holt LuaTools sie.</value></data>
+    <data name="GameTools_FetchingSchema" xml:space="preserve"><value>Errungenschaftsliste wird von Steam geladen …</value></data>
+    <data name="GameTools_FetchFailed" xml:space="preserve"><value>Die Errungenschaftsliste konnte nicht von Steam geladen werden ({0}). Klicke auf Aktualisieren, um es erneut zu versuchen.</value></data>
+    <data name="GameTools_NoAccount" xml:space="preserve"><value>Auf diesem PC wurde keine Steam-Anmeldung gefunden.</value></data>
+    <data name="GameTools_NoAchievements" xml:space="preserve"><value>Dieses Spiel hat keine Errungenschaften.</value></data>
+    <data name="GameTools_NoStats" xml:space="preserve"><value>Dieses Spiel hat keine bearbeitbaren Statistiken.</value></data>
+    <data name="GameTools_UnlockAll" xml:space="preserve"><value>Alle freischalten</value></data>
+    <data name="GameTools_LockAll" xml:space="preserve"><value>Alle sperren</value></data>
+    <data name="GameTools_RestartRequired" xml:space="preserve"><value>Erfordert einen Steam-Neustart ({0})</value></data>
+    <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>CloudRedirect muss die gesperrten Errungenschaften synchronisieren</value></data>
+    <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>Steam liest die Spielzeit nur beim Start</value></data>
+    <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>Steam liest Startoptionen nur beim Start</value></data>
+    <data name="GameTools_Protected" xml:space="preserve"><value>Nur das Spiel selbst kann das ändern.</value></data>
+    <data name="GameTools_Hidden" xml:space="preserve"><value>Versteckte Errungenschaft</value></data>
+    <data name="GameTools_UnlockedAt" xml:space="preserve"><value>Freigeschaltet am {0}</value></data>
+    <data name="GameTools_Saved_Live" xml:space="preserve"><value>Über Steam gespeichert.</value></data>
+    <data name="GameTools_Saved_File" xml:space="preserve"><value>In den Steam-Dateien gespeichert.</value></data>
+    <data name="GameTools_LiveRejected" xml:space="preserve"><value>Steam hat die Änderung nicht angenommen ({0}). Du kannst Steam schließen und sie stattdessen in die Dateien schreiben.</value></data>
+    <data name="GameTools_SaveFailed" xml:space="preserve"><value>Speichern fehlgeschlagen: {0}</value></data>
+    <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Gespielte Stunden</value></data>
+    <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam hat für dieses Spiel noch keine Spielzeit erfasst.</value></data>
+  </root>

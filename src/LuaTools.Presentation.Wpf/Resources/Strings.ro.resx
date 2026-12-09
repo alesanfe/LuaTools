@@ -987,4 +987,33 @@ Anulare - continuă descărcarea</value></data>
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Aceasta nu este o cheie LuaCloud. Copiaz-o de pe lua.tools/cloud; începe cu lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Conectează-te mai întâi la LuaTools sau lipește cheia de pe lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud este configurat. Repornește Steam pentru a începe sincronizarea.</value></data>
-</root>
+    <data name="Nav_GameTools" xml:space="preserve"><value>Instrumente</value></data>
+    <data name="GameTools_PickGame" xml:space="preserve"><value>Alege un joc din stânga pentru a-i gestiona depozitele, realizările, statisticile, opțiunile de lansare și timpul de joc.</value></data>
+    <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Realizări</value></data>
+    <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Statistici</value></data>
+    <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Timp de joc</value></data>
+    <data name="GameTools_Set_Base" xml:space="preserve"><value>Jocul de bază</value></data>
+    <data name="GameTools_SearchAchievements" xml:space="preserve"><value>Caută realizări</value></data>
+    <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>Nicio realizare nu corespunde căutării.</value></data>
+    <data name="GameTools_NoSchema" xml:space="preserve"><value>Steam nu a descărcat încă lista de realizări a acestui joc. Deschide Steam și revino, iar LuaTools o va prelua.</value></data>
+    <data name="GameTools_FetchingSchema" xml:space="preserve"><value>Se preia lista de realizări din Steam…</value></data>
+    <data name="GameTools_FetchFailed" xml:space="preserve"><value>Nu s-a putut obține lista de realizări de pe Steam ({0}). Apasă Reîmprospătează pentru a încerca din nou.</value></data>
+    <data name="GameTools_NoAccount" xml:space="preserve"><value>Nu s-a găsit nicio autentificare Steam pe acest PC.</value></data>
+    <data name="GameTools_NoAchievements" xml:space="preserve"><value>Acest joc nu are realizări.</value></data>
+    <data name="GameTools_NoStats" xml:space="preserve"><value>Acest joc nu are statistici de editat.</value></data>
+    <data name="GameTools_UnlockAll" xml:space="preserve"><value>Deblochează tot</value></data>
+    <data name="GameTools_LockAll" xml:space="preserve"><value>Blochează tot</value></data>
+    <data name="GameTools_RestartRequired" xml:space="preserve"><value>Necesită repornirea Steam ({0})</value></data>
+    <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>CloudRedirect trebuie să sincronizeze realizările blocate</value></data>
+    <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>Steam citește timpul de joc doar la pornire</value></data>
+    <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>Steam citește opțiunile de lansare doar la pornire</value></data>
+    <data name="GameTools_Protected" xml:space="preserve"><value>Doar jocul însuși poate modifica asta.</value></data>
+    <data name="GameTools_Hidden" xml:space="preserve"><value>Realizare ascunsă</value></data>
+    <data name="GameTools_UnlockedAt" xml:space="preserve"><value>Deblocat pe {0}</value></data>
+    <data name="GameTools_Saved_Live" xml:space="preserve"><value>Salvat prin Steam.</value></data>
+    <data name="GameTools_Saved_File" xml:space="preserve"><value>Salvat în fișierele Steam.</value></data>
+    <data name="GameTools_LiveRejected" xml:space="preserve"><value>Steam nu a acceptat modificarea ({0}). Poți închide Steam și o poți scrie în fișierele lui.</value></data>
+    <data name="GameTools_SaveFailed" xml:space="preserve"><value>Nu s-a putut salva: {0}</value></data>
+    <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Ore jucate</value></data>
+    <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam nu a înregistrat încă timp de joc pentru acest joc.</value></data>
+  </root>

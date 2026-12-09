@@ -987,4 +987,33 @@ Avbryt - fortsätt hämta</value></data>
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Det där är ingen LuaCloud-nyckel. Kopiera den från lua.tools/cloud; den börjar med lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Logga in på LuaTools först, eller klistra in din nyckel från lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud är konfigurerat. Starta om Steam för att börja synkronisera.</value></data>
-</root>
+    <data name="Nav_GameTools" xml:space="preserve"><value>Verktyg</value></data>
+    <data name="GameTools_PickGame" xml:space="preserve"><value>Välj ett spel till vänster för att hantera dess depåer, prestationer, statistik, startalternativ och speltid.</value></data>
+    <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Prestationer</value></data>
+    <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Statistik</value></data>
+    <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Speltid</value></data>
+    <data name="GameTools_Set_Base" xml:space="preserve"><value>Grundspel</value></data>
+    <data name="GameTools_SearchAchievements" xml:space="preserve"><value>Sök prestationer</value></data>
+    <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>Inga prestationer matchar sökningen.</value></data>
+    <data name="GameTools_NoSchema" xml:space="preserve"><value>Steam har inte laddat ned spelets prestationslista ännu. Öppna Steam och kom tillbaka, så hämtar LuaTools den.</value></data>
+    <data name="GameTools_FetchingSchema" xml:space="preserve"><value>Hämtar prestationslistan från Steam…</value></data>
+    <data name="GameTools_FetchFailed" xml:space="preserve"><value>Kunde inte hämta prestationslistan från Steam ({0}). Tryck på Uppdatera för att försöka igen.</value></data>
+    <data name="GameTools_NoAccount" xml:space="preserve"><value>Ingen Steam-inloggning hittades på den här datorn.</value></data>
+    <data name="GameTools_NoAchievements" xml:space="preserve"><value>Det här spelet har inga prestationer.</value></data>
+    <data name="GameTools_NoStats" xml:space="preserve"><value>Det här spelet har ingen statistik att redigera.</value></data>
+    <data name="GameTools_UnlockAll" xml:space="preserve"><value>Lås upp alla</value></data>
+    <data name="GameTools_LockAll" xml:space="preserve"><value>Lås alla</value></data>
+    <data name="GameTools_RestartRequired" xml:space="preserve"><value>Kräver omstart av Steam ({0})</value></data>
+    <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>CloudRedirect måste synkronisera de låsta prestationerna</value></data>
+    <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>Steam läser bara speltid vid start</value></data>
+    <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>Steam läser bara startalternativ vid start</value></data>
+    <data name="GameTools_Protected" xml:space="preserve"><value>Bara spelet självt kan ändra detta.</value></data>
+    <data name="GameTools_Hidden" xml:space="preserve"><value>Dold prestation</value></data>
+    <data name="GameTools_UnlockedAt" xml:space="preserve"><value>Upplåst {0}</value></data>
+    <data name="GameTools_Saved_Live" xml:space="preserve"><value>Sparat via Steam.</value></data>
+    <data name="GameTools_Saved_File" xml:space="preserve"><value>Sparat i Steams filer.</value></data>
+    <data name="GameTools_LiveRejected" xml:space="preserve"><value>Steam godtog inte ändringen ({0}). Du kan stänga Steam och skriva den till filerna i stället.</value></data>
+    <data name="GameTools_SaveFailed" xml:space="preserve"><value>Det gick inte att spara: {0}</value></data>
+    <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Spelade timmar</value></data>
+    <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam har inte registrerat någon speltid för det här spelet ännu.</value></data>
+  </root>

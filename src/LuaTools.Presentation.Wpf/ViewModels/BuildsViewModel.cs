@@ -60,6 +60,7 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
         SteamAppInfoCache appInfo, CoverCache covers, SteamDepotInfo depotInfo, ToastService toast,
         SettingsService settings, DepotDownloaderService depotTool, DownloadQueue queue,
         ManifestJobFactory jobs, LuaTools.Application.Abstractions.IDialogService dialogs,
+        GameToolsViewModel tools,
         LuaTools.Application.Abstractions.IRegistryService registry,
         LuaTools.Application.Abstractions.IUiMarshaller? ui = null,
         LuaTools.Application.Abstractions.IFileSystem? fs = null,
@@ -73,6 +74,7 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
         _queue = queue;
         _jobs = jobs;
         _steam = steam;
+        Tools = tools;
         _vault = vault;
         _appList = appList;
         _appInfo = appInfo;

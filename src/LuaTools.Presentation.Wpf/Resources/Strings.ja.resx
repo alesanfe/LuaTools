@@ -987,4 +987,33 @@ Steam\config\stplug-in から .lua ファイルを削除します。</value></da
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>LuaCloud キーではありません。lua.tools/cloud からコピーしてください（lc_ で始まります）。</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>先に LuaTools にサインインするか、lua.tools/cloud からキーを貼り付けてください。</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud の設定が完了しました。Steam を再起動すると同期が始まります。</value></data>
-</root>
+    <data name="Nav_GameTools" xml:space="preserve"><value>ツール</value></data>
+    <data name="GameTools_PickGame" xml:space="preserve"><value>左からゲームを選ぶと、デポ・実績・統計・起動オプション・プレイ時間を管理できます。</value></data>
+    <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>実績</value></data>
+    <data name="GameTools_Tab_Stats" xml:space="preserve"><value>統計</value></data>
+    <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>プレイ時間</value></data>
+    <data name="GameTools_Set_Base" xml:space="preserve"><value>本編</value></data>
+    <data name="GameTools_SearchAchievements" xml:space="preserve"><value>実績を検索</value></data>
+    <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>検索に一致する実績はありません。</value></data>
+    <data name="GameTools_NoSchema" xml:space="preserve"><value>Steam はまだこのゲームの実績リストをダウンロードしていません。Steam を開いてから戻ると、LuaTools が取得します。</value></data>
+    <data name="GameTools_FetchingSchema" xml:space="preserve"><value>Steam から実績リストを取得しています…</value></data>
+    <data name="GameTools_FetchFailed" xml:space="preserve"><value>Steam から実績リストを取得できませんでした（{0}）。更新を押してもう一度お試しください。</value></data>
+    <data name="GameTools_NoAccount" xml:space="preserve"><value>この PC で Steam のログイン情報が見つかりません。</value></data>
+    <data name="GameTools_NoAchievements" xml:space="preserve"><value>このゲームには実績がありません。</value></data>
+    <data name="GameTools_NoStats" xml:space="preserve"><value>このゲームには編集できる統計がありません。</value></data>
+    <data name="GameTools_UnlockAll" xml:space="preserve"><value>すべて解除</value></data>
+    <data name="GameTools_LockAll" xml:space="preserve"><value>すべて未達成に</value></data>
+    <data name="GameTools_RestartRequired" xml:space="preserve"><value>Steam の再起動が必要です（{0}）</value></data>
+    <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>CloudRedirect がロックした実績を同期する必要があります</value></data>
+    <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>Steam はプレイ時間を起動時にしか読み込みません</value></data>
+    <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>Steam は起動オプションを起動時にしか読み込みません</value></data>
+    <data name="GameTools_Protected" xml:space="preserve"><value>これはゲーム本体だけが変更できます。</value></data>
+    <data name="GameTools_Hidden" xml:space="preserve"><value>隠し実績</value></data>
+    <data name="GameTools_UnlockedAt" xml:space="preserve"><value>{0} に達成</value></data>
+    <data name="GameTools_Saved_Live" xml:space="preserve"><value>Steam を通じて保存しました。</value></data>
+    <data name="GameTools_Saved_File" xml:space="preserve"><value>Steam のファイルに保存しました。</value></data>
+    <data name="GameTools_LiveRejected" xml:space="preserve"><value>Steam が変更を受け付けませんでした（{0}）。Steam を閉じてファイルに書き込むこともできます。</value></data>
+    <data name="GameTools_SaveFailed" xml:space="preserve"><value>保存できませんでした：{0}</value></data>
+    <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>プレイ時間（時間）</value></data>
+    <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam にはこのゲームのプレイ時間がまだ記録されていません。</value></data>
+  </root>

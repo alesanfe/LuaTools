@@ -987,4 +987,33 @@ Annuller - fortsæt download</value></data>
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Det er ikke en LuaCloud-nøgle. Kopiér den fra lua.tools/cloud; den starter med lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Log ind på LuaTools først, eller indsæt din nøgle fra lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud er sat op. Genstart Steam for at begynde at synkronisere.</value></data>
-</root>
+    <data name="Nav_GameTools" xml:space="preserve"><value>Værktøjer</value></data>
+    <data name="GameTools_PickGame" xml:space="preserve"><value>Vælg et spil til venstre for at administrere dets depoter, præstationer, statistik, startindstillinger og spilletid.</value></data>
+    <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Præstationer</value></data>
+    <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Statistik</value></data>
+    <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Spilletid</value></data>
+    <data name="GameTools_Set_Base" xml:space="preserve"><value>Grundspil</value></data>
+    <data name="GameTools_SearchAchievements" xml:space="preserve"><value>Søg i præstationer</value></data>
+    <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>Ingen præstationer matcher din søgning.</value></data>
+    <data name="GameTools_NoSchema" xml:space="preserve"><value>Steam har ikke hentet spillets præstationsliste endnu. Åbn Steam, og kom tilbage, så henter LuaTools den.</value></data>
+    <data name="GameTools_FetchingSchema" xml:space="preserve"><value>Henter præstationslisten fra Steam…</value></data>
+    <data name="GameTools_FetchFailed" xml:space="preserve"><value>Kunne ikke hente præstationslisten fra Steam ({0}). Tryk på Opdater for at prøve igen.</value></data>
+    <data name="GameTools_NoAccount" xml:space="preserve"><value>Der blev ikke fundet noget Steam-login på denne pc.</value></data>
+    <data name="GameTools_NoAchievements" xml:space="preserve"><value>Dette spil har ingen præstationer.</value></data>
+    <data name="GameTools_NoStats" xml:space="preserve"><value>Dette spil har ingen statistik at redigere.</value></data>
+    <data name="GameTools_UnlockAll" xml:space="preserve"><value>Lås alle op</value></data>
+    <data name="GameTools_LockAll" xml:space="preserve"><value>Lås alle</value></data>
+    <data name="GameTools_RestartRequired" xml:space="preserve"><value>Kræver genstart af Steam ({0})</value></data>
+    <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>CloudRedirect skal synkronisere de låste præstationer</value></data>
+    <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>Steam læser kun spilletid ved opstart</value></data>
+    <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>Steam læser kun startindstillinger ved opstart</value></data>
+    <data name="GameTools_Protected" xml:space="preserve"><value>Kun spillet selv kan ændre dette.</value></data>
+    <data name="GameTools_Hidden" xml:space="preserve"><value>Skjult præstation</value></data>
+    <data name="GameTools_UnlockedAt" xml:space="preserve"><value>Låst op {0}</value></data>
+    <data name="GameTools_Saved_Live" xml:space="preserve"><value>Gemt via Steam.</value></data>
+    <data name="GameTools_Saved_File" xml:space="preserve"><value>Gemt i Steams filer.</value></data>
+    <data name="GameTools_LiveRejected" xml:space="preserve"><value>Steam accepterede ikke ændringen ({0}). Du kan lukke Steam og skrive den til dets filer i stedet.</value></data>
+    <data name="GameTools_SaveFailed" xml:space="preserve"><value>Kunne ikke gemme: {0}</value></data>
+    <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Timer spillet</value></data>
+    <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam har ikke registreret spilletid for dette spil endnu.</value></data>
+  </root>

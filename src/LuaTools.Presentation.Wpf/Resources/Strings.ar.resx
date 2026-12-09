@@ -1013,4 +1013,33 @@
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>هذا ليس مفتاح LuaCloud. انسخه من lua.tools/cloud؛ يبدأ بـ lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>سجّل الدخول إلى LuaTools أولاً، أو الصق مفتاحك من lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>تم إعداد LuaCloud. أعد تشغيل Steam لبدء المزامنة.</value></data>
-</root>
+    <data name="Nav_GameTools" xml:space="preserve"><value>الأدوات</value></data>
+    <data name="GameTools_PickGame" xml:space="preserve"><value>اختر لعبة من اليسار لإدارة مستودعاتها وإنجازاتها وإحصاءاتها وخيارات تشغيلها ووقت اللعب.</value></data>
+    <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>الإنجازات</value></data>
+    <data name="GameTools_Tab_Stats" xml:space="preserve"><value>الإحصاءات</value></data>
+    <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>وقت اللعب</value></data>
+    <data name="GameTools_Set_Base" xml:space="preserve"><value>اللعبة الأساسية</value></data>
+    <data name="GameTools_SearchAchievements" xml:space="preserve"><value>البحث في الإنجازات</value></data>
+    <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>لا توجد إنجازات تطابق بحثك.</value></data>
+    <data name="GameTools_NoSchema" xml:space="preserve"><value>لم ينزّل Steam قائمة إنجازات هذه اللعبة بعد. افتح Steam ثم عُد، وسيجلبها LuaTools.</value></data>
+    <data name="GameTools_FetchingSchema" xml:space="preserve"><value>جارٍ جلب قائمة الإنجازات من Steam…</value></data>
+    <data name="GameTools_FetchFailed" xml:space="preserve"><value>تعذّر جلب قائمة الإنجازات من Steam ({0}). اضغط تحديث للمحاولة مرة أخرى.</value></data>
+    <data name="GameTools_NoAccount" xml:space="preserve"><value>لم يُعثر على تسجيل دخول إلى Steam على هذا الكمبيوتر.</value></data>
+    <data name="GameTools_NoAchievements" xml:space="preserve"><value>لا تحتوي هذه اللعبة على إنجازات.</value></data>
+    <data name="GameTools_NoStats" xml:space="preserve"><value>لا تحتوي هذه اللعبة على إحصاءات قابلة للتعديل.</value></data>
+    <data name="GameTools_UnlockAll" xml:space="preserve"><value>فتح الكل</value></data>
+    <data name="GameTools_LockAll" xml:space="preserve"><value>قفل الكل</value></data>
+    <data name="GameTools_RestartRequired" xml:space="preserve"><value>يتطلب إعادة تشغيل Steam ({0})</value></data>
+    <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>يجب أن يزامن CloudRedirect الإنجازات المقفلة</value></data>
+    <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>لا يقرأ Steam وقت اللعب إلا عند تشغيله</value></data>
+    <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>لا يقرأ Steam خيارات التشغيل إلا عند تشغيله</value></data>
+    <data name="GameTools_Protected" xml:space="preserve"><value>لا يمكن تغيير هذا إلا من خلال اللعبة نفسها.</value></data>
+    <data name="GameTools_Hidden" xml:space="preserve"><value>إنجاز مخفي</value></data>
+    <data name="GameTools_UnlockedAt" xml:space="preserve"><value>فُتح في {0}</value></data>
+    <data name="GameTools_Saved_Live" xml:space="preserve"><value>حُفظ عبر Steam.</value></data>
+    <data name="GameTools_Saved_File" xml:space="preserve"><value>حُفظ في ملفات Steam.</value></data>
+    <data name="GameTools_LiveRejected" xml:space="preserve"><value>لم يقبل Steam التغيير ({0}). يمكنك إغلاق Steam وكتابته في ملفاته بدلاً من ذلك.</value></data>
+    <data name="GameTools_SaveFailed" xml:space="preserve"><value>تعذّر الحفظ: {0}</value></data>
+    <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>ساعات اللعب</value></data>
+    <data name="GameTools_Playtime_None" xml:space="preserve"><value>لم يسجّل Steam وقت لعب لهذه اللعبة بعد.</value></data>
+  </root>

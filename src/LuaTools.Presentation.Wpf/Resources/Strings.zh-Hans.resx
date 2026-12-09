@@ -1007,4 +1007,33 @@
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>这不是 LuaCloud 密钥。请从 lua.tools/cloud 复制，它以 lc_ 开头。</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>请先登录 LuaTools，或从 lua.tools/cloud 粘贴你的密钥。</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud 已设置好。重启 Steam 即可开始同步。</value></data>
-</root>
+    <data name="Nav_GameTools" xml:space="preserve"><value>工具</value></data>
+    <data name="GameTools_PickGame" xml:space="preserve"><value>在左侧选择一个游戏，管理其仓库、成就、统计数据、启动选项和游戏时长。</value></data>
+    <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>成就</value></data>
+    <data name="GameTools_Tab_Stats" xml:space="preserve"><value>统计数据</value></data>
+    <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>游戏时长</value></data>
+    <data name="GameTools_Set_Base" xml:space="preserve"><value>本体游戏</value></data>
+    <data name="GameTools_SearchAchievements" xml:space="preserve"><value>搜索成就</value></data>
+    <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>没有与搜索匹配的成就。</value></data>
+    <data name="GameTools_NoSchema" xml:space="preserve"><value>Steam 尚未下载此游戏的成就列表。打开 Steam 后再回来，LuaTools 会自动获取。</value></data>
+    <data name="GameTools_FetchingSchema" xml:space="preserve"><value>正在从 Steam 获取成就列表…</value></data>
+    <data name="GameTools_FetchFailed" xml:space="preserve"><value>无法从 Steam 获取成就列表（{0}）。请点击刷新重试。</value></data>
+    <data name="GameTools_NoAccount" xml:space="preserve"><value>在此电脑上未找到 Steam 登录记录。</value></data>
+    <data name="GameTools_NoAchievements" xml:space="preserve"><value>此游戏没有成就。</value></data>
+    <data name="GameTools_NoStats" xml:space="preserve"><value>此游戏没有可编辑的统计数据。</value></data>
+    <data name="GameTools_UnlockAll" xml:space="preserve"><value>全部解锁</value></data>
+    <data name="GameTools_LockAll" xml:space="preserve"><value>全部锁定</value></data>
+    <data name="GameTools_RestartRequired" xml:space="preserve"><value>需要重启 Steam（{0}）</value></data>
+    <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>CloudRedirect 需要同步已锁定的成就</value></data>
+    <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>Steam 只在启动时读取游戏时长</value></data>
+    <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>Steam 只在启动时读取启动选项</value></data>
+    <data name="GameTools_Protected" xml:space="preserve"><value>只有游戏本身可以更改此项。</value></data>
+    <data name="GameTools_Hidden" xml:space="preserve"><value>隐藏成就</value></data>
+    <data name="GameTools_UnlockedAt" xml:space="preserve"><value>解锁于 {0}</value></data>
+    <data name="GameTools_Saved_Live" xml:space="preserve"><value>已通过 Steam 保存。</value></data>
+    <data name="GameTools_Saved_File" xml:space="preserve"><value>已保存到 Steam 的文件。</value></data>
+    <data name="GameTools_LiveRejected" xml:space="preserve"><value>Steam 未接受此更改（{0}）。你可以关闭 Steam，改为写入其文件。</value></data>
+    <data name="GameTools_SaveFailed" xml:space="preserve"><value>无法保存：{0}</value></data>
+    <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>游戏时长（小时）</value></data>
+    <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam 尚未记录此游戏的游戏时长。</value></data>
+  </root>

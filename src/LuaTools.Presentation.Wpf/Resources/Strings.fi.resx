@@ -987,4 +987,33 @@ Peruuta - jatka lataamista</value></data>
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Tämä ei ole LuaCloud-avain. Kopioi se osoitteesta lua.tools/cloud; se alkaa lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Kirjaudu ensin LuaToolsiin tai liitä avaimesi osoitteesta lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud on määritetty. Käynnistä Steam uudelleen aloittaaksesi synkronoinnin.</value></data>
-</root>
+    <data name="Nav_GameTools" xml:space="preserve"><value>Työkalut</value></data>
+    <data name="GameTools_PickGame" xml:space="preserve"><value>Valitse peli vasemmalta hallitaksesi sen varastoja, saavutuksia, tilastoja, käynnistysvalintoja ja peliaikaa.</value></data>
+    <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Saavutukset</value></data>
+    <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Tilastot</value></data>
+    <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Peliaika</value></data>
+    <data name="GameTools_Set_Base" xml:space="preserve"><value>Peruspeli</value></data>
+    <data name="GameTools_SearchAchievements" xml:space="preserve"><value>Hae saavutuksia</value></data>
+    <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>Hakuasi vastaavia saavutuksia ei ole.</value></data>
+    <data name="GameTools_NoSchema" xml:space="preserve"><value>Steam ei ole vielä ladannut pelin saavutusluetteloa. Avaa Steam ja palaa, niin LuaTools hakee sen.</value></data>
+    <data name="GameTools_FetchingSchema" xml:space="preserve"><value>Haetaan saavutusluetteloa Steamista…</value></data>
+    <data name="GameTools_FetchFailed" xml:space="preserve"><value>Saavutuslistaa ei saatu Steamista ({0}). Yritä uudelleen painamalla Päivitä.</value></data>
+    <data name="GameTools_NoAccount" xml:space="preserve"><value>Tältä tietokoneelta ei löytynyt Steam-kirjautumista.</value></data>
+    <data name="GameTools_NoAchievements" xml:space="preserve"><value>Tässä pelissä ei ole saavutuksia.</value></data>
+    <data name="GameTools_NoStats" xml:space="preserve"><value>Tässä pelissä ei ole muokattavia tilastoja.</value></data>
+    <data name="GameTools_UnlockAll" xml:space="preserve"><value>Avaa kaikki</value></data>
+    <data name="GameTools_LockAll" xml:space="preserve"><value>Lukitse kaikki</value></data>
+    <data name="GameTools_RestartRequired" xml:space="preserve"><value>Vaatii Steamin uudelleenkäynnistyksen ({0})</value></data>
+    <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>CloudRedirectin täytyy synkronoida lukitut saavutukset</value></data>
+    <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>Steam lukee peliajan vain käynnistyessään</value></data>
+    <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>Steam lukee käynnistysvalinnat vain käynnistyessään</value></data>
+    <data name="GameTools_Protected" xml:space="preserve"><value>Vain peli itse voi muuttaa tätä.</value></data>
+    <data name="GameTools_Hidden" xml:space="preserve"><value>Piilotettu saavutus</value></data>
+    <data name="GameTools_UnlockedAt" xml:space="preserve"><value>Avattu {0}</value></data>
+    <data name="GameTools_Saved_Live" xml:space="preserve"><value>Tallennettu Steamin kautta.</value></data>
+    <data name="GameTools_Saved_File" xml:space="preserve"><value>Tallennettu Steamin tiedostoihin.</value></data>
+    <data name="GameTools_LiveRejected" xml:space="preserve"><value>Steam ei hyväksynyt muutosta ({0}). Voit sulkea Steamin ja kirjoittaa sen tiedostoihin.</value></data>
+    <data name="GameTools_SaveFailed" xml:space="preserve"><value>Tallennus epäonnistui: {0}</value></data>
+    <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Pelatut tunnit</value></data>
+    <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam ei ole vielä kirjannut peliaikaa tälle pelille.</value></data>
+  </root>

@@ -21,6 +21,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LuaTools.Cli", "src\LuaTool
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LuaTools.Presentation.Avalonia", "src\LuaTools.Presentation.Avalonia\LuaTools.Presentation.Avalonia.csproj", "{85B68E46-D5A3-4A53-9C7D-C17467B147C9}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LuaTools.ThirdParty.SAM", "src\LuaTools.ThirdParty.SAM\LuaTools.ThirdParty.SAM.csproj", "{07CA03FD-9003-4ADA-AF4B-26F79CD38D27}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -115,6 +117,18 @@ Global
 		{85B68E46-D5A3-4A53-9C7D-C17467B147C9}.Release|x64.Build.0 = Release|Any CPU
 		{85B68E46-D5A3-4A53-9C7D-C17467B147C9}.Release|x86.ActiveCfg = Release|Any CPU
 		{85B68E46-D5A3-4A53-9C7D-C17467B147C9}.Release|x86.Build.0 = Release|Any CPU
+		{07CA03FD-9003-4ADA-AF4B-26F79CD38D27}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{07CA03FD-9003-4ADA-AF4B-26F79CD38D27}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{07CA03FD-9003-4ADA-AF4B-26F79CD38D27}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{07CA03FD-9003-4ADA-AF4B-26F79CD38D27}.Debug|x64.Build.0 = Debug|Any CPU
+		{07CA03FD-9003-4ADA-AF4B-26F79CD38D27}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{07CA03FD-9003-4ADA-AF4B-26F79CD38D27}.Debug|x86.Build.0 = Debug|Any CPU
+		{07CA03FD-9003-4ADA-AF4B-26F79CD38D27}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{07CA03FD-9003-4ADA-AF4B-26F79CD38D27}.Release|Any CPU.Build.0 = Release|Any CPU
+		{07CA03FD-9003-4ADA-AF4B-26F79CD38D27}.Release|x64.ActiveCfg = Release|Any CPU
+		{07CA03FD-9003-4ADA-AF4B-26F79CD38D27}.Release|x64.Build.0 = Release|Any CPU
+		{07CA03FD-9003-4ADA-AF4B-26F79CD38D27}.Release|x86.ActiveCfg = Release|Any CPU
+		{07CA03FD-9003-4ADA-AF4B-26F79CD38D27}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -127,5 +141,6 @@ Global
 		{A1B2C3D4-E5F6-47A8-9B0C-1D2E3F4A5B6C} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{C28286F0-7AEF-4403-BCBA-C28E6324C6A0} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{85B68E46-D5A3-4A53-9C7D-C17467B147C9} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{07CA03FD-9003-4ADA-AF4B-26F79CD38D27} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 	EndGlobalSection
 EndGlobal

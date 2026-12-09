@@ -987,4 +987,33 @@ Cancelar: seguir descargando</value></data>
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Eso no es una clave de LuaCloud. Cópiala de lua.tools/cloud; empieza por lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Inicia sesión en LuaTools primero o pega tu clave de lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud está configurado. Reinicia Steam para empezar a sincronizar.</value></data>
-</root>
+    <data name="Nav_GameTools" xml:space="preserve"><value>Herramientas</value></data>
+    <data name="GameTools_PickGame" xml:space="preserve"><value>Elige un juego a la izquierda para gestionar sus depots, logros, estadísticas, opciones de lanzamiento y tiempo de juego.</value></data>
+    <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Logros</value></data>
+    <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Estadísticas</value></data>
+    <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Tiempo de juego</value></data>
+    <data name="GameTools_Set_Base" xml:space="preserve"><value>Juego base</value></data>
+    <data name="GameTools_SearchAchievements" xml:space="preserve"><value>Buscar logros</value></data>
+    <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>Ningún logro coincide con tu búsqueda.</value></data>
+    <data name="GameTools_NoSchema" xml:space="preserve"><value>Steam aún no ha descargado la lista de logros de este juego. Abre Steam y vuelve, y LuaTools la obtendrá.</value></data>
+    <data name="GameTools_FetchingSchema" xml:space="preserve"><value>Obteniendo la lista de logros de Steam…</value></data>
+    <data name="GameTools_FetchFailed" xml:space="preserve"><value>No se pudo obtener la lista de logros de Steam ({0}). Pulsa Actualizar para volver a intentarlo.</value></data>
+    <data name="GameTools_NoAccount" xml:space="preserve"><value>No se encontró ningún inicio de sesión de Steam en este PC.</value></data>
+    <data name="GameTools_NoAchievements" xml:space="preserve"><value>Este juego no tiene logros.</value></data>
+    <data name="GameTools_NoStats" xml:space="preserve"><value>Este juego no tiene estadísticas que editar.</value></data>
+    <data name="GameTools_UnlockAll" xml:space="preserve"><value>Desbloquear todo</value></data>
+    <data name="GameTools_LockAll" xml:space="preserve"><value>Bloquear todo</value></data>
+    <data name="GameTools_RestartRequired" xml:space="preserve"><value>Requiere reiniciar Steam ({0})</value></data>
+    <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>CloudRedirect tiene que sincronizar los logros bloqueados</value></data>
+    <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>Steam solo lee el tiempo de juego al iniciarse</value></data>
+    <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>Steam solo lee las opciones de inicio al iniciarse</value></data>
+    <data name="GameTools_Protected" xml:space="preserve"><value>Solo el propio juego puede cambiar esto.</value></data>
+    <data name="GameTools_Hidden" xml:space="preserve"><value>Logro oculto</value></data>
+    <data name="GameTools_UnlockedAt" xml:space="preserve"><value>Desbloqueado el {0}</value></data>
+    <data name="GameTools_Saved_Live" xml:space="preserve"><value>Guardado a través de Steam.</value></data>
+    <data name="GameTools_Saved_File" xml:space="preserve"><value>Guardado en los archivos de Steam.</value></data>
+    <data name="GameTools_LiveRejected" xml:space="preserve"><value>Steam no aceptó el cambio ({0}). Puedes cerrar Steam y escribirlo en sus archivos.</value></data>
+    <data name="GameTools_SaveFailed" xml:space="preserve"><value>No se pudo guardar: {0}</value></data>
+    <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Horas jugadas</value></data>
+    <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam aún no tiene tiempo de juego registrado para este juego.</value></data>
+  </root>

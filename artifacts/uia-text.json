@@ -1,0 +1,353 @@
+﻿[
+    {
+        "name":  "LuaTools",
+        "type":  "ControlType.Text",
+        "x":  -2815,
+        "y":  83,
+        "w":  57,
+        "h":  20,
+        "aid":  ""
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Text",
+        "x":  -2855,
+        "y":  145,
+        "w":  20,
+        "h":  22,
+        "aid":  ""
+    },
+    {
+        "name":  "Inicio",
+        "type":  "ControlType.Text",
+        "x":  -2819,
+        "y":  144,
+        "w":  41,
+        "h":  23,
+        "aid":  ""
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Text",
+        "x":  -2855,
+        "y":  195,
+        "w":  20,
+        "h":  22,
+        "aid":  ""
+    },
+    {
+        "name":  "Añadir",
+        "type":  "ControlType.Text",
+        "x":  -2819,
+        "y":  194,
+        "w":  51,
+        "h":  23,
+        "aid":  ""
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Text",
+        "x":  -2855,
+        "y":  245,
+        "w":  20,
+        "h":  22,
+        "aid":  ""
+    },
+    {
+        "name":  "Gestionar",
+        "type":  "ControlType.Text",
+        "x":  -2819,
+        "y":  244,
+        "w":  74,
+        "h":  23,
+        "aid":  ""
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Text",
+        "x":  -2855,
+        "y":  295,
+        "w":  20,
+        "h":  22,
+        "aid":  ""
+    },
+    {
+        "name":  "Depots",
+        "type":  "ControlType.Text",
+        "x":  -2819,
+        "y":  294,
+        "w":  55,
+        "h":  23,
+        "aid":  ""
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Text",
+        "x":  -2855,
+        "y":  345,
+        "w":  20,
+        "h":  22,
+        "aid":  ""
+    },
+    {
+        "name":  "Modo",
+        "type":  "ControlType.Text",
+        "x":  -2819,
+        "y":  344,
+        "w":  47,
+        "h":  23,
+        "aid":  ""
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Text",
+        "x":  -2855,
+        "y":  395,
+        "w":  20,
+        "h":  22,
+        "aid":  ""
+    },
+    {
+        "name":  "Parches",
+        "type":  "ControlType.Text",
+        "x":  -2819,
+        "y":  394,
+        "w":  59,
+        "h":  23,
+        "aid":  ""
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Text",
+        "x":  -2855,
+        "y":  445,
+        "w":  20,
+        "h":  22,
+        "aid":  ""
+    },
+    {
+        "name":  "Plugin",
+        "type":  "ControlType.Text",
+        "x":  -2819,
+        "y":  444,
+        "w":  48,
+        "h":  23,
+        "aid":  ""
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Text",
+        "x":  -2855,
+        "y":  689,
+        "w":  20,
+        "h":  22,
+        "aid":  ""
+    },
+    {
+        "name":  "Reiniciar Steam",
+        "type":  "ControlType.Text",
+        "x":  -2819,
+        "y":  688,
+        "w":  117,
+        "h":  23,
+        "aid":  ""
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Text",
+        "x":  -2855,
+        "y":  739,
+        "w":  20,
+        "h":  22,
+        "aid":  ""
+    },
+    {
+        "name":  "Descargas",
+        "type":  "ControlType.Text",
+        "x":  -2819,
+        "y":  738,
+        "w":  79,
+        "h":  23,
+        "aid":  ""
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Text",
+        "x":  -2855,
+        "y":  789,
+        "w":  20,
+        "h":  22,
+        "aid":  ""
+    },
+    {
+        "name":  "Notificaciones",
+        "type":  "ControlType.Text",
+        "x":  -2819,
+        "y":  788,
+        "w":  109,
+        "h":  23,
+        "aid":  ""
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Text",
+        "x":  -2855,
+        "y":  839,
+        "w":  20,
+        "h":  22,
+        "aid":  ""
+    },
+    {
+        "name":  "Ajustes",
+        "type":  "ControlType.Text",
+        "x":  -2819,
+        "y":  838,
+        "w":  55,
+        "h":  23,
+        "aid":  ""
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Text",
+        "x":  -2843,
+        "y":  894,
+        "w":  18,
+        "h":  19,
+        "aid":  ""
+    },
+    {
+        "name":  "Iniciar sesión con Discord",
+        "type":  "ControlType.Text",
+        "x":  -2815,
+        "y":  892,
+        "w":  196,
+        "h":  23,
+        "aid":  ""
+    },
+    {
+        "name":  "v1.1.3 · Navegando como invitado",
+        "type":  "ControlType.Text",
+        "x":  -2855,
+        "y":  934,
+        "w":  210,
+        "h":  19,
+        "aid":  ""
+    },
+    {
+        "name":  "Gestionar",
+        "type":  "ControlType.Text",
+        "x":  -2616,
+        "y":  145,
+        "w":  124,
+        "h":  37,
+        "aid":  ""
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Text",
+        "x":  -2063,
+        "y":  154,
+        "w":  18,
+        "h":  19,
+        "aid":  ""
+    },
+    {
+        "name":  "Actualizar",
+        "type":  "ControlType.Text",
+        "x":  -2035,
+        "y":  152,
+        "w":  75,
+        "h":  23,
+        "aid":  ""
+    },
+    {
+        "name":  "Buscar por nombre o App ID...",
+        "type":  "ControlType.Edit",
+        "x":  -2616,
+        "y":  201,
+        "w":  557,
+        "h":  45,
+        "aid":  ""
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Text",
+        "x":  -2602,
+        "y":  214,
+        "w":  17,
+        "h":  19,
+        "aid":  ""
+    },
+    {
+        "name":  "",
+        "type":  "ControlType.Text",
+        "x":  -2034,
+        "y":  213,
+        "w":  17,
+        "h":  19,
+        "aid":  ""
+    },
+    {
+        "name":  "Filtros",
+        "type":  "ControlType.Text",
+        "x":  -2007,
+        "y":  211,
+        "w":  47,
+        "h":  23,
+        "aid":  ""
+    },
+    {
+        "name":  "‹",
+        "type":  "ControlType.Text",
+        "x":  -2500,
+        "y":  916,
+        "w":  6,
+        "h":  23,
+        "aid":  ""
+    },
+    {
+        "name":  "1",
+        "type":  "ControlType.Text",
+        "x":  -2339,
+        "y":  917,
+        "w":  8,
+        "h":  21,
+        "aid":  ""
+    },
+    {
+        "name":  "2",
+        "type":  "ControlType.Text",
+        "x":  -2303,
+        "y":  917,
+        "w":  9,
+        "h":  21,
+        "aid":  ""
+    },
+    {
+        "name":  "28",
+        "type":  "ControlType.Text",
+        "x":  -2239,
+        "y":  917,
+        "w":  17,
+        "h":  21,
+        "aid":  ""
+    },
+    {
+        "name":  "›",
+        "type":  "ControlType.Text",
+        "x":  -2067,
+        "y":  916,
+        "w":  6,
+        "h":  23,
+        "aid":  ""
+    },
+    {
+        "name":  "Resultados por página",
+        "type":  "ControlType.Text",
+        "x":  -2186,
+        "y":  918,
+        "w":  141,
+        "h":  19,
+        "aid":  ""
+    }
+]

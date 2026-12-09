@@ -168,6 +168,10 @@ public static class ServiceCollectionExtensions
             .AddSingleton<SteamlessService>()
             .AddSingleton<SteamAutoCrackService>()
             .AddSingleton<LuaTools.Infrastructure.Processes.EmulatorService>()
+            .AddSingleton<LuaTools.Infrastructure.GameData.StatsHelperClient>()
+            .AddSingleton<LuaTools.Infrastructure.GameData.GameStatsService>()
+            .AddSingleton<LuaTools.Infrastructure.GameData.PlaytimeService>()
+            .AddSingleton<LuaTools.Infrastructure.GameData.AchievementIconCache>()
             .AddSingleton<CloudRedirectService>()
             .AddSingleton<PluginInstallerService>()
             .AddSingleton<PluginAddService>()
@@ -229,6 +233,7 @@ public static class ServiceCollectionExtensions
             .AddSingleton<AddViewModel>()
             .AddSingleton<SettingsViewModel>()
             .AddSingleton<ManageViewModel>()
+            .AddSingleton<GameToolsViewModel>()
             .AddSingleton<BuildsViewModel>()
             .AddTransient<LaunchOptionsViewModel>() // one per dialog
             .AddTransient<DropInstallViewModel>()   // one per page (Home, Add)

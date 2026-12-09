@@ -38,6 +38,7 @@ public static class Strings
     public static string Nav_Downloads => Get(nameof(Nav_Downloads));
     public static string Nav_Notifications => Get(nameof(Nav_Notifications));
     public static string Nav_Plugin => Get(nameof(Nav_Plugin));
+    public static string Nav_GameTools => Get(nameof(Nav_GameTools));
 
     // ── Main ──
     public static string Main_RestartSteam_Ask => Get(nameof(Main_RestartSteam_Ask));
@@ -1017,5 +1018,35 @@ public static class Strings
     public static string LuaCloud_InvalidKey => Get(nameof(LuaCloud_InvalidKey));
     public static string LuaCloud_SignInFirst => Get(nameof(LuaCloud_SignInFirst));
     public static string LuaCloud_Saved => Get(nameof(LuaCloud_Saved));
+
+    // ── GameTools ──
+    public static string GameTools_PickGame => Get(nameof(GameTools_PickGame));
+    public static string GameTools_Tab_Achievements => Get(nameof(GameTools_Tab_Achievements));
+    public static string GameTools_Tab_Stats => Get(nameof(GameTools_Tab_Stats));
+    public static string GameTools_Tab_Playtime => Get(nameof(GameTools_Tab_Playtime));
+    public static string GameTools_Set_Base => Get(nameof(GameTools_Set_Base));
+    public static string GameTools_SearchAchievements => Get(nameof(GameTools_SearchAchievements));
+    public static string GameTools_NoAchievementMatch => Get(nameof(GameTools_NoAchievementMatch));
+    public static string GameTools_NoSchema => Get(nameof(GameTools_NoSchema));
+    public static string GameTools_FetchingSchema => Get(nameof(GameTools_FetchingSchema));
+    public static string GameTools_FetchFailed => Get(nameof(GameTools_FetchFailed));
+    public static string GameTools_NoAccount => Get(nameof(GameTools_NoAccount));
+    public static string GameTools_NoAchievements => Get(nameof(GameTools_NoAchievements));
+    public static string GameTools_NoStats => Get(nameof(GameTools_NoStats));
+    public static string GameTools_UnlockAll => Get(nameof(GameTools_UnlockAll));
+    public static string GameTools_LockAll => Get(nameof(GameTools_LockAll));
+    public static string GameTools_RestartRequired => Get(nameof(GameTools_RestartRequired));
+    public static string GameTools_RestartReason_CloudRedirect => Get(nameof(GameTools_RestartReason_CloudRedirect));
+    public static string GameTools_RestartReason_Playtime => Get(nameof(GameTools_RestartReason_Playtime));
+    public static string GameTools_RestartReason_Launch => Get(nameof(GameTools_RestartReason_Launch));
+    public static string GameTools_Protected => Get(nameof(GameTools_Protected));
+    public static string GameTools_Hidden => Get(nameof(GameTools_Hidden));
+    public static string GameTools_UnlockedAt => Get(nameof(GameTools_UnlockedAt));
+    public static string GameTools_Saved_Live => Get(nameof(GameTools_Saved_Live));
+    public static string GameTools_Saved_File => Get(nameof(GameTools_Saved_File));
+    public static string GameTools_LiveRejected => Get(nameof(GameTools_LiveRejected));
+    public static string GameTools_SaveFailed => Get(nameof(GameTools_SaveFailed));
+    public static string GameTools_Playtime_Hours => Get(nameof(GameTools_Playtime_Hours));
+    public static string GameTools_Playtime_None => Get(nameof(GameTools_Playtime_None));
 
 }

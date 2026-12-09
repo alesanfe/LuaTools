@@ -1022,4 +1022,33 @@ Cancel - keep downloading</value></data>
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>That isn't a LuaCloud key. Copy it from lua.tools/cloud; it starts with lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Sign in to LuaTools first, or paste your key from lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud is set up. Restart Steam to start syncing.</value></data>
-</root>
+    <data name="Nav_GameTools" xml:space="preserve"><value>Tools</value></data>
+    <data name="GameTools_PickGame" xml:space="preserve"><value>Pick a game on the left to manage its depots, achievements, stats, launch options and playtime.</value></data>
+    <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Achievements</value></data>
+    <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Stats</value></data>
+    <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Playtime</value></data>
+    <data name="GameTools_Set_Base" xml:space="preserve"><value>Base game</value></data>
+    <data name="GameTools_SearchAchievements" xml:space="preserve"><value>Search achievements</value></data>
+    <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>No achievements match your search.</value></data>
+    <data name="GameTools_NoSchema" xml:space="preserve"><value>Steam hasn't downloaded this game's achievement list yet. Open Steam and come back, and LuaTools will fetch it.</value></data>
+    <data name="GameTools_FetchingSchema" xml:space="preserve"><value>Getting the achievement list from Steam…</value></data>
+    <data name="GameTools_FetchFailed" xml:space="preserve"><value>Couldn't get the achievement list from Steam ({0}). Press Refresh to try again.</value></data>
+    <data name="GameTools_NoAccount" xml:space="preserve"><value>No Steam login was found on this PC.</value></data>
+    <data name="GameTools_NoAchievements" xml:space="preserve"><value>This game has no achievements.</value></data>
+    <data name="GameTools_NoStats" xml:space="preserve"><value>This game has no stats to edit.</value></data>
+    <data name="GameTools_UnlockAll" xml:space="preserve"><value>Unlock all</value></data>
+    <data name="GameTools_LockAll" xml:space="preserve"><value>Lock all</value></data>
+    <data name="GameTools_RestartRequired" xml:space="preserve"><value>Requires a Steam restart ({0})</value></data>
+    <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>CloudRedirect has to sync the locked achievements</value></data>
+    <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>Steam only reads playtime when it starts</value></data>
+    <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>Steam only reads launch options when it starts</value></data>
+    <data name="GameTools_Protected" xml:space="preserve"><value>Only the game itself can change this.</value></data>
+    <data name="GameTools_Hidden" xml:space="preserve"><value>Hidden achievement</value></data>
+    <data name="GameTools_UnlockedAt" xml:space="preserve"><value>Unlocked {0}</value></data>
+    <data name="GameTools_Saved_Live" xml:space="preserve"><value>Saved through Steam.</value></data>
+    <data name="GameTools_Saved_File" xml:space="preserve"><value>Saved to Steam's files.</value></data>
+    <data name="GameTools_LiveRejected" xml:space="preserve"><value>Steam didn't accept the change ({0}). You can close Steam and write it to its files instead.</value></data>
+    <data name="GameTools_SaveFailed" xml:space="preserve"><value>Couldn't save: {0}</value></data>
+    <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Hours played</value></data>
+    <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam has no playtime recorded for this game yet.</value></data>
+  </root>

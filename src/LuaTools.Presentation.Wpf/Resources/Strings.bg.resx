@@ -987,4 +987,33 @@
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Това не е ключ за LuaCloud. Копирайте го от lua.tools/cloud; започва с lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Първо влезте в LuaTools или поставете ключа си от lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud е настроен. Рестартирайте Steam, за да започне синхронизацията.</value></data>
-</root>
+    <data name="Nav_GameTools" xml:space="preserve"><value>Инструменти</value></data>
+    <data name="GameTools_PickGame" xml:space="preserve"><value>Изберете игра вляво, за да управлявате депотата, постиженията, статистиките, опциите за стартиране и игровото време.</value></data>
+    <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Постижения</value></data>
+    <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Статистики</value></data>
+    <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Игрово време</value></data>
+    <data name="GameTools_Set_Base" xml:space="preserve"><value>Основна игра</value></data>
+    <data name="GameTools_SearchAchievements" xml:space="preserve"><value>Търсене на постижения</value></data>
+    <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>Няма постижения, отговарящи на търсенето.</value></data>
+    <data name="GameTools_NoSchema" xml:space="preserve"><value>Steam още не е изтеглил списъка с постижения на тази игра. Отворете Steam и се върнете, и LuaTools ще го вземе.</value></data>
+    <data name="GameTools_FetchingSchema" xml:space="preserve"><value>Получаване на списъка с постижения от Steam…</value></data>
+    <data name="GameTools_FetchFailed" xml:space="preserve"><value>Списъкът с постижения не можа да бъде получен от Steam ({0}). Натиснете „Обновяване“, за да опитате отново.</value></data>
+    <data name="GameTools_NoAccount" xml:space="preserve"><value>На този компютър не е открит вход в Steam.</value></data>
+    <data name="GameTools_NoAchievements" xml:space="preserve"><value>Тази игра няма постижения.</value></data>
+    <data name="GameTools_NoStats" xml:space="preserve"><value>Тази игра няма статистики за редактиране.</value></data>
+    <data name="GameTools_UnlockAll" xml:space="preserve"><value>Отключи всички</value></data>
+    <data name="GameTools_LockAll" xml:space="preserve"><value>Заключи всички</value></data>
+    <data name="GameTools_RestartRequired" xml:space="preserve"><value>Изисква рестартиране на Steam ({0})</value></data>
+    <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>CloudRedirect трябва да синхронизира заключените постижения</value></data>
+    <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>Steam чете игровото време само при стартиране</value></data>
+    <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>Steam чете опциите за стартиране само при стартиране</value></data>
+    <data name="GameTools_Protected" xml:space="preserve"><value>Само самата игра може да промени това.</value></data>
+    <data name="GameTools_Hidden" xml:space="preserve"><value>Скрито постижение</value></data>
+    <data name="GameTools_UnlockedAt" xml:space="preserve"><value>Отключено на {0}</value></data>
+    <data name="GameTools_Saved_Live" xml:space="preserve"><value>Записано чрез Steam.</value></data>
+    <data name="GameTools_Saved_File" xml:space="preserve"><value>Записано във файловете на Steam.</value></data>
+    <data name="GameTools_LiveRejected" xml:space="preserve"><value>Steam не прие промяната ({0}). Можете да затворите Steam и да я запишете във файловете му.</value></data>
+    <data name="GameTools_SaveFailed" xml:space="preserve"><value>Неуспешно записване: {0}</value></data>
+    <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Изиграни часове</value></data>
+    <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam още не е записал игрово време за тази игра.</value></data>
+  </root>

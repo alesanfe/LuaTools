@@ -987,4 +987,33 @@ Hủy - tiếp tục tải</value></data>
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Đây không phải khóa LuaCloud. Hãy sao chép từ lua.tools/cloud; khóa bắt đầu bằng lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Hãy đăng nhập LuaTools trước, hoặc dán khóa từ lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>Đã thiết lập LuaCloud. Khởi động lại Steam để bắt đầu đồng bộ.</value></data>
-</root>
+    <data name="Nav_GameTools" xml:space="preserve"><value>Công cụ</value></data>
+    <data name="GameTools_PickGame" xml:space="preserve"><value>Chọn một trò chơi bên trái để quản lý depot, thành tựu, thống kê, tùy chọn khởi chạy và thời gian chơi.</value></data>
+    <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Thành tựu</value></data>
+    <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Số liệu</value></data>
+    <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Thời gian chơi</value></data>
+    <data name="GameTools_Set_Base" xml:space="preserve"><value>Trò chơi gốc</value></data>
+    <data name="GameTools_SearchAchievements" xml:space="preserve"><value>Tìm thành tựu</value></data>
+    <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>Không có thành tựu nào khớp với tìm kiếm.</value></data>
+    <data name="GameTools_NoSchema" xml:space="preserve"><value>Steam chưa tải danh sách thành tựu của trò chơi này. Hãy mở Steam rồi quay lại, LuaTools sẽ lấy nó.</value></data>
+    <data name="GameTools_FetchingSchema" xml:space="preserve"><value>Đang lấy danh sách thành tựu từ Steam…</value></data>
+    <data name="GameTools_FetchFailed" xml:space="preserve"><value>Không lấy được danh sách thành tựu từ Steam ({0}). Nhấn Làm mới để thử lại.</value></data>
+    <data name="GameTools_NoAccount" xml:space="preserve"><value>Không tìm thấy đăng nhập Steam trên máy này.</value></data>
+    <data name="GameTools_NoAchievements" xml:space="preserve"><value>Trò chơi này không có thành tựu.</value></data>
+    <data name="GameTools_NoStats" xml:space="preserve"><value>Trò chơi này không có số liệu để chỉnh.</value></data>
+    <data name="GameTools_UnlockAll" xml:space="preserve"><value>Mở khóa tất cả</value></data>
+    <data name="GameTools_LockAll" xml:space="preserve"><value>Khóa tất cả</value></data>
+    <data name="GameTools_RestartRequired" xml:space="preserve"><value>Cần khởi động lại Steam ({0})</value></data>
+    <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>CloudRedirect cần đồng bộ các thành tựu đã khóa</value></data>
+    <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>Steam chỉ đọc thời gian chơi khi khởi động</value></data>
+    <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>Steam chỉ đọc tùy chọn khởi chạy khi khởi động</value></data>
+    <data name="GameTools_Protected" xml:space="preserve"><value>Chỉ chính trò chơi mới thay đổi được mục này.</value></data>
+    <data name="GameTools_Hidden" xml:space="preserve"><value>Thành tựu ẩn</value></data>
+    <data name="GameTools_UnlockedAt" xml:space="preserve"><value>Mở khóa lúc {0}</value></data>
+    <data name="GameTools_Saved_Live" xml:space="preserve"><value>Đã lưu qua Steam.</value></data>
+    <data name="GameTools_Saved_File" xml:space="preserve"><value>Đã lưu vào tệp của Steam.</value></data>
+    <data name="GameTools_LiveRejected" xml:space="preserve"><value>Steam không chấp nhận thay đổi ({0}). Bạn có thể đóng Steam và ghi vào tệp của nó.</value></data>
+    <data name="GameTools_SaveFailed" xml:space="preserve"><value>Không lưu được: {0}</value></data>
+    <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Số giờ đã chơi</value></data>
+    <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam chưa ghi nhận thời gian chơi cho trò chơi này.</value></data>
+  </root>

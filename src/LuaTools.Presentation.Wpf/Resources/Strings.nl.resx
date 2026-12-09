@@ -987,4 +987,33 @@ Annuleren - doorgaan met downloaden</value></data>
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Dat is geen LuaCloud-sleutel. Kopieer hem van lua.tools/cloud; hij begint met lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Log eerst in bij LuaTools, of plak je sleutel van lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud is ingesteld. Herstart Steam om te beginnen met synchroniseren.</value></data>
-</root>
+    <data name="Nav_GameTools" xml:space="preserve"><value>Hulpmiddelen</value></data>
+    <data name="GameTools_PickGame" xml:space="preserve"><value>Kies links een game om de depots, prestaties, statistieken, startopties en speeltijd te beheren.</value></data>
+    <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Prestaties</value></data>
+    <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Statistieken</value></data>
+    <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Speeltijd</value></data>
+    <data name="GameTools_Set_Base" xml:space="preserve"><value>Basisgame</value></data>
+    <data name="GameTools_SearchAchievements" xml:space="preserve"><value>Prestaties zoeken</value></data>
+    <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>Geen prestaties komen overeen met je zoekopdracht.</value></data>
+    <data name="GameTools_NoSchema" xml:space="preserve"><value>Steam heeft de prestatielijst van deze game nog niet gedownload. Open Steam en kom terug, dan haalt LuaTools hem op.</value></data>
+    <data name="GameTools_FetchingSchema" xml:space="preserve"><value>Prestatielijst ophalen bij Steam…</value></data>
+    <data name="GameTools_FetchFailed" xml:space="preserve"><value>Kon de prestatielijst niet van Steam ophalen ({0}). Klik op Vernieuwen om het opnieuw te proberen.</value></data>
+    <data name="GameTools_NoAccount" xml:space="preserve"><value>Er is geen Steam-aanmelding gevonden op deze pc.</value></data>
+    <data name="GameTools_NoAchievements" xml:space="preserve"><value>Deze game heeft geen prestaties.</value></data>
+    <data name="GameTools_NoStats" xml:space="preserve"><value>Deze game heeft geen statistieken om te bewerken.</value></data>
+    <data name="GameTools_UnlockAll" xml:space="preserve"><value>Alles ontgrendelen</value></data>
+    <data name="GameTools_LockAll" xml:space="preserve"><value>Alles vergrendelen</value></data>
+    <data name="GameTools_RestartRequired" xml:space="preserve"><value>Vereist een herstart van Steam ({0})</value></data>
+    <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>CloudRedirect moet de vergrendelde prestaties synchroniseren</value></data>
+    <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>Steam leest de speeltijd alleen bij het opstarten</value></data>
+    <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>Steam leest startopties alleen bij het opstarten</value></data>
+    <data name="GameTools_Protected" xml:space="preserve"><value>Alleen de game zelf kan dit wijzigen.</value></data>
+    <data name="GameTools_Hidden" xml:space="preserve"><value>Verborgen prestatie</value></data>
+    <data name="GameTools_UnlockedAt" xml:space="preserve"><value>Ontgrendeld op {0}</value></data>
+    <data name="GameTools_Saved_Live" xml:space="preserve"><value>Opgeslagen via Steam.</value></data>
+    <data name="GameTools_Saved_File" xml:space="preserve"><value>Opgeslagen in de bestanden van Steam.</value></data>
+    <data name="GameTools_LiveRejected" xml:space="preserve"><value>Steam heeft de wijziging niet geaccepteerd ({0}). Je kunt Steam sluiten en hem in de bestanden schrijven.</value></data>
+    <data name="GameTools_SaveFailed" xml:space="preserve"><value>Opslaan mislukt: {0}</value></data>
+    <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Gespeelde uren</value></data>
+    <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam heeft nog geen speeltijd voor deze game geregistreerd.</value></data>
+  </root>

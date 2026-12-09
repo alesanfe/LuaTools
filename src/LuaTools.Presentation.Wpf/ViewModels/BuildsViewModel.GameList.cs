@@ -38,6 +38,12 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel> {
 
     public bool HasSelection => ActiveGame is not null;
 
+    /// <summary>Achievements/stats/playtime state for the same selected game; the tabs bind to it.</summary>
+    public GameToolsViewModel Tools { get; }
+
+    /// <summary>0 = depots (the lua management the page always had), then the game-tools tabs.</summary>
+    [ObservableProperty] private int _selectedTab;
+
     partial void OnSelectedGameChanged(LuaTileViewModel? value)
     {
         if (value is null) return; // a page change, not a deselection. Keep showing the current game
@@ -46,6 +52,7 @@ public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel> {
 
     partial void OnActiveGameChanged(LuaTileViewModel? value)
     {
+        Tools.ActiveGame = value;
         CancelEdit();
         IsRenaming = false;
         // A filter carried over from the previous game would show the new one's table as empty or

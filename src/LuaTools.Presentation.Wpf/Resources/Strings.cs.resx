@@ -987,4 +987,33 @@ Zrušit - pokračovat ve stahování</value></data>
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>To není klíč LuaCloud. Zkopíruj ho z lua.tools/cloud; začíná na lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Nejdřív se přihlas do LuaTools, nebo vlož klíč z lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud je nastaven. Restartuj Steam a synchronizace začne.</value></data>
-</root>
+    <data name="Nav_GameTools" xml:space="preserve"><value>Nástroje</value></data>
+    <data name="GameTools_PickGame" xml:space="preserve"><value>Vyberte vlevo hru a spravujte její depoty, úspěchy, statistiky, možnosti spuštění a herní čas.</value></data>
+    <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Úspěchy</value></data>
+    <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Statistiky</value></data>
+    <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Herní čas</value></data>
+    <data name="GameTools_Set_Base" xml:space="preserve"><value>Základní hra</value></data>
+    <data name="GameTools_SearchAchievements" xml:space="preserve"><value>Hledat úspěchy</value></data>
+    <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>Hledání neodpovídají žádné úspěchy.</value></data>
+    <data name="GameTools_NoSchema" xml:space="preserve"><value>Steam zatím nestáhl seznam úspěchů této hry. Otevřete Steam a vraťte se, LuaTools ho získá.</value></data>
+    <data name="GameTools_FetchingSchema" xml:space="preserve"><value>Získávání seznamu úspěchů ze Steamu…</value></data>
+    <data name="GameTools_FetchFailed" xml:space="preserve"><value>Seznam úspěchů se ze Steamu nepodařilo získat ({0}). Klikněte na Obnovit a zkuste to znovu.</value></data>
+    <data name="GameTools_NoAccount" xml:space="preserve"><value>Na tomto počítači nebylo nalezeno přihlášení do Steamu.</value></data>
+    <data name="GameTools_NoAchievements" xml:space="preserve"><value>Tato hra nemá žádné úspěchy.</value></data>
+    <data name="GameTools_NoStats" xml:space="preserve"><value>Tato hra nemá žádné statistiky k úpravě.</value></data>
+    <data name="GameTools_UnlockAll" xml:space="preserve"><value>Odemknout vše</value></data>
+    <data name="GameTools_LockAll" xml:space="preserve"><value>Zamknout vše</value></data>
+    <data name="GameTools_RestartRequired" xml:space="preserve"><value>Vyžaduje restart Steamu ({0})</value></data>
+    <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>CloudRedirect musí synchronizovat zamčené úspěchy</value></data>
+    <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>Steam čte odehraný čas jen při spuštění</value></data>
+    <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>Steam čte možnosti spuštění jen při spuštění</value></data>
+    <data name="GameTools_Protected" xml:space="preserve"><value>Toto může změnit jen samotná hra.</value></data>
+    <data name="GameTools_Hidden" xml:space="preserve"><value>Skrytý úspěch</value></data>
+    <data name="GameTools_UnlockedAt" xml:space="preserve"><value>Odemčeno {0}</value></data>
+    <data name="GameTools_Saved_Live" xml:space="preserve"><value>Uloženo přes Steam.</value></data>
+    <data name="GameTools_Saved_File" xml:space="preserve"><value>Uloženo do souborů Steamu.</value></data>
+    <data name="GameTools_LiveRejected" xml:space="preserve"><value>Steam změnu nepřijal ({0}). Můžete Steam zavřít a zapsat ji do jeho souborů.</value></data>
+    <data name="GameTools_SaveFailed" xml:space="preserve"><value>Nelze uložit: {0}</value></data>
+    <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Odehrané hodiny</value></data>
+    <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam pro tuto hru zatím nezaznamenal žádný herní čas.</value></data>
+  </root>

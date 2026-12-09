@@ -987,4 +987,33 @@
   <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Αυτό δεν είναι κλειδί LuaCloud. Αντίγραψέ το από το lua.tools/cloud· ξεκινά με lc_.</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Συνδέσου πρώτα στο LuaTools ή επικόλλησε το κλειδί σου από το lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>Το LuaCloud ρυθμίστηκε. Επανεκκίνησε το Steam για να ξεκινήσει ο συγχρονισμός.</value></data>
-</root>
+    <data name="Nav_GameTools" xml:space="preserve"><value>Εργαλεία</value></data>
+    <data name="GameTools_PickGame" xml:space="preserve"><value>Επιλέξτε ένα παιχνίδι αριστερά για να διαχειριστείτε depots, επιτεύγματα, στατιστικά, επιλογές εκκίνησης και χρόνο παιχνιδιού.</value></data>
+    <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Επιτεύγματα</value></data>
+    <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Στατιστικά</value></data>
+    <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Χρόνος παιχνιδιού</value></data>
+    <data name="GameTools_Set_Base" xml:space="preserve"><value>Βασικό παιχνίδι</value></data>
+    <data name="GameTools_SearchAchievements" xml:space="preserve"><value>Αναζήτηση επιτευγμάτων</value></data>
+    <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>Κανένα επίτευγμα δεν ταιριάζει με την αναζήτηση.</value></data>
+    <data name="GameTools_NoSchema" xml:space="preserve"><value>Το Steam δεν έχει κατεβάσει ακόμη τη λίστα επιτευγμάτων αυτού του παιχνιδιού. Ανοίξτε το Steam και επιστρέψτε, και το LuaTools θα τη φέρει.</value></data>
+    <data name="GameTools_FetchingSchema" xml:space="preserve"><value>Λήψη της λίστας επιτευγμάτων από το Steam…</value></data>
+    <data name="GameTools_FetchFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η λήψη της λίστας επιτευγμάτων από το Steam ({0}). Πατήστε Ανανέωση για να δοκιμάσετε ξανά.</value></data>
+    <data name="GameTools_NoAccount" xml:space="preserve"><value>Δεν βρέθηκε σύνδεση Steam σε αυτόν τον υπολογιστή.</value></data>
+    <data name="GameTools_NoAchievements" xml:space="preserve"><value>Αυτό το παιχνίδι δεν έχει επιτεύγματα.</value></data>
+    <data name="GameTools_NoStats" xml:space="preserve"><value>Αυτό το παιχνίδι δεν έχει στατιστικά προς επεξεργασία.</value></data>
+    <data name="GameTools_UnlockAll" xml:space="preserve"><value>Ξεκλείδωμα όλων</value></data>
+    <data name="GameTools_LockAll" xml:space="preserve"><value>Κλείδωμα όλων</value></data>
+    <data name="GameTools_RestartRequired" xml:space="preserve"><value>Απαιτείται επανεκκίνηση του Steam ({0})</value></data>
+    <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>το CloudRedirect πρέπει να συγχρονίσει τα κλειδωμένα επιτεύγματα</value></data>
+    <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>το Steam διαβάζει τον χρόνο παιχνιδιού μόνο κατά την εκκίνηση</value></data>
+    <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>το Steam διαβάζει τις επιλογές εκκίνησης μόνο κατά την εκκίνηση</value></data>
+    <data name="GameTools_Protected" xml:space="preserve"><value>Μόνο το ίδιο το παιχνίδι μπορεί να το αλλάξει.</value></data>
+    <data name="GameTools_Hidden" xml:space="preserve"><value>Κρυφό επίτευγμα</value></data>
+    <data name="GameTools_UnlockedAt" xml:space="preserve"><value>Ξεκλειδώθηκε στις {0}</value></data>
+    <data name="GameTools_Saved_Live" xml:space="preserve"><value>Αποθηκεύτηκε μέσω του Steam.</value></data>
+    <data name="GameTools_Saved_File" xml:space="preserve"><value>Αποθηκεύτηκε στα αρχεία του Steam.</value></data>
+    <data name="GameTools_LiveRejected" xml:space="preserve"><value>Το Steam δεν δέχτηκε την αλλαγή ({0}). Μπορείτε να κλείσετε το Steam και να τη γράψετε στα αρχεία του.</value></data>
+    <data name="GameTools_SaveFailed" xml:space="preserve"><value>Η αποθήκευση απέτυχε: {0}</value></data>
+    <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Ώρες παιχνιδιού</value></data>
+    <data name="GameTools_Playtime_None" xml:space="preserve"><value>Το Steam δεν έχει καταγράψει ακόμη χρόνο παιχνιδιού για αυτό το παιχνίδι.</value></data>
+  </root>

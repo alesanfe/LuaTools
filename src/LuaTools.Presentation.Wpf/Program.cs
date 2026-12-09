@@ -17,14 +17,14 @@ public static class Program
         // then no-ops on a normal launch.
         VelopackApp.Build().Run();
 
+        // Headless stats helper (Game tools page): bound to one game through Steam's API, so it must be its
+        // own process. Leave before the CLI check, UI culture, protocol registration and single-instance
+        // mutex below — it is not a second LuaTools window and must never be treated as one.
+        if (TryRunStatsHelper(args)) return;
+
         // CLI-002: read-only verbs never reach WPF — no single-instance mutex, no culture
         // setup, no app object. Everything before this must stay side-effect free for them.
-        if (LuaTools.Infrastructure.Cli.CliRunner.IsCliInvocation(args))
-        {
-            int code = LuaTools.Infrastructure.Cli.CliRunner.Run(args);
-            Environment.Exit(code);
-            return;
-        }
+        if (TryRunCli(args)) return;
 
         // Set the UI culture before any WPF element is created, so x:Static resource lookups (which
         // resolve once at parse time) pick up the right language from the first frame.
@@ -212,6 +212,26 @@ public static class Program
 
     /// <summary>Resolve the UI language (saved setting → OS display language → English) and apply it to
     /// the thread + WPF before any UI is built.</summary>
+    /// <summary>Read-only CLI verbs run before any WPF setup. Returns true when this invocation was one.</summary>
+    private static bool TryRunCli(string[] args)
+    {
+        if (!LuaTools.Infrastructure.Cli.CliRunner.IsCliInvocation(args)) return false;
+        Environment.Exit(LuaTools.Infrastructure.Cli.CliRunner.Run(args));
+        return true;
+    }
+
+    /// <summary>Headless per-game stats save through Steam's API. Returns true when this invocation was one.</summary>
+    private static bool TryRunStatsHelper(string[] args)
+    {
+        if (args is ["--stats-helper", var helperApp]
+            && long.TryParse(helperApp, NumberStyles.Integer, CultureInfo.InvariantCulture, out long helperAppId))
+        {
+            Environment.ExitCode = LuaTools.Infrastructure.GameData.StatsHelper.Run(helperAppId);
+            return true;
+        }
+        return false;
+    }
+
     private static void ApplyUiCulture()
     {
         try
