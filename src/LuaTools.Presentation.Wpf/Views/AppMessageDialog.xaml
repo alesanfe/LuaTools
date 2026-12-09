@@ -4,16 +4,29 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:res="clr-namespace:LuaTools.Presentation.Resources"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    Width="460"
     MinWidth="380"
+    MinHeight="0"
+    Height="Auto"
+    Background="{DynamicResource FlyoutBgBrush}"
+    Foreground="{DynamicResource BodyTextBrush}"
+    WindowStyle="None"
+    WindowCornerPreference="Round"
     MaxWidth="560"
     MaxHeight="640"
-    SizeToContent="WidthAndHeight"
+    SizeToContent="Height"
     WindowStartupLocation="CenterOwner"
-    ExtendsContentIntoTitleBar="False"
+    ExtendsContentIntoTitleBar="True"
     WindowBackdropType="None"
     ResizeMode="NoResize"
     AutomationProperties.AutomationId="AppMessageDialog">
-    <Grid Margin="24" MaxWidth="512">
+    <Border
+        Background="{DynamicResource FlyoutBgBrush}"
+        BorderBrush="{DynamicResource CardBorderStrongBrush}"
+        BorderThickness="1"
+        CornerRadius="12"
+        Padding="24">
+    <Grid MaxWidth="512">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -21,7 +34,11 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <StackPanel Orientation="Horizontal">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
             <ui:SymbolIcon
                 x:Name="KindIcon"
                 Margin="0,2,10,0"
@@ -29,10 +46,11 @@
                 Symbol="Info24" />
             <TextBlock
                 x:Name="TitleText"
+                Grid.Column="1"
                 AutomationProperties.AutomationId="AppDialog_Title"
                 Style="{StaticResource DialogTitle}"
                 TextWrapping="Wrap" />
-        </StackPanel>
+        </Grid>
 
         <ScrollViewer
             Grid.Row="1"
@@ -80,7 +98,14 @@
             </StackPanel>
         </ScrollViewer>
 
-        <Grid Grid.Row="2" Margin="{StaticResource SectionTopMargin}">
+        <Grid Grid.Row="2" Margin="0,24,0,0">
+            <Grid.Resources>
+                <Style TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
+                    <Setter Property="MinWidth" Value="88" />
+                    <Setter Property="MinHeight" Value="36" />
+                    <Setter Property="Padding" Value="16,8" />
+                </Style>
+            </Grid.Resources>
             <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
                 <ui:Button
                     x:Name="PrimaryButton"
@@ -101,4 +126,5 @@
             </StackPanel>
         </Grid>
     </Grid>
+    </Border>
 </ui:FluentWindow>
