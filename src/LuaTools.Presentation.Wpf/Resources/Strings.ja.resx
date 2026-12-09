@@ -975,4 +975,16 @@ Steam\config\stplug-in から .lua ファイルを削除します。</value></da
   <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid が uint32 の範囲外です - カーネルはこの行を無視します</value></data>
   <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>steamid が欠落しているか、10 進数ではありません - カーネルはこの行を無視します</value></data>
   <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>steamid が uint64 に適合しません — カーネルはこの行を無視します</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>LuaTools サポーター向けのクラウドセーブ。キーを保存すると CloudRedirect が LuaCloud に切り替わります。反映には Steam を再起動してください。</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>LuaCloud キーを貼り付け（lc_…）</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>キーを保存</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>キーを取得</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>lua.tools で管理</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>閉じる</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>CloudRedirect はまだ LuaCloud を使用していません。</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>CloudRedirect は LuaCloud を使用中です。</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>LuaCloud キーではありません。lua.tools/cloud からコピーしてください（lc_ で始まります）。</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>先に LuaTools にサインインするか、lua.tools/cloud からキーを貼り付けてください。</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud の設定が完了しました。Steam を再起動すると同期が始まります。</value></data>
 </root>

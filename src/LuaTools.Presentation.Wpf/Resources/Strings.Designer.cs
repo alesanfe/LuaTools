@@ -1004,4 +1004,18 @@ public static class Strings
     public static string LuaState_Unknown => Get(nameof(LuaState_Unknown));
     public static string LuaState_Incompatible => Get(nameof(LuaState_Incompatible));
 
+    // ── LuaCloud ──
+    public static string LuaCloud_Button => Get(nameof(LuaCloud_Button));
+    public static string LuaCloud_Desc => Get(nameof(LuaCloud_Desc));
+    public static string LuaCloud_KeyPlaceholder => Get(nameof(LuaCloud_KeyPlaceholder));
+    public static string LuaCloud_SaveKey => Get(nameof(LuaCloud_SaveKey));
+    public static string LuaCloud_GetMyKey => Get(nameof(LuaCloud_GetMyKey));
+    public static string LuaCloud_Manage => Get(nameof(LuaCloud_Manage));
+    public static string LuaCloud_Close => Get(nameof(LuaCloud_Close));
+    public static string LuaCloud_Status_NotSet => Get(nameof(LuaCloud_Status_NotSet));
+    public static string LuaCloud_Status_Connected => Get(nameof(LuaCloud_Status_Connected));
+    public static string LuaCloud_InvalidKey => Get(nameof(LuaCloud_InvalidKey));
+    public static string LuaCloud_SignInFirst => Get(nameof(LuaCloud_SignInFirst));
+    public static string LuaCloud_Saved => Get(nameof(LuaCloud_Saved));
+
 }

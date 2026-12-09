@@ -629,8 +629,24 @@ public sealed partial class App : System.Windows.Application, IDisposable
         else main.Onboarding.IsOpen = true;
     }
 
+    /// <summary>Move an upstream CloudRedirect install onto the fork (see
+    /// <see cref="LuaTools.Infrastructure.Platform.UnlockerService.MigrateLegacyCloudRedirectAsync"/>). Silent, off the UI thread, and must
+    /// never block startup; a failure is retried next launch.</summary>
+    private async Task MigrateCloudRedirectAsync()
+    {
+        try
+        {
+            var unlocker = _host.Services.GetRequiredService<LuaTools.Infrastructure.Platform.UnlockerService>();
+            await Task.Run(() => unlocker.MigrateLegacyCloudRedirectAsync());
+        }
+        catch
+        {
+            // Offline / GitHub unreachable / Steam path missing: nothing to do until next startup.
+        }
+    }
+
     // Fire-and-forget background work after the UI is up: Steam-open updates, key donation,
-    // analytics ping, hardware-appid blacklist warm, depotcache rescue.
+    // analytics ping, hardware-appid blacklist warm, depotcache rescue, CloudRedirect migration.
     private void StartBackgroundWork()
     {
         // Background, non-blocking Steam-open update flow (app + plugin), but ONLY in the loader context
@@ -657,6 +673,9 @@ public sealed partial class App : System.Windows.Application, IDisposable
         // Rescue manifests this app used to write into config\depotcache, which Steam never reads. Silent,
         // idempotent, and costs nothing once the folder is gone. See DepotCacheMigrationService.
         _ = _host.Services.GetRequiredService<DepotCacheMigrationService>().RunAsync();
+
+        // Upstream CloudRedirect builds only update from upstream, which doesn't sync on current Steam.
+        _ = MigrateCloudRedirectAsync();
 
         // LT-ACF-004: watch for Steam-side manifest drift (updates landing, installs/removals)
         // while LuaTools runs. A viewer instance skips this: its scans can't move the baseline,

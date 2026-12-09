@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.Input;
 using LuaTools.Domain;
 using LuaTools.Application.Abstractions;
 using LuaTools.Domain.Downloads;
+using System.Diagnostics;
 using LuaTools.Presentation.Services;
 
 namespace LuaTools.Presentation.ViewModels;
@@ -20,6 +21,8 @@ public partial class ModeViewModel : ObservableObject
     private readonly ToastService _toast;
     private readonly SteamService _steam;
     private readonly CloudRedirectService _cloudRedirect;
+    private readonly Infrastructure.Network.AuthService _auth;
+    private readonly Infrastructure.Network.LuaToolsApiClient _api;
     private readonly LuaTools.Application.Abstractions.IFileSystem _fs;
 
     public ObservableCollection<ModeCardViewModel> Cards { get; } = [];
@@ -39,7 +42,8 @@ public partial class ModeViewModel : ObservableObject
     private ModeCardViewModel? _pendingCard;
 
     public ModeViewModel(UnlockerService unlocker, ToastService toast, SteamService steam,
-        CloudRedirectService cloudRedirect,
+        CloudRedirectService cloudRedirect, Infrastructure.Network.AuthService auth,
+        Infrastructure.Network.LuaToolsApiClient api,
         LuaTools.Application.Abstractions.IFileSystem? fs = null,
         LuaTools.Application.Abstractions.IUiMarshaller? ui = null,
         Infrastructure.Network.ConnectivityService? connectivity = null)
@@ -49,6 +53,8 @@ public partial class ModeViewModel : ObservableObject
         _toast = toast;
         _steam = steam;
         _cloudRedirect = cloudRedirect;
+        _auth = auth;
+        _api = api;
         // RES-004: installs and update checks fetch payloads from GitHub release feeds.
         _net = new ConnectivityGate(connectivity, ui ?? new Services.Platform.WpfUiMarshaller(), () =>
         {
@@ -70,6 +76,88 @@ public partial class ModeViewModel : ObservableObject
     public string? NetworkOfflineHint => IsNetworkAvailable ? null : Resources.Strings.Mode_OfflineHint;
 
     private readonly ConnectivityGate _net;
+
+    // ── LuaCloud popup: point CloudRedirect at LuaCloud (paste a key, or fetch it with the account) ──
+    private const string LuaCloudTitle = "LuaCloud™"; // product name, not localized
+
+    [ObservableProperty] private bool _isLuaCloudOpen;
+    [ObservableProperty] private string _luaCloudKey = "";
+    [ObservableProperty] private string _luaCloudStatus = "";
+    [ObservableProperty] private bool _luaCloudError;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(LuaCloudIdle))]
+    private bool _luaCloudBusy;
+    public bool LuaCloudIdle => !LuaCloudBusy;
+
+    [RelayCommand]
+    private void OpenLuaCloud()
+    {
+        LuaCloudKey = "";
+        SetLuaCloudStatus(Infrastructure.Platform.LuaCloudSetup.CurrentUserId(Infrastructure.Platform.LuaCloudSetup.ConfigDir) is null
+            ? Resources.Strings.LuaCloud_Status_NotSet
+            : Resources.Strings.LuaCloud_Status_Connected, error: false);
+        IsLuaCloudOpen = true;
+    }
+
+    [RelayCommand]
+    private void CloseLuaCloud() => IsLuaCloudOpen = false;
+
+    [RelayCommand]
+    private void SaveLuaCloudKey()
+    {
+        if (!Infrastructure.Platform.LuaCloudSetup.TryDecode(LuaCloudKey, out _, out _, out _))
+        {
+            SetLuaCloudStatus(Resources.Strings.LuaCloud_InvalidKey, error: true);
+            return;
+        }
+        ApplyLuaCloud(LuaCloudKey);
+    }
+
+    [RelayCommand]
+    private async Task FetchLuaCloudKeyAsync()
+    {
+        if (!_auth.IsSignedIn)
+        {
+            SetLuaCloudStatus(Resources.Strings.LuaCloud_SignInFirst, error: true);
+            return;
+        }
+        LuaCloudBusy = true;
+        try { ApplyLuaCloud(await _api.GetLuaCloudKeyAsync()); }
+        catch (System.Exception e) { SetLuaCloudStatus(e.Message, error: true); }
+        finally { LuaCloudBusy = false; }
+    }
+
+    [RelayCommand]
+    private void ManageLuaCloud()
+    {
+        try { using var proc = Process.Start(new ProcessStartInfo(Infrastructure.Configuration.AppConfig.LuaCloudUrl) { UseShellExecute = true }); }
+        catch { /* no default browser: nothing useful to do */ }
+    }
+
+    private void ApplyLuaCloud(string token)
+    {
+        try { Infrastructure.Platform.LuaCloudSetup.Apply(Infrastructure.Platform.LuaCloudSetup.ConfigDir, token); }
+        catch (System.ArgumentException)
+        {
+            SetLuaCloudStatus(Resources.Strings.LuaCloud_InvalidKey, error: true);
+            return;
+        }
+        catch (System.Exception e)
+        {
+            SetLuaCloudStatus(e.Message, error: true);
+            return;
+        }
+        IsLuaCloudOpen = false;
+        LuaCloudKey = "";
+        _toast.Show(LuaCloudTitle, Resources.Strings.LuaCloud_Saved);
+    }
+
+    private void SetLuaCloudStatus(string text, bool error)
+    {
+        LuaCloudStatus = text;
+        LuaCloudError = error;
+    }
 
     /// <summary>CloudRedirect "Manage" (add-on panel): download (cache) the CloudRedirect GUI and launch it.</summary>
     [RelayCommand(CanExecute = nameof(IsNetworkAvailable))]

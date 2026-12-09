@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.IO;
+using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using LuaTools.Domain;
@@ -221,8 +222,8 @@ public partial class UnlockerService {
         catch (Exception ex) { return ModeInstallResult.Fail(ex.Message); }
     }
 
-    /// <summary>Update: replace cloud_redirect.dll with the latest (verified). Fails with a "close Steam"
-    /// message if Steam holds the existing dll open.</summary>
+    /// <summary>Update: replace cloud_redirect.dll with the latest (verified). Works while Steam has the dll
+    /// loaded; the new one takes effect on the next Steam launch.</summary>
     public async Task<ModeInstallResult> UpdateCloudRedirectAsync(IProgress<double?>? progress = null, CancellationToken ct = default)
     {
         string? root = steam.EffectivePath;
@@ -247,15 +248,10 @@ public partial class UnlockerService {
             if (AssetHash.ParseDigest(asset.Digest) is { } want && !AssetHash.OfFile(tmp).Equals(want, StringComparison.OrdinalIgnoreCase))
                 return ModeInstallResult.Fail(_strings.Format(StringKey.Err_VerifyFailedFile, CloudRedirectDll));
 
-            try
-            {
-                string dest = Path.Combine(root, CloudRedirectDll);
-                _fs.CopyFile(tmp, dest, overwrite: true);
-                StampNow(dest, _clock.Now);
-            }
+            try { InstallLoadedDll(tmp, Path.Combine(root, CloudRedirectDll)); }
             catch
             {
-                // Steam has the loaded dll locked: surface a close-Steam message (same as mode install).
+                // Rare: the swap itself failed (e.g. permissions). Surface the same write-failed message.
                 return ModeInstallResult.Fail(_strings.Format(StringKey.Err_WriteFailedFile, CloudRedirectDll));
             }
             return ModeInstallResult.Ok();
@@ -263,6 +259,58 @@ public partial class UnlockerService {
         catch (OperationCanceledException) { return ModeInstallResult.Fail(_strings.Get(StringKey.Err_Cancelled)); }
         catch (Exception ex) { return ModeInstallResult.Fail(ex.Message); }
         finally { try { _fs.DeleteDirectory(staging, recursive: true); } catch { /* best effort */ } }
+    }
+
+    /// <summary>Put <paramref name="src"/> at <paramref name="dest"/> even while Steam has dest loaded.
+    /// Windows refuses to overwrite a loaded dll but allows renaming it, so the live copy moves aside
+    /// (Steam keeps using it until it restarts) and the new one takes its name, loading on the next
+    /// launch. The same swap CloudRedirect's own updater does.</summary>
+    private void InstallLoadedDll(string src, string dest)
+    {
+        string staged = dest + ".new";
+        string old = dest + ".old";
+        // A .old still loaded from an earlier swap can't be replaced; park this one under a unique name.
+        try { if (_fs.FileExists(old)) _fs.DeleteFile(old); }
+        catch { old = $"{dest}.old.{Guid.NewGuid():N}"; }
+
+        _fs.CopyFile(src, staged, overwrite: true);
+        bool movedAside = false;
+        try
+        {
+            if (_fs.FileExists(dest)) { _fs.MoveFile(dest, old); movedAside = true; }
+            _fs.MoveFile(staged, dest);
+        }
+        catch
+        {
+            if (movedAside && !_fs.FileExists(dest)) _fs.MoveFile(old, dest); // put the working dll back
+            try { _fs.DeleteFile(staged); } catch { /* best effort */ }
+            throw;
+        }
+        StampNow(dest, _clock.Now);
+    }
+
+    /// <summary>True for builds of <see cref="AppConfig.CloudRedirectRepo"/>: they embed its releases URL
+    /// (UTF-16, as passed to WinHttp) for their own auto-updater. Upstream builds point at upstream.</summary>
+    internal static bool IsForkBuild(byte[] dll) =>
+        dll.AsSpan().IndexOf(Encoding.Unicode.GetBytes($"/repos/{AppConfig.CloudRedirectRepo}/releases")) >= 0;
+
+    /// <summary>Startup migration: replace a cloud_redirect.dll that isn't a fork build with the fork's latest
+    /// release. Upstream builds only ever update from upstream, which doesn't sync on current Steam, so this
+    /// is the only way to move those installs over. Works with Steam running (the new dll loads on the next
+    /// Steam start). Fork builds are left alone: they update themselves, and a newer local build must never
+    /// be downgraded. Silent; a failure is logged and retried on the next startup.</summary>
+    public async Task MigrateLegacyCloudRedirectAsync(CancellationToken ct = default)
+    {
+        string? root = steam.EffectivePath;
+        if (root is null || !steam.IsValid) return;
+
+        string dll = Path.Combine(root, CloudRedirectDll);
+        if (!_fs.FileExists(dll) || IsForkBuild(_fs.ReadAllBytes(dll))) return;
+
+        var result = await DownloadCloudRedirectDllAsync(root, progress: null, ct).ConfigureAwait(false);
+        PluginLog.Log(result.Success
+            ? $"CloudRedirect: replaced a non-{AppConfig.CloudRedirectRepo} build with its latest release (loads on next Steam start)"
+            : $"CloudRedirect: migration to {AppConfig.CloudRedirectRepo} failed: {result.Error}");
     }
 
     /// <summary>Ensure opensteamtool.toml has an active [cloud] section with enabled = true|false. Mirrors

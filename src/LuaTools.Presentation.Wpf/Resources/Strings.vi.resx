@@ -975,4 +975,16 @@ Hủy - tiếp tục tải</value></data>
   <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid nằm ngoài phạm vi uint32 - kernel bỏ qua dòng này</value></data>
   <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>steamid bị thiếu hoặc không phải số thập phân - kernel bỏ qua dòng này</value></data>
   <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>steamid không vừa với uint64 — kernel bỏ qua dòng này</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>Lưu game trên đám mây dành cho Supporter của LuaTools. Lưu khóa sẽ chuyển CloudRedirect sang LuaCloud; khởi động lại Steam để áp dụng.</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>Dán khóa LuaCloud của bạn (lc_…)</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>Lưu khóa</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>Lấy khóa của tôi</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>Quản lý trên lua.tools</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>Đóng</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>CloudRedirect chưa dùng LuaCloud.</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>CloudRedirect đang dùng LuaCloud.</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Đây không phải khóa LuaCloud. Hãy sao chép từ lua.tools/cloud; khóa bắt đầu bằng lc_.</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Hãy đăng nhập LuaTools trước, hoặc dán khóa từ lua.tools/cloud.</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>Đã thiết lập LuaCloud. Khởi động lại Steam để bắt đầu đồng bộ.</value></data>
 </root>

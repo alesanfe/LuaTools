@@ -975,4 +975,16 @@ Cancelar: seguir descargando</value></data>
   <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid fuera del rango uint32: el kernel ignora esta línea</value></data>
   <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>A Steamid le falta o no hay un número decimal: el kernel ignora esta línea</value></data>
   <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>steamid no encaja en uint64: el kernel ignora esta línea</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>Guardado en la nube alojado para los Supporters de LuaTools. Al guardar una clave, CloudRedirect cambia a LuaCloud; reinicia Steam para aplicarlo.</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>Pega tu clave de LuaCloud (lc_…)</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>Guardar clave</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>Obtener mi clave</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>Administrar en lua.tools</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>CloudRedirect todavía no usa LuaCloud.</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>CloudRedirect está usando LuaCloud.</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Esa no es una clave de LuaCloud. Cópiala de lua.tools/cloud; empieza con lc_.</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Inicia sesión en LuaTools primero o pega tu clave de lua.tools/cloud.</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud quedó configurado. Reinicia Steam para empezar a sincronizar.</value></data>
 </root>

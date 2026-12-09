@@ -326,12 +326,42 @@ public sealed class LuaToolsApiClient(AuthService auth, SteamAppInfoCache appInf
 
     // ── Plumbing ────────────────────────────────────────────────────
 
+    /// <summary>The signed-in user's LuaCloud paste key ("lc_..."). Creates one if they have none yet.
+    /// Throws <see cref="ApiException"/> with the server's message (e.g. "LuaCloud is a Supporter perk.").</summary>
+    public async Task<string> GetLuaCloudKeyAsync(CancellationToken ct = default)
+    {
+        // "show-key" 404s when the user has never created one → fall through to "create-key".
+        // A 404 from "create-key" itself propagates as a normal ApiException.
+        using HttpResponseMessage res = await ShowLuaCloudKeyOrNullAsync(ct).ConfigureAwait(false)
+            ?? await CreateLuaCloudKeyAsync(ct).ConfigureAwait(false);
+        var data = await ReadJsonAsync<LuaCloudKeyResponse>(res, ct).ConfigureAwait(false);
+        return data?.Token ?? throw new ApiException(_strings.Format(StringKey.Api_Err_RequestFailed, (int)res.StatusCode), res.StatusCode);
+
+        static StringContent JsonContent(string action) =>
+            new(JsonSerializer.Serialize(new { action }), System.Text.Encoding.UTF8, "application/json");
+
+        async Task<HttpResponseMessage?> ShowLuaCloudKeyOrNullAsync(CancellationToken ct2)
+        {
+            using var content = JsonContent("show-key");
+            try { return await SendAsync(HttpMethod.Post, "/api/luacloud", ct2, content: content).ConfigureAwait(false); }
+            catch (ApiException e) when (e.Status == HttpStatusCode.NotFound) { return null; }
+        }
+
+        async Task<HttpResponseMessage> CreateLuaCloudKeyAsync(CancellationToken ct2)
+        {
+            using var content = JsonContent("create-key");
+            return await SendAsync(HttpMethod.Post, "/api/luacloud", ct2, content: content).ConfigureAwait(false);
+        }
+    }
+
+    private sealed record LuaCloudKeyResponse(string? Token);
+
     private async Task<HttpResponseMessage> SendAsync(
         HttpMethod method, string url, CancellationToken ct,
-        HttpCompletionOption completion = HttpCompletionOption.ResponseContentRead)
+        HttpCompletionOption completion = HttpCompletionOption.ResponseContentRead, HttpContent? content = null)
     {
         // All callers of SendAsync are login-gated endpoints; the caller ensures the user is signed in.
-        using var req = new HttpRequestMessage(method, url);
+        using var req = new HttpRequestMessage(method, url) { Content = content };
         req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", await auth.GetValidAccessTokenAsync().ConfigureAwait(false));
 
         var res = await _http.SendAsync(req, completion, ct).ConfigureAwait(false);

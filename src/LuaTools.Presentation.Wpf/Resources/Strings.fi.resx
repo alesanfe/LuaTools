@@ -975,4 +975,16 @@ Peruuta - jatka lataamista</value></data>
   <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid uint32-alueen ulkopuolella – ydin jättää tämän rivin huomioimatta</value></data>
   <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>steamid puuttuu tai ei desimaalilukua – ydin jättää tämän rivin huomioimatta</value></data>
   <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>steamid ei sovi uint64:lle — ydin jättää tämän rivin huomioimatta</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>Isännöidyt pilvitallennukset LuaTools-Supportereille. Avaimen tallentaminen vaihtaa CloudRedirectin LuaCloudiin; käynnistä Steam uudelleen ottaaksesi sen käyttöön.</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>Liitä LuaCloud-avaimesi (lc_…)</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>Tallenna avain</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>Hae avaimeni</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>Hallinnoi lua.toolsissa</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>Sulje</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>CloudRedirect ei vielä käytä LuaCloudia.</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>CloudRedirect käyttää LuaCloudia.</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Tämä ei ole LuaCloud-avain. Kopioi se osoitteesta lua.tools/cloud; se alkaa lc_.</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Kirjaudu ensin LuaToolsiin tai liitä avaimesi osoitteesta lua.tools/cloud.</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud on määritetty. Käynnistä Steam uudelleen aloittaaksesi synkronoinnin.</value></data>
 </root>

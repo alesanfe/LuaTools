@@ -7,11 +7,13 @@ using LuaTools.Infrastructure.Configuration;
 namespace LuaTools.Infrastructure.Network;
 
 /// <summary>
-/// Downloads + launches CloudRedirect.exe. The user-facing CloudRedirect GUI manager. The
-/// exe is fetched once from the latest GitHub release (via <see cref="GithubProxy"/>, so it works in blocked
-/// regions) and cached under %AppData%\LuaToolsGui\cloudredirect. It self-updates, so we always grab the
-/// latest asset and don't track versions. The Mode page's "Manage" button (shown when CloudRedirect is the
-/// active mode) calls <see cref="LaunchAsync"/>, which opens its window visibly and returns immediately.
+/// Downloads + launches CloudRedirect.exe, the user-facing CloudRedirect GUI manager from
+/// <see cref="AppConfig.CloudRedirectRepo"/>. The exe is fetched once from the latest GitHub release (via
+/// <see cref="GithubProxy"/>, so it works in blocked regions) and cached under
+/// %AppData%\LuaToolsGui\cloudredirect\&lt;owner&gt;_&lt;repo&gt;. It self-updates from the repo it was built
+/// for, so the cache is keyed by repo: an exe cached from another repo would never move to this one, so it's
+/// left behind and a fresh copy is downloaded. The Mode page's "Manage" button (shown when CloudRedirect is
+/// the active mode) calls <see cref="LaunchAsync"/>, which opens its window visibly and returns immediately.
 /// (Separate from the silent CloudRedirectCLI.exe the mode-install flow runs.)
 /// </summary>
 public class CloudRedirectService(GithubProxy gh, IFileSystem? fs = null)
@@ -19,7 +21,8 @@ public class CloudRedirectService(GithubProxy gh, IFileSystem? fs = null)
     private readonly IFileSystem _fs = fs ?? PhysicalFileSystem.Instance;
 
     private static readonly string ToolDir =
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "LuaToolsGui", "cloudredirect");
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "LuaToolsGui",
+            "cloudredirect", AppConfig.CloudRedirectRepo.Replace('/', '_'));
     private static string ExePath => Path.Combine(ToolDir, "CloudRedirect.exe");
 
     private readonly SemaphoreSlim _gate = new(1, 1);

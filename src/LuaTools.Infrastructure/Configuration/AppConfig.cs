@@ -17,6 +17,7 @@ public static class AppConfig
         "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3NzYwMzkzNzYsImV4cCI6MTg5MzQ1NjAwMCwicm9sZSI6ImFub24iLCJpc3MiOiJzdXBhYmFzZSJ9.f_-K38u3odjltP-g_67FVmG32Vg-_-k-lNBvIaVUVBM";
 
     public const string ApiBaseUrl = "https://lua.tools";
+    public const string LuaCloudUrl = "https://lua.tools/cloud";
 
     // Bot-provisioned (Discord /login placeholder) accounts use this email domain. Detecting it on
     // startup lets the app prompt the user to re-link their full lua.tools account.
@@ -78,15 +79,18 @@ public static class AppConfig
     // cached locally; the "Remove Steam DRM" Manage action runs Steamless.CLI.exe against the game's exe.
     public const string SteamlessRepo = "atom0s/Steamless";
 
-    // CloudRedirect: the Mode page "Manage" button downloads the latest CloudRedirect.exe GUI manager
-    // and launches it. (Separate from the CLI fixer used by the mode install flow.) The original
-    // Selectively11 repo went 404 (see upstream PR #96), so the active Vigno04 fork is primary and
-    // lookups iterate this ordered candidate list — primary first, then the dead repo as fallback.
+    // CloudRedirect: the madoiscool fork carries fixes for current Steam builds (upstream
+    // crghofficial/cloudredirect doesn't sync on them, and Selectively11 now redirects there).
+    // The add-on installs/updates cloud_redirect.dll from its latest release, and the Mode page
+    // "Manage" button downloads its CloudRedirect.exe GUI manager. Startup migration replaces any
+    // dll that isn't a build of this repo (fork builds embed their own releases URL and would
+    // otherwise only ever update from the repo they came from). Lookups iterate this ordered
+    // candidate list — primary first, the older community forks as fallback.
     // Code-defined ONLY: a settings.json override would let a tampered local config point exe/dll
     // downloads at an attacker repo.
-    public const string CloudRedirectRepo = "Vigno04/CloudRedirect";
+    public const string CloudRedirectRepo = "madoiscool/CloudRedirect";
     public static readonly string[] CloudRedirectRepoCandidates =
-        [CloudRedirectRepo, "Selectively11/CloudRedirect"];
+        [CloudRedirectRepo, "Vigno04/CloudRedirect"];
 
     // SteamAutoCrack: the Downloads page button fetches this release and launches its GUI.
     //

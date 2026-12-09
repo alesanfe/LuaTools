@@ -975,4 +975,16 @@
   <data name="LuaIssue_AppIdOutOfRange" xml:space="preserve"><value>appid εκτός του εύρους uint32 — ο πυρήνας αγνοεί αυτήν τη γραμμή</value></data>
   <data name="LuaIssue_SteamIdNotNumeric" xml:space="preserve"><value>steamid λείπει ή όχι δεκαδικός αριθμός — ο πυρήνας αγνοεί αυτήν τη γραμμή</value></data>
   <data name="LuaIssue_SteamIdOutOfRange" xml:space="preserve"><value>Το steamid δεν ταιριάζει στο uint64 — ο πυρήνας αγνοεί αυτήν τη γραμμή</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>Φιλοξενούμενα αποθηκευμένα στο cloud για τους Supporters του LuaTools. Με την αποθήκευση κλειδιού το CloudRedirect μεταβαίνει στο LuaCloud· επανεκκίνησε το Steam για εφαρμογή.</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>Επικόλλησε το κλειδί LuaCloud (lc_…)</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>Αποθήκευση κλειδιού</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>Λήψη του κλειδιού μου</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>Διαχείριση στο lua.tools</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>Κλείσιμο</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>Το CloudRedirect δεν χρησιμοποιεί ακόμη το LuaCloud.</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>Το CloudRedirect χρησιμοποιεί το LuaCloud.</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>Αυτό δεν είναι κλειδί LuaCloud. Αντίγραψέ το από το lua.tools/cloud· ξεκινά με lc_.</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Συνδέσου πρώτα στο LuaTools ή επικόλλησε το κλειδί σου από το lua.tools/cloud.</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>Το LuaCloud ρυθμίστηκε. Επανεκκίνησε το Steam για να ξεκινήσει ο συγχρονισμός.</value></data>
 </root>
