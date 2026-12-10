@@ -17,6 +17,9 @@ public sealed class AtomicFileWriter : IAtomicFileWriter
     /// <summary>Temp filename prefix; <see cref="SweepTemps"/> looks for it.</summary>
     public const string TempPrefix = ".atw-";
 
+    /// <summary>Swap attempts before a failure is treated as real rather than AV/indexer transience.</summary>
+    private const int MaxSwapAttempts = 5;
+
     public async Task WriteAsync(string destination, Stream content, CancellationToken cancellationToken = default)
     {
         string dir = Path.GetDirectoryName(destination)
@@ -36,10 +39,30 @@ public sealed class AtomicFileWriter : IAtomicFileWriter
 
             // File.Replace keeps a backup implicitly on Windows (MoveFileEx REPLACE_EXISTING under the
             // hood). When no prior file exists it's a plain move.
-            if (File.Exists(destination))
-                File.Replace(temp, destination, null);
-            else
-                File.Move(temp, destination);
+            for (int attempt = 1; attempt <= MaxSwapAttempts; attempt++)
+            {
+                try
+                {
+                    if (File.Exists(destination))
+                        File.Replace(temp, destination, null);
+                    else
+                        File.Move(temp, destination);
+                    break;
+                }
+                // AV/indexer re-open the just-written temp or the destination right at the swap,
+                // failing Replace/Move spuriously even though every handle we own is closed (same
+                // NTFS transience as SafeExtractor.TryDeleteTree). The temp survives a failed swap,
+                // so retrying is safe; a genuinely permanent failure exhausts the retries and
+                // throws as before, landing in the outer cleanup catch.
+                catch (IOException) when (attempt < MaxSwapAttempts)
+                {
+                    await Task.Delay(25 * attempt, cancellationToken).ConfigureAwait(false);
+                }
+                catch (UnauthorizedAccessException) when (attempt < MaxSwapAttempts)
+                {
+                    await Task.Delay(25 * attempt, cancellationToken).ConfigureAwait(false);
+                }
+            }
         }
         catch
         {

@@ -50,6 +50,14 @@ public class LaunchOptionsServiceTests : IDisposable
         GC.SuppressFinalize(this);
     }
 
+    /// <summary>Apply expecting success, failing with the service's own error message rather than a
+    /// downstream collection mismatch — a transient-write failure becomes diagnosable at its source.</summary>
+    private void ApplyOrFail(IReadOnlyDictionary<int, IReadOnlyList<LaunchOption>> edits, bool restartSteam = false)
+    {
+        var result = _service.Apply(edits, restartSteam);
+        Assert.True(result.Ok, result.Error);
+    }
+
     /// <summary>Minimal but structurally real v29 appinfo containing one app.</summary>
     private static void WriteAppInfo(string path, (string Index, string Exe, string Os)[] launches)
     {
@@ -170,7 +178,7 @@ public class LaunchOptionsServiceTests : IDisposable
         var edits = new Dictionary<int, IReadOnlyList<LaunchOption>> { [AppId] = state.Current };
 
         _steamRunning = false;
-        _service.Apply(edits, restartSteam: true);
+        ApplyOrFail(edits, restartSteam: true);
         Assert.Equal(0, _stopCalls);
         Assert.Equal(0, _startCalls);
 
@@ -181,7 +189,7 @@ public class LaunchOptionsServiceTests : IDisposable
         Assert.Equal(1, _startCalls);
 
         // …and it stays closed when the caller says so.
-        _service.Apply(edits, restartSteam: false);
+        ApplyOrFail(edits, restartSteam: false);
         Assert.Equal(2, _stopCalls);
         Assert.Equal(1, _startCalls);
     }
@@ -195,11 +203,11 @@ public class LaunchOptionsServiceTests : IDisposable
             new() { Index = "0", Executable = "Replaced.exe", Type = "default", OsList = "windows" },
         };
         _service.Stage(AppId, state.ChangeNumber, state.Current, desired);
-        _service.Apply(new Dictionary<int, IReadOnlyList<LaunchOption>> { [AppId] = desired }, false);
+        ApplyOrFail(new Dictionary<int, IReadOnlyList<LaunchOption>> { [AppId] = desired });
         Assert.Single(_service.Read(AppId)!.Current);
 
         var original = _service.StageRestore(AppId)!;
-        _service.Apply(new Dictionary<int, IReadOnlyList<LaunchOption>> { [AppId] = original }, false);
+        ApplyOrFail(new Dictionary<int, IReadOnlyList<LaunchOption>> { [AppId] = original });
         _store.Remove(AppId);
 
         var after = _service.Read(AppId)!;
@@ -213,7 +221,7 @@ public class LaunchOptionsServiceTests : IDisposable
     public void Apply_BacksUpAppInfoFirst()
     {
         var state = _service.Read(AppId)!;
-        _service.Apply(new Dictionary<int, IReadOnlyList<LaunchOption>> { [AppId] = state.Current }, false);
+        ApplyOrFail(new Dictionary<int, IReadOnlyList<LaunchOption>> { [AppId] = state.Current });
 
         var backups = Directory.GetFiles(Path.Combine(_tmp, "backup"), "appinfo-*.vdf");
         Assert.Single(backups);
@@ -231,7 +239,7 @@ public class LaunchOptionsServiceTests : IDisposable
         var desired = state.Current.Select(o => o.Clone()).ToList();
         desired[0].Arguments = "-novid";
         _service.Stage(AppId, state.ChangeNumber, state.Current, desired);
-        _service.Apply(new Dictionary<int, IReadOnlyList<LaunchOption>> { [AppId] = desired }, false);
+        ApplyOrFail(new Dictionary<int, IReadOnlyList<LaunchOption>> { [AppId] = desired });
 
         Assert.Empty(_service.FindDrifted());               // freshly applied → in sync
 
@@ -253,7 +261,7 @@ public class LaunchOptionsServiceTests : IDisposable
         var desired = state.Current.Select(o => o.Clone()).ToList();
         desired[0].Arguments = "-novid";
         _service.Stage(AppId, state.ChangeNumber, state.Current, desired);
-        _service.Apply(new Dictionary<int, IReadOnlyList<LaunchOption>> { [AppId] = desired }, false);
+        ApplyOrFail(new Dictionary<int, IReadOnlyList<LaunchOption>> { [AppId] = desired });
 
         // Steam regenerates appinfo from PICS, wiping the edit.
         WriteAppInfo(_appInfo, [("0", "Game.exe", "windows"), ("1", "nw", "linux")]);
@@ -313,7 +321,7 @@ public class LaunchOptionsServiceTests : IDisposable
             new() { Index = "0", Executable = "Replaced.exe", Type = "default", OsList = "windows" },
         };
         _service.Stage(AppId, state.ChangeNumber, state.Current, desired);
-        _service.Apply(new Dictionary<int, IReadOnlyList<LaunchOption>> { [AppId] = desired }, false);
+        ApplyOrFail(new Dictionary<int, IReadOnlyList<LaunchOption>> { [AppId] = desired });
 
         var result = _service.RestoreAll(restartSteam: false);
 

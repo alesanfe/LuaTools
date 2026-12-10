@@ -984,7 +984,6 @@ Steam\config\stplug-in から .lua ファイルを削除します。</value></da
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>先に LuaTools にサインインするか、lua.tools/cloud からキーを貼り付けてください。</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud の設定が完了しました。Steam を再起動すると同期が始まります。</value></data>
     <data name="Nav_GameTools" xml:space="preserve"><value>ツール</value></data>
-    <data name="GameTools_PickGame" xml:space="preserve"><value>左からゲームを選ぶと、デポ・実績・統計・起動オプション・プレイ時間を管理できます。</value></data>
     <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>実績</value></data>
     <data name="GameTools_Tab_Stats" xml:space="preserve"><value>統計</value></data>
     <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>プレイ時間</value></data>

@@ -1019,7 +1019,6 @@ Cancel - keep downloading</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Sign in to LuaTools first, or paste your key from lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud is set up. Restart Steam to start syncing.</value></data>
     <data name="Nav_GameTools" xml:space="preserve"><value>Tools</value></data>
-    <data name="GameTools_PickGame" xml:space="preserve"><value>Pick a game on the left to manage its depots, achievements, stats, launch options and playtime.</value></data>
     <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Achievements</value></data>
     <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Stats</value></data>
     <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Playtime</value></data>

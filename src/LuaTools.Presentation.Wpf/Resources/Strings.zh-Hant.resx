@@ -984,7 +984,6 @@
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>請先登入 LuaTools，或從 lua.tools/cloud 貼上你的金鑰。</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud 已設定完成。重新啟動 Steam 即可開始同步。</value></data>
     <data name="Nav_GameTools" xml:space="preserve"><value>工具</value></data>
-    <data name="GameTools_PickGame" xml:space="preserve"><value>在左側選擇一款遊戲，管理其倉庫、成就、統計資料、啟動選項和遊玩時數。</value></data>
     <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>成就</value></data>
     <data name="GameTools_Tab_Stats" xml:space="preserve"><value>統計資料</value></data>
     <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>遊玩時數</value></data>

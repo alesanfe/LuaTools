@@ -1023,7 +1023,6 @@ public static class Strings
     public static string LuaCloud_Saved => Get(nameof(LuaCloud_Saved));
 
     // ── GameTools ──
-    public static string GameTools_PickGame => Get(nameof(GameTools_PickGame));
     public static string GameTools_Tab_Achievements => Get(nameof(GameTools_Tab_Achievements));
     public static string GameTools_Tab_Stats => Get(nameof(GameTools_Tab_Stats));
     public static string GameTools_Tab_Playtime => Get(nameof(GameTools_Tab_Playtime));

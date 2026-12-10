@@ -984,7 +984,6 @@ Annuleren - doorgaan met downloaden</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Log eerst in bij LuaTools, of plak je sleutel van lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud is ingesteld. Herstart Steam om te beginnen met synchroniseren.</value></data>
     <data name="Nav_GameTools" xml:space="preserve"><value>Hulpmiddelen</value></data>
-    <data name="GameTools_PickGame" xml:space="preserve"><value>Kies links een game om de depots, prestaties, statistieken, startopties en speeltijd te beheren.</value></data>
     <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Prestaties</value></data>
     <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Statistieken</value></data>
     <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Speeltijd</value></data>

@@ -984,7 +984,6 @@ Peruuta - jatka lataamista</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Kirjaudu ensin LuaToolsiin tai liitä avaimesi osoitteesta lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud on määritetty. Käynnistä Steam uudelleen aloittaaksesi synkronoinnin.</value></data>
     <data name="Nav_GameTools" xml:space="preserve"><value>Työkalut</value></data>
-    <data name="GameTools_PickGame" xml:space="preserve"><value>Valitse peli vasemmalta hallitaksesi sen varastoja, saavutuksia, tilastoja, käynnistysvalintoja ja peliaikaa.</value></data>
     <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Saavutukset</value></data>
     <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Tilastot</value></data>
     <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Peliaika</value></data>

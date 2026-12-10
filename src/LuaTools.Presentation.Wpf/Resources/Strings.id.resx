@@ -984,7 +984,6 @@ Batal - lanjutkan mengunduh</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Masuk ke LuaTools dulu, atau tempel kunci dari lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud sudah disiapkan. Mulai ulang Steam untuk mulai menyinkronkan.</value></data>
     <data name="Nav_GameTools" xml:space="preserve"><value>Alat</value></data>
-    <data name="GameTools_PickGame" xml:space="preserve"><value>Pilih game di kiri untuk mengelola depot, pencapaian, statistik, opsi peluncuran, dan waktu bermainnya.</value></data>
     <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Pencapaian</value></data>
     <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Statistik</value></data>
     <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Waktu bermain</value></data>

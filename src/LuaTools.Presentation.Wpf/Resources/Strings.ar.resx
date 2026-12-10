@@ -1010,7 +1010,6 @@
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>سجّل الدخول إلى LuaTools أولاً، أو الصق مفتاحك من lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>تم إعداد LuaCloud. أعد تشغيل Steam لبدء المزامنة.</value></data>
     <data name="Nav_GameTools" xml:space="preserve"><value>الأدوات</value></data>
-    <data name="GameTools_PickGame" xml:space="preserve"><value>اختر لعبة من اليسار لإدارة مستودعاتها وإنجازاتها وإحصاءاتها وخيارات تشغيلها ووقت اللعب.</value></data>
     <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>الإنجازات</value></data>
     <data name="GameTools_Tab_Stats" xml:space="preserve"><value>الإحصاءات</value></data>
     <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>وقت اللعب</value></data>

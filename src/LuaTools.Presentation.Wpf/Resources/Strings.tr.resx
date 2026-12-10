@@ -984,7 +984,6 @@ Hayır - durdur ama dosyaları koru
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Önce LuaTools'a giriş yap veya anahtarını lua.tools/cloud adresinden yapıştır.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud kuruldu. Eşitlemeyi başlatmak için Steam'i yeniden başlat.</value></data>
     <data name="Nav_GameTools" xml:space="preserve"><value>Araçlar</value></data>
-    <data name="GameTools_PickGame" xml:space="preserve"><value>Depolarını, başarımlarını, istatistiklerini, başlatma seçeneklerini ve oynama süresini yönetmek için soldan bir oyun seçin.</value></data>
     <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Başarımlar</value></data>
     <data name="GameTools_Tab_Stats" xml:space="preserve"><value>İstatistikler</value></data>
     <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Oynama süresi</value></data>

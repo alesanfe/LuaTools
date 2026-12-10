@@ -984,7 +984,6 @@ Zrušit - pokračovat ve stahování</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Nejdřív se přihlas do LuaTools, nebo vlož klíč z lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud je nastaven. Restartuj Steam a synchronizace začne.</value></data>
     <data name="Nav_GameTools" xml:space="preserve"><value>Nástroje</value></data>
-    <data name="GameTools_PickGame" xml:space="preserve"><value>Vyberte vlevo hru a spravujte její depoty, úspěchy, statistiky, možnosti spuštění a herní čas.</value></data>
     <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Úspěchy</value></data>
     <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Statistiky</value></data>
     <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Herní čas</value></data>

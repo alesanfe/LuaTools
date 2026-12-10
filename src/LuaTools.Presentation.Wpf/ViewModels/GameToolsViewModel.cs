@@ -429,5 +429,11 @@ public sealed partial class GameToolsViewModel : ObservableObject, IDisposable
         _iconLoad = null;
     }
 
-    public void Dispose() => _iconLoad?.Dispose();
+    public void Dispose()
+    {
+        // Cancel first: an in-flight icon load holding the token must see cancellation rather than
+        // hit ObjectDisposedException when it next registers on the token.
+        try { _iconLoad?.Cancel(); } catch (ObjectDisposedException) { /* already torn down */ }
+        _iconLoad?.Dispose();
+    }
 }

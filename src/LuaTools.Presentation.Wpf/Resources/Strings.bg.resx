@@ -984,7 +984,6 @@
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Първо влезте в LuaTools или поставете ключа си от lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud е настроен. Рестартирайте Steam, за да започне синхронизацията.</value></data>
     <data name="Nav_GameTools" xml:space="preserve"><value>Инструменти</value></data>
-    <data name="GameTools_PickGame" xml:space="preserve"><value>Изберете игра вляво, за да управлявате депотата, постиженията, статистиките, опциите за стартиране и игровото време.</value></data>
     <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Постижения</value></data>
     <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Статистики</value></data>
     <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Игрово време</value></data>

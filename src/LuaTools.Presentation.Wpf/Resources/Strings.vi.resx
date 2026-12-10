@@ -984,7 +984,6 @@ Hủy - tiếp tục tải</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Hãy đăng nhập LuaTools trước, hoặc dán khóa từ lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>Đã thiết lập LuaCloud. Khởi động lại Steam để bắt đầu đồng bộ.</value></data>
     <data name="Nav_GameTools" xml:space="preserve"><value>Công cụ</value></data>
-    <data name="GameTools_PickGame" xml:space="preserve"><value>Chọn một trò chơi bên trái để quản lý depot, thành tựu, thống kê, tùy chọn khởi chạy và thời gian chơi.</value></data>
     <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Thành tựu</value></data>
     <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Số liệu</value></data>
     <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Thời gian chơi</value></data>

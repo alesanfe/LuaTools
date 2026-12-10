@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -20,6 +21,7 @@ public partial class LaunchOptionsViewModel : ObservableObject
     private readonly LaunchOptionsService _launch;
     private readonly ToastService _toast;
     private readonly LuaTools.Application.Abstractions.IDialogService _dialogs;
+    private readonly SteamLibraryService? _library;
 
     private LaunchState? _state;
 
@@ -50,10 +52,12 @@ public partial class LaunchOptionsViewModel : ObservableObject
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanSave))]
+    [NotifyPropertyChangedFor(nameof(RestartNote))]
     private bool _isLoading = true;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanSave))]
+    [NotifyPropertyChangedFor(nameof(RestartNote))]
     private string? _error;
 
     [ObservableProperty]
@@ -68,17 +72,21 @@ public partial class LaunchOptionsViewModel : ObservableObject
     /// <summary>True when the entry list no longer matches <see cref="_baseline"/>.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanSave))]
+    [NotifyPropertyChangedFor(nameof(RestartNote))]
     private bool _isDirty;
 
     /// <summary>Set by the view so the dialog can close itself.</summary>
     public Action<bool>? CloseWith { get; set; }
 
+    /// <param name="library">Only for Show in folder; optional so tests can build the VM without Steam.</param>
     public LaunchOptionsViewModel(LaunchOptionsService launch, ToastService toast,
-        LuaTools.Application.Abstractions.IDialogService? dialogs = null)
+        LuaTools.Application.Abstractions.IDialogService? dialogs = null,
+        SteamLibraryService? library = null)
     {
         _launch = launch;
         _toast = toast;
         _dialogs = dialogs ?? LuaTools.Application.Abstractions.NullDialogService.Instance;
+        _library = library;
         Entries.CollectionChanged += OnEntriesChanged;
     }
 
@@ -133,6 +141,7 @@ public partial class LaunchOptionsViewModel : ObservableObject
 
             _state = state;
             OnPropertyChanged(nameof(CanSave));
+            OnPropertyChanged(nameof(RestartNote));
             InstallPath = state.InstallDir;
             IsModded = state.IsModded;
 
@@ -217,6 +226,20 @@ public partial class LaunchOptionsViewModel : ObservableObject
     /// <summary>Save is only offered when there's an actual change to write. Applying closes Steam, so
     /// a no-op save is worse than useless.</summary>
     public bool CanSave => _state is not null && Error is null && IsDirty;
+
+    /// <summary>Shown only when Save is clickable and applying will close and reopen Steam.</summary>
+    public string? RestartNote => CanSave && SteamService.IsSteamRunning()
+        ? string.Format(CultureInfo.CurrentCulture, Resources.Strings.GameTools_RestartRequired, Resources.Strings.GameTools_RestartReason_Launch)
+        : null;
+
+    /// <summary>Open the game's real install folder. <see cref="InstallPath"/> is only appinfo's folder name;
+    /// the library it lives in is resolved here, on click.</summary>
+    [RelayCommand]
+    private void ShowInFolder()
+    {
+        if (SteamService.ShowInExplorer(_library?.GetInstallDir(AppId))) return;
+        _toast.Show(Resources.Strings.Common_ShowInFolder, Resources.Strings.Manage_Steamless_NoInstall, error: true);
+    }
 
     /// <summary>Stage the edit, then offer to write it into appinfo (which closes Steam).</summary>
     [RelayCommand]

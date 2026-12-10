@@ -984,7 +984,6 @@ Mégse - letöltés folytatása</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Előbb jelentkezz be a LuaToolsba, vagy illeszd be a kulcsod a lua.tools/cloud oldalról.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>A LuaCloud beállítva. Indítsd újra a Steamet a szinkronizálás elindításához.</value></data>
     <data name="Nav_GameTools" xml:space="preserve"><value>Eszközök</value></data>
-    <data name="GameTools_PickGame" xml:space="preserve"><value>Válassz bal oldalt egy játékot a tárolói, eredményei, statisztikái, indítási beállításai és játékideje kezeléséhez.</value></data>
     <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Eredmények</value></data>
     <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Statisztikák</value></data>
     <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Játékidő</value></data>

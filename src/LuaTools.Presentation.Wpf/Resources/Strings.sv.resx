@@ -984,7 +984,6 @@ Avbryt - fortsätt hämta</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Logga in på LuaTools först, eller klistra in din nyckel från lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud är konfigurerat. Starta om Steam för att börja synkronisera.</value></data>
     <data name="Nav_GameTools" xml:space="preserve"><value>Verktyg</value></data>
-    <data name="GameTools_PickGame" xml:space="preserve"><value>Välj ett spel till vänster för att hantera dess depåer, prestationer, statistik, startalternativ och speltid.</value></data>
     <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Prestationer</value></data>
     <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Statistik</value></data>
     <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Speltid</value></data>

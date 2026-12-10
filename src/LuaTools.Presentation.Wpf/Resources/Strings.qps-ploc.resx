@@ -914,7 +914,6 @@
   <data name="LuaState_Unknown" xml:space="preserve"><value>⟦·· úñkñówñ ··⟧</value></data>
   <data name="LuaState_Incompatible" xml:space="preserve"><value>⟦···· íñçómpáţíbľé ····⟧</value></data>
     <data name="Nav_GameTools" xml:space="preserve"><value>Tools</value></data>
-    <data name="GameTools_PickGame" xml:space="preserve"><value>Pick a game on the left to manage its depots, achievements, stats, launch options and playtime.</value></data>
     <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Achievements</value></data>
     <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Stats</value></data>
     <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Playtime</value></data>
@@ -949,4 +948,28 @@
     <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>Restore all launch options?</value></data>
       <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>No game has changed launch options yet.</value></data>
     <data name="Launch_RestoreAll" xml:space="preserve"><value>Restore all</value></data>
-  </root>
+  
+  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
+
+  <data name="LuaCloud_Close" xml:space="preserve"><value>Close</value></data>
+
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>Hosted cloud saves for LuaTools Supporters. Saving a key switches CloudRedirect to LuaCloud; restart Steam to apply.</value></data>
+
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>Get my key</value></data>
+
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>That isn't a LuaCloud key. Copy it from lua.tools/cloud; it starts with lc_.</value></data>
+
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>Paste your LuaCloud key (lc_…)</value></data>
+
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>Manage on lua.tools</value></data>
+
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>Save key</value></data>
+
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud is set up. Restart Steam to start syncing.</value></data>
+
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Sign in to LuaTools first, or paste your key from lua.tools/cloud.</value></data>
+
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>CloudRedirect is using LuaCloud.</value></data>
+
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>CloudRedirect isn't using LuaCloud yet.</value></data>
+</root>

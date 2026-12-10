@@ -984,7 +984,6 @@ Abbrechen - weiter herunterladen</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Melde dich zuerst bei LuaTools an oder füge deinen Schlüssel von lua.tools/cloud ein.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud ist eingerichtet. Starte Steam neu, um mit dem Synchronisieren zu beginnen.</value></data>
     <data name="Nav_GameTools" xml:space="preserve"><value>Werkzeuge</value></data>
-    <data name="GameTools_PickGame" xml:space="preserve"><value>Wähle links ein Spiel, um Depots, Errungenschaften, Statistiken, Startoptionen und Spielzeit zu verwalten.</value></data>
     <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Errungenschaften</value></data>
     <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Statistiken</value></data>
     <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Spielzeit</value></data>

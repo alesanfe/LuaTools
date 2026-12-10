@@ -984,7 +984,6 @@
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Συνδέσου πρώτα στο LuaTools ή επικόλλησε το κλειδί σου από το lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>Το LuaCloud ρυθμίστηκε. Επανεκκίνησε το Steam για να ξεκινήσει ο συγχρονισμός.</value></data>
     <data name="Nav_GameTools" xml:space="preserve"><value>Εργαλεία</value></data>
-    <data name="GameTools_PickGame" xml:space="preserve"><value>Επιλέξτε ένα παιχνίδι αριστερά για να διαχειριστείτε depots, επιτεύγματα, στατιστικά, επιλογές εκκίνησης και χρόνο παιχνιδιού.</value></data>
     <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Επιτεύγματα</value></data>
     <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Στατιστικά</value></data>
     <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Χρόνος παιχνιδιού</value></data>

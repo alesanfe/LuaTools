@@ -984,7 +984,6 @@
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>เข้าสู่ระบบ LuaTools ก่อน หรือวางคีย์จาก lua.tools/cloud</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>ตั้งค่า LuaCloud แล้ว รีสตาร์ต Steam เพื่อเริ่มซิงค์</value></data>
     <data name="Nav_GameTools" xml:space="preserve"><value>เครื่องมือ</value></data>
-    <data name="GameTools_PickGame" xml:space="preserve"><value>เลือกเกมทางซ้ายเพื่อจัดการดีโป ความสำเร็จ สถิติ ตัวเลือกการเปิด และเวลาเล่น</value></data>
     <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>ความสำเร็จ</value></data>
     <data name="GameTools_Tab_Stats" xml:space="preserve"><value>สถิติ</value></data>
     <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>เวลาเล่น</value></data>

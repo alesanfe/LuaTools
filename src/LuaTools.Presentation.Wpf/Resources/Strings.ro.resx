@@ -984,7 +984,6 @@ Anulare - continuă descărcarea</value></data>
   <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Conectează-te mai întâi la LuaTools sau lipește cheia de pe lua.tools/cloud.</value></data>
   <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud este configurat. Repornește Steam pentru a începe sincronizarea.</value></data>
     <data name="Nav_GameTools" xml:space="preserve"><value>Instrumente</value></data>
-    <data name="GameTools_PickGame" xml:space="preserve"><value>Alege un joc din stânga pentru a-i gestiona depozitele, realizările, statisticile, opțiunile de lansare și timpul de joc.</value></data>
     <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Realizări</value></data>
     <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Statistici</value></data>
     <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Timp de joc</value></data>
