@@ -546,7 +546,28 @@ public static class SafeExtractor
 
     private static void TryDeleteTree(string path)
     {
-        try { if (Directory.Exists(path)) Directory.Delete(path, recursive: true); }
-        catch { /* best effort */ }
+        // NTFS unlink is lazy and AV/indexer re-open files transiently after they are moved
+        // or written, so a recursive delete issued right after a commit can fail with
+        // "directory not empty" even though every handle we own is closed. A few short
+        // retries absorb that window; anything still locked after ~300 ms stays behind for
+        // the orphan sweeper, exactly as before — this stays best effort, just less naive.
+        for (int attempt = 1; attempt <= 5; attempt++)
+        {
+            try
+            {
+                if (!Directory.Exists(path)) return;
+                Directory.Delete(path, recursive: true);
+                return;
+            }
+            catch (IOException) when (attempt < 5)
+            {
+                Thread.Sleep(25 * attempt);
+            }
+            catch (UnauthorizedAccessException) when (attempt < 5)
+            {
+                Thread.Sleep(25 * attempt);
+            }
+            catch { return; /* best effort */ }
+        }
     }
 }
