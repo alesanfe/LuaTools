@@ -317,15 +317,11 @@ Esto elimina los archivos .lua de Steam\config\stplug-in.</value></data>
   <data name="Add_Featured_TopSellers" xml:space="preserve"><value>Más vendidos</value></data>
   <data name="Add_Featured_NewReleases" xml:space="preserve"><value>Novedades</value></data>
   <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Tus juegos sin añadir</value></data>
-  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} reseñas</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>Ya añadido</value></data>
-  <data name="Add_Metacritic" xml:space="preserve"><value>Metacritic {0}</value></data>
   <data name="Add_Stat_Playing" xml:space="preserve"><value>jugando ahora</value></data>
   <data name="Add_Stat_Positive" xml:space="preserve"><value>positivas</value></data>
   <data name="Add_Stat_Reviews" xml:space="preserve"><value>reseñas</value></data>
   <data name="Add_Stat_Metacritic" xml:space="preserve"><value>metacritic</value></data>
-  <data name="Add_PercentPositive" xml:space="preserve"><value>{0}% positivas</value></data>
-  <data name="Add_DlcCount" xml:space="preserve"><value>{0} DLC</value></data>
   <data name="GameMode_SinglePlayer" xml:space="preserve"><value>Un jugador</value></data>
   <data name="GameMode_Multiplayer" xml:space="preserve"><value>Multijugador</value></data>
   <data name="GameMode_Coop" xml:space="preserve"><value>Cooperativo</value></data>
@@ -800,7 +796,6 @@ Cancelar: seguir descargando</value></data>
   <data name="Tag_Dlc" xml:space="preserve"><value>contenido descargable</value></data>
   <data name="Common_Retry" xml:space="preserve"><value>Reintentar</value></data>
   <data name="Manage_Loading_Scan" xml:space="preserve"><value>Escaneando luas instalados…</value></data>
-  <data name="Manage_Loading_Names" xml:space="preserve"><value>Recuperando nombres de juegos...</value></data>
   <data name="Manage_Loading_Stalled" xml:space="preserve"><value>Todavía funciona: la primera descarga de la lista de juegos puede tardar un poco.</value></data>
   <data name="Manage_Loading_Failed" xml:space="preserve"><value>No se pudieron cargar tus juegos.</value></data>
   <data name="Sources_Err_Fetch" xml:space="preserve"><value>Esta fuente no tiene este juego, o no se pudo contactar.</value></data>

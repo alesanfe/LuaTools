@@ -781,7 +781,6 @@
   <data name="Tag_Dlc" xml:space="preserve"><value>DLC</value></data>
   <data name="Common_Retry" xml:space="preserve"><value>Επανάληψη</value></data>
   <data name="Manage_Loading_Scan" xml:space="preserve"><value>Σάρωση εγκατεστημένων luas…</value></data>
-  <data name="Manage_Loading_Names" xml:space="preserve"><value>Λήψη ονομάτων παιχνιδιών…</value></data>
   <data name="Manage_Loading_Stalled" xml:space="preserve"><value>Ακόμα λειτουργεί — η πρώτη λήψη της λίστας παιχνιδιών μπορεί να διαρκέσει λίγο.</value></data>
   <data name="Manage_Loading_Failed" xml:space="preserve"><value>Δεν ήταν δυνατή η φόρτωση των παιχνιδιών σας.</value></data>
   <data name="Sources_Err_Fetch" xml:space="preserve"><value>Αυτή η πηγή δεν έχει αυτό το παιχνίδι, ή δεν ήταν προσβάσιμη.</value></data>
@@ -936,11 +935,7 @@
   <data name="Err_Io" xml:space="preserve"><value>Μια λειτουργία αρχείου απέτυχε — ελέγξτε τα δικαιώματα και τον διαθέσιμο χώρο στο δίσκο.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Κάτι πήγε στραβά.</value></data>
   <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Τα παιχνίδια που δεν έχουν προστεθεί</value></data>
-  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} αξιολογήσεις</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>Προστέθηκε ήδη</value></data>
-  <data name="Add_Metacritic" xml:space="preserve"><value>Metacritic {0}</value></data>
-  <data name="Add_PercentPositive" xml:space="preserve"><value>{0}% θετικό</value></data>
-  <data name="Add_DlcCount" xml:space="preserve"><value>{0} DLC</value></data>
   <data name="GameMode_SinglePlayer" xml:space="preserve"><value>Single-player</value></data>
   <data name="GameMode_Multiplayer" xml:space="preserve"><value>Multiplayer</value></data>
   <data name="GameMode_Coop" xml:space="preserve"><value>Co-op</value></data>

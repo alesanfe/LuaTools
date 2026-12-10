@@ -807,7 +807,6 @@
   <data name="Tag_Dlc" xml:space="preserve"><value>محتوى قابل للتنزيل</value></data>
   <data name="Common_Retry" xml:space="preserve"><value>أعد المحاولة</value></data>
   <data name="Manage_Loading_Scan" xml:space="preserve"><value>جارٍ فحص Luas المثبتة…</value></data>
-  <data name="Manage_Loading_Names" xml:space="preserve"><value>جارٍ جلب أسماء الألعاب…</value></data>
   <data name="Manage_Loading_Stalled" xml:space="preserve"><value>لا يزال العمل مستمرًا - قد يستغرق التنزيل الأول لقائمة الألعاب بعض الوقت.</value></data>
   <data name="Manage_Loading_Failed" xml:space="preserve"><value>تعذر تحميل ألعابك.</value></data>
   <data name="Sources_Err_Fetch" xml:space="preserve"><value>هذا المصدر لا يحتوي على هذه اللعبة، أو تعذّر الوصول إليه.</value></data>
@@ -962,11 +961,7 @@
   <data name="Err_Io" xml:space="preserve"><value>فشلت عملية الملف — تحقق من الأذونات ومساحة القرص المتوفرة.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>حدث خطأ ما.</value></data>
   <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>ألعابك غير المضافة</value></data>
-  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} تعليق</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>تمت إضافتها بالفعل</value></data>
-  <data name="Add_Metacritic" xml:space="preserve"><value>ميتاكريتيك {0}</value></data>
-  <data name="Add_PercentPositive" xml:space="preserve"><value>{0}% إيجابية</value></data>
-  <data name="Add_DlcCount" xml:space="preserve"><value>{0} المحتوى القابل للتنزيل</value></data>
   <data name="GameMode_SinglePlayer" xml:space="preserve"><value>لاعب واحد</value></data>
   <data name="GameMode_Multiplayer" xml:space="preserve"><value>متعددة اللاعبين</value></data>
   <data name="GameMode_Coop" xml:space="preserve"><value>تعاونية</value></data>

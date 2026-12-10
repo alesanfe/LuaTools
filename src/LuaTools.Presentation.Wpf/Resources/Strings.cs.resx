@@ -781,7 +781,6 @@ Zrušit - pokračovat ve stahování</value></data>
   <data name="Tag_Dlc" xml:space="preserve"><value>DLC</value></data>
   <data name="Common_Retry" xml:space="preserve"><value>Zkuste to znovu</value></data>
   <data name="Manage_Loading_Scan" xml:space="preserve"><value>Skenování nainstalovaného luas…</value></data>
-  <data name="Manage_Loading_Names" xml:space="preserve"><value>Načítání názvů her…</value></data>
   <data name="Manage_Loading_Stalled" xml:space="preserve"><value>Stále funguje — první stažení seznamu her může chvíli trvat.</value></data>
   <data name="Manage_Loading_Failed" xml:space="preserve"><value>Hry se nepodařilo načíst.</value></data>
   <data name="Sources_Err_Fetch" xml:space="preserve"><value>Tento zdroj tuto hru nemá, nebo je nedostupný.</value></data>
@@ -936,11 +935,7 @@ Zrušit - pokračovat ve stahování</value></data>
   <data name="Err_Io" xml:space="preserve"><value>Operace se souborem se nezdařila – zkontrolujte oprávnění a dostupné místo na disku.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Něco se pokazilo.</value></data>
   <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Vaše nepřidané hry</value></data>
-  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} recenzí</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>Již přidáno</value></data>
-  <data name="Add_Metacritic" xml:space="preserve"><value>Metacritic {0}</value></data>
-  <data name="Add_PercentPositive" xml:space="preserve"><value>{0} % kladných</value></data>
-  <data name="Add_DlcCount" xml:space="preserve"><value>{0} DLC</value></data>
   <data name="GameMode_SinglePlayer" xml:space="preserve"><value>Pro jednoho hráče</value></data>
   <data name="GameMode_Multiplayer" xml:space="preserve"><value>Multiplayer</value></data>
   <data name="GameMode_Coop" xml:space="preserve"><value>Co-op</value></data>

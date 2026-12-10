@@ -591,7 +591,6 @@ public static class Strings
     public static string Manage_DeleteSelected => Get(nameof(Manage_DeleteSelected));
     public static string Manage_LoadingGames => Get(nameof(Manage_LoadingGames));
     public static string Manage_Loading_Scan => Get(nameof(Manage_Loading_Scan));
-    public static string Manage_Loading_Names => Get(nameof(Manage_Loading_Names));
     public static string Manage_Loading_Stalled => Get(nameof(Manage_Loading_Stalled));
     public static string Manage_Loading_Failed => Get(nameof(Manage_Loading_Failed));
     public static string Manage_Opt_Any => Get(nameof(Manage_Opt_Any));
@@ -700,15 +699,11 @@ public static class Strings
     public static string Add_Featured_TopSellers => Get(nameof(Add_Featured_TopSellers));
     public static string Add_Featured_NewReleases => Get(nameof(Add_Featured_NewReleases));
     public static string Add_Featured_YourLibrary => Get(nameof(Add_Featured_YourLibrary));
-    public static string Add_ReviewsCount => Get(nameof(Add_ReviewsCount));
     public static string Add_AlreadyAdded => Get(nameof(Add_AlreadyAdded));
-    public static string Add_Metacritic => Get(nameof(Add_Metacritic));
     public static string Add_Stat_Playing => Get(nameof(Add_Stat_Playing));
     public static string Add_Stat_Positive => Get(nameof(Add_Stat_Positive));
     public static string Add_Stat_Reviews => Get(nameof(Add_Stat_Reviews));
     public static string Add_Stat_Metacritic => Get(nameof(Add_Stat_Metacritic));
-    public static string Add_PercentPositive => Get(nameof(Add_PercentPositive));
-    public static string Add_DlcCount => Get(nameof(Add_DlcCount));
     public static string Add_Released => Get(nameof(Add_Released));
     public static string Add_Fetch => Get(nameof(Add_Fetch));
     public static string Add_Checking => Get(nameof(Add_Checking));

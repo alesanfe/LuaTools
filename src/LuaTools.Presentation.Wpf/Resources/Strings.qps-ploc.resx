@@ -346,7 +346,6 @@
   <data name="Manage_DeleteSelected" xml:space="preserve"><value>⟦····· Ðéľéţé šéľéçţéð ·····⟧</value></data>
   <data name="Manage_LoadingGames" xml:space="preserve"><value>⟦······ Ľóáðíñg ýóúř gáméš… ······⟧</value></data>
   <data name="Manage_Loading_Scan" xml:space="preserve"><value>⟦········ Šçáññíñg íñšţáľľéð ľúáš… ········⟧</value></data>
-  <data name="Manage_Loading_Names" xml:space="preserve"><value>⟦······ Féţçhíñg gámé ñáméš… ······⟧</value></data>
   <data name="Manage_Loading_Stalled" xml:space="preserve"><value>⟦······················· Šţíľľ wóřkíñg — ţhé fířšţ ðówñľóáð óf ţhé gámé ľíšţ çáñ ţáké á whíľé. ·······················⟧</value></data>
   <data name="Manage_Loading_Failed" xml:space="preserve"><value>⟦········ Çóúľðñ'ţ ľóáð ýóúř gáméš. ········⟧</value></data>
   <data name="Manage_Opt_Any" xml:space="preserve"><value>⟦·· Áñý ··⟧</value></data>
@@ -441,15 +440,11 @@
   <data name="Add_Featured_TopSellers" xml:space="preserve"><value>⟦··· Ţóp Šéľľéřš ···⟧</value></data>
   <data name="Add_Featured_NewReleases" xml:space="preserve"><value>⟦···· Ñéw Řéľéášéš ····⟧</value></data>
   <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>⟦······ Ýóúř úñáððéð gáméš ······⟧</value></data>
-  <data name="Add_ReviewsCount" xml:space="preserve"><value>⟦···· {0:Ñ0} řévíéwš ····⟧</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>⟦···· Áľřéáðý áððéð ····⟧</value></data>
-  <data name="Add_Metacritic" xml:space="preserve"><value>⟦···· Méţáçříţíç {0} ····⟧</value></data>
   <data name="Add_Stat_Playing" xml:space="preserve"><value>⟦··· pľáýíñg ñów ···⟧</value></data>
   <data name="Add_Stat_Positive" xml:space="preserve"><value>⟦·· póšíţívé ··⟧</value></data>
   <data name="Add_Stat_Reviews" xml:space="preserve"><value>⟦·· řévíéwš ··⟧</value></data>
   <data name="Add_Stat_Metacritic" xml:space="preserve"><value>⟦··· méţáçříţíç ···⟧</value></data>
-  <data name="Add_PercentPositive" xml:space="preserve"><value>⟦···· {0}% póšíţívé ····⟧</value></data>
-  <data name="Add_DlcCount" xml:space="preserve"><value>⟦·· {0} ÐĽÇ ··⟧</value></data>
   <data name="GameMode_SinglePlayer" xml:space="preserve"><value>⟦···· Šíñgľé-pľáýéř ····⟧</value></data>
   <data name="GameMode_Multiplayer" xml:space="preserve"><value>⟦··· Múľţípľáýéř ···⟧</value></data>
   <data name="GameMode_Coop" xml:space="preserve"><value>⟦·· Çó-óp ··⟧</value></data>

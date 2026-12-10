@@ -781,7 +781,6 @@ Hayır - durdur ama dosyaları koru
   <data name="Tag_Dlc" xml:space="preserve"><value>DLC</value></data>
   <data name="Common_Retry" xml:space="preserve"><value>Yeniden dene</value></data>
   <data name="Manage_Loading_Scan" xml:space="preserve"><value>Yüklü Luas'lar taranıyor…</value></data>
-  <data name="Manage_Loading_Names" xml:space="preserve"><value>Oyun adları getiriliyor…</value></data>
   <data name="Manage_Loading_Stalled" xml:space="preserve"><value>Hâlâ çalışıyor; oyun listesinin ilk indirilmesi biraz zaman alabilir.</value></data>
   <data name="Manage_Loading_Failed" xml:space="preserve"><value>Oyunlarınız yüklenemedi.</value></data>
   <data name="Sources_Err_Fetch" xml:space="preserve"><value>Bu kaynakta bu oyun yok ya da kaynağa ulaşılamadı.</value></data>
@@ -936,11 +935,7 @@ Hayır - durdur ama dosyaları koru
   <data name="Err_Io" xml:space="preserve"><value>Bir dosya işlemi başarısız oldu; izinleri ve kullanılabilir disk alanını kontrol edin.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Bir şeyler ters gitti.</value></data>
   <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Eklenmemiş oyunlarınız</value></data>
-  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} yorum</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>Zaten eklendi</value></data>
-  <data name="Add_Metacritic" xml:space="preserve"><value>Metakritik {0}</value></data>
-  <data name="Add_PercentPositive" xml:space="preserve"><value>%{0} olumlu</value></data>
-  <data name="Add_DlcCount" xml:space="preserve"><value>{0} DLC</value></data>
   <data name="GameMode_SinglePlayer" xml:space="preserve"><value>Tek oyunculu</value></data>
   <data name="GameMode_Multiplayer" xml:space="preserve"><value>Çok Oyunculu</value></data>
   <data name="GameMode_Coop" xml:space="preserve"><value>İşbirliği</value></data>

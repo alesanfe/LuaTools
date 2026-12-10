@@ -781,7 +781,6 @@ Steam\config\stplug-in から .lua ファイルを削除します。</value></da
   <data name="Tag_Dlc" xml:space="preserve"><value>DLC</value></data>
   <data name="Common_Retry" xml:space="preserve"><value>再試行</value></data>
   <data name="Manage_Loading_Scan" xml:space="preserve"><value>インストールされている Luas をスキャンしています…</value></data>
-  <data name="Manage_Loading_Names" xml:space="preserve"><value>ゲーム名を取得中…</value></data>
   <data name="Manage_Loading_Stalled" xml:space="preserve"><value>まだ動作しています - ゲームリストの最初のダウンロードには時間がかかる場合があります。</value></data>
   <data name="Manage_Loading_Failed" xml:space="preserve"><value>ゲームをロードできませんでした。</value></data>
   <data name="Sources_Err_Fetch" xml:space="preserve"><value>このソースにはこのゲームがないか、接続できませんでした。</value></data>
@@ -936,11 +935,7 @@ Steam\config\stplug-in から .lua ファイルを削除します。</value></da
   <data name="Err_Io" xml:space="preserve"><value>ファイル操作が失敗しました - 権限と利用可能なディスク容量を確認してください。</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>何か問題が発生しました。</value></data>
   <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>追加されていないゲーム</value></data>
-  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} のレビュー</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>すでに追加されています</value></data>
-  <data name="Add_Metacritic" xml:space="preserve"><value>メタクリティック {0}</value></data>
-  <data name="Add_PercentPositive" xml:space="preserve"><value>{0}% が肯定的</value></data>
-  <data name="Add_DlcCount" xml:space="preserve"><value>{0} DLC</value></data>
   <data name="GameMode_SinglePlayer" xml:space="preserve"><value>シングルプレイヤー</value></data>
   <data name="GameMode_Multiplayer" xml:space="preserve"><value>マルチプレイヤー</value></data>
   <data name="GameMode_Coop" xml:space="preserve"><value>生協</value></data>

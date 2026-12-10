@@ -781,7 +781,6 @@ Batal - lanjutkan mengunduh</value></data>
   <data name="Tag_Dlc" xml:space="preserve"><value>DLC</value></data>
   <data name="Common_Retry" xml:space="preserve"><value>Coba lagi</value></data>
   <data name="Manage_Loading_Scan" xml:space="preserve"><value>Pemindaian terinstal luas…</value></data>
-  <data name="Manage_Loading_Names" xml:space="preserve"><value>Mengambil nama game…</value></data>
   <data name="Manage_Loading_Stalled" xml:space="preserve"><value>Masih berfungsi — pengunduhan pertama daftar game mungkin memakan waktu cukup lama.</value></data>
   <data name="Manage_Loading_Failed" xml:space="preserve"><value>Tidak dapat memuat game Anda.</value></data>
   <data name="Sources_Err_Fetch" xml:space="preserve"><value>Sumber ini tidak memiliki gim ini, atau tidak dapat dijangkau.</value></data>
@@ -936,11 +935,7 @@ Batal - lanjutkan mengunduh</value></data>
   <data name="Err_Io" xml:space="preserve"><value>Operasi file gagal — periksa izin dan ruang disk yang tersedia.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Ada yang tidak beres.</value></data>
   <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Game Anda yang belum ditambahkan</value></data>
-  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} ulasan</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>Sudah ditambahkan</value></data>
-  <data name="Add_Metacritic" xml:space="preserve"><value>Metakritik {0}</value></data>
-  <data name="Add_PercentPositive" xml:space="preserve"><value>{0}% positif</value></data>
-  <data name="Add_DlcCount" xml:space="preserve"><value>{0}DLC</value></data>
   <data name="GameMode_SinglePlayer" xml:space="preserve"><value>Pemain tunggal</value></data>
   <data name="GameMode_Multiplayer" xml:space="preserve"><value>Multipemain</value></data>
   <data name="GameMode_Coop" xml:space="preserve"><value>Kerja sama</value></data>

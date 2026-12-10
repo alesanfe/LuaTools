@@ -781,7 +781,6 @@ Peruuta - jatka lataamista</value></data>
   <data name="Tag_Dlc" xml:space="preserve"><value>DLC</value></data>
   <data name="Common_Retry" xml:space="preserve"><value>Yritä uudelleen</value></data>
   <data name="Manage_Loading_Scan" xml:space="preserve"><value>Tarkistetaan asennettuja luas…</value></data>
-  <data name="Manage_Loading_Names" xml:space="preserve"><value>Haetaan pelien nimiä…</value></data>
   <data name="Manage_Loading_Stalled" xml:space="preserve"><value>Toimii edelleen – peliluettelon ensimmäinen lataus voi kestää hetken.</value></data>
   <data name="Manage_Loading_Failed" xml:space="preserve"><value>Pelejäsi ei voitu ladata.</value></data>
   <data name="Sources_Err_Fetch" xml:space="preserve"><value>Tässä lähteessä ei ole tätä peliä, tai siihen ei saatu yhteyttä.</value></data>
@@ -936,11 +935,7 @@ Peruuta - jatka lataamista</value></data>
   <data name="Err_Io" xml:space="preserve"><value>Tiedostotoiminto epäonnistui – tarkista käyttöoikeudet ja käytettävissä oleva levytila.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Jotain meni pieleen.</value></data>
   <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Lisäämättömät pelisi</value></data>
-  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} arvostelua</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>Lisätty jo</value></data>
-  <data name="Add_Metacritic" xml:space="preserve"><value>Metakriittinen {0}</value></data>
-  <data name="Add_PercentPositive" xml:space="preserve"><value>{0} % positiivista</value></data>
-  <data name="Add_DlcCount" xml:space="preserve"><value>{0} DLC</value></data>
   <data name="GameMode_SinglePlayer" xml:space="preserve"><value>Yksinpeli</value></data>
   <data name="GameMode_Multiplayer" xml:space="preserve"><value>Moninpeli</value></data>
   <data name="GameMode_Coop" xml:space="preserve"><value>Co-op</value></data>

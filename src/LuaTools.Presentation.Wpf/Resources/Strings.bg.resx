@@ -781,7 +781,6 @@
   <data name="Tag_Dlc" xml:space="preserve"><value>DLC</value></data>
   <data name="Common_Retry" xml:space="preserve"><value>Опитайте отново</value></data>
   <data name="Manage_Loading_Scan" xml:space="preserve"><value>Сканира се инсталиран luas...</value></data>
-  <data name="Manage_Loading_Names" xml:space="preserve"><value>Имената на игрите се извличат...</value></data>
   <data name="Manage_Loading_Stalled" xml:space="preserve"><value>Все още работи — първото изтегляне на списъка с игри може да отнеме известно време.</value></data>
   <data name="Manage_Loading_Failed" xml:space="preserve"><value>Игрите ви не можаха да бъдат заредени.</value></data>
   <data name="Sources_Err_Fetch" xml:space="preserve"><value>Този източник няма тази игра или е недостъпен.</value></data>
@@ -936,11 +935,7 @@
   <data name="Err_Io" xml:space="preserve"><value>Неуспешна файлова операция — проверете разрешенията и наличното дисково пространство.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Нещо се обърка.</value></data>
   <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Вашите недобавени игри</value></data>
-  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} отзива</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>Вече е добавено</value></data>
-  <data name="Add_Metacritic" xml:space="preserve"><value>Metacritic {0}</value></data>
-  <data name="Add_PercentPositive" xml:space="preserve"><value>{0}% положителни</value></data>
-  <data name="Add_DlcCount" xml:space="preserve"><value>{0} DLC</value></data>
   <data name="GameMode_SinglePlayer" xml:space="preserve"><value>Единичен играч</value></data>
   <data name="GameMode_Multiplayer" xml:space="preserve"><value>Мултиплейър</value></data>
   <data name="GameMode_Coop" xml:space="preserve"><value>Кооп</value></data>

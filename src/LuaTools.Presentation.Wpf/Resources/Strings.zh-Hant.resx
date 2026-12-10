@@ -781,7 +781,6 @@
   <data name="Tag_Dlc" xml:space="preserve"><value>DLC</value></data>
   <data name="Common_Retry" xml:space="preserve"><value>重試</value></data>
   <data name="Manage_Loading_Scan" xml:space="preserve"><value>掃描已安裝的luas...</value></data>
-  <data name="Manage_Loading_Names" xml:space="preserve"><value>正在取得遊戲名稱...</value></data>
   <data name="Manage_Loading_Stalled" xml:space="preserve"><value>仍在工作 - 游戏列表的首次下载可能需要一段时间。</value></data>
   <data name="Manage_Loading_Failed" xml:space="preserve"><value>無法載入您的遊戲。</value></data>
   <data name="Sources_Err_Fetch" xml:space="preserve"><value>此來源沒有這個遊戲，或無法連線。</value></data>
@@ -936,11 +935,7 @@
   <data name="Err_Io" xml:space="preserve"><value>檔案操作失敗 - 檢查權限和可用磁碟空間。</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>出了點問題。</value></data>
   <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>您未新增的遊戲</value></data>
-  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} 一則評論</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>已新增</value></data>
-  <data name="Add_Metacritic" xml:space="preserve"><value>元評論家{0}</value></data>
-  <data name="Add_PercentPositive" xml:space="preserve"><value>{0}% 陽性</value></data>
-  <data name="Add_DlcCount" xml:space="preserve"><value>{0} DLC</value></data>
   <data name="GameMode_SinglePlayer" xml:space="preserve"><value>單人遊戲</value></data>
   <data name="GameMode_Multiplayer" xml:space="preserve"><value>多人遊戲</value></data>
   <data name="GameMode_Coop" xml:space="preserve"><value>合作社</value></data>

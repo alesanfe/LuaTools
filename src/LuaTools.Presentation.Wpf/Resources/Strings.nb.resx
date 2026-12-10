@@ -781,7 +781,6 @@ Avbryt - fortsett nedlastingen</value></data>
   <data name="Tag_Dlc" xml:space="preserve"><value>DLC</value></data>
   <data name="Common_Retry" xml:space="preserve"><value>Prøv på nytt</value></data>
   <data name="Manage_Loading_Scan" xml:space="preserve"><value>Skanner installert luas...</value></data>
-  <data name="Manage_Loading_Names" xml:space="preserve"><value>Henter spillnavn …</value></data>
   <data name="Manage_Loading_Stalled" xml:space="preserve"><value>Fungerer fortsatt — den første nedlastingen av spilllisten kan ta en stund.</value></data>
   <data name="Manage_Loading_Failed" xml:space="preserve"><value>Kunne ikke laste inn spillene dine.</value></data>
   <data name="Sources_Err_Fetch" xml:space="preserve"><value>Denne kilden har ikke dette spillet, eller kunne ikke nås.</value></data>
@@ -936,11 +935,7 @@ Avbryt - fortsett nedlastingen</value></data>
   <data name="Err_Io" xml:space="preserve"><value>En filoperasjon mislyktes – sjekk tillatelser og tilgjengelig diskplass.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Noe gikk galt.</value></data>
   <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Dine ikke-tillagte spill</value></data>
-  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} anmeldelser</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>Allerede lagt til</value></data>
-  <data name="Add_Metacritic" xml:space="preserve"><value>Metakritisk {0}</value></data>
-  <data name="Add_PercentPositive" xml:space="preserve"><value>{0} % positive</value></data>
-  <data name="Add_DlcCount" xml:space="preserve"><value>{0} DLC</value></data>
   <data name="GameMode_SinglePlayer" xml:space="preserve"><value>Enspiller</value></data>
   <data name="GameMode_Multiplayer" xml:space="preserve"><value>Flerspiller</value></data>
   <data name="GameMode_Coop" xml:space="preserve"><value>Co-op</value></data>

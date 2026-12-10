@@ -781,7 +781,6 @@ Cancelar - continuar baixando</value></data>
   <data name="Tag_Dlc" xml:space="preserve"><value>DLC</value></data>
   <data name="Common_Retry" xml:space="preserve"><value>Tentar novamente</value></data>
   <data name="Manage_Loading_Scan" xml:space="preserve"><value>Verificando luas instaladas…</value></data>
-  <data name="Manage_Loading_Names" xml:space="preserve"><value>Buscando nomes de jogos…</value></data>
   <data name="Manage_Loading_Stalled" xml:space="preserve"><value>Ainda funcionando – o primeiro download da lista de jogos pode demorar um pouco.</value></data>
   <data name="Manage_Loading_Failed" xml:space="preserve"><value>Não foi possível carregar seus jogos.</value></data>
   <data name="Sources_Err_Fetch" xml:space="preserve"><value>Esta fonte não tem este jogo, ou não pôde ser acessada.</value></data>
@@ -936,11 +935,7 @@ Cancelar - continuar baixando</value></data>
   <data name="Err_Io" xml:space="preserve"><value>Uma operação de arquivo falhou — verifique as permissões e o espaço disponível em disco.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Algo deu errado.</value></data>
   <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Seus jogos não adicionados</value></data>
-  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} avaliações</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>Já adicionado</value></data>
-  <data name="Add_Metacritic" xml:space="preserve"><value>Metacrítico {0}</value></data>
-  <data name="Add_PercentPositive" xml:space="preserve"><value>{0}% positivo</value></data>
-  <data name="Add_DlcCount" xml:space="preserve"><value>{0} DLC</value></data>
   <data name="GameMode_SinglePlayer" xml:space="preserve"><value>Único jogador</value></data>
   <data name="GameMode_Multiplayer" xml:space="preserve"><value>Multijogador</value></data>
   <data name="GameMode_Coop" xml:space="preserve"><value>Cooperativa</value></data>

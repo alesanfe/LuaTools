@@ -781,7 +781,6 @@ Avbryt - fortsätt hämta</value></data>
   <data name="Tag_Dlc" xml:space="preserve"><value>DLC</value></data>
   <data name="Common_Retry" xml:space="preserve"><value>Försök igen</value></data>
   <data name="Manage_Loading_Scan" xml:space="preserve"><value>Skannar installerade luas...</value></data>
-  <data name="Manage_Loading_Names" xml:space="preserve"><value>Hämtar spelnamn...</value></data>
   <data name="Manage_Loading_Stalled" xml:space="preserve"><value>Fungerar fortfarande — den första nedladdningen av spellistan kan ta ett tag.</value></data>
   <data name="Manage_Loading_Failed" xml:space="preserve"><value>Det gick inte att ladda dina spel.</value></data>
   <data name="Sources_Err_Fetch" xml:space="preserve"><value>Den här källan har inte det här spelet, eller kunde inte nås.</value></data>
@@ -936,11 +935,7 @@ Avbryt - fortsätt hämta</value></data>
   <data name="Err_Io" xml:space="preserve"><value>En filåtgärd misslyckades — kontrollera behörigheter och tillgängligt diskutrymme.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Något gick fel.</value></data>
   <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Dina otillagda spel</value></data>
-  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} recensioner</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>Redan lagt till</value></data>
-  <data name="Add_Metacritic" xml:space="preserve"><value>Metacritic {0}</value></data>
-  <data name="Add_PercentPositive" xml:space="preserve"><value>{0}% positiv</value></data>
-  <data name="Add_DlcCount" xml:space="preserve"><value>{0} DLC</value></data>
   <data name="GameMode_SinglePlayer" xml:space="preserve"><value>Singelspelare</value></data>
   <data name="GameMode_Multiplayer" xml:space="preserve"><value>Multiplayer</value></data>
   <data name="GameMode_Coop" xml:space="preserve"><value>Co-op</value></data>

@@ -781,7 +781,6 @@ Anulare - continuă descărcarea</value></data>
   <data name="Tag_Dlc" xml:space="preserve"><value>DLC</value></data>
   <data name="Common_Retry" xml:space="preserve"><value>Reîncercați</value></data>
   <data name="Manage_Loading_Scan" xml:space="preserve"><value>Se scanează luas instalat...</value></data>
-  <data name="Manage_Loading_Names" xml:space="preserve"><value>Se preiau numele jocurilor...</value></data>
   <data name="Manage_Loading_Stalled" xml:space="preserve"><value>Încă funcționează — prima descărcare a listei de jocuri poate dura ceva timp.</value></data>
   <data name="Manage_Loading_Failed" xml:space="preserve"><value>Jocurile nu s-au putut încărca.</value></data>
   <data name="Sources_Err_Fetch" xml:space="preserve"><value>Această sursă nu are acest joc sau nu a putut fi contactată.</value></data>
@@ -936,11 +935,7 @@ Anulare - continuă descărcarea</value></data>
   <data name="Err_Io" xml:space="preserve"><value>O operațiune cu fișierul a eșuat — verificați permisiunile și spațiul disponibil pe disc.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Ceva a mers prost.</value></data>
   <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Jocurile tale neadăugate</value></data>
-  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} recenzii</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>Deja adăugată</value></data>
-  <data name="Add_Metacritic" xml:space="preserve"><value>Metacritic {0}</value></data>
-  <data name="Add_PercentPositive" xml:space="preserve"><value>{0}% pozitiv</value></data>
-  <data name="Add_DlcCount" xml:space="preserve"><value>{0} DLC</value></data>
   <data name="GameMode_SinglePlayer" xml:space="preserve"><value>Single-player</value></data>
   <data name="GameMode_Multiplayer" xml:space="preserve"><value>Multiplayer</value></data>
   <data name="GameMode_Coop" xml:space="preserve"><value>Cooperativ</value></data>

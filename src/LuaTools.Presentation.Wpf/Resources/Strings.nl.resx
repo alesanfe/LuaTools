@@ -781,7 +781,6 @@ Annuleren - doorgaan met downloaden</value></data>
   <data name="Tag_Dlc" xml:space="preserve"><value>DLC</value></data>
   <data name="Common_Retry" xml:space="preserve"><value>Opnieuw proberen</value></data>
   <data name="Manage_Loading_Scan" xml:space="preserve"><value>Geïnstalleerde luas scannen…</value></data>
-  <data name="Manage_Loading_Names" xml:space="preserve"><value>Spelnamen ophalen…</value></data>
   <data name="Manage_Loading_Stalled" xml:space="preserve"><value>Werkt nog steeds: de eerste download van de gamelijst kan enige tijd duren.</value></data>
   <data name="Manage_Loading_Failed" xml:space="preserve"><value>Kan je games niet laden.</value></data>
   <data name="Sources_Err_Fetch" xml:space="preserve"><value>Deze bron heeft dit spel niet, of was niet bereikbaar.</value></data>
@@ -936,11 +935,7 @@ Annuleren - doorgaan met downloaden</value></data>
   <data name="Err_Io" xml:space="preserve"><value>Een bestandsbewerking is mislukt. Controleer de machtigingen en beschikbare schijfruimte.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Er is iets misgegaan.</value></data>
   <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Je niet-toegevoegde games</value></data>
-  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} recensies</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>Al toegevoegd</value></data>
-  <data name="Add_Metacritic" xml:space="preserve"><value>Metacritisch {0}</value></data>
-  <data name="Add_PercentPositive" xml:space="preserve"><value>{0}% positief</value></data>
-  <data name="Add_DlcCount" xml:space="preserve"><value>{0} DLC</value></data>
   <data name="GameMode_SinglePlayer" xml:space="preserve"><value>Singleplayer</value></data>
   <data name="GameMode_Multiplayer" xml:space="preserve"><value>Multiplayer</value></data>
   <data name="GameMode_Coop" xml:space="preserve"><value>Coöperatie</value></data>

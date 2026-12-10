@@ -781,7 +781,6 @@ Annuler - continuer le téléchargement</value></data>
   <data name="Tag_Dlc" xml:space="preserve"><value>Contenu téléchargeable</value></data>
   <data name="Common_Retry" xml:space="preserve"><value>Réessayer</value></data>
   <data name="Manage_Loading_Scan" xml:space="preserve"><value>Scanner installé Luas…</value></data>
-  <data name="Manage_Loading_Names" xml:space="preserve"><value>Récupération des noms de jeux…</value></data>
   <data name="Manage_Loading_Stalled" xml:space="preserve"><value>Fonctionne toujours – le premier téléchargement de la liste des jeux peut prendre un certain temps.</value></data>
   <data name="Manage_Loading_Failed" xml:space="preserve"><value>Impossible de charger vos jeux.</value></data>
   <data name="Sources_Err_Fetch" xml:space="preserve"><value>Cette source n'a pas ce jeu, ou n'a pas pu être jointe.</value></data>
@@ -936,11 +935,7 @@ Annuler - continuer le téléchargement</value></data>
   <data name="Err_Io" xml:space="preserve"><value>Une opération sur un fichier a échoué : vérifiez les autorisations et l’espace disque disponible.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Quelque chose s'est mal passé.</value></data>
   <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Vos jeux non ajoutés</value></data>
-  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} avis</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>Déjà ajouté</value></data>
-  <data name="Add_Metacritic" xml:space="preserve"><value>Métacritique {0}</value></data>
-  <data name="Add_PercentPositive" xml:space="preserve"><value>{0} % de positifs</value></data>
-  <data name="Add_DlcCount" xml:space="preserve"><value>{0} DLC</value></data>
   <data name="GameMode_SinglePlayer" xml:space="preserve"><value>Un joueur</value></data>
   <data name="GameMode_Multiplayer" xml:space="preserve"><value>Multijoueur</value></data>
   <data name="GameMode_Coop" xml:space="preserve"><value>Coopérative</value></data>

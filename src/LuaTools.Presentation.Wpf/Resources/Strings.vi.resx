@@ -781,7 +781,6 @@ Hủy - tiếp tục tải</value></data>
   <data name="Tag_Dlc" xml:space="preserve"><value>DLC</value></data>
   <data name="Common_Retry" xml:space="preserve"><value>Thử lại</value></data>
   <data name="Manage_Loading_Scan" xml:space="preserve"><value>Đang quét luas đã cài đặt…</value></data>
-  <data name="Manage_Loading_Names" xml:space="preserve"><value>Đang tìm nạp tên trò chơi…</value></data>
   <data name="Manage_Loading_Stalled" xml:space="preserve"><value>Vẫn đang hoạt động — lần tải xuống đầu tiên của danh sách trò chơi có thể mất một lúc.</value></data>
   <data name="Manage_Loading_Failed" xml:space="preserve"><value>Không thể tải trò chơi của bạn.</value></data>
   <data name="Sources_Err_Fetch" xml:space="preserve"><value>Nguồn này không có trò chơi này, hoặc không kết nối được.</value></data>
@@ -936,11 +935,7 @@ Hủy - tiếp tục tải</value></data>
   <data name="Err_Io" xml:space="preserve"><value>Thao tác với tệp không thành công - kiểm tra quyền và dung lượng đĩa trống.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Đã xảy ra lỗi.</value></data>
   <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Trò chơi chưa được thêm của bạn</value></data>
-  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} bài đánh giá</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>Đã thêm</value></data>
-  <data name="Add_Metacritic" xml:space="preserve"><value>Metacritic {0}</value></data>
-  <data name="Add_PercentPositive" xml:space="preserve"><value>{0}% tích cực</value></data>
-  <data name="Add_DlcCount" xml:space="preserve"><value>{0} DLC</value></data>
   <data name="GameMode_SinglePlayer" xml:space="preserve"><value>Người chơi đơn</value></data>
   <data name="GameMode_Multiplayer" xml:space="preserve"><value>Nhiều người chơi</value></data>
   <data name="GameMode_Coop" xml:space="preserve"><value>hợp tác</value></data>

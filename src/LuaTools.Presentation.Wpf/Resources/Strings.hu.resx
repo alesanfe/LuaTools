@@ -781,7 +781,6 @@ Mégse - letöltés folytatása</value></data>
   <data name="Tag_Dlc" xml:space="preserve"><value>DLC</value></data>
   <data name="Common_Retry" xml:space="preserve"><value>Próbálja újra</value></data>
   <data name="Manage_Loading_Scan" xml:space="preserve"><value>Telepített luas beolvasása…</value></data>
-  <data name="Manage_Loading_Names" xml:space="preserve"><value>Játéknevek lekérése…</value></data>
   <data name="Manage_Loading_Stalled" xml:space="preserve"><value>Még mindig működik – a játéklista első letöltése eltarthat egy ideig.</value></data>
   <data name="Manage_Loading_Failed" xml:space="preserve"><value>Nem sikerült betölteni a játékokat.</value></data>
   <data name="Sources_Err_Fetch" xml:space="preserve"><value>Ez a forrás nem tartalmazza ezt a játékot, vagy nem érhető el.</value></data>
@@ -936,11 +935,7 @@ Mégse - letöltés folytatása</value></data>
   <data name="Err_Io" xml:space="preserve"><value>A fájlművelet meghiúsult – ellenőrizze az engedélyeket és a szabad lemezterületet.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Valami elromlott.</value></data>
   <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>A hozzáadatlan játékaid</value></data>
-  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} vélemény</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>Már hozzáadva</value></data>
-  <data name="Add_Metacritic" xml:space="preserve"><value>Metakritikus {0}</value></data>
-  <data name="Add_PercentPositive" xml:space="preserve"><value>{0}% pozitív</value></data>
-  <data name="Add_DlcCount" xml:space="preserve"><value>{0} DLC</value></data>
   <data name="GameMode_SinglePlayer" xml:space="preserve"><value>Egyjátékos</value></data>
   <data name="GameMode_Multiplayer" xml:space="preserve"><value>Többjátékos</value></data>
   <data name="GameMode_Coop" xml:space="preserve"><value>Co-op</value></data>

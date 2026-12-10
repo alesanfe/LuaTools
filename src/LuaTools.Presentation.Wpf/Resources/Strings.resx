@@ -421,7 +421,6 @@
   <data name="Manage_DeleteSelected" xml:space="preserve"><value>Delete selected</value></data>
   <data name="Manage_LoadingGames" xml:space="preserve"><value>Loading your games…</value></data>
   <data name="Manage_Loading_Scan" xml:space="preserve"><value>Scanning installed luas…</value></data>
-  <data name="Manage_Loading_Names" xml:space="preserve"><value>Fetching game names…</value></data>
   <data name="Manage_Loading_Stalled" xml:space="preserve"><value>Still working — the first download of the game list can take a while.</value></data>
   <data name="Manage_Loading_Failed" xml:space="preserve"><value>Couldn't load your games.</value></data>
   <!-- Filter/sort option DISPLAY labels (the stored value stays the English key; only the shown text is localized). -->
@@ -523,15 +522,11 @@ This deletes the .lua files from Steam\config\stplug-in.</value></data>
   <data name="Add_Featured_TopSellers" xml:space="preserve"><value>Top Sellers</value></data>
   <data name="Add_Featured_NewReleases" xml:space="preserve"><value>New Releases</value></data>
   <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Your unadded games</value></data>
-  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} reviews</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>Already added</value></data>
-  <data name="Add_Metacritic" xml:space="preserve"><value>Metacritic {0}</value></data>
   <data name="Add_Stat_Playing" xml:space="preserve"><value>playing now</value></data>
   <data name="Add_Stat_Positive" xml:space="preserve"><value>positive</value></data>
   <data name="Add_Stat_Reviews" xml:space="preserve"><value>reviews</value></data>
   <data name="Add_Stat_Metacritic" xml:space="preserve"><value>metacritic</value></data>
-  <data name="Add_PercentPositive" xml:space="preserve"><value>{0}% positive</value></data>
-  <data name="Add_DlcCount" xml:space="preserve"><value>{0} DLC</value></data>
   <data name="GameMode_SinglePlayer" xml:space="preserve"><value>Single-player</value></data>
   <data name="GameMode_Multiplayer" xml:space="preserve"><value>Multiplayer</value></data>
   <data name="GameMode_Coop" xml:space="preserve"><value>Co-op</value></data>

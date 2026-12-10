@@ -781,7 +781,6 @@
   <data name="Tag_Dlc" xml:space="preserve"><value>DLC</value></data>
   <data name="Common_Retry" xml:space="preserve"><value>Повторіть спробу</value></data>
   <data name="Manage_Loading_Scan" xml:space="preserve"><value>Сканування встановленої luas…</value></data>
-  <data name="Manage_Loading_Names" xml:space="preserve"><value>Отримання назв ігор…</value></data>
   <data name="Manage_Loading_Stalled" xml:space="preserve"><value>Все ще працює — перше завантаження списку ігор може зайняти деякий час.</value></data>
   <data name="Manage_Loading_Failed" xml:space="preserve"><value>Не вдалося завантажити ваші ігри.</value></data>
   <data name="Sources_Err_Fetch" xml:space="preserve"><value>У цьому джерелі немає цієї гри, або воно недоступне.</value></data>
@@ -936,11 +935,7 @@
   <data name="Err_Io" xml:space="preserve"><value>Не вдалося виконати операцію з файлом — перевірте дозволи та доступний простір на диску.</value></data>
   <data name="Err_Unknown" xml:space="preserve"><value>Щось пішло не так.</value></data>
   <data name="Add_Featured_YourLibrary" xml:space="preserve"><value>Ваші недодані ігри</value></data>
-  <data name="Add_ReviewsCount" xml:space="preserve"><value>{0:N0} відгуків</value></data>
   <data name="Add_AlreadyAdded" xml:space="preserve"><value>Вже додано</value></data>
-  <data name="Add_Metacritic" xml:space="preserve"><value>Metacritic {0}</value></data>
-  <data name="Add_PercentPositive" xml:space="preserve"><value>{0}% позитивних</value></data>
-  <data name="Add_DlcCount" xml:space="preserve"><value>{0} DLC</value></data>
   <data name="GameMode_SinglePlayer" xml:space="preserve"><value>Одиночна гра</value></data>
   <data name="GameMode_Multiplayer" xml:space="preserve"><value>Мультіплеер</value></data>
   <data name="GameMode_Coop" xml:space="preserve"><value>кооператив</value></data>
