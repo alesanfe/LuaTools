@@ -88,7 +88,9 @@ jobs:
       # SUP-002: known-vulnerability gate — exits non-zero if any listed
       # dependency has a published advisory.
       - name: Vulnerable packages
-        run: dotnet list src/LuaTools.Presentation.Wpf/LuaTools.Presentation.Wpf.csproj package --vulnerable --include-transitive --format json | python -c "import json,sys; d=json.load(sys.stdin); v=[p for pr in d['projects'] for f in pr.get('frameworks',[]) for s in ('topLevelPackages','transitivePackages') for p in f.get(s,[]) if p.get('vulnerabilities')]; sys.exit('vulnerable packages: '+str(v) if v else 0)"
+        run: |
+          dotnet list src/LuaTools.Presentation.Wpf/LuaTools.Presentation.Wpf.csproj package --vulnerable --include-transitive --format json | python -c "import json,sys; d=json.load(sys.stdin); v=[p for pr in d['projects'] for f in pr.get('frameworks',[]) for s in ('topLevelPackages','transitivePackages') for p in f.get(s,[]) if p.get('vulnerabilities')]; sys.exit('vulnerable packages: '+str(v) if v else 0)"
+        shell: pwsh
 
   secrets-scan:
     runs-on: ubuntu-latest
