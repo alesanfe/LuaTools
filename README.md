@@ -41,7 +41,18 @@
   the full SDK
 
 ## Installation
-You can find release builds on the [luatools website](https://lua.tools/app) or in the [releases](https://github.com/madoiscool/LuaTools/releases/latest) tab. 
+You can find release builds on the [luatools website](https://lua.tools/app) or in the [releases](https://github.com/madoiscool/LuaTools/releases/latest) tab.
+
+### Windows 11 Smart App Control
+
+Windows 11 Smart App Control can block unsigned LuaTools binaries (`LuaTools.dll`) before the app starts.
+This is a distribution-trust limitation, not something app code can bypass. The proper fix is a signed build;
+track [upstream issue #149](https://github.com/madoiscool/LuaTools/issues/149).
+
+Windows does not offer a per-app Smart App Control exclusion. If you fully understand the security trade-off,
+Smart App Control can be turned off in **Windows Security → App & browser control → Smart App Control settings**;
+on many systems this cannot be turned back on without reinstalling/resetting Windows. Enterprise machines should
+instead use an App Control/WDAC policy deployed by the administrator.
 
 ## Credits / Adjacent software
 
@@ -54,7 +65,7 @@ You can find release builds on the [luatools website](https://lua.tools/app) or 
 - [SteamAutoCrack](https://github.com/SteamAutoCracks/Steam-auto-crack): fetched and launched from the
   Downloads page
 - [Steamless](https://github.com/atom0s/Steamless): removes SteamStub from game executables
-- [CloudRedirect](https://github.com/Vigno04/CloudRedirect): Steam Cloud revival project, can be turned on via the mode page
+- [CloudRedirect](https://github.com/madoiscool/CloudRedirect): Steam Cloud revival project, can be turned on via the mode page (the fork tracks madoiscool's build as primary and falls back to [Vigno04](https://github.com/Vigno04/CloudRedirect) if that repo disappears)
 
 ## Documentation
 
