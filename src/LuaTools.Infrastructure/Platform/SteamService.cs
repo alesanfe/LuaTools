@@ -133,6 +133,13 @@ public class SteamService(SettingsService settings, IRegistryService? registry =
     public string? LegacyDepotCacheDir =>
         EffectivePath is { } p ? Path.Combine(p, "config", "depotcache") : null;
 
+    /// <summary>
+    /// Full path to appcache\appinfo.vdf, or null if Steam isn't located. Every app's install metadata
+    /// lives here, including <c>config.installdir</c> and the launch executables.
+    /// </summary>
+    public string? AppInfoPath =>
+        EffectivePath is { } p ? Path.Combine(p, "appcache", "appinfo.vdf") : null;
+
     /// <summary>Open a URL with the shell (browser, Steam client). Scheme allow-list — a raw string
     /// with UseShellExecute can launch local files, so only web + steam:// schemes get through.</summary>
     public static void OpenUrl(string url)

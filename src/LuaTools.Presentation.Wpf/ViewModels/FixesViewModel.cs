@@ -33,6 +33,7 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
     private readonly LuaTools.Application.Abstractions.IFileSystem _fs;
     private readonly LuaTools.Application.Abstractions.IDialogService? _dialogs;
     private readonly Infrastructure.Sources.ManifestDexService? _manifestDex;
+    private readonly InstallStateRepairService? _installRepair;
 
     /// <summary>The game-info block inside the flyout (Steam public data, PCGW compat, local
     /// tools). Null when the optional services aren't wired (tests).</summary>
@@ -48,11 +49,13 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
         Infrastructure.Network.DenuvoCatalogService? catalog = null,
         LuaTools.Application.Abstractions.IDialogService? dialogs = null,
         Infrastructure.Sources.ManifestDexService? manifestDex = null,
-        GameInfoVm? gameInfo = null)
+        GameInfoVm? gameInfo = null,
+        InstallStateRepairService? installRepair = null)
     {
         _catalog = catalog;
         _dialogs = dialogs;
         _manifestDex = manifestDex;
+        _installRepair = installRepair;
         GameInfo = gameInfo;
         _fs = fs ?? LuaTools.Infrastructure.FileSystem.PhysicalFileSystem.Instance;
         _ui = ui ?? new Services.Platform.WpfUiMarshaller();
@@ -445,11 +448,8 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
                             keyAvailable: settings.KeyFor(src) is not null));
                 }
 
-                // Is the game on disk? GetInstallDir walks libraryfolders.vdf + appmanifest_*.acf, so
-                // it's file I/O — off the UI thread. Resolved once here rather than per fix row.
-                string? installDir = long.TryParse(game.AppId, CultureInfo.InvariantCulture, out long gameAppId)
-                    ? await Task.Run(() => library.GetInstallDir(gameAppId))
-                    : null;
+                string? installDir = await ResolveInstallDirForFixesAsync(game);
+
                 if (long.TryParse(game.AppId, CultureInfo.InvariantCulture, out long infoAppId))
                     GameInfo?.Load(infoAppId, game.Name, installDir);
                 foreach (var f in _allFixes)
@@ -474,6 +474,24 @@ public partial class FixesViewModel : PagedListViewModel<FixGameCardVm>
         }
         catch { /* leave empty. Flyout shows "no fixes" */ }
         finally { IsLoadingFixes = false; }
+    }
+
+    /// <summary>
+    /// Resolve the install folder for fix rows. GetInstallDir stays manifest-strict: files existing
+    /// without an appmanifest are a broken install state to repair, not proof that Steam considers
+    /// the game installed. A failed repair preserves the previous "not installed" behavior.
+    /// </summary>
+    private async Task<string?> ResolveInstallDirForFixesAsync(FixGameCardVm game)
+    {
+        if (!long.TryParse(game.AppId, CultureInfo.InvariantCulture, out long appId)) return null;
+        string? installDir = await Task.Run(() => library.GetInstallDir(appId));
+        if (installDir is not null || _installRepair is null) return installDir;
+
+        var repaired = await _installRepair.RepairAsync(appId);
+        if (!repaired.Repaired) return null;
+        toast.Show(Resources.Strings.Fixes_Toast_Installed,
+            string.Format(CultureInfo.CurrentCulture, Resources.Strings.Fixes_Toast_Installed_Body, game.Name));
+        return repaired.InstallDir;
     }
 
     [RelayCommand]

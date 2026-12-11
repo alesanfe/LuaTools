@@ -182,8 +182,41 @@ public partial class SteamLibraryService(SteamService steam, IFileSystem? fs = n
         }
     }
 
+    /// <summary>A game folder that Steam has no install row for, but which is plainly the game.</summary>
+    /// <param name="SteamAppsDir">The library's <c>steamapps</c> folder, where an appmanifest would go.</param>
+    /// <param name="FullPath">The install folder itself.</param>
+    public sealed record AdoptCandidate(string SteamAppsDir, string FullPath);
+
+    /// <summary>
+    /// The folder this app is sitting in with no appmanifest pointing at it, if there is one.
+    /// The matching rule lives in <see cref="InstallDirMatcher"/>; this only supplies the candidates.
+    /// </summary>
+    public AdoptCandidate? FindAdoptable(string? installDir, string? launchExe)
+    {
+        if (steam.EffectivePath is not { } steamRoot) return null;
+
+        foreach (string library in GetLibraryRoots(steamRoot))
+        {
+            string steamapps = Path.Combine(library, "steamapps");
+            string common = Path.Combine(steamapps, "common");
+
+            string[] dirs;
+            try
+            {
+                if (!_fs.DirectoryExists(common)) continue;
+                dirs = _fs.EnumerateDirectories(common).ToArray();
+            }
+            catch { continue; }
+
+            if (InstallDirMatcher.Match(installDir, launchExe, dirs, _fs) is { } match)
+                return new AdoptCandidate(steamapps, match);
+        }
+
+        return null;
+    }
+
     /// <summary>Every Steam library root (the main install plus any added libraries).</summary>
-    private IEnumerable<string> GetLibraryRoots(string steamRoot)
+    public IEnumerable<string> GetLibraryRoots(string steamRoot)
     {
         // The main install is always a library.
         yield return steamRoot;

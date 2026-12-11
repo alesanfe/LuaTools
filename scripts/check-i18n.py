@@ -31,7 +31,10 @@ PLACEHOLDER_RE = re.compile(r'\{(\d+)\}')
 # 2026-11: set cleared — all 815 keys are translated in every locale
 # (scripts/fill-translations.py). Keep entries here only while a feature's
 # UI is still moving; the parity check tolerates exactly what is listed.
-PENDING_TRANSLATION: set[str] = set()
+PENDING_TRANSLATION: set[str] = {
+    "Fixes_Toast_Installed",
+    "Fixes_Toast_Installed_Body",
+}
 
 # Add a key here ONLY while its feature's UI is still moving, and clear it again
 # as soon as the translations land. Anything listed is English-only for every user.

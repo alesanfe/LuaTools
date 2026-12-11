@@ -162,6 +162,7 @@ public static class ServiceCollectionExtensions
             .AddSingleton<SteamDepotInfo>()
             .AddSingleton<LuaInstaller>()
             .AddSingleton<SteamLibraryService>()
+            .AddSingleton<InstallStateRepairService>()
             .AddSingleton<LuaTools.Infrastructure.FileSystem.LaunchOptionEditStore>()
             .AddSingleton<LuaTools.Infrastructure.Platform.LaunchOptionsService>()
             .AddSingleton<UnlockerService>()
