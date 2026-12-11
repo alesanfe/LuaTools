@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.IO;
 using System.Text;
 using System.Text.Json;
@@ -294,7 +294,27 @@ public partial class UnlockerService {
     internal static bool IsForkBuild(byte[] dll) =>
         dll.AsSpan().IndexOf(Encoding.Unicode.GetBytes($"/repos/{AppConfig.CloudRedirectRepo}/releases")) >= 0;
 
-    /// <summary>Startup migration: replace a cloud_redirect.dll that isn't a fork build with the fork's latest
+    private static readonly string[] LegacyUpstreamCloudRedirectRepos =
+    [
+        "crghofficial/cloudredirect",
+        "Selectively11/CloudRedirect",
+    ];
+
+    /// <summary>True only for retired upstream CloudRedirect builds that no longer sync on current Steam.
+    /// Other forks (e.g. custom/third-party builds) are left untouched. (Vigno04 PR upstream)</summary>
+    internal static bool IsLegacyUpstreamBuild(byte[] dll)
+    {
+        if (IsForkBuild(dll)) return false;
+        var span = dll.AsSpan();
+        foreach (var repo in LegacyUpstreamCloudRedirectRepos)
+        {
+            if (span.IndexOf(Encoding.Unicode.GetBytes($"/repos/{repo}/releases")) >= 0)
+                return true;
+        }
+        return false;
+    }
+
+    /// <summary>Startup migration: replace a retired upstream cloud_redirect.dll with the fork's latest
     /// release. Upstream builds only ever update from upstream, which doesn't sync on current Steam, so this
     /// is the only way to move those installs over. Works with Steam running (the new dll loads on the next
     /// Steam start). Fork builds are left alone: they update themselves, and a newer local build must never
@@ -304,12 +324,14 @@ public partial class UnlockerService {
         string? root = steam.EffectivePath;
         if (root is null || !steam.IsValid) return;
 
+        if (!ReadOpenSteamToolCloudEnabled(root)) return;
+
         string dll = Path.Combine(root, CloudRedirectDll);
-        if (!_fs.FileExists(dll) || IsForkBuild(_fs.ReadAllBytes(dll))) return;
+        if (!_fs.FileExists(dll) || !IsLegacyUpstreamBuild(_fs.ReadAllBytes(dll))) return;
 
         var result = await DownloadCloudRedirectDllAsync(root, progress: null, ct).ConfigureAwait(false);
         PluginLog.Log(result.Success
-            ? $"CloudRedirect: replaced a non-{AppConfig.CloudRedirectRepo} build with its latest release (loads on next Steam start)"
+            ? $"CloudRedirect: replaced a legacy upstream build with {AppConfig.CloudRedirectRepo} latest release (loads on next Steam start)"
             : $"CloudRedirect: migration to {AppConfig.CloudRedirectRepo} failed: {result.Error}");
     }
 

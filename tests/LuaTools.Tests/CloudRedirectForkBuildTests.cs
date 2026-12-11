@@ -26,6 +26,20 @@ public class CloudRedirectForkBuildTests
     public void UpstreamBuild_IsNotAForkBuild(string url) =>
         Assert.False(UnlockerService.IsForkBuild(DllWith(url)));
 
+    [Theory]
+    [InlineData("/repos/crghofficial/cloudredirect/releases")]
+    [InlineData("/repos/Selectively11/CloudRedirect/releases")]
+    public void LegacyUpstreamBuild_IsRecognisedForMigration(string url) =>
+        Assert.True(UnlockerService.IsLegacyUpstreamBuild(DllWith(url)));
+
+    [Theory]
+    [InlineData("/repos/madoiscool/CloudRedirect/releases")]
+    [InlineData("/repos/Vigno04/CloudRedirect/releases")]
+    [InlineData("/repos/example/CloudRedirect/releases")]
+    [InlineData("")]
+    public void ForkAndCustomBuilds_AreNotMigrated(string url) =>
+        Assert.False(UnlockerService.IsLegacyUpstreamBuild(DllWith(url)));
+
     [Fact]
     public void Utf8CopyOfTheUrl_DoesNotCount() =>
         // The updater's URL is a wide string; an incidental narrow copy elsewhere must not match.
