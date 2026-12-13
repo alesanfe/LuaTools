@@ -429,6 +429,8 @@ public static class Strings
     public static string Mode_NotInstalled => Get(nameof(Mode_NotInstalled));
     public static string Mode_UpToDate => Get(nameof(Mode_UpToDate));
     public static string Mode_UpdateAvailable => Get(nameof(Mode_UpdateAvailable));
+    public static string Err_ModeRequiresNewerApp => Get(nameof(Err_ModeRequiresNewerApp));
+    public static string Mode_Status_Incompatible => Get(nameof(Mode_Status_Incompatible));
     public static string Mode_Btn_Reinstall => Get(nameof(Mode_Btn_Reinstall));
     public static string Mode_Btn_Update => Get(nameof(Mode_Btn_Update));
     public static string Mode_Btn_Install => Get(nameof(Mode_Btn_Install));

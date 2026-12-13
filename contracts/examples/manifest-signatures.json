@@ -61,6 +61,38 @@
       "publicKeyB64": "8B9QCulZObsUkeXtKZHnOvaGolt4zXCMiPr2YI7kyC4=",
       "signatureB64": "tn6DUWCQjLrvwXV3jF2I/1V9wGql9hMu79yWtcLJEbxWPxEzfKyOSXc2AcYM66lrtYFmSmq/YAe5KNwfOfohDw==",
       "expected": "UnsupportedVersion"
+    },
+    {
+      "name": "min-versions-valid",
+      "fields": {
+        "schemaVersion": "1",
+        "version": "v9.9.9-test",
+        "path": "opensteamtool/v9.9.9-test/OpenSteamTool.dll",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "keyId": "test-compat-key",
+        "generatedAt": "2026-12-13T00:00:00.000Z",
+        "expiresAt": "2027-12-13T00:00:00.000Z",
+        "minLuaToolsVersion": "1.2.0",
+        "minBstVersion": "v1.2.0"
+      },
+      "publicKeyB64": "IVL40Zt5HSRFMkLhXy6rbLfP+ntqXtMAl5YOBpiB2xI=",
+      "signatureB64": "f5u4BrRzvhnIzFUSidJI8Y+/wL/tVeAm1vxVV4nUpaJEEAdGkLdy8hQ4XQEp0pvCKY2XTw7t5Swb2tfl09R1AQ==",
+      "expected": "Valid"
+    },
+    {
+      "name": "min-versions-stripped",
+      "fields": {
+        "schemaVersion": "1",
+        "version": "v9.9.9-test",
+        "path": "opensteamtool/v9.9.9-test/OpenSteamTool.dll",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "keyId": "test-compat-key",
+        "generatedAt": "2026-12-13T00:00:00.000Z",
+        "expiresAt": "2027-12-13T00:00:00.000Z"
+      },
+      "publicKeyB64": "IVL40Zt5HSRFMkLhXy6rbLfP+ntqXtMAl5YOBpiB2xI=",
+      "signatureB64": "f5u4BrRzvhnIzFUSidJI8Y+/wL/tVeAm1vxVV4nUpaJEEAdGkLdy8hQ4XQEp0pvCKY2XTw7t5Swb2tfl09R1AQ==",
+      "expected": "BadSignature"
     }
   ]
 }

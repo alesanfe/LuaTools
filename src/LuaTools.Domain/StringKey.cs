@@ -259,6 +259,7 @@ public enum StringKey
     Err_SteamNotFound,
     Err_Unauthorized,
     Err_UpdateServerUnreachable,
+    Err_ModeRequiresNewerApp,
     Err_VerifyFailed,
     Err_VerifyFailedFile,
     Err_WriteFailedCount,

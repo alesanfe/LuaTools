@@ -86,6 +86,9 @@ public partial class UnlockerService
             var manifest = await FetchUpdateManifestAsync(def, forceRefresh: false, ct).ConfigureAwait(false);
             if (manifest is null)
                 return (null, null, null, ModeInstallResult.Fail(_strings.Get(StringKey.Err_UpdateServerUnreachable)));
+            // INT-002: never pair this app with a build that declares it needs a newer LuaTools.
+            if (!ManifestCompatibility.IsCompatibleWithThisApp(manifest))
+                return (null, null, null, ModeInstallResult.Fail(_strings.Get(StringKey.Err_ModeRequiresNewerApp)));
             return (null, manifest, manifest.Version, null);
         }
 

@@ -115,10 +115,12 @@ public partial class UnlockerService
             }
         }
 
+        ParseCompatKeys(toml, out string? minLuaTools, out string? minBst);
+
         if (version is null or "" || path is null or "" || sha is null or "")
             return (null, ManifestSignatureStatus.Malformed);
 
-        var signed = new SignedManifest(version, path, sha, schemaVersion, keyId, generatedAt, expiresAt, signature);
+        var signed = new SignedManifest(version, path, sha, schemaVersion, keyId, generatedAt, expiresAt, signature, minLuaTools, minBst);
         var status = ManifestSignature.Verify(signed, now, keys);
 
         // SEC-002 recovery mode: an expired-but-validly-signed manifest is rejected by
@@ -133,7 +135,28 @@ public partial class UnlockerService
 
         // `path` is repo-relative ("opensteamtool/v1.0.0/OpenSteamTool.dll"); only the filename matters
         // to us, since that's what gets compared in the Steam root.
-        return (new UpdateManifest(version, Path.GetFileName(path), sha.ToLowerInvariant()), status);
+        return (new UpdateManifest(version, Path.GetFileName(path), sha.ToLowerInvariant(), minLuaTools, minBst), status);
+    }
+
+    /// <summary>INT-002: scan the optional version-compat keys. Kept out of the main parse
+    /// loop because unknown-key tolerance means they are never required, and the main method
+    /// sits at the analyzer's statement cap.</summary>
+    private static void ParseCompatKeys(string toml, out string? minLuaTools, out string? minBst)
+    {
+        minLuaTools = null;
+        minBst = null;
+        foreach (string raw in toml.Split('\n'))
+        {
+            string line = raw.Trim();
+            int eq = line.IndexOf('=');
+            if (eq < 0) continue;
+            string value = line[(eq + 1)..].Trim().Trim('"');
+            switch (line[..eq].Trim())
+            {
+                case "minLuaToolsVersion": minLuaTools = value; break;
+                case "minBstVersion": minBst = value; break;
+            }
+        }
     }
 
     /// <summary>Explicit recovery escape for SEC-002: accept expired (but still

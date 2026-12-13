@@ -34,12 +34,17 @@ public class SharedManifestVectorTests
             var f = v.GetProperty("fields");
             string Get(string n) => f.TryGetProperty(n, out var p) && p.ValueKind == JsonValueKind.String
                 ? p.GetString()! : "";
+            // INT-002 compat keys: null when absent — an empty string is NOT equivalent, since a
+            // present-but-empty field would still append a line to the canonical payload.
+            string? GetOrNull(string n) => f.TryGetProperty(n, out var p) && p.ValueKind == JsonValueKind.String
+                ? p.GetString() : null;
             yield return new object[]
             {
                 v.GetProperty("name").GetString()!,
                 new SignedManifest(Get("version"), Get("path"), Get("sha256"),
                     Get("schemaVersion"), Get("keyId"), Get("generatedAt"), Get("expiresAt"),
-                    v.TryGetProperty("signatureB64", out var s) ? s.GetString() : null),
+                    v.TryGetProperty("signatureB64", out var s) ? s.GetString() : null,
+                    GetOrNull("minLuaToolsVersion"), GetOrNull("minBstVersion")),
                 Convert.FromBase64String(v.GetProperty("publicKeyB64").GetString()!),
                 v.GetProperty("expected").GetString()!,
             };

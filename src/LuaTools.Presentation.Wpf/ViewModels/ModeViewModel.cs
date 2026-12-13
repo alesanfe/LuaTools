@@ -424,6 +424,7 @@ public partial class ModeViewModel : ObservableObject
                 ModeStatus.NotInstalled => Resources.Strings.Mode_NotInstalled,
                 ModeStatus.UpToDate => Resources.Strings.Mode_UpToDate,
                 ModeStatus.UpdateAvailable => Resources.Strings.Mode_UpdateAvailable,
+                ModeStatus.Incompatible => Resources.Strings.Mode_Status_Incompatible,
                 _ => Resources.Strings.Mode_StatusUnavailable,
             };
 

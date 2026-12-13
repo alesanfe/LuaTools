@@ -1066,4 +1066,10 @@ Cancel - keep downloading</value></data>
     <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>Restore all launch options?</value></data>
       <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>No game has changed launch options yet.</value></data>
     <data name="Launch_RestoreAll" xml:space="preserve"><value>Restore all</value></data>
-  </root>
+    <data name="Err_ModeRequiresNewerApp" xml:space="preserve">
+    <value>This build requires a newer LuaTools. Update LuaTools first, then install the mode.</value>
+  </data>
+  <data name="Mode_Status_Incompatible" xml:space="preserve">
+    <value>Update requires newer LuaTools</value>
+  </data>
+</root>

@@ -44,6 +44,9 @@ public partial class UnlockerService
     /// </summary>
     private ModeStatus ManifestStatus(UpdateManifest manifest, string root)
     {
+        // INT-002: an update this client must not apply is not "UpdateAvailable" — offering it
+        // would dead-end the user in an install error. Incompatible is its own honest state.
+        if (!ManifestCompatibility.IsCompatibleWithThisApp(manifest)) return ModeStatus.Incompatible;
         string local = Path.Combine(root, manifest.File);
         if (!_fs.FileExists(local)) return ModeStatus.NotInstalled;
         return AssetHash.TryOfFile(local)?.Equals(manifest.Sha256, StringComparison.OrdinalIgnoreCase) switch

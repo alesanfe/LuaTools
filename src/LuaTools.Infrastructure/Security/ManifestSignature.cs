@@ -43,6 +43,12 @@ public static class ManifestSignature
         sb.Append(m.KeyId ?? "").Append('\n');
         sb.Append(m.GeneratedAt ?? "").Append('\n');
         sb.Append(m.ExpiresAt ?? "").Append('\n');
+        // INT-002 compat fields: appended only when present, in fixed key order. Because the
+        // signature commits to presence itself, an attacker cannot strip a gate (payload changes,
+        // signature invalidates) nor inject one into an old manifest. Manifests signed before
+        // this feature have neither key, so their payload is byte-identical to the legacy format.
+        if (m.MinLuaToolsVersion is not null) sb.Append(m.MinLuaToolsVersion).Append('\n');
+        if (m.MinBstVersion is not null) sb.Append(m.MinBstVersion).Append('\n');
         return Encoding.UTF8.GetBytes(sb.ToString());
     }
 

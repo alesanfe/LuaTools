@@ -13,5 +13,7 @@ public sealed record SignedManifest(
     string? KeyId,
     string? GeneratedAt,
     string? ExpiresAt,
-    string? Signature);
+    string? Signature,
+    string? MinLuaToolsVersion = null,
+    string? MinBstVersion = null);
 
