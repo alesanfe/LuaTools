@@ -34,43 +34,75 @@ public partial class UnlockerService
         if (resolveFail is not null) return resolveFail;
 
         string staging = Path.Combine(Path.GetTempPath(), "LuaToolsGui", "mode", Guid.NewGuid().ToString("N"));
+
+        // DEBT-004: journal every mutation step before it happens — a kill mid-install must
+        // leave a truthful record of intent and progress, or recovery is guesswork.
+        Operations.OperationJournal? journal = JournalStore?.Begin(
+            "install-mode", mode.ToString(),
+            new[] { "stage", "backup", "copy-to-root", "activate" }, _clock);
         try
         {
             _fs.CreateDirectory(staging);
 
             // 1. Stage + verify into temp.
             var stagedOutcome = await StageZipAsync(manifest, release, def, staging, progress, ct).ConfigureAwait(false);
-            if (stagedOutcome.Failure is { } stageFail) return stageFail;
+            if (stagedOutcome.Failure is { } stageFail)
+            {
+                journal?.StepFailed("stage");
+                journal?.Fail(stageFail.Error ?? "stage failed");
+                return stageFail;
+            }
+            journal?.StepDone("stage");
             Dictionary<string, string> staged = stagedOutcome.Staged!; // filename → staged path
             string? zipDigest = stagedOutcome.ZipDigest;
 
             // 2. One-time pre-install backup of whatever the Steam root already has (PR49): the
             // snapshot preserves the oldest observed state forever, so a later revert-to-vanilla
             // can restore byte-for-byte. Best-effort — a failed backup never blocks the install.
-            try { Backup.BackupIfNeeded(); } catch { /* safety net, not a gate */ }
-
-            // 3. Copy verified files into the Steam root (overwrite). Locked files → Failed (Steam running).
-            var failed = CopyStagedFilesToRoot(def, staged, root);
-
-            // 4. This mode is now the active one. (No cleanup of other modes' files. Just overwrite.)
-            ActivateInstalledMode(mode, root, zipDigest, version);
-
-            return failed.Count > 0
-                ? new ModeInstallResult(false, _strings.Format(StringKey.Err_WriteFailedCount, failed.Count), failed)
-                : ModeInstallResult.Ok();
+            return PlaceVerifiedFiles(def, mode, staged, root, zipDigest, version, journal);
         }
         catch (OperationCanceledException)
         {
+            journal?.Fail("cancelled");
             return ModeInstallResult.Fail(_strings.Get(StringKey.Err_Cancelled));
         }
         catch (Exception ex)
         {
+            journal?.Fail(ex.Message);
             return ModeInstallResult.Fail(ex.Message);
         }
         finally
         {
             try { _fs.DeleteDirectory(staging, recursive: true); } catch { /* best effort */ }
         }
+    }
+
+    /// <summary>Install steps 2-4: backup, copy verified files into the Steam root, activate.
+    /// Extracted so the journaled install method stays under the analyzer's length cap — the
+    /// journal marks live here with the mutations they describe.</summary>
+    private ModeInstallResult PlaceVerifiedFiles(ModeDefinition def, UnlockerMode mode,
+        Dictionary<string, string> staged, string root, string? zipDigest, string? version,
+        Operations.OperationJournal? journal)
+    {
+        // 2. One-time pre-install backup (PR49). Best-effort — never blocks the install.
+        try { Backup.BackupIfNeeded(); } catch { /* safety net, not a gate */ }
+        journal?.StepDone("backup");
+
+        // 3. Copy verified files into the Steam root (overwrite). Locked files → Failed (Steam running).
+        var failed = CopyStagedFilesToRoot(def, staged, root);
+        if (failed.Count > 0) journal?.StepFailed("copy-to-root"); else journal?.StepDone("copy-to-root");
+
+        // 4. This mode is now the active one.
+        ActivateInstalledMode(mode, root, zipDigest, version);
+        journal?.StepDone("activate");
+
+        if (failed.Count > 0)
+        {
+            journal?.Fail(_strings.Format(StringKey.Err_WriteFailedCount, failed.Count));
+            return new ModeInstallResult(false, _strings.Format(StringKey.Err_WriteFailedCount, failed.Count), failed);
+        }
+        journal?.Complete();
+        return ModeInstallResult.Ok();
     }
 
     /// <summary>

@@ -21,7 +21,11 @@ public partial class UnlockerService(SteamService steam, SettingsService setting
 {
     private readonly ToolVersionPins _pins = pins ?? ToolVersionPins.Empty;
     private readonly IPlatformPaths? _paths = paths;
-    private static readonly JsonSerializerOptions JsonOpts = new() { PropertyNameCaseInsensitive = true };
+
+    /// <summary>DEBT-004 operation journal — null only when no platform paths are injected
+    /// (legacy tests), in which case operations run unjournaled exactly as before.</summary>
+    internal Operations.OperationJournalStore? JournalStore { get; } =
+        paths is not null ? new Operations.OperationJournalStore(System.IO.Path.Combine(paths.DataDir, "journal")) : null;    private static readonly JsonSerializerOptions JsonOpts = new() { PropertyNameCaseInsensitive = true };
 
     // S6444: config files are user-controlled input — bound every match so a hostile toml can't ReDoS the UI thread.
     private static readonly TimeSpan RegexTimeout = TimeSpan.FromMilliseconds(200);
