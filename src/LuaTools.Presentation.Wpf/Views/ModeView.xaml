@@ -179,6 +179,32 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
 
+                <!-- Revert to vanilla Steam (PR49): clean exit ramp at the bottom of the page. -->
+                <Border Margin="0,18,0,0" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock
+                            Style="{StaticResource CardTitle}"
+                            Text="{x:Static res:Strings.Mode_Revert_Title}" />
+                        <TextBlock
+                            Margin="0,6,0,0"
+                            Style="{StaticResource MutedBodyText}"
+                            Text="{x:Static res:Strings.Mode_Revert_Desc}"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Margin="0,8,0,0"
+                            Style="{StaticResource MutedBodyText}"
+                            Text="{Binding RevertBackupInfo}"
+                            TextWrapping="Wrap" />
+                        <ui:Button
+                            Margin="0,12,0,0"
+                            HorizontalAlignment="Left"
+                            Command="{Binding RevertToVanillaCommand}"
+                            Content="{x:Static res:Strings.Mode_Revert_Button}"
+                            Icon="{ui:SymbolIcon ArrowUndo24}"
+                            IsEnabled="{Binding NotBusy}" />
+                    </StackPanel>
+                </Border>
+
             </StackPanel>
         </ScrollViewer>
 
@@ -408,6 +434,55 @@
                             Command="{Binding ConfirmInstallCommand}"
                             Content="{x:Static res:Strings.Mode_CloseSteamContinue}"
                             Icon="{ui:SymbolIcon Power24}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Revert confirmation overlay (PR49): destructive, so explicit confirm + opt-in cleanups. -->
+        <Grid
+            Grid.Row="0"
+            Grid.RowSpan="2"
+            Background="{StaticResource BlackTint99Brush}"
+            Visibility="{Binding IsConfirmingRevert, Converter={StaticResource BoolToVis}}">
+            <Border
+                MaxWidth="460"
+                Margin="8"
+                Padding="20"
+                Style="{StaticResource ModalCard}">
+                <StackPanel>
+                    <TextBlock
+                        Style="{StaticResource ConfirmTitle}"
+                        Text="{x:Static res:Strings.Mode_Revert_Confirm_Title}"
+                        TextWrapping="Wrap"/>
+                    <TextBlock
+                        Margin="0,8,0,0"
+                        Style="{StaticResource MutedBodyText}"
+                        Text="{x:Static res:Strings.Mode_Revert_Confirm_Body}"
+                        TextWrapping="Wrap" />
+                    <CheckBox
+                        Margin="0,12,0,0"
+                        AutomationProperties.Name="{x:Static res:Strings.Mode_Revert_CleanLuas}"
+                        Content="{x:Static res:Strings.Mode_Revert_CleanLuas}"
+                        IsChecked="{Binding RevertCleanLuas}" />
+                    <CheckBox
+                        Margin="0,8,0,0"
+                        AutomationProperties.Name="{x:Static res:Strings.Mode_Revert_CleanManifests}"
+                        Content="{x:Static res:Strings.Mode_Revert_CleanManifests}"
+                        IsChecked="{Binding RevertCleanManifests}" />
+                    <StackPanel
+                        Margin="0,16,0,0"
+                        HorizontalAlignment="Right"
+                        Orientation="Horizontal">
+                        <ui:Button
+                            Margin="0,0,8,0"
+                            Command="{Binding CancelRevertCommand}"
+                            Content="{x:Static res:Strings.Mode_Cancel}" />
+                        <ui:Button
+                            Appearance="Primary"
+                            Command="{Binding ConfirmRevertCommand}"
+                            Content="{x:Static res:Strings.Mode_Revert_Confirm}"
+                            Icon="{ui:SymbolIcon ArrowUndo24}" />
                     </StackPanel>
                 </StackPanel>
             </Border>

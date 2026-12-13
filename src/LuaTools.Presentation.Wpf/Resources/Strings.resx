@@ -491,6 +491,19 @@ This deletes the .lua files from Steam\config\stplug-in.</value></data>
   <data name="Fixes_Toast_GameNotFound" xml:space="preserve"><value>Game not found</value></data>
   <data name="Fixes_Toast_GameNotFound_Body" xml:space="preserve"><value>Install {0} in Steam first, then apply the fix.</value></data>
   <data name="Fixes_Toast_Installed" xml:space="preserve"><value>Install repaired</value></data>
+  <data name="Mode_Revert_Title" xml:space="preserve"><value>Revert to vanilla Steam</value></data>
+  <data name="Mode_Revert_Desc" xml:space="preserve"><value>Undo the mode install completely: restore the backed-up files (or delete the mode-placed ones when there's no backup) and leave Steam as it was before LuaTools.</value></data>
+  <data name="Mode_Revert_BackupInfo" xml:space="preserve"><value>Backup from {0} ({1} file(s)) — those files will be restored byte-for-byte.</value></data>
+  <data name="Mode_Revert_NoBackupInfo" xml:space="preserve"><value>No backup found — the mode-placed files will be deleted, which reverts Steam all the same.</value></data>
+  <data name="Mode_Revert_Button" xml:space="preserve"><value>Revert to vanilla Steam…</value></data>
+  <data name="Mode_Revert_Confirm_Title" xml:space="preserve"><value>Revert to vanilla Steam?</value></data>
+  <data name="Mode_Revert_Confirm_Body" xml:space="preserve"><value>Steam closes first and restarts only if it was running. This can't be undone — a later install starts fresh.</value></data>
+  <data name="Mode_Revert_CleanLuas" xml:space="preserve"><value>Also delete game luas (config\stplug-in\*.lua)</value></data>
+  <data name="Mode_Revert_CleanManifests" xml:space="preserve"><value>Also delete pinned manifests (config\depotcache\*.manifest)</value></data>
+  <data name="Mode_Revert_Confirm" xml:space="preserve"><value>Revert</value></data>
+  <data name="Mode_Revert_Toast_Title" xml:space="preserve"><value>Revert to vanilla Steam</value></data>
+  <data name="Mode_Revert_Toast_Ok" xml:space="preserve"><value>Done — restored {0} file(s), removed {1}. Steam is back to its pre-LuaTools state.</value></data>
+  <data name="Mode_Revert_Toast_Partial" xml:space="preserve"><value>{0} file(s) couldn't be reverted: {1}. Close Steam and try again.</value></data>
   <data name="Fixes_Toast_Installed_Body" xml:space="preserve"><value>Steam could not find {0} where it expected it. It points at your existing folder now, so nothing gets downloaded again.</value></data>
   <data name="Fixes_Toast_PartiallyApplied" xml:space="preserve"><value>Fix partially applied</value></data>
   <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>{0} file(s) couldn't be written. Close the game and try again.</value></data>

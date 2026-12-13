@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -515,4 +516,64 @@ public partial class ModeViewModel : ObservableObject
             IsProgressIndeterminate = false;
         }
     }
+    // ── Revert to vanilla Steam (PR49+#48) ───────────────────────────
+    // Single toast owner for the whole flow (PR48 pattern): only ConfirmRevertAsync emits
+    // revert feedback, so the user never sees doubled or contradictory toasts.
+
+    [ObservableProperty] private bool _isConfirmingRevert;
+    [ObservableProperty] private bool _revertCleanLuas;
+    [ObservableProperty] private bool _revertCleanManifests;
+
+    /// <summary>Status line for the revert card: which path applies (backup restore vs payload
+    /// deletion) and what the backup covers. Refreshed on page load.</summary>
+    public string RevertBackupInfo
+    {
+        get
+        {
+            var info = _unlocker.Backup.GetInfo();
+            return info.HasBackup
+                ? string.Format(CultureInfo.CurrentCulture, Resources.Strings.Mode_Revert_BackupInfo,
+                    info.CreatedAtUtc!.Value.LocalDateTime.ToString("g", CultureInfo.CurrentCulture), info.FileCount)
+                : Resources.Strings.Mode_Revert_NoBackupInfo;
+        }
+    }
+
+    [RelayCommand]
+    private void RevertToVanilla() => IsConfirmingRevert = true;
+
+    [RelayCommand]
+    private void CancelRevert() => IsConfirmingRevert = false;
+
+    [RelayCommand]
+    private async Task ConfirmRevertAsync()
+    {
+        IsConfirmingRevert = false;
+        if (IsBusy) return;
+        IsBusy = true;
+        try
+        {
+            bool cleanLuas = RevertCleanLuas, cleanManifests = RevertCleanManifests;
+            var result = await Task.Run(() => _unlocker.RevertToVanilla(cleanLuas, cleanManifests));
+            if (result.Success)
+            {
+                _toast.Show(Resources.Strings.Mode_Revert_Toast_Title,
+                    string.Format(CultureInfo.CurrentCulture, Resources.Strings.Mode_Revert_Toast_Ok,
+                        result.RestoredFiles.Count, result.RemovedFiles.Count));
+            }
+            else
+            {
+                var bad = result.FailedFiles.Concat(result.HashMismatchFiles).ToList();
+                _toast.ShowError(Resources.Strings.Mode_Revert_Toast_Title,
+                    string.Format(CultureInfo.CurrentCulture, Resources.Strings.Mode_Revert_Toast_Partial,
+                        bad.Count, string.Join(", ", bad)));
+            }
+            await LoadAsync();
+            OnPropertyChanged(nameof(RevertBackupInfo));
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
 }
+

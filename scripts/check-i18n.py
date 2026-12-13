@@ -34,6 +34,19 @@ PLACEHOLDER_RE = re.compile(r'\{(\d+)\}')
 PENDING_TRANSLATION: set[str] = {
     "Fixes_Toast_Installed",
     "Fixes_Toast_Installed_Body",
+    "Mode_Revert_Title",
+    "Mode_Revert_Desc",
+    "Mode_Revert_BackupInfo",
+    "Mode_Revert_NoBackupInfo",
+    "Mode_Revert_Button",
+    "Mode_Revert_Confirm_Title",
+    "Mode_Revert_Confirm_Body",
+    "Mode_Revert_CleanLuas",
+    "Mode_Revert_CleanManifests",
+    "Mode_Revert_Confirm",
+    "Mode_Revert_Toast_Title",
+    "Mode_Revert_Toast_Ok",
+    "Mode_Revert_Toast_Partial",
 }
 
 # Add a key here ONLY while its feature's UI is still moving, and clear it again

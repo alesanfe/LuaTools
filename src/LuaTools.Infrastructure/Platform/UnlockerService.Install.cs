@@ -44,10 +44,15 @@ public partial class UnlockerService
             Dictionary<string, string> staged = stagedOutcome.Staged!; // filename → staged path
             string? zipDigest = stagedOutcome.ZipDigest;
 
-            // 2. Copy verified files into the Steam root (overwrite). Locked files → Failed (Steam running).
+            // 2. One-time pre-install backup of whatever the Steam root already has (PR49): the
+            // snapshot preserves the oldest observed state forever, so a later revert-to-vanilla
+            // can restore byte-for-byte. Best-effort — a failed backup never blocks the install.
+            try { Backup.BackupIfNeeded(); } catch { /* safety net, not a gate */ }
+
+            // 3. Copy verified files into the Steam root (overwrite). Locked files → Failed (Steam running).
             var failed = CopyStagedFilesToRoot(def, staged, root);
 
-            // 3. This mode is now the active one. (No cleanup of other modes' files. Just overwrite.)
+            // 4. This mode is now the active one. (No cleanup of other modes' files. Just overwrite.)
             ActivateInstalledMode(mode, root, zipDigest, version);
 
             return failed.Count > 0

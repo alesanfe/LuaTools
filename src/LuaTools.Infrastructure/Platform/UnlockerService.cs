@@ -17,9 +17,10 @@ namespace LuaTools.Infrastructure.Platform;
 /// </summary>
 public partial class UnlockerService(SteamService steam, SettingsService settings, CacheService cache, GithubProxy gh,
     IClock? clock = null, IFileSystem? fs = null, IAppStrings? strings = null,
-    ToolVersionPins? pins = null)
+    ToolVersionPins? pins = null, IPlatformPaths? paths = null)
 {
     private readonly ToolVersionPins _pins = pins ?? ToolVersionPins.Empty;
+    private readonly IPlatformPaths? _paths = paths;
     private static readonly JsonSerializerOptions JsonOpts = new() { PropertyNameCaseInsensitive = true };
 
     // S6444: config files are user-controlled input — bound every match so a hostile toml can't ReDoS the UI thread.
