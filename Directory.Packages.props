@@ -22,6 +22,8 @@
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.35.0.4138" />
     <PackageVersion Include="SteamKit2" Version="3.3.1" />
     <PackageVersion Include="System.Security.Cryptography.ProtectedData" Version="10.0.9" />
+    <!-- direct pin over the transitive 10.0.9: GHSA-jhxf-6qff-p2jg / GHSA-mr7c-36pq-2g89 (High). Drop once every consumer chain is past 10.0.16. -->
+    <PackageVersion Include="System.Text.Json" Version="10.0.16" />
     <PackageVersion Include="Velopack" Version="1.2.0" />
     <PackageVersion Include="VirtualizingWrapPanel" Version="2.5.1" />
     <PackageVersion Include="protobuf-net.core" Version="3.4.40" />

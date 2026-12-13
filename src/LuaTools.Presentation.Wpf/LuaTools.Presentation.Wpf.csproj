@@ -93,6 +93,8 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
     <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <!-- direct pin over transitive 10.0.9 — GHSA-jhxf-6qff-p2jg / GHSA-mr7c-36pq-2g89 -->
+    <PackageReference Include="System.Text.Json" />
     <PackageReference Include="Microsoft.VisualStudio.Threading.Analyzers">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
