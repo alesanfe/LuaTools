@@ -131,17 +131,14 @@
   <data name="Lang_Changed_Restart" xml:space="preserve"><value>Khởi động lại ngay</value></data>
   <data name="Home_Welcome" xml:space="preserve"><value>Chào mừng đến với LuaTools</value></data>
   <data name="Home_LuasOnBoard" xml:space="preserve"><value>Lua đã có</value></data>
-  <data name="Home_PluginStatus" xml:space="preserve"><value>Trạng thái plugin</value></data>
   <data name="Home_RecentlyAdded" xml:space="preserve"><value>Mới thêm gần đây</value></data>
   <data name="Home_ViewDetails" xml:space="preserve"><value>Xem chi tiết</value></data>
-  <data name="Home_CheckingSteam" xml:space="preserve"><value>Đang kiểm tra Steam…</value></data>
   <data name="Home_SteamDetected" xml:space="preserve"><value>Đã phát hiện Steam · {0}</value></data>
   <data name="Home_SteamNotFound" xml:space="preserve"><value>Không tìm thấy Steam — đặt vị trí của nó trong Cài đặt.</value></data>
   <data name="Home_BrowsingAsGuest" xml:space="preserve"><value>Đang duyệt với tư cách khách</value></data>
   <data name="Home_SignedIn" xml:space="preserve"><value>Đã đăng nhập</value></data>
   <data name="Home_SignedInAs" xml:space="preserve"><value>Đã đăng nhập với tên {0}</value></data>
   <data name="Home_NoModeSelected" xml:space="preserve"><value>Chưa chọn chế độ</value></data>
-  <data name="Home_ModeIs" xml:space="preserve"><value>Chế độ · {0}</value></data>
   <data name="Mode_Title" xml:space="preserve"><value>Chế độ</value></data>
   <data name="Mode_Subtitle" xml:space="preserve"><value>Chuyển đổi backend dùng để mở khóa các trò chơi được thêm bằng LuaTools — chỉ một cái hoạt động tại một thời điểm.</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Kiểm tra cập nhật</value></data>
@@ -675,8 +672,6 @@ Hủy - tiếp tục tải</value></data>
   <data name="Settings_Cache_Cleared" xml:space="preserve"><value>Đã xóa</value></data>
   <data name="Settings_Cache_Notes" xml:space="preserve"><value>Bộ nhớ đệm được xây dựng lại theo yêu cầu. Lua vault bị loại trừ — nó chứa các phiên bản đã lưu của bạn chứ không phải bộ đệm.</value></data>
   <data name="Home_ViewAll" xml:space="preserve"><value>Xem tất cả</value></data>
-  <data name="Home_DownloadsFailed" xml:space="preserve"><value>{0} (các) lần tải xuống không thành công — nhấn để xem lại</value></data>
-  <data name="Home_DownloadsActive" xml:space="preserve"><value>Đang tiến hành {0} lượt tải xuống</value></data>
   <data name="Home_UpdatedAt" xml:space="preserve"><value>Đã cập nhật {0}</value></data>
   <data name="Mode_Recommended_Tip" xml:space="preserve"><value>Cân bằng tốt nhất về độ ổn định và tính năng cho hầu hết các thiết lập</value></data>
   <data name="Mode_Cmp_Bst" xml:space="preserve"><value>Kênh ổn định · CloudRedirect · Tự động cập nhật</value></data>
@@ -1013,4 +1008,148 @@ Hủy - tiếp tục tải</value></data>
     <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>Khôi phục tất cả tùy chọn khởi chạy?</value></data>
       <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>Chưa có game nào bị thay đổi tùy chọn khởi chạy.</value></data>
     <data name="Launch_RestoreAll" xml:space="preserve"><value>Khôi phục tất cả</value></data>
-  </root>
+    <data name="Fixes_Toast_Installed" xml:space="preserve"><value>Cài đặt đã sửa chữa</value></data>
+  <data name="Add_Fix_Available" xml:space="preserve"><value>Trò chơi này có sẵn {0} bản sửa lỗi.</value></data>
+  <data name="Add_Fix_Available_Tags" xml:space="preserve"><value>Trò chơi này có sẵn {0} bản sửa lỗi: {1}.</value></data>
+  <data name="Add_Fix_Open" xml:space="preserve"><value>Xem các bản sửa lỗi</value></data>
+  <data name="Mode_Revert_Title" xml:space="preserve"><value>Hoàn nguyên về vani Steam</value></data>
+  <data name="Mode_Revert_Desc" xml:space="preserve"><value>Hoàn tác hoàn toàn cài đặt chế độ: khôi phục các tệp đã sao lưu (hoặc xóa các tệp được đặt trong chế độ khi không có bản sao lưu) và để Steam như trước LuaTools.</value></data>
+  <data name="Mode_Revert_BackupInfo" xml:space="preserve"><value>Sao lưu từ {0} ({1} tệp) — những tệp đó sẽ được khôi phục theo từng byte.</value></data>
+  <data name="Mode_Revert_NoBackupInfo" xml:space="preserve"><value>Không tìm thấy bản sao lưu nào - các tệp được đặt ở chế độ sẽ bị xóa, điều này sẽ hoàn nguyên về Steam.</value></data>
+  <data name="Mode_Revert_Button" xml:space="preserve"><value>Hoàn nguyên về vani Steam…</value></data>
+  <data name="Mode_Revert_Confirm_Title" xml:space="preserve"><value>Hoàn nguyên về vani Steam?</value></data>
+  <data name="Mode_Revert_Confirm_Body" xml:space="preserve"><value>Steam đóng trước và chỉ khởi động lại nếu nó đang chạy. Không thể hoàn tác thao tác này — quá trình cài đặt sau này sẽ bắt đầu mới.</value></data>
+  <data name="Mode_Revert_CleanLuas" xml:space="preserve"><value>Đồng thời xóa luas trò chơi (config\stplug-in\*.lua)</value></data>
+  <data name="Mode_Revert_CleanManifests" xml:space="preserve"><value>Đồng thời xóa các bảng kê khai được ghim (config\depotcache\*.manifest)</value></data>
+  <data name="Mode_Revert_Confirm" xml:space="preserve"><value>Hoàn nguyên</value></data>
+  <data name="Mode_Revert_Toast_Title" xml:space="preserve"><value>Hoàn nguyên về vani Steam</value></data>
+  <data name="Mode_Revert_Toast_Ok" xml:space="preserve"><value>Xong — đã khôi phục {0} tệp, đã xóa {1}. Steam đã trở lại trạng thái trước LuaTools.</value></data>
+  <data name="Mode_Revert_Toast_Partial" xml:space="preserve"><value>Không thể hoàn nguyên (các) tệp {0}: {1}. Đóng Steam và thử lại.</value></data>
+  <data name="Fixes_Toast_Installed_Body" xml:space="preserve"><value>Steam không thể tìm thấy {0} ở nơi mong đợi. Bây giờ nó trỏ vào thư mục hiện có của bạn nên không có gì được tải xuống lại.</value></data>
+  <data name="Err_ModeRequiresNewerApp" xml:space="preserve"><value>Bản dựng này yêu cầu LuaTools mới hơn. Cập nhật LuaTools trước, sau đó cài đặt chế độ.</value></data>
+  <data name="Mode_Status_Incompatible" xml:space="preserve"><value>Bản cập nhật yêu cầu LuaTools mới hơn</value></data>
+  <data name="Recovery_Title" xml:space="preserve"><value>Khôi phục hoạt động bị gián đoạn</value></data>
+  <data name="Recovery_Startup_Body" xml:space="preserve"><value>{0} thao tác bị gián đoạn khi LuaTools đóng lần cuối. Xem lại quá trình khôi phục trước khi thay đổi lại chế độ.</value></data>
+  <data name="Recovery_Banner_Body" xml:space="preserve"><value>{0} (các) hoạt động bị gián đoạn cần khôi phục. Các tập tin chế độ của Steam có thể nằm giữa các trạng thái.</value></data>
+  <data name="Recovery_Review" xml:space="preserve"><value>Xem lại quá trình khôi phục</value></data>
+  <data name="Recovery_Body" xml:space="preserve"><value>LuaTools đã bị đóng trước khi thao tác này kết thúc. Sử dụng nhật ký bên dưới để chọn hành động khôi phục có sẵn. "Không phải bây giờ" khiến quá trình khôi phục đang chờ xử lý.</value></data>
+  <data name="Recovery_Details" xml:space="preserve"><value>Đã bắt đầu {0}. Đã hoàn thành {1}/{2} bước ({3} không thành công). Bước tiếp theo: {4}.</value></data>
+  <data name="Recovery_NoPendingStep" xml:space="preserve"><value>sổ sách kế toán cuối cùng</value></data>
+  <data name="Recovery_Kind_InstallMode" xml:space="preserve"><value>Chế độ cài đặt {0}</value></data>
+  <data name="Recovery_Kind_RevertVanilla" xml:space="preserve"><value>Hoàn nguyên về vani Steam</value></data>
+  <data name="Recovery_Kind_Unknown" xml:space="preserve"><value>Hoạt động {0}</value></data>
+  <data name="Recovery_Kind_ApplyFix" xml:space="preserve"><value>Áp dụng bản sửa lỗi {0}</value></data>
+  <data name="Recovery_Kind_RevertFix" xml:space="preserve"><value>Hoàn nguyên bản sửa lỗi {0}</value></data>
+  <data name="Recovery_Kind_RepairInstall" xml:space="preserve"><value>Sửa chữa trạng thái cài đặt cho ứng dụng {0}</value></data>
+  <data name="Recovery_Repair_Ok" xml:space="preserve"><value>Quá trình sửa chữa trạng thái cài đặt đã hoàn tất cho ứng dụng {0}.</value></data>
+  <data name="Recovery_Repair_Failed" xml:space="preserve"><value>Việc sửa chữa trạng thái cài đặt không thể hoàn tất ({0}).</value></data>
+  <data name="Recovery_Resume" xml:space="preserve"><value>Tiếp tục hoạt động</value></data>
+  <data name="Recovery_Revert" xml:space="preserve"><value>Hoàn nguyên về vani</value></data>
+  <data name="Recovery_Later" xml:space="preserve"><value>Không phải bây giờ</value></data>
+  <data name="Home_Overall_Healthy" xml:space="preserve"><value>Tất cả các hệ thống hoạt động</value></data>
+  <data name="Home_Overall_Attention" xml:space="preserve"><value>{0} (các) lĩnh vực cần chú ý</value></data>
+  <data name="Home_Overall_Unknown" xml:space="preserve"><value>Tình trạng sức khỏe không rõ</value></data>
+  <data name="Home_RefreshHealth" xml:space="preserve"><value>Làm mới</value></data>
+  <data name="Home_NextAction_Title" xml:space="preserve"><value>Hành động được đề xuất tiếp theo</value></data>
+  <data name="Home_NextAction_Open" xml:space="preserve"><value>Mở</value></data>
+  <data name="Home_OpenNotifications" xml:space="preserve"><value>Mở thông báo</value></data>
+  <data name="Home_Section_Subsystems" xml:space="preserve"><value>Tình trạng hệ thống con</value></data>
+  <data name="Home_Section_Operations" xml:space="preserve"><value>Hoạt động đang diễn ra</value></data>
+  <data name="Home_Section_Errors" xml:space="preserve"><value>Lỗi gần đây</value></data>
+  <data name="Home_Section_Updates" xml:space="preserve"><value>Cập nhật</value></data>
+  <data name="Home_NoOperations" xml:space="preserve"><value>Không có hoạt động nào đang diễn ra</value></data>
+  <data name="Home_NoErrors" xml:space="preserve"><value>Không có lỗi gần đây</value></data>
+  <data name="Home_Operation_Progress" xml:space="preserve"><value>{0:0}% hoàn thành</value></data>
+  <data name="Home_Operation_Started" xml:space="preserve"><value>Đã bắt đầu {0}</value></data>
+  <data name="Home_Operation_Interrupted" xml:space="preserve"><value>Bị gián đoạn</value></data>
+  <data name="Home_Operation_Running" xml:space="preserve"><value>Đang tiến hành</value></data>
+  <data name="Home_OpKind_Download" xml:space="preserve"><value>Tải xuống</value></data>
+  <data name="Home_OpKind_InstallMode" xml:space="preserve"><value>Cài đặt chế độ mở khóa</value></data>
+  <data name="Home_OpKind_RevertVanilla" xml:space="preserve"><value>Hoàn nguyên về vani Steam</value></data>
+  <data name="Home_OpKind_ApplyFix" xml:space="preserve"><value>Áp dụng sửa lỗi</value></data>
+  <data name="Home_OpKind_RevertFix" xml:space="preserve"><value>Hoàn nguyên sửa lỗi</value></data>
+  <data name="Home_OpKind_RepairInstall" xml:space="preserve"><value>Sửa chữa trạng thái cài đặt</value></data>
+  <data name="Home_OpKind_Operation" xml:space="preserve"><value>hoạt động</value></data>
+  <data name="Home_ErrorSource_Download" xml:space="preserve"><value>Tải xuống</value></data>
+  <data name="Home_ErrorSource_Notification" xml:space="preserve"><value>Thông báo</value></data>
+  <data name="Home_Subsystem_Steam" xml:space="preserve"><value>Steam</value></data>
+  <data name="Home_Subsystem_Network" xml:space="preserve"><value>Mạng</value></data>
+  <data name="Home_Subsystem_Account" xml:space="preserve"><value>Tài khoản</value></data>
+  <data name="Home_Subsystem_UnlockerMode" xml:space="preserve"><value>Chế độ mở khóa</value></data>
+  <data name="Home_Subsystem_Plugin" xml:space="preserve"><value>Trình cắm</value></data>
+  <data name="Home_Subsystem_Downloads" xml:space="preserve"><value>Tải xuống</value></data>
+  <data name="Home_Subsystem_Operations" xml:space="preserve"><value>Hoạt động</value></data>
+  <data name="Home_Subsystem_DataStores" xml:space="preserve"><value>Kho dữ liệu</value></data>
+  <data name="Home_Subsystem_Updates" xml:space="preserve"><value>Cập nhật</value></data>
+  <data name="Home_State_NetworkOnline" xml:space="preserve"><value>trực tuyến</value></data>
+  <data name="Home_State_NetworkBackendUnavailable" xml:space="preserve"><value>Phần phụ trợ LuaTools không thể truy cập được</value></data>
+  <data name="Home_State_NetworkOffline" xml:space="preserve"><value>Ngoại tuyến</value></data>
+  <data name="Home_State_NetworkUnknown" xml:space="preserve"><value>Mạng chưa được kiểm tra</value></data>
+  <data name="Home_State_ModeUpToDate" xml:space="preserve"><value>{0} đã cập nhật</value></data>
+  <data name="Home_State_ModeUpdateAvailable" xml:space="preserve"><value>Đã có bản cập nhật {0} · {1}</value></data>
+  <data name="Home_State_ModeNotInstalled" xml:space="preserve"><value>{0} không được cài đặt đúng cách</value></data>
+  <data name="Home_State_ModeIncompatible" xml:space="preserve"><value>{0} yêu cầu phiên bản LuaTools mới hơn</value></data>
+  <data name="Home_State_ModeCustom" xml:space="preserve"><value>{0} do người dùng quản lý</value></data>
+  <data name="Home_State_ModeUnknown" xml:space="preserve"><value>{0} trạng thái không xác định</value></data>
+  <data name="Home_State_PluginInstalled" xml:space="preserve"><value>Đã cài đặt plugin · {0}</value></data>
+  <data name="Home_State_PluginUpdateAvailable" xml:space="preserve"><value>Đã có bản cập nhật plugin · {0}</value></data>
+  <data name="Home_State_PluginNotInstalled" xml:space="preserve"><value>Plugin chưa được cài đặt</value></data>
+  <data name="Home_State_PluginPartial" xml:space="preserve"><value>Cài đặt plugin chưa hoàn tất</value></data>
+  <data name="Home_State_PluginPortBusy" xml:space="preserve"><value>Đã cài đặt plugin · Cổng CDP bận</value></data>
+  <data name="Home_State_PluginOffline" xml:space="preserve"><value>Đã cài đặt plugin · kiểm tra cập nhật ngoại tuyến</value></data>
+  <data name="Home_State_PluginUnknown" xml:space="preserve"><value>Trạng thái plugin không xác định</value></data>
+  <data name="Home_State_DownloadsIdle" xml:space="preserve"><value>Không có tải xuống hoạt động</value></data>
+  <data name="Home_State_DownloadsActive" xml:space="preserve"><value>Đang tiến hành {0} lượt tải xuống</value></data>
+  <data name="Home_State_DownloadsActionRequired" xml:space="preserve"><value>{0} (các) lượt tải xuống cần chú ý</value></data>
+  <data name="Home_State_DownloadsFailedRecently" xml:space="preserve"><value>{0} lần tải xuống gần đây không thành công</value></data>
+  <data name="Home_State_OperationsIdle" xml:space="preserve"><value>Không có hoạt động bị gián đoạn</value></data>
+  <data name="Home_State_OperationsRunning" xml:space="preserve"><value>{0} hoạt động đang chạy</value></data>
+  <data name="Home_State_OperationsInterrupted" xml:space="preserve"><value>{0} hoạt động bị gián đoạn</value></data>
+  <data name="Home_State_StoresOk" xml:space="preserve"><value>Lưu trữ dữ liệu lành mạnh</value></data>
+  <data name="Home_State_StoresCorrupt" xml:space="preserve"><value>{0} (các) kho dữ liệu bị hỏng</value></data>
+  <data name="Home_State_StoresTooNew" xml:space="preserve"><value>{0} cửa hàng từ phiên bản mới hơn</value></data>
+  <data name="Home_State_StoresLegacy" xml:space="preserve"><value>{0} (các) kho dữ liệu kế thừa</value></data>
+  <data name="Home_State_UpdatesAvailable" xml:space="preserve"><value>Có sẵn (các) bản cập nhật {0}</value></data>
+  <data name="Home_State_UpdatesNone" xml:space="preserve"><value>Mọi thứ đều được cập nhật</value></data>
+  <data name="Home_State_UpdatesUnknown" xml:space="preserve"><value>Trạng thái cập nhật không xác định</value></data>
+  <data name="Home_Update_Component_App" xml:space="preserve"><value>Ứng dụng LuaTools</value></data>
+  <data name="Home_Update_Component_Plugin" xml:space="preserve"><value>Trình cắm</value></data>
+  <data name="Home_Update_Component_Mode" xml:space="preserve"><value>Chế độ mở khóa</value></data>
+  <data name="Home_Update_AppStaged" xml:space="preserve"><value>Phiên bản {0} được dàn dựng — áp dụng khi khởi động lại</value></data>
+  <data name="Home_Update_AppNotChecked" xml:space="preserve"><value>Được kiểm tra tự động khi khởi chạy</value></data>
+  <data name="Home_Update_PluginAvailable" xml:space="preserve"><value>Đã có phiên bản {0} (đã cài đặt {1})</value></data>
+  <data name="Home_Update_PluginUpToDate" xml:space="preserve"><value>Đã cập nhật · {0}</value></data>
+  <data name="Home_Update_PluginUnknown" xml:space="preserve"><value>Chưa kiểm tra</value></data>
+  <data name="Home_Update_PluginNotInstalled" xml:space="preserve"><value>Chưa được cài đặt</value></data>
+  <data name="Home_Update_ModeAvailable" xml:space="preserve"><value>Đã có phiên bản {0}</value></data>
+  <data name="Home_Update_ModeIncompatible" xml:space="preserve"><value>Bản cập nhật yêu cầu phiên bản LuaTools mới hơn</value></data>
+  <data name="Home_Update_ModeUpToDate" xml:space="preserve"><value>Cập nhật</value></data>
+  <data name="Home_Update_ModeNotInstalled" xml:space="preserve"><value>Không được cài đặt đúng cách</value></data>
+  <data name="Home_Update_ModeUnknown" xml:space="preserve"><value>Chưa kiểm tra</value></data>
+  <data name="Home_Update_ModeNone" xml:space="preserve"><value>Không có chế độ quản lý nào được chọn</value></data>
+  <data name="Home_Update_ModeCustom" xml:space="preserve"><value>Do người dùng quản lý</value></data>
+  <data name="Home_Recommendation_RecoverOperations" xml:space="preserve"><value>Khôi phục {0} hoạt động bị gián đoạn</value></data>
+  <data name="Home_Recommendation_ConfigureSteam" xml:space="preserve"><value>Cấu hình thư mục cài đặt Steam</value></data>
+  <data name="Home_Recommendation_RepairStores" xml:space="preserve"><value>Xem lại và sửa chữa {0} kho dữ liệu bị hỏng</value></data>
+  <data name="Home_Recommendation_ResolveDownloads" xml:space="preserve"><value>Giải quyết {0} lượt tải xuống đang chờ đầu vào</value></data>
+  <data name="Home_Recommendation_ReviewDownloads" xml:space="preserve"><value>Xem lại {0} (các) lần tải xuống không thành công gần đây</value></data>
+  <data name="Home_Recommendation_RestoreNetwork" xml:space="preserve"><value>Kết nối lại mạng trước khi cài đặt hoặc cập nhật</value></data>
+  <data name="Home_Recommendation_RepairMode" xml:space="preserve"><value>Sửa chữa chế độ mở khóa đã chọn</value></data>
+  <data name="Home_Recommendation_ChooseMode" xml:space="preserve"><value>Chọn chế độ mở khóa</value></data>
+  <data name="Home_Recommendation_RepairPlugin" xml:space="preserve"><value>Sửa chữa cài đặt plugin chưa hoàn chỉnh</value></data>
+  <data name="Home_Recommendation_InstallPlugin" xml:space="preserve"><value>Cài đặt plugin cửa hàng Steam</value></data>
+  <data name="Home_Recommendation_ReviewPluginPort" xml:space="preserve"><value>Xem lại quá trình sử dụng cổng CDP của plugin</value></data>
+  <data name="Home_Recommendation_UpdatePlugin" xml:space="preserve"><value>Cập nhật plugin cửa hàng Steam</value></data>
+  <data name="Home_Recommendation_UpdateMode" xml:space="preserve"><value>Cập nhật chế độ mở khóa đã chọn</value></data>
+  <data name="Home_Recommendation_ApplyAppUpdate" xml:space="preserve"><value>Khởi động lại LuaTools để áp dụng phiên bản {0}</value></data>
+  <data name="Home_Recommendation_WatchOperations" xml:space="preserve"><value>Giám sát {0} hoạt động đang diễn ra</value></data>
+  <data name="Home_Recommendation_BrowseAdd" xml:space="preserve"><value>Thêm trò chơi hoặc công cụ từ trang Thêm</value></data>
+  <data name="Home_Severity_Ok" xml:space="preserve"><value>khỏe mạnh</value></data>
+  <data name="Home_Severity_Info" xml:space="preserve"><value>Thông tin</value></data>
+  <data name="Home_Severity_Unknown" xml:space="preserve"><value>Không xác định</value></data>
+  <data name="Home_Severity_Warning" xml:space="preserve"><value>Cảnh báo</value></data>
+  <data name="Home_Severity_Error" xml:space="preserve"><value>Lỗi</value></data>
+  <data name="Home_Update_AppUpToDate" xml:space="preserve"><value>Cập nhật</value></data>
+  <data name="Home_Update_AppCheckFailed" xml:space="preserve"><value>Không thể kiểm tra cập nhật</value></data>
+  <data name="Home_Update_AppUnmanaged" xml:space="preserve"><value>Được quản lý bên ngoài LuaTools trong bản dựng này</value></data>
+</root>

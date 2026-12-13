@@ -565,6 +565,8 @@ public sealed partial class App : System.Windows.Application, IDisposable
         home.NavigateToMode = () => Ui.Post(window.NavigateToMode);
         home.NavigateToDownloads = filterIndex =>
             Ui.Post(() => { downloadsVm.StatusFilterIndex = filterIndex; window.NavigateToDownloads(); });
+        home.NavigateToAdd = () => Ui.Post(window.NavigateToAdd);
+        home.NavigateToNotifications = () => Ui.Post(window.NavigateToNotifications);
 
         // Onboarding finished applying its actions → refresh the Home dashboard tiles (mode + plugin status).
         _host.Services.GetRequiredService<MainViewModel>().Onboarding.RefreshHome =

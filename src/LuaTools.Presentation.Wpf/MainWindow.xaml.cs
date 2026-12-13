@@ -300,6 +300,9 @@ public sealed partial class MainWindow : Wpf.Ui.Controls.FluentWindow, LuaTools.
     /// <summary>Switch to Mode (used by Home's mode status row).</summary>
     public void NavigateToMode() => RootNavigation.Navigate(typeof(ModeView));
 
+    /// <summary>Switch to the retained notifications feed.</summary>
+    public void NavigateToNotifications() => RootNavigation.Navigate(typeof(NotificationsView));
+
     // "Restart Steam" is an action, not a page: run the command, don't leave it selected.
     private void RestartSteam_Click(object sender, RoutedEventArgs e)
     {

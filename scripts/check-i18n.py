@@ -28,48 +28,10 @@ PLACEHOLDER_RE = re.compile(r'\{(\d+)\}')
 # This list IS the handoff to the translation pass. When a feature's UI is final: translate its keys
 # across every Strings.<tag>.resx, clear them from here, and this check goes back to demanding full
 # parity. Anything left here is untranslated in all 29 languages.
-# 2026-11: set cleared — all 815 keys are translated in every locale
-# (scripts/fill-translations.py). Keep entries here only while a feature's
-# UI is still moving; the parity check tolerates exactly what is listed.
-PENDING_TRANSLATION: set[str] = {
-    "Fixes_Toast_Installed",
-    "Fixes_Toast_Installed_Body",
-    "Mode_Revert_Title",
-    "Mode_Revert_Desc",
-    "Mode_Revert_BackupInfo",
-    "Mode_Revert_NoBackupInfo",
-    "Mode_Revert_Button",
-    "Mode_Revert_Confirm_Title",
-    "Mode_Revert_Confirm_Body",
-    "Mode_Revert_CleanLuas",
-    "Mode_Revert_CleanManifests",
-    "Mode_Revert_Confirm",
-    "Mode_Revert_Toast_Title",
-    "Mode_Revert_Toast_Ok",
-    "Mode_Revert_Toast_Partial",
-    "Add_Fix_Available",
-    "Add_Fix_Available_Tags",
-    "Add_Fix_Open",    "Err_ModeRequiresNewerApp",
-    "Mode_Status_Incompatible",
-    "Recovery_Title",
-    "Recovery_Startup_Body",
-    "Recovery_Banner_Body",
-    "Recovery_Review",
-    "Recovery_Body",
-    "Recovery_Details",
-    "Recovery_NoPendingStep",
-    "Recovery_Kind_InstallMode",
-    "Recovery_Kind_RevertVanilla",
-    "Recovery_Kind_Unknown",
-    "Recovery_Kind_ApplyFix",
-    "Recovery_Kind_RevertFix",
-    "Recovery_Kind_RepairInstall",
-    "Recovery_Repair_Ok",
-    "Recovery_Repair_Failed",
-    "Recovery_Resume",
-    "Recovery_Revert",
-    "Recovery_Later",
-}
+# The set is currently empty: every key is expected to exist in every locale.
+# Keep entries here only while a feature's UI is still moving; the parity check
+# tolerates exactly what is listed.
+PENDING_TRANSLATION: set[str] = set()
 
 # Add a key here ONLY while its feature's UI is still moving, and clear it again
 # as soon as the translations land. Anything listed is English-only for every user.

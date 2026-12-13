@@ -223,20 +223,15 @@
   <!-- ── Home ── -->
   <data name="Home_Welcome" xml:space="preserve"><value>Welcome to LuaTools</value></data>
   <data name="Home_LuasOnBoard" xml:space="preserve"><value>Luas on board</value></data>
-  <data name="Home_PluginStatus" xml:space="preserve"><value>Plugin Status</value></data>
   <data name="Home_RecentlyAdded" xml:space="preserve"><value>Recently added</value></data>
   <data name="Home_ViewDetails" xml:space="preserve"><value>View details</value></data>
   <data name="Home_ViewAll" xml:space="preserve"><value>View all</value></data>
-  <data name="Home_CheckingSteam" xml:space="preserve"><value>Checking Steam…</value></data>
   <data name="Home_SteamDetected" xml:space="preserve"><value>Steam detected · {0}</value></data>
   <data name="Home_SteamNotFound" xml:space="preserve"><value>Steam not found. Set its location in Settings.</value></data>
   <data name="Home_BrowsingAsGuest" xml:space="preserve"><value>Browsing as guest</value></data>
   <data name="Home_SignedIn" xml:space="preserve"><value>Signed in</value></data>
   <data name="Home_SignedInAs" xml:space="preserve"><value>Signed in as {0}</value></data>
   <data name="Home_NoModeSelected" xml:space="preserve"><value>No mode selected</value></data>
-  <data name="Home_ModeIs" xml:space="preserve"><value>Mode · {0}</value></data>
-  <data name="Home_DownloadsFailed" xml:space="preserve"><value>{0} failed download(s) — tap to review</value></data>
-  <data name="Home_DownloadsActive" xml:space="preserve"><value>{0} download(s) in progress</value></data>
   <data name="Home_UpdatedAt" xml:space="preserve"><value>Updated {0}</value></data>
 
   <!-- ── Mode ── -->
@@ -1086,4 +1081,110 @@ Cancel - keep downloading</value></data>
   <data name="Recovery_Resume" xml:space="preserve"><value>Resume operation</value></data>
   <data name="Recovery_Revert" xml:space="preserve"><value>Revert to vanilla</value></data>
   <data name="Recovery_Later" xml:space="preserve"><value>Not now</value></data>
+  <data name="Home_Overall_Healthy" xml:space="preserve"><value>All systems operational</value></data>
+  <data name="Home_Overall_Attention" xml:space="preserve"><value>{0} area(s) need attention</value></data>
+  <data name="Home_Overall_Unknown" xml:space="preserve"><value>Health status unknown</value></data>
+  <data name="Home_RefreshHealth" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Home_NextAction_Title" xml:space="preserve"><value>Next recommended action</value></data>
+  <data name="Home_NextAction_Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Home_OpenNotifications" xml:space="preserve"><value>Open notifications</value></data>
+  <data name="Home_Section_Subsystems" xml:space="preserve"><value>Subsystem health</value></data>
+  <data name="Home_Section_Operations" xml:space="preserve"><value>Operations in progress</value></data>
+  <data name="Home_Section_Errors" xml:space="preserve"><value>Recent errors</value></data>
+  <data name="Home_Section_Updates" xml:space="preserve"><value>Updates</value></data>
+  <data name="Home_NoOperations" xml:space="preserve"><value>No operations in progress</value></data>
+  <data name="Home_NoErrors" xml:space="preserve"><value>No recent errors</value></data>
+  <data name="Home_Operation_Progress" xml:space="preserve"><value>{0:0}% complete</value></data>
+  <data name="Home_Operation_Started" xml:space="preserve"><value>Started {0}</value></data>
+  <data name="Home_Operation_Interrupted" xml:space="preserve"><value>Interrupted</value></data>
+  <data name="Home_Operation_Running" xml:space="preserve"><value>In progress</value></data>
+  <data name="Home_OpKind_Download" xml:space="preserve"><value>Download</value></data>
+  <data name="Home_OpKind_InstallMode" xml:space="preserve"><value>Install unlocker mode</value></data>
+  <data name="Home_OpKind_RevertVanilla" xml:space="preserve"><value>Revert to vanilla Steam</value></data>
+  <data name="Home_OpKind_ApplyFix" xml:space="preserve"><value>Apply fix</value></data>
+  <data name="Home_OpKind_RevertFix" xml:space="preserve"><value>Revert fix</value></data>
+  <data name="Home_OpKind_RepairInstall" xml:space="preserve"><value>Repair install state</value></data>
+  <data name="Home_OpKind_Operation" xml:space="preserve"><value>Operation</value></data>
+  <data name="Home_ErrorSource_Download" xml:space="preserve"><value>Download</value></data>
+  <data name="Home_ErrorSource_Notification" xml:space="preserve"><value>Notification</value></data>
+  <data name="Home_Subsystem_Steam" xml:space="preserve"><value>Steam</value></data>
+  <data name="Home_Subsystem_Network" xml:space="preserve"><value>Network</value></data>
+  <data name="Home_Subsystem_Account" xml:space="preserve"><value>Account</value></data>
+  <data name="Home_Subsystem_UnlockerMode" xml:space="preserve"><value>Unlocker mode</value></data>
+  <data name="Home_Subsystem_Plugin" xml:space="preserve"><value>Plugin</value></data>
+  <data name="Home_Subsystem_Downloads" xml:space="preserve"><value>Downloads</value></data>
+  <data name="Home_Subsystem_Operations" xml:space="preserve"><value>Operations</value></data>
+  <data name="Home_Subsystem_DataStores" xml:space="preserve"><value>Data stores</value></data>
+  <data name="Home_Subsystem_Updates" xml:space="preserve"><value>Updates</value></data>
+  <data name="Home_State_NetworkOnline" xml:space="preserve"><value>Online</value></data>
+  <data name="Home_State_NetworkBackendUnavailable" xml:space="preserve"><value>LuaTools backend unreachable</value></data>
+  <data name="Home_State_NetworkOffline" xml:space="preserve"><value>Offline</value></data>
+  <data name="Home_State_NetworkUnknown" xml:space="preserve"><value>Network not checked yet</value></data>
+  <data name="Home_State_ModeUpToDate" xml:space="preserve"><value>{0} up to date</value></data>
+  <data name="Home_State_ModeUpdateAvailable" xml:space="preserve"><value>{0} update available · {1}</value></data>
+  <data name="Home_State_ModeNotInstalled" xml:space="preserve"><value>{0} is not installed correctly</value></data>
+  <data name="Home_State_ModeIncompatible" xml:space="preserve"><value>{0} requires a newer LuaTools version</value></data>
+  <data name="Home_State_ModeCustom" xml:space="preserve"><value>{0} is user-managed</value></data>
+  <data name="Home_State_ModeUnknown" xml:space="preserve"><value>{0} status unknown</value></data>
+  <data name="Home_State_PluginInstalled" xml:space="preserve"><value>Plugin installed · {0}</value></data>
+  <data name="Home_State_PluginUpdateAvailable" xml:space="preserve"><value>Plugin update available · {0}</value></data>
+  <data name="Home_State_PluginNotInstalled" xml:space="preserve"><value>Plugin not installed</value></data>
+  <data name="Home_State_PluginPartial" xml:space="preserve"><value>Plugin installation is incomplete</value></data>
+  <data name="Home_State_PluginPortBusy" xml:space="preserve"><value>Plugin installed · CDP port busy</value></data>
+  <data name="Home_State_PluginOffline" xml:space="preserve"><value>Plugin installed · update check offline</value></data>
+  <data name="Home_State_PluginUnknown" xml:space="preserve"><value>Plugin status unknown</value></data>
+  <data name="Home_State_DownloadsIdle" xml:space="preserve"><value>No active downloads</value></data>
+  <data name="Home_State_DownloadsActive" xml:space="preserve"><value>{0} download(s) in progress</value></data>
+  <data name="Home_State_DownloadsActionRequired" xml:space="preserve"><value>{0} download(s) need attention</value></data>
+  <data name="Home_State_DownloadsFailedRecently" xml:space="preserve"><value>{0} download(s) failed recently</value></data>
+  <data name="Home_State_OperationsIdle" xml:space="preserve"><value>No interrupted operations</value></data>
+  <data name="Home_State_OperationsRunning" xml:space="preserve"><value>{0} operation(s) running</value></data>
+  <data name="Home_State_OperationsInterrupted" xml:space="preserve"><value>{0} interrupted operation(s)</value></data>
+  <data name="Home_State_StoresOk" xml:space="preserve"><value>Data stores healthy</value></data>
+  <data name="Home_State_StoresCorrupt" xml:space="preserve"><value>{0} corrupt data store(s)</value></data>
+  <data name="Home_State_StoresTooNew" xml:space="preserve"><value>{0} store(s) from a newer version</value></data>
+  <data name="Home_State_StoresLegacy" xml:space="preserve"><value>{0} legacy data store(s)</value></data>
+  <data name="Home_State_UpdatesAvailable" xml:space="preserve"><value>{0} update(s) available</value></data>
+  <data name="Home_State_UpdatesNone" xml:space="preserve"><value>Everything is up to date</value></data>
+  <data name="Home_State_UpdatesUnknown" xml:space="preserve"><value>Update status unknown</value></data>
+  <data name="Home_Update_Component_App" xml:space="preserve"><value>LuaTools app</value></data>
+  <data name="Home_Update_Component_Plugin" xml:space="preserve"><value>Plugin</value></data>
+  <data name="Home_Update_Component_Mode" xml:space="preserve"><value>Unlocker mode</value></data>
+  <data name="Home_Update_AppStaged" xml:space="preserve"><value>Version {0} staged — applies on restart</value></data>
+  <data name="Home_Update_AppNotChecked" xml:space="preserve"><value>Checked automatically at launch</value></data>
+  <data name="Home_Update_PluginAvailable" xml:space="preserve"><value>Version {0} available (installed {1})</value></data>
+  <data name="Home_Update_PluginUpToDate" xml:space="preserve"><value>Up to date · {0}</value></data>
+  <data name="Home_Update_PluginUnknown" xml:space="preserve"><value>Not checked yet</value></data>
+  <data name="Home_Update_PluginNotInstalled" xml:space="preserve"><value>Not installed</value></data>
+  <data name="Home_Update_ModeAvailable" xml:space="preserve"><value>Version {0} available</value></data>
+  <data name="Home_Update_ModeIncompatible" xml:space="preserve"><value>Update requires a newer LuaTools version</value></data>
+  <data name="Home_Update_ModeUpToDate" xml:space="preserve"><value>Up to date</value></data>
+  <data name="Home_Update_ModeNotInstalled" xml:space="preserve"><value>Not installed correctly</value></data>
+  <data name="Home_Update_ModeUnknown" xml:space="preserve"><value>Not checked yet</value></data>
+  <data name="Home_Update_ModeNone" xml:space="preserve"><value>No managed mode selected</value></data>
+  <data name="Home_Update_ModeCustom" xml:space="preserve"><value>User-managed</value></data>
+  <data name="Home_Recommendation_RecoverOperations" xml:space="preserve"><value>Recover {0} interrupted operation(s)</value></data>
+  <data name="Home_Recommendation_ConfigureSteam" xml:space="preserve"><value>Configure the Steam installation folder</value></data>
+  <data name="Home_Recommendation_RepairStores" xml:space="preserve"><value>Review and repair {0} corrupt data store(s)</value></data>
+  <data name="Home_Recommendation_ResolveDownloads" xml:space="preserve"><value>Resolve {0} download(s) waiting for input</value></data>
+  <data name="Home_Recommendation_ReviewDownloads" xml:space="preserve"><value>Review {0} recently failed download(s)</value></data>
+  <data name="Home_Recommendation_RestoreNetwork" xml:space="preserve"><value>Reconnect to the network before installing or updating</value></data>
+  <data name="Home_Recommendation_RepairMode" xml:space="preserve"><value>Repair the selected unlocker mode</value></data>
+  <data name="Home_Recommendation_ChooseMode" xml:space="preserve"><value>Choose an unlocker mode</value></data>
+  <data name="Home_Recommendation_RepairPlugin" xml:space="preserve"><value>Repair the incomplete plugin installation</value></data>
+  <data name="Home_Recommendation_InstallPlugin" xml:space="preserve"><value>Install the Steam store plugin</value></data>
+  <data name="Home_Recommendation_ReviewPluginPort" xml:space="preserve"><value>Review the process using the plugin CDP port</value></data>
+  <data name="Home_Recommendation_UpdatePlugin" xml:space="preserve"><value>Update the Steam store plugin</value></data>
+  <data name="Home_Recommendation_UpdateMode" xml:space="preserve"><value>Update the selected unlocker mode</value></data>
+  <data name="Home_Recommendation_ApplyAppUpdate" xml:space="preserve"><value>Restart LuaTools to apply version {0}</value></data>
+  <data name="Home_Recommendation_WatchOperations" xml:space="preserve"><value>Monitor {0} operation(s) in progress</value></data>
+  <data name="Home_Recommendation_BrowseAdd" xml:space="preserve"><value>Add a game or tool from the Add page</value></data>
+  <data name="Home_Severity_Ok" xml:space="preserve"><value>Healthy</value></data>
+  <data name="Home_Severity_Info" xml:space="preserve"><value>Info</value></data>
+  <data name="Home_Severity_Unknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="Home_Severity_Warning" xml:space="preserve"><value>Warning</value></data>
+  <data name="Home_Severity_Error" xml:space="preserve"><value>Error</value></data>
+  <data name="Home_Update_AppUpToDate" xml:space="preserve"><value>Up to date</value></data>
+  <data name="Home_Update_AppCheckFailed" xml:space="preserve"><value>Could not check for updates</value></data>
+  <data name="Home_Update_AppUnmanaged" xml:space="preserve"><value>Managed outside LuaTools in this build</value></data>
 </root>

@@ -137,17 +137,14 @@
   
   <data name="Home_Welcome" xml:space="preserve"><value>مرحبًا بك في LuaTools</value></data>
   <data name="Home_LuasOnBoard" xml:space="preserve"><value>ملفات Lua المتوفرة</value></data>
-  <data name="Home_PluginStatus" xml:space="preserve"><value>حالة الإضافة</value></data>
   <data name="Home_RecentlyAdded" xml:space="preserve"><value>أُضيفت مؤخرًا</value></data>
   <data name="Home_ViewDetails" xml:space="preserve"><value>عرض التفاصيل</value></data>
-  <data name="Home_CheckingSteam" xml:space="preserve"><value>جارٍ التحقق من Steam…</value></data>
   <data name="Home_SteamDetected" xml:space="preserve"><value>تم اكتشاف Steam · {0}</value></data>
   <data name="Home_SteamNotFound" xml:space="preserve"><value>لم يُعثر على Steam — حدّد موقعه في الإعدادات.</value></data>
   <data name="Home_BrowsingAsGuest" xml:space="preserve"><value>تتصفح كضيف</value></data>
   <data name="Home_SignedIn" xml:space="preserve"><value>تم تسجيل الدخول</value></data>
   <data name="Home_SignedInAs" xml:space="preserve"><value>تم تسجيل الدخول باسم {0}</value></data>
   <data name="Home_NoModeSelected" xml:space="preserve"><value>لم يُحدَّد أي وضع</value></data>
-  <data name="Home_ModeIs" xml:space="preserve"><value>الوضع · {0}</value></data>
 
   
   <data name="Mode_Title" xml:space="preserve"><value>الوضع</value></data>
@@ -701,8 +698,6 @@
   <data name="Settings_Cache_Cleared" xml:space="preserve"><value>مسح</value></data>
   <data name="Settings_Cache_Notes" xml:space="preserve"><value>يتم إعادة بناء المخابئ عند الطلب. تم استبعاد مخزن Lua — فهو يحتفظ بإصداراتك المحفوظة، وليس ذاكرة التخزين المؤقت.</value></data>
   <data name="Home_ViewAll" xml:space="preserve"><value>عرض الكل</value></data>
-  <data name="Home_DownloadsFailed" xml:space="preserve"><value>{0} عملية تنزيل (عمليات) فاشلة — انقر للمراجعة</value></data>
-  <data name="Home_DownloadsActive" xml:space="preserve"><value>{0} التنزيلات قيد التقدم</value></data>
   <data name="Home_UpdatedAt" xml:space="preserve"><value>تم التحديث {0}</value></data>
   <data name="Mode_Recommended_Tip" xml:space="preserve"><value>أفضل توازن بين الاستقرار والميزات لمعظم الإعدادات</value></data>
   <data name="Mode_Cmp_Bst" xml:space="preserve"><value>قناة مستقرة · CloudRedirect · التحديث التلقائي</value></data>
@@ -1039,4 +1034,148 @@
     <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>استعادة كل خيارات التشغيل؟</value></data>
       <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>لا توجد لعبة بخيارات تشغيل مُغيّرة بعد.</value></data>
     <data name="Launch_RestoreAll" xml:space="preserve"><value>استعادة الكل</value></data>
-  </root>
+    <data name="Fixes_Toast_Installed" xml:space="preserve"><value>تم إصلاح التثبيت</value></data>
+  <data name="Add_Fix_Available" xml:space="preserve"><value>تحتوي هذه اللعبة على {0} من الإصلاحات المتاحة.</value></data>
+  <data name="Add_Fix_Available_Tags" xml:space="preserve"><value>تحتوي هذه اللعبة على {0} إصلاح (إصلاحات): {1}.</value></data>
+  <data name="Add_Fix_Open" xml:space="preserve"><value>انظر الإصلاحات</value></data>
+  <data name="Mode_Revert_Title" xml:space="preserve"><value>العودة إلى الفانيليا Steam</value></data>
+  <data name="Mode_Revert_Desc" xml:space="preserve"><value>قم بالتراجع عن تثبيت الوضع تمامًا: قم باستعادة الملفات التي تم نسخها احتياطيًا (أو احذف الملفات الموضوعة في الوضع عندما لا يكون هناك نسخة احتياطية) واترك Steam كما كان قبل LuaTools.</value></data>
+  <data name="Mode_Revert_BackupInfo" xml:space="preserve"><value>النسخ الاحتياطي من {0} ({1} ملف (ملفات)) — ستتم استعادة هذه الملفات بايت مقابل بايت.</value></data>
+  <data name="Mode_Revert_NoBackupInfo" xml:space="preserve"><value>لم يتم العثور على نسخة احتياطية - سيتم حذف الملفات الموضوعة في الوضع، مما يؤدي إلى إرجاع Steam بنفس الطريقة.</value></data>
+  <data name="Mode_Revert_Button" xml:space="preserve"><value>العودة إلى الفانيليا Steam...</value></data>
+  <data name="Mode_Revert_Confirm_Title" xml:space="preserve"><value>العودة إلى الفانيليا Steam؟</value></data>
+  <data name="Mode_Revert_Confirm_Body" xml:space="preserve"><value>يُغلق Steam أولاً ولا يُعاد تشغيله إلا إذا كان قيد التشغيل. لا يمكن التراجع عن هذا - يبدأ التثبيت اللاحق من جديد.</value></data>
+  <data name="Mode_Revert_CleanLuas" xml:space="preserve"><value>قم أيضًا بحذف Luas الخاصة باللعبة (config\stplug-in\*.lua)</value></data>
+  <data name="Mode_Revert_CleanManifests" xml:space="preserve"><value>قم أيضًا بحذف البيانات المثبتة (config\depotcache\*.manifest)</value></data>
+  <data name="Mode_Revert_Confirm" xml:space="preserve"><value>العودة</value></data>
+  <data name="Mode_Revert_Toast_Title" xml:space="preserve"><value>العودة إلى الفانيليا Steam</value></data>
+  <data name="Mode_Revert_Toast_Ok" xml:space="preserve"><value>تم - تمت استعادة {0} من الملفات، وإزالة {1}. عاد Steam إلى حالته السابقة على LuaTools.</value></data>
+  <data name="Mode_Revert_Toast_Partial" xml:space="preserve"><value>تعذر إرجاع {0} ملف (ملفات): {1}. أغلق Steam وحاول مرة أخرى.</value></data>
+  <data name="Fixes_Toast_Installed_Body" xml:space="preserve"><value>لم يتمكن Steam من العثور على {0} حيث كان متوقعًا. إنه يشير إلى مجلدك الحالي الآن، لذلك لا يتم تنزيل أي شيء مرة أخرى.</value></data>
+  <data name="Err_ModeRequiresNewerApp" xml:space="preserve"><value>يتطلب هذا الإصدار إصدار LuaTools أحدث. قم بتحديث LuaTools أولاً، ثم قم بتثبيت الوضع.</value></data>
+  <data name="Mode_Status_Incompatible" xml:space="preserve"><value>يتطلب التحديث استخدام LuaTools أحدث</value></data>
+  <data name="Recovery_Title" xml:space="preserve"><value>استعادة العملية المتقطعة</value></data>
+  <data name="Recovery_Startup_Body" xml:space="preserve"><value>تمت مقاطعة {0} من العمليات عند إغلاق LuaTools آخر مرة. قم بمراجعة عملية الاسترداد قبل تغيير الأوضاع مرة أخرى.</value></data>
+  <data name="Recovery_Banner_Body" xml:space="preserve"><value>{0} العملية (العمليات) التي تمت مقاطعتها تحتاج إلى الاسترداد. قد تكون ملفات وضع Steam في منتصف الطريق بين الحالات.</value></data>
+  <data name="Recovery_Review" xml:space="preserve"><value>مراجعة الاسترداد</value></data>
+  <data name="Recovery_Body" xml:space="preserve"><value>تم إغلاق LuaTools قبل انتهاء هذه العملية. استخدم المجلة أدناه لاختيار إجراء الاسترداد المتاح. "ليس الآن" يترك عملية التعافي معلقة.</value></data>
+  <data name="Recovery_Details" xml:space="preserve"><value>بدأ {0}. اكتملت الخطوات {1}/{2} (فشل {3}). الخطوة التالية: {4}.</value></data>
+  <data name="Recovery_NoPendingStep" xml:space="preserve"><value>مسك الدفاتر النهائية</value></data>
+  <data name="Recovery_Kind_InstallMode" xml:space="preserve"><value>وضع التثبيت {0}</value></data>
+  <data name="Recovery_Kind_RevertVanilla" xml:space="preserve"><value>العودة إلى الفانيليا Steam</value></data>
+  <data name="Recovery_Kind_Unknown" xml:space="preserve"><value>العملية {0}</value></data>
+  <data name="Recovery_Kind_ApplyFix" xml:space="preserve"><value>تطبيق الإصلاح {0}</value></data>
+  <data name="Recovery_Kind_RevertFix" xml:space="preserve"><value>التراجع عن الإصلاح {0}</value></data>
+  <data name="Recovery_Kind_RepairInstall" xml:space="preserve"><value>إصلاح حالة التثبيت للتطبيق {0}</value></data>
+  <data name="Recovery_Repair_Ok" xml:space="preserve"><value>اكتمل إصلاح حالة التثبيت للتطبيق {0}.</value></data>
+  <data name="Recovery_Repair_Failed" xml:space="preserve"><value>تعذر إكمال إصلاح حالة التثبيت ({0}).</value></data>
+  <data name="Recovery_Resume" xml:space="preserve"><value>استئناف العملية</value></data>
+  <data name="Recovery_Revert" xml:space="preserve"><value>العودة إلى الفانيليا</value></data>
+  <data name="Recovery_Later" xml:space="preserve"><value>ليس الآن</value></data>
+  <data name="Home_Overall_Healthy" xml:space="preserve"><value>جميع الأنظمة قيد التشغيل</value></data>
+  <data name="Home_Overall_Attention" xml:space="preserve"><value>{0} منطقة (مناطق) بحاجة إلى الاهتمام</value></data>
+  <data name="Home_Overall_Unknown" xml:space="preserve"><value>الحالة الصحية غير معروفة</value></data>
+  <data name="Home_RefreshHealth" xml:space="preserve"><value>تحديث</value></data>
+  <data name="Home_NextAction_Title" xml:space="preserve"><value>الإجراء الموصى به التالي</value></data>
+  <data name="Home_NextAction_Open" xml:space="preserve"><value>مفتوح</value></data>
+  <data name="Home_OpenNotifications" xml:space="preserve"><value>فتح الإخطارات</value></data>
+  <data name="Home_Section_Subsystems" xml:space="preserve"><value>صحة النظام الفرعي</value></data>
+  <data name="Home_Section_Operations" xml:space="preserve"><value>العمليات جارية</value></data>
+  <data name="Home_Section_Errors" xml:space="preserve"><value>الأخطاء الأخيرة</value></data>
+  <data name="Home_Section_Updates" xml:space="preserve"><value>التحديثات</value></data>
+  <data name="Home_NoOperations" xml:space="preserve"><value>لا توجد عمليات قيد التقدم</value></data>
+  <data name="Home_NoErrors" xml:space="preserve"><value>لا توجد أخطاء الأخيرة</value></data>
+  <data name="Home_Operation_Progress" xml:space="preserve"><value>{0:0}% مكتمل</value></data>
+  <data name="Home_Operation_Started" xml:space="preserve"><value>بدأ {0}</value></data>
+  <data name="Home_Operation_Interrupted" xml:space="preserve"><value>تمت مقاطعته</value></data>
+  <data name="Home_Operation_Running" xml:space="preserve"><value>قيد التقدم</value></data>
+  <data name="Home_OpKind_Download" xml:space="preserve"><value>تحميل</value></data>
+  <data name="Home_OpKind_InstallMode" xml:space="preserve"><value>قم بتثبيت وضع إلغاء القفل</value></data>
+  <data name="Home_OpKind_RevertVanilla" xml:space="preserve"><value>العودة إلى الفانيليا Steam</value></data>
+  <data name="Home_OpKind_ApplyFix" xml:space="preserve"><value>تطبيق الإصلاح</value></data>
+  <data name="Home_OpKind_RevertFix" xml:space="preserve"><value>العودة إلى الإصلاح</value></data>
+  <data name="Home_OpKind_RepairInstall" xml:space="preserve"><value>إصلاح حالة التثبيت</value></data>
+  <data name="Home_OpKind_Operation" xml:space="preserve"><value>العملية</value></data>
+  <data name="Home_ErrorSource_Download" xml:space="preserve"><value>تحميل</value></data>
+  <data name="Home_ErrorSource_Notification" xml:space="preserve"><value>إشعار</value></data>
+  <data name="Home_Subsystem_Steam" xml:space="preserve"><value>Steam</value></data>
+  <data name="Home_Subsystem_Network" xml:space="preserve"><value>الشبكة</value></data>
+  <data name="Home_Subsystem_Account" xml:space="preserve"><value>الحساب</value></data>
+  <data name="Home_Subsystem_UnlockerMode" xml:space="preserve"><value>وضع أونلوكر</value></data>
+  <data name="Home_Subsystem_Plugin" xml:space="preserve"><value>البرنامج المساعد</value></data>
+  <data name="Home_Subsystem_Downloads" xml:space="preserve"><value>التنزيلات</value></data>
+  <data name="Home_Subsystem_Operations" xml:space="preserve"><value>العمليات</value></data>
+  <data name="Home_Subsystem_DataStores" xml:space="preserve"><value>مخازن البيانات</value></data>
+  <data name="Home_Subsystem_Updates" xml:space="preserve"><value>التحديثات</value></data>
+  <data name="Home_State_NetworkOnline" xml:space="preserve"><value>على الانترنت</value></data>
+  <data name="Home_State_NetworkBackendUnavailable" xml:space="preserve"><value>لا يمكن الوصول إلى الواجهة الخلفية لـ LuaTools</value></data>
+  <data name="Home_State_NetworkOffline" xml:space="preserve"><value>غير متصل</value></data>
+  <data name="Home_State_NetworkUnknown" xml:space="preserve"><value>لم يتم التحقق من الشبكة بعد</value></data>
+  <data name="Home_State_ModeUpToDate" xml:space="preserve"><value>{0} محدث</value></data>
+  <data name="Home_State_ModeUpdateAvailable" xml:space="preserve"><value>تحديث {0} متاح · {1}</value></data>
+  <data name="Home_State_ModeNotInstalled" xml:space="preserve"><value>لم يتم تثبيت {0} بشكل صحيح</value></data>
+  <data name="Home_State_ModeIncompatible" xml:space="preserve"><value>يتطلب {0} إصدارًا أحدث من LuaTools</value></data>
+  <data name="Home_State_ModeCustom" xml:space="preserve"><value>{0} يديره المستخدم</value></data>
+  <data name="Home_State_ModeUnknown" xml:space="preserve"><value>{0} الحالة غير معروفة</value></data>
+  <data name="Home_State_PluginInstalled" xml:space="preserve"><value>تم تثبيت المكوّن الإضافي · {0}</value></data>
+  <data name="Home_State_PluginUpdateAvailable" xml:space="preserve"><value>تحديث البرنامج المساعد متاح · {0}</value></data>
+  <data name="Home_State_PluginNotInstalled" xml:space="preserve"><value>البرنامج المساعد غير مثبت</value></data>
+  <data name="Home_State_PluginPartial" xml:space="preserve"><value>تثبيت البرنامج المساعد غير مكتمل</value></data>
+  <data name="Home_State_PluginPortBusy" xml:space="preserve"><value>تم تثبيت البرنامج المساعد · منفذ CDP مشغول</value></data>
+  <data name="Home_State_PluginOffline" xml:space="preserve"><value>تم تثبيت البرنامج المساعد · التحقق من التحديث دون اتصال بالإنترنت</value></data>
+  <data name="Home_State_PluginUnknown" xml:space="preserve"><value>حالة البرنامج المساعد غير معروفة</value></data>
+  <data name="Home_State_DownloadsIdle" xml:space="preserve"><value>لا توجد تنزيلات نشطة</value></data>
+  <data name="Home_State_DownloadsActive" xml:space="preserve"><value>{0} التنزيلات قيد التقدم</value></data>
+  <data name="Home_State_DownloadsActionRequired" xml:space="preserve"><value>{0} التنزيلات تحتاج إلى الاهتمام</value></data>
+  <data name="Home_State_DownloadsFailedRecently" xml:space="preserve"><value>{0} فشل التنزيل (التنزيلات) مؤخرًا</value></data>
+  <data name="Home_State_OperationsIdle" xml:space="preserve"><value>لا توجد عمليات متقطعة</value></data>
+  <data name="Home_State_OperationsRunning" xml:space="preserve"><value>{0} العملية (العمليات) قيد التشغيل</value></data>
+  <data name="Home_State_OperationsInterrupted" xml:space="preserve"><value>{0} عملية (عمليات) تمت مقاطعتها</value></data>
+  <data name="Home_State_StoresOk" xml:space="preserve"><value>مخازن البيانات سليمة</value></data>
+  <data name="Home_State_StoresCorrupt" xml:space="preserve"><value>{0} مخزن (مخازن) بيانات تالفة</value></data>
+  <data name="Home_State_StoresTooNew" xml:space="preserve"><value>{0} متجر (متاجر) من إصدار أحدث</value></data>
+  <data name="Home_State_StoresLegacy" xml:space="preserve"><value>{0} مخزن (مخازن) البيانات القديمة</value></data>
+  <data name="Home_State_UpdatesAvailable" xml:space="preserve"><value>{0} تحديث (تحديثات) متاحة</value></data>
+  <data name="Home_State_UpdatesNone" xml:space="preserve"><value>كل شيء محدث</value></data>
+  <data name="Home_State_UpdatesUnknown" xml:space="preserve"><value>حالة التحديث غير معروفة</value></data>
+  <data name="Home_Update_Component_App" xml:space="preserve"><value>تطبيق لوا تولز</value></data>
+  <data name="Home_Update_Component_Plugin" xml:space="preserve"><value>البرنامج المساعد</value></data>
+  <data name="Home_Update_Component_Mode" xml:space="preserve"><value>وضع أونلوكر</value></data>
+  <data name="Home_Update_AppStaged" xml:space="preserve"><value>الإصدار {0} تم تنظيمه — وينطبق عند إعادة التشغيل</value></data>
+  <data name="Home_Update_AppNotChecked" xml:space="preserve"><value>تم فحصه تلقائيًا عند الإطلاق</value></data>
+  <data name="Home_Update_PluginAvailable" xml:space="preserve"><value>الإصدار {0} متاح (مثبت {1})</value></data>
+  <data name="Home_Update_PluginUpToDate" xml:space="preserve"><value>محدث · {0}</value></data>
+  <data name="Home_Update_PluginUnknown" xml:space="preserve"><value>لم يتم التحقق بعد</value></data>
+  <data name="Home_Update_PluginNotInstalled" xml:space="preserve"><value>غير مثبت</value></data>
+  <data name="Home_Update_ModeAvailable" xml:space="preserve"><value>الإصدار {0} متاح</value></data>
+  <data name="Home_Update_ModeIncompatible" xml:space="preserve"><value>يتطلب التحديث إصدارًا أحدث من LuaTools</value></data>
+  <data name="Home_Update_ModeUpToDate" xml:space="preserve"><value>حتى الآن</value></data>
+  <data name="Home_Update_ModeNotInstalled" xml:space="preserve"><value>لم يتم تثبيته بشكل صحيح</value></data>
+  <data name="Home_Update_ModeUnknown" xml:space="preserve"><value>لم يتم التحقق بعد</value></data>
+  <data name="Home_Update_ModeNone" xml:space="preserve"><value>لم يتم تحديد أي وضع مُدار</value></data>
+  <data name="Home_Update_ModeCustom" xml:space="preserve"><value>يديرها المستخدم</value></data>
+  <data name="Home_Recommendation_RecoverOperations" xml:space="preserve"><value>استرداد {0} عملية (عمليات) متقطعة</value></data>
+  <data name="Home_Recommendation_ConfigureSteam" xml:space="preserve"><value>قم بتكوين مجلد تثبيت Steam</value></data>
+  <data name="Home_Recommendation_RepairStores" xml:space="preserve"><value>مراجعة وإصلاح {0} مخزن (مخازن) بيانات تالفة</value></data>
+  <data name="Home_Recommendation_ResolveDownloads" xml:space="preserve"><value>حل مشكلة {0} التنزيلات التي تنتظر الإدخال</value></data>
+  <data name="Home_Recommendation_ReviewDownloads" xml:space="preserve"><value>مراجعة {0} التنزيلات الفاشلة مؤخرًا</value></data>
+  <data name="Home_Recommendation_RestoreNetwork" xml:space="preserve"><value>أعد الاتصال بالشبكة قبل التثبيت أو التحديث</value></data>
+  <data name="Home_Recommendation_RepairMode" xml:space="preserve"><value>قم بإصلاح وضع إلغاء القفل المحدد</value></data>
+  <data name="Home_Recommendation_ChooseMode" xml:space="preserve"><value>اختر وضع إلغاء القفل</value></data>
+  <data name="Home_Recommendation_RepairPlugin" xml:space="preserve"><value>إصلاح تثبيت البرنامج المساعد غير مكتمل</value></data>
+  <data name="Home_Recommendation_InstallPlugin" xml:space="preserve"><value>قم بتثبيت البرنامج المساعد لمتجر Steam</value></data>
+  <data name="Home_Recommendation_ReviewPluginPort" xml:space="preserve"><value>قم بمراجعة العملية باستخدام منفذ CDP الإضافي</value></data>
+  <data name="Home_Recommendation_UpdatePlugin" xml:space="preserve"><value>قم بتحديث البرنامج المساعد لمتجر Steam</value></data>
+  <data name="Home_Recommendation_UpdateMode" xml:space="preserve"><value>قم بتحديث وضع إلغاء القفل المحدد</value></data>
+  <data name="Home_Recommendation_ApplyAppUpdate" xml:space="preserve"><value>أعد تشغيل LuaTools لتطبيق الإصدار {0}</value></data>
+  <data name="Home_Recommendation_WatchOperations" xml:space="preserve"><value>مراقبة {0} عملية (عمليات) قيد التقدم</value></data>
+  <data name="Home_Recommendation_BrowseAdd" xml:space="preserve"><value>أضف لعبة أو أداة من صفحة الإضافة</value></data>
+  <data name="Home_Severity_Ok" xml:space="preserve"><value>صحي</value></data>
+  <data name="Home_Severity_Info" xml:space="preserve"><value>معلومات</value></data>
+  <data name="Home_Severity_Unknown" xml:space="preserve"><value>غير معروف</value></data>
+  <data name="Home_Severity_Warning" xml:space="preserve"><value>تحذير</value></data>
+  <data name="Home_Severity_Error" xml:space="preserve"><value>خطأ</value></data>
+  <data name="Home_Update_AppUpToDate" xml:space="preserve"><value>حتى الآن</value></data>
+  <data name="Home_Update_AppCheckFailed" xml:space="preserve"><value>لا يمكن التحقق من وجود تحديثات</value></data>
+  <data name="Home_Update_AppUnmanaged" xml:space="preserve"><value>تتم إدارتها خارج LuaTools في هذا الإصدار</value></data>
+</root>

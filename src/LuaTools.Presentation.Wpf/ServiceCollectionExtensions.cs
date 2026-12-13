@@ -20,6 +20,7 @@ public static class ServiceCollectionExtensions
         .AddSingleton<SettingsService>()
         .AddSingleton<IProviderSecrets>(sp => sp.GetRequiredService<SettingsService>())
         .AddSingleton<NotificationCenter>()   // LT-UI-002: before ToastService injects it
+        .AddSingleton<IHealthEventSource>(sp => sp.GetRequiredService<NotificationCenter>())
         .AddSingleton<ToastService>()
         .AddSingleton<IToastService>(sp => sp.GetRequiredService<ToastService>())
         .AddSingleton<ThemeModeService>()
@@ -184,6 +185,7 @@ public static class ServiceCollectionExtensions
             .AddSingleton<CompatibilityService>() // PORT-003: preflight vs compatibility.json
             .AddSingleton<LuaTools.Infrastructure.Platform.ManifestReconciler>() // LT-ACF-004
             .AddSingleton<LuaTools.Infrastructure.Configuration.StoreHealthService>() // LT-DATA-002
+            .AddSingleton<LuaTools.Infrastructure.Health.HealthService>() // DEBT-001
             .AddSingleton<HttpServerService>()
             .AddSingleton<CefInjectorService>();
 

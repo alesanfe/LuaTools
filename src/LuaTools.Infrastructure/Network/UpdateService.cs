@@ -1,6 +1,7 @@
 using Velopack;
 using Velopack.Sources;
 using LuaTools.Infrastructure.Configuration;
+using LuaTools.Domain.Health;
 
 namespace LuaTools.Infrastructure.Network;
 
@@ -91,12 +92,32 @@ public class UpdateService
     /// <summary>True once an update is downloaded and waiting to be applied.</summary>
     public bool HasStagedUpdate => _staged is not null;
 
+    /// <summary>Version staged for application on exit/restart, when one is staged.</summary>
+    public string? StagedVersion => _staged?.TargetFullRelease.Version?.ToString();
+
+    /// <summary>Truthful result of the latest automatic update probe.</summary>
+    public HealthUpdateCheckState UpdateState { get; private set; } = HealthUpdateCheckState.Unknown;
+
+    /// <summary>Raised when the probe result changes (including "checked and already current").</summary>
+    public event EventHandler? UpdateStateChanged;
+
+    private void SetUpdateState(HealthUpdateCheckState state)
+    {
+        if (UpdateState == state) return;
+        UpdateState = state;
+        UpdateStateChanged?.Invoke(this, EventArgs.Empty);
+    }
+
     /// <summary>Check for, download, and stage an update. Tries each repo in order until one yields a
     /// usable update; the first success wins. No-op for un-installed (dev) builds.</summary>
     public async Task CheckAndStageAsync()
     {
         // IsInstalled is a property of the Velopack install, not the repo, so any manager answers it.
-        if (Managers.Length == 0 || !Managers[0].IsInstalled) return; // `dotnet run` / unpacked builds
+        if (Managers.Length == 0 || !Managers[0].IsInstalled)
+        {
+            SetUpdateState(HealthUpdateCheckState.Unmanaged); // `dotnet run` / unpacked builds
+            return;
+        }
 
         for (int i = 0; i < Managers.Length; i++)
         {
@@ -107,7 +128,11 @@ public class UpdateService
                 // A reachable repo returning null means we're already up to date. STOP. Don't fall
                 // through to a backup (it may lag behind the primary and would offer no/older update).
                 // Backups exist for an UNreachable primary, which surfaces as an exception below.
-                if (info is null) return;
+                if (info is null)
+                {
+                    SetUpdateState(HealthUpdateCheckState.UpToDate);
+                    return;
+                }
 
                 // SUP-001: a backup repo offering an update while the primary is down must be
                 // corroborated by another reachable repo serving the same version+SHA256. Otherwise
@@ -118,6 +143,7 @@ public class UpdateService
                 await mgr.DownloadUpdatesAsync(info).ConfigureAwait(false);
                 _stagedMgr = mgr;
                 _staged = info;
+                SetUpdateState(HealthUpdateCheckState.Staged);
                 UpdateReady?.Invoke(this, EventArgs.Empty);
                 return; // staged from this repo. Done
             }
@@ -127,6 +153,7 @@ public class UpdateService
             }
         }
         // Every repo failed (offline, or all repos down). Fail silently, retry next launch.
+        SetUpdateState(HealthUpdateCheckState.Failed);
     }
 
     /// <summary>SUP-001: does any OTHER reachable repo offer the identical target (version + SHA256)?

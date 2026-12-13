@@ -137,17 +137,14 @@
   
   <data name="Home_Welcome" xml:space="preserve"><value>欢迎使用 LuaTools</value></data>
   <data name="Home_LuasOnBoard" xml:space="preserve"><value>已添加的 Lua</value></data>
-  <data name="Home_PluginStatus" xml:space="preserve"><value>插件状态</value></data>
   <data name="Home_RecentlyAdded" xml:space="preserve"><value>最近添加</value></data>
   <data name="Home_ViewDetails" xml:space="preserve"><value>查看详情</value></data>
-  <data name="Home_CheckingSteam" xml:space="preserve"><value>正在检查 Steam…</value></data>
   <data name="Home_SteamDetected" xml:space="preserve"><value>已检测到 Steam · {0}</value></data>
   <data name="Home_SteamNotFound" xml:space="preserve"><value>未找到 Steam——请在设置中设置其位置。</value></data>
   <data name="Home_BrowsingAsGuest" xml:space="preserve"><value>以访客身份浏览</value></data>
   <data name="Home_SignedIn" xml:space="preserve"><value>已登录</value></data>
   <data name="Home_SignedInAs" xml:space="preserve"><value>已登录：{0}</value></data>
   <data name="Home_NoModeSelected" xml:space="preserve"><value>未选择模式</value></data>
-  <data name="Home_ModeIs" xml:space="preserve"><value>模式 · {0}</value></data>
 
   
   <data name="Mode_Title" xml:space="preserve"><value>模式</value></data>
@@ -695,8 +692,6 @@
   <data name="Settings_Cache_Cleared" xml:space="preserve"><value>已清除</value></data>
   <data name="Settings_Cache_Notes" xml:space="preserve"><value>缓存按需重建。 Lua 保管库被排除在外 - 它保存您保存的版本，而不是缓存。</value></data>
   <data name="Home_ViewAll" xml:space="preserve"><value>查看全部</value></data>
-  <data name="Home_DownloadsFailed" xml:space="preserve"><value>{0} 个下载失败 - 点按即可查看</value></data>
-  <data name="Home_DownloadsActive" xml:space="preserve"><value>{0} 个下载正在进行中</value></data>
   <data name="Home_UpdatedAt" xml:space="preserve"><value>更新了{0}</value></data>
   <data name="Mode_Recommended_Tip" xml:space="preserve"><value>大多数设置的稳定性和功能的最佳平衡</value></data>
   <data name="Mode_Cmp_Bst" xml:space="preserve"><value>通道稳定 · CloudRedirect · 自动更新</value></data>
@@ -1033,4 +1028,148 @@
     <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>恢复所有启动选项？</value></data>
       <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>还没有任何游戏更改过启动选项。</value></data>
     <data name="Launch_RestoreAll" xml:space="preserve"><value>全部恢复</value></data>
-  </root>
+    <data name="Fixes_Toast_Installed" xml:space="preserve"><value>安装修复</value></data>
+  <data name="Add_Fix_Available" xml:space="preserve"><value>此游戏有 {0} 个可用修复。</value></data>
+  <data name="Add_Fix_Available_Tags" xml:space="preserve"><value>此游戏有 {0} 个可用修复：{1}。</value></data>
+  <data name="Add_Fix_Open" xml:space="preserve"><value>查看修复</value></data>
+  <data name="Mode_Revert_Title" xml:space="preserve"><value>恢复原版 Steam</value></data>
+  <data name="Mode_Revert_Desc" xml:space="preserve"><value>完全撤消模式安装：恢复备份文件（或在没有备份时删除模式放置的文件）并让 Steam 保持 LuaTools 之前的状态。</value></data>
+  <data name="Mode_Revert_BackupInfo" xml:space="preserve"><value>从 {0}（{1} 个文件）备份 — 这些文件将逐字节恢复。</value></data>
+  <data name="Mode_Revert_NoBackupInfo" xml:space="preserve"><value>未找到备份 - 模式放置的文件将被删除，这仍然会恢复 Steam。</value></data>
+  <data name="Mode_Revert_Button" xml:space="preserve"><value>恢复到香草Steam...</value></data>
+  <data name="Mode_Revert_Confirm_Title" xml:space="preserve"><value>恢复到原版 Steam？</value></data>
+  <data name="Mode_Revert_Confirm_Body" xml:space="preserve"><value>Steam 首先关闭，仅当其正在运行时才重新启动。此操作无法撤消 - 稍后安装会重新开始。</value></data>
+  <data name="Mode_Revert_CleanLuas" xml:space="preserve"><value>同时删除游戏luas(config\stplug-in\*.lua)</value></data>
+  <data name="Mode_Revert_CleanManifests" xml:space="preserve"><value>同时删除固定清单 (config\depotcache\*.manifest)</value></data>
+  <data name="Mode_Revert_Confirm" xml:space="preserve"><value>恢复</value></data>
+  <data name="Mode_Revert_Toast_Title" xml:space="preserve"><value>恢复原版 Steam</value></data>
+  <data name="Mode_Revert_Toast_Ok" xml:space="preserve"><value>完成 — 恢复了 {0} 个文件，删除了 {1} 个。 Steam 又回到了 LuaTools 之前的状态。</value></data>
+  <data name="Mode_Revert_Toast_Partial" xml:space="preserve"><value>无法还原 {0} 个文件：{1}。关闭 Steam 并重试。</value></data>
+  <data name="Fixes_Toast_Installed_Body" xml:space="preserve"><value>Steam 无法在预期位置找到 {0}。它现在指向您现有的文件夹，因此不会再次下载任何内容。</value></data>
+  <data name="Err_ModeRequiresNewerApp" xml:space="preserve"><value>此构建需要更新的 LuaTools。先更新LuaTools，再安装模式。</value></data>
+  <data name="Mode_Status_Incompatible" xml:space="preserve"><value>更新需要更新的 LuaTools</value></data>
+  <data name="Recovery_Title" xml:space="preserve"><value>恢复中断的操作</value></data>
+  <data name="Recovery_Startup_Body" xml:space="preserve"><value>LuaTools 上次关闭时，{0} 个操作被中断。再次更改模式之前检查恢复情况。</value></data>
+  <data name="Recovery_Banner_Body" xml:space="preserve"><value>{0} 个中断的操作需要恢复。 Steam 的模式文件可能处于两种状态之间。</value></data>
+  <data name="Recovery_Review" xml:space="preserve"><value>查看恢复情况</value></data>
+  <data name="Recovery_Body" xml:space="preserve"><value>在此操作完成之前，LuaTools 已关闭。使用下面的日志选择可用的恢复操作。 “现在不行”让复苏悬而未决。</value></data>
+  <data name="Recovery_Details" xml:space="preserve"><value>开始于{0}。已完成 {1}/{2} 步（失败了 {3} 步）。下一步：{4}。</value></data>
+  <data name="Recovery_NoPendingStep" xml:space="preserve"><value>最终簿记</value></data>
+  <data name="Recovery_Kind_InstallMode" xml:space="preserve"><value>安装模式{0}</value></data>
+  <data name="Recovery_Kind_RevertVanilla" xml:space="preserve"><value>恢复原版 Steam</value></data>
+  <data name="Recovery_Kind_Unknown" xml:space="preserve"><value>操作{0}</value></data>
+  <data name="Recovery_Kind_ApplyFix" xml:space="preserve"><value>应用修复 {0}</value></data>
+  <data name="Recovery_Kind_RevertFix" xml:space="preserve"><value>恢复修复{0}</value></data>
+  <data name="Recovery_Kind_RepairInstall" xml:space="preserve"><value>修复应用程序 {0} 的安装状态</value></data>
+  <data name="Recovery_Repair_Ok" xml:space="preserve"><value>应用程序 {0} 的安装状态修复已完成。</value></data>
+  <data name="Recovery_Repair_Failed" xml:space="preserve"><value>安装状态修复无法完成 ({0})。</value></data>
+  <data name="Recovery_Resume" xml:space="preserve"><value>恢复运行</value></data>
+  <data name="Recovery_Revert" xml:space="preserve"><value>恢复原版</value></data>
+  <data name="Recovery_Later" xml:space="preserve"><value>现在不行</value></data>
+  <data name="Home_Overall_Healthy" xml:space="preserve"><value>所有系统均可运行</value></data>
+  <data name="Home_Overall_Attention" xml:space="preserve"><value>{0} 个区域需要注意</value></data>
+  <data name="Home_Overall_Unknown" xml:space="preserve"><value>健康状况不明</value></data>
+  <data name="Home_RefreshHealth" xml:space="preserve"><value>刷新</value></data>
+  <data name="Home_NextAction_Title" xml:space="preserve"><value>下一步建议的行动</value></data>
+  <data name="Home_NextAction_Open" xml:space="preserve"><value>打开</value></data>
+  <data name="Home_OpenNotifications" xml:space="preserve"><value>打开通知</value></data>
+  <data name="Home_Section_Subsystems" xml:space="preserve"><value>子系统健康状况</value></data>
+  <data name="Home_Section_Operations" xml:space="preserve"><value>正在进行的操作</value></data>
+  <data name="Home_Section_Errors" xml:space="preserve"><value>最近的错误</value></data>
+  <data name="Home_Section_Updates" xml:space="preserve"><value>更新</value></data>
+  <data name="Home_NoOperations" xml:space="preserve"><value>没有正在进行的操作</value></data>
+  <data name="Home_NoErrors" xml:space="preserve"><value>最近没有错误</value></data>
+  <data name="Home_Operation_Progress" xml:space="preserve"><value>{0:0}% 完成</value></data>
+  <data name="Home_Operation_Started" xml:space="preserve"><value>开始于{0}</value></data>
+  <data name="Home_Operation_Interrupted" xml:space="preserve"><value>被打断</value></data>
+  <data name="Home_Operation_Running" xml:space="preserve"><value>进行中</value></data>
+  <data name="Home_OpKind_Download" xml:space="preserve"><value>下载</value></data>
+  <data name="Home_OpKind_InstallMode" xml:space="preserve"><value>安装解锁模式</value></data>
+  <data name="Home_OpKind_RevertVanilla" xml:space="preserve"><value>恢复原版 Steam</value></data>
+  <data name="Home_OpKind_ApplyFix" xml:space="preserve"><value>应用修复</value></data>
+  <data name="Home_OpKind_RevertFix" xml:space="preserve"><value>恢复修复</value></data>
+  <data name="Home_OpKind_RepairInstall" xml:space="preserve"><value>修复安装状态</value></data>
+  <data name="Home_OpKind_Operation" xml:space="preserve"><value>操作</value></data>
+  <data name="Home_ErrorSource_Download" xml:space="preserve"><value>下载</value></data>
+  <data name="Home_ErrorSource_Notification" xml:space="preserve"><value>通知</value></data>
+  <data name="Home_Subsystem_Steam" xml:space="preserve"><value>Steam</value></data>
+  <data name="Home_Subsystem_Network" xml:space="preserve"><value>网络</value></data>
+  <data name="Home_Subsystem_Account" xml:space="preserve"><value>账户</value></data>
+  <data name="Home_Subsystem_UnlockerMode" xml:space="preserve"><value>解锁模式</value></data>
+  <data name="Home_Subsystem_Plugin" xml:space="preserve"><value>插件</value></data>
+  <data name="Home_Subsystem_Downloads" xml:space="preserve"><value>下载</value></data>
+  <data name="Home_Subsystem_Operations" xml:space="preserve"><value>运营</value></data>
+  <data name="Home_Subsystem_DataStores" xml:space="preserve"><value>数据存储</value></data>
+  <data name="Home_Subsystem_Updates" xml:space="preserve"><value>更新</value></data>
+  <data name="Home_State_NetworkOnline" xml:space="preserve"><value>在线</value></data>
+  <data name="Home_State_NetworkBackendUnavailable" xml:space="preserve"><value>LuaTools后端无法访问</value></data>
+  <data name="Home_State_NetworkOffline" xml:space="preserve"><value>离线</value></data>
+  <data name="Home_State_NetworkUnknown" xml:space="preserve"><value>网络尚未检查</value></data>
+  <data name="Home_State_ModeUpToDate" xml:space="preserve"><value>{0} 最新</value></data>
+  <data name="Home_State_ModeUpdateAvailable" xml:space="preserve"><value>{0} 有更新 · {1}</value></data>
+  <data name="Home_State_ModeNotInstalled" xml:space="preserve"><value>{0} 未正确安装</value></data>
+  <data name="Home_State_ModeIncompatible" xml:space="preserve"><value>{0} 需要更新的 LuaTools 版本</value></data>
+  <data name="Home_State_ModeCustom" xml:space="preserve"><value>{0} 由用户管理</value></data>
+  <data name="Home_State_ModeUnknown" xml:space="preserve"><value>{0}状态未知</value></data>
+  <data name="Home_State_PluginInstalled" xml:space="preserve"><value>插件已安装 · {0}</value></data>
+  <data name="Home_State_PluginUpdateAvailable" xml:space="preserve"><value>插件更新可用 · {0}</value></data>
+  <data name="Home_State_PluginNotInstalled" xml:space="preserve"><value>插件未安装</value></data>
+  <data name="Home_State_PluginPartial" xml:space="preserve"><value>插件安装不完整</value></data>
+  <data name="Home_State_PluginPortBusy" xml:space="preserve"><value>插件已安装 · CDP 端口繁忙</value></data>
+  <data name="Home_State_PluginOffline" xml:space="preserve"><value>插件已安装 · 离线检查更新</value></data>
+  <data name="Home_State_PluginUnknown" xml:space="preserve"><value>插件状态未知</value></data>
+  <data name="Home_State_DownloadsIdle" xml:space="preserve"><value>没有活跃的下载</value></data>
+  <data name="Home_State_DownloadsActive" xml:space="preserve"><value>{0} 个下载正在进行中</value></data>
+  <data name="Home_State_DownloadsActionRequired" xml:space="preserve"><value>{0} 个下载需要注意</value></data>
+  <data name="Home_State_DownloadsFailedRecently" xml:space="preserve"><value>最近 {0} 个下载失败</value></data>
+  <data name="Home_State_OperationsIdle" xml:space="preserve"><value>没有中断的操作</value></data>
+  <data name="Home_State_OperationsRunning" xml:space="preserve"><value>{0} 个操作正在运行</value></data>
+  <data name="Home_State_OperationsInterrupted" xml:space="preserve"><value>{0} 个中断的操作</value></data>
+  <data name="Home_State_StoresOk" xml:space="preserve"><value>数据存储健康</value></data>
+  <data name="Home_State_StoresCorrupt" xml:space="preserve"><value>{0} 个损坏的数据存储</value></data>
+  <data name="Home_State_StoresTooNew" xml:space="preserve"><value>{0} 个较新版本的商店</value></data>
+  <data name="Home_State_StoresLegacy" xml:space="preserve"><value>{0} 个旧数据存储</value></data>
+  <data name="Home_State_UpdatesAvailable" xml:space="preserve"><value>{0} 个可用更新</value></data>
+  <data name="Home_State_UpdatesNone" xml:space="preserve"><value>一切都是最新的</value></data>
+  <data name="Home_State_UpdatesUnknown" xml:space="preserve"><value>更新状态未知</value></data>
+  <data name="Home_Update_Component_App" xml:space="preserve"><value>Lua工具应用程序</value></data>
+  <data name="Home_Update_Component_Plugin" xml:space="preserve"><value>插件</value></data>
+  <data name="Home_Update_Component_Mode" xml:space="preserve"><value>解锁模式</value></data>
+  <data name="Home_Update_AppStaged" xml:space="preserve"><value>版本 {0} 已上演 — 重新启动时适用</value></data>
+  <data name="Home_Update_AppNotChecked" xml:space="preserve"><value>启动时自动检查</value></data>
+  <data name="Home_Update_PluginAvailable" xml:space="preserve"><value>可用版本 {0}（已安装 {1}）</value></data>
+  <data name="Home_Update_PluginUpToDate" xml:space="preserve"><value>最新·{0}</value></data>
+  <data name="Home_Update_PluginUnknown" xml:space="preserve"><value>尚未检查</value></data>
+  <data name="Home_Update_PluginNotInstalled" xml:space="preserve"><value>未安装</value></data>
+  <data name="Home_Update_ModeAvailable" xml:space="preserve"><value>版本 {0} 可用</value></data>
+  <data name="Home_Update_ModeIncompatible" xml:space="preserve"><value>更新需要更新的 LuaTools 版本</value></data>
+  <data name="Home_Update_ModeUpToDate" xml:space="preserve"><value>最新</value></data>
+  <data name="Home_Update_ModeNotInstalled" xml:space="preserve"><value>未正确安装</value></data>
+  <data name="Home_Update_ModeUnknown" xml:space="preserve"><value>尚未检查</value></data>
+  <data name="Home_Update_ModeNone" xml:space="preserve"><value>未选择托管模式</value></data>
+  <data name="Home_Update_ModeCustom" xml:space="preserve"><value>用户管理</value></data>
+  <data name="Home_Recommendation_RecoverOperations" xml:space="preserve"><value>恢复 {0} 个中断的操作</value></data>
+  <data name="Home_Recommendation_ConfigureSteam" xml:space="preserve"><value>配置Steam安装文件夹</value></data>
+  <data name="Home_Recommendation_RepairStores" xml:space="preserve"><value>检查并修复 {0} 个损坏的数据存储</value></data>
+  <data name="Home_Recommendation_ResolveDownloads" xml:space="preserve"><value>解决等待输入的 {0} 个下载</value></data>
+  <data name="Home_Recommendation_ReviewDownloads" xml:space="preserve"><value>查看最近失败的 {0} 个下载</value></data>
+  <data name="Home_Recommendation_RestoreNetwork" xml:space="preserve"><value>安装或更新之前重新连接到网络</value></data>
+  <data name="Home_Recommendation_RepairMode" xml:space="preserve"><value>修复所选的解锁模式</value></data>
+  <data name="Home_Recommendation_ChooseMode" xml:space="preserve"><value>选择解锁模式</value></data>
+  <data name="Home_Recommendation_RepairPlugin" xml:space="preserve"><value>修复插件安装不完整的问题</value></data>
+  <data name="Home_Recommendation_InstallPlugin" xml:space="preserve"><value>安装 Steam 商店插件</value></data>
+  <data name="Home_Recommendation_ReviewPluginPort" xml:space="preserve"><value>使用插件 CDP 端口查看流程</value></data>
+  <data name="Home_Recommendation_UpdatePlugin" xml:space="preserve"><value>更新 Steam 商店插件</value></data>
+  <data name="Home_Recommendation_UpdateMode" xml:space="preserve"><value>更新选定的解锁模式</value></data>
+  <data name="Home_Recommendation_ApplyAppUpdate" xml:space="preserve"><value>重新启动 LuaTools 以应用版本 {0}</value></data>
+  <data name="Home_Recommendation_WatchOperations" xml:space="preserve"><value>监视正在进行的 {0} 个操作</value></data>
+  <data name="Home_Recommendation_BrowseAdd" xml:space="preserve"><value>从“添加”页面添加游戏或工具</value></data>
+  <data name="Home_Severity_Ok" xml:space="preserve"><value>健康</value></data>
+  <data name="Home_Severity_Info" xml:space="preserve"><value>信息</value></data>
+  <data name="Home_Severity_Unknown" xml:space="preserve"><value>未知</value></data>
+  <data name="Home_Severity_Warning" xml:space="preserve"><value>警告</value></data>
+  <data name="Home_Severity_Error" xml:space="preserve"><value>错误</value></data>
+  <data name="Home_Update_AppUpToDate" xml:space="preserve"><value>最新</value></data>
+  <data name="Home_Update_AppCheckFailed" xml:space="preserve"><value>无法检查更新</value></data>
+  <data name="Home_Update_AppUnmanaged" xml:space="preserve"><value>在此版本中由 LuaTools 外部管理</value></data>
+</root>

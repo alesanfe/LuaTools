@@ -131,17 +131,14 @@
   <data name="Lang_Changed_Restart" xml:space="preserve"><value>Επανεκκίνηση τώρα</value></data>
   <data name="Home_Welcome" xml:space="preserve"><value>Καλώς ήρθατε στο LuaTools</value></data>
   <data name="Home_LuasOnBoard" xml:space="preserve"><value>Lua στη συλλογή</value></data>
-  <data name="Home_PluginStatus" xml:space="preserve"><value>Κατάσταση προσθέτου</value></data>
   <data name="Home_RecentlyAdded" xml:space="preserve"><value>Προστέθηκαν πρόσφατα</value></data>
   <data name="Home_ViewDetails" xml:space="preserve"><value>Προβολή λεπτομερειών</value></data>
-  <data name="Home_CheckingSteam" xml:space="preserve"><value>Έλεγχος Steam…</value></data>
   <data name="Home_SteamDetected" xml:space="preserve"><value>Εντοπίστηκε το Steam · {0}</value></data>
   <data name="Home_SteamNotFound" xml:space="preserve"><value>Το Steam δεν βρέθηκε — ορίστε την τοποθεσία του στις Ρυθμίσεις.</value></data>
   <data name="Home_BrowsingAsGuest" xml:space="preserve"><value>Περιήγηση ως επισκέπτης</value></data>
   <data name="Home_SignedIn" xml:space="preserve"><value>Συνδεδεμένος</value></data>
   <data name="Home_SignedInAs" xml:space="preserve"><value>Συνδεδεμένος ως {0}</value></data>
   <data name="Home_NoModeSelected" xml:space="preserve"><value>Δεν έχει επιλεγεί λειτουργία</value></data>
-  <data name="Home_ModeIs" xml:space="preserve"><value>Λειτουργία · {0}</value></data>
   <data name="Mode_Title" xml:space="preserve"><value>Λειτουργία</value></data>
   <data name="Mode_Subtitle" xml:space="preserve"><value>Αλλάξτε το backend που χρησιμοποιείται για το ξεκλείδωμα παιχνιδιών που προστέθηκαν με το LuaTools — μόνο ένα ενεργό κάθε φορά.</value></data>
   <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Έλεγχος για ενημερώσεις</value></data>
@@ -675,8 +672,6 @@
   <data name="Settings_Cache_Cleared" xml:space="preserve"><value>Καθαρίστηκε</value></data>
   <data name="Settings_Cache_Notes" xml:space="preserve"><value>Οι κρυφές μνήμες ανακατασκευάζονται κατόπιν ζήτησης. Το θησαυροφυλάκιο Lua εξαιρείται — περιέχει τις αποθηκευμένες εκδόσεις σας και όχι την προσωρινή μνήμη.</value></data>
   <data name="Home_ViewAll" xml:space="preserve"><value>Προβολή όλων</value></data>
-  <data name="Home_DownloadsFailed" xml:space="preserve"><value>{0} αποτυχημένες λήψεις — πατήστε για έλεγχο</value></data>
-  <data name="Home_DownloadsActive" xml:space="preserve"><value>{0} λήψεις σε εξέλιξη</value></data>
   <data name="Home_UpdatedAt" xml:space="preserve"><value>Ενημερώθηκε {0}</value></data>
   <data name="Mode_Recommended_Tip" xml:space="preserve"><value>Η καλύτερη ισορροπία σταθερότητας και χαρακτηριστικών για τις περισσότερες ρυθμίσεις</value></data>
   <data name="Mode_Cmp_Bst" xml:space="preserve"><value>Σταθερό κανάλι · CloudRedirect · Αυτόματη ενημέρωση</value></data>
@@ -1013,4 +1008,148 @@
     <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>Επαναφορά όλων των επιλογών εκκίνησης;</value></data>
       <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>Κανένα παιχνίδι δεν έχει ακόμη αλλαγμένες επιλογές εκκίνησης.</value></data>
     <data name="Launch_RestoreAll" xml:space="preserve"><value>Επαναφορά όλων</value></data>
-  </root>
+    <data name="Fixes_Toast_Installed" xml:space="preserve"><value>Η εγκατάσταση επισκευάστηκε</value></data>
+  <data name="Add_Fix_Available" xml:space="preserve"><value>Αυτό το παιχνίδι έχει {0} διαθέσιμες επιδιορθώσεις.</value></data>
+  <data name="Add_Fix_Available_Tags" xml:space="preserve"><value>Αυτό το παιχνίδι έχει {0} διαθέσιμες επιδιορθώσεις: {1}.</value></data>
+  <data name="Add_Fix_Open" xml:space="preserve"><value>Δείτε διορθώσεις</value></data>
+  <data name="Mode_Revert_Title" xml:space="preserve"><value>Επιστροφή στη βανίλια Steam</value></data>
+  <data name="Mode_Revert_Desc" xml:space="preserve"><value>Αναιρέστε εντελώς την εγκατάσταση της λειτουργίας: επαναφέρετε τα αρχεία με αντίγραφα ασφαλείας (ή διαγράψτε αυτά που έχουν τοποθετηθεί σε κατάσταση λειτουργίας όταν δεν υπάρχει αντίγραφο ασφαλείας) και αφήστε το Steam όπως ήταν πριν από το LuaTools.</value></data>
+  <data name="Mode_Revert_BackupInfo" xml:space="preserve"><value>Δημιουργία αντιγράφων ασφαλείας από {0} ({1} αρχεία) — αυτά τα αρχεία θα αποκατασταθούν byte-for-byte.</value></data>
+  <data name="Mode_Revert_NoBackupInfo" xml:space="preserve"><value>Δεν βρέθηκε αντίγραφο ασφαλείας — τα αρχεία που έχουν τοποθετηθεί στη λειτουργία θα διαγραφούν, γεγονός που επαναφέρει το Steam με τον ίδιο τρόπο.</value></data>
+  <data name="Mode_Revert_Button" xml:space="preserve"><value>Επιστροφή στη βανίλια Steam…</value></data>
+  <data name="Mode_Revert_Confirm_Title" xml:space="preserve"><value>Επιστροφή στο Vanilla Steam;</value></data>
+  <data name="Mode_Revert_Confirm_Body" xml:space="preserve"><value>Το Steam κλείνει πρώτα και επανεκκινείται μόνο αν ήταν σε λειτουργία. Αυτό δεν μπορεί να αναιρεθεί — μια μεταγενέστερη εγκατάσταση ξεκινά εκ νέου.</value></data>
+  <data name="Mode_Revert_CleanLuas" xml:space="preserve"><value>Διαγράψτε επίσης το παιχνίδι luas (config\stplug-in\*.lua)</value></data>
+  <data name="Mode_Revert_CleanManifests" xml:space="preserve"><value>Διαγράψτε επίσης καρφιτσωμένες δηλώσεις (config\depotcache\*.manifest)</value></data>
+  <data name="Mode_Revert_Confirm" xml:space="preserve"><value>Επαναφορά</value></data>
+  <data name="Mode_Revert_Toast_Title" xml:space="preserve"><value>Επιστροφή στη βανίλια Steam</value></data>
+  <data name="Mode_Revert_Toast_Ok" xml:space="preserve"><value>Ολοκληρώθηκε — επαναφέρθηκαν {0} αρχεία, καταργήθηκαν {1}. Το Steam επέστρεψε στην κατάσταση πριν από το LuaTools.</value></data>
+  <data name="Mode_Revert_Toast_Partial" xml:space="preserve"><value>Δεν ήταν δυνατή η επαναφορά {0} αρχείων: {1}. Κλείστε το Steam και δοκιμάστε ξανά.</value></data>
+  <data name="Fixes_Toast_Installed_Body" xml:space="preserve"><value>Το Steam δεν μπόρεσε να βρει το {0} εκεί που το περίμενε. Δείχνει στον υπάρχοντα φάκελο σας τώρα, οπότε δεν γίνεται ξανά λήψη τίποτα.</value></data>
+  <data name="Err_ModeRequiresNewerApp" xml:space="preserve"><value>Αυτή η κατασκευή απαιτεί ένα νεότερο LuaTools. Ενημερώστε πρώτα το LuaTools και μετά εγκαταστήστε τη λειτουργία.</value></data>
+  <data name="Mode_Status_Incompatible" xml:space="preserve"><value>Η ενημέρωση απαιτεί νεότερα LuaTools</value></data>
+  <data name="Recovery_Title" xml:space="preserve"><value>Ανάκτηση της διακοπείσας λειτουργίας</value></data>
+  <data name="Recovery_Startup_Body" xml:space="preserve"><value>{0} λειτουργίες διακόπηκαν όταν έκλεισε τελευταία φορά το LuaTools. Ελέγξτε την ανάκτηση πριν αλλάξετε ξανά τις λειτουργίες.</value></data>
+  <data name="Recovery_Banner_Body" xml:space="preserve"><value>{0} διακοπείσες λειτουργίες χρειάζονται ανάκτηση. Τα αρχεία λειτουργίας του Steam ενδέχεται να βρίσκονται στα μισά της διαδρομής μεταξύ των καταστάσεων.</value></data>
+  <data name="Recovery_Review" xml:space="preserve"><value>Ελέγξτε την ανάκτηση</value></data>
+  <data name="Recovery_Body" xml:space="preserve"><value>Το LuaTools έκλεισε πριν ολοκληρωθεί αυτή η λειτουργία. Χρησιμοποιήστε το παρακάτω ημερολόγιο για να επιλέξετε μια διαθέσιμη ενέργεια ανάκτησης. Το "Όχι τώρα" αφήνει την ανάκαμψη σε εκκρεμότητα.</value></data>
+  <data name="Recovery_Details" xml:space="preserve"><value>Ξεκίνησε {0}. {1}/{2} βήματα ολοκληρώθηκαν ({3} απέτυχαν). Επόμενο βήμα: {4}.</value></data>
+  <data name="Recovery_NoPendingStep" xml:space="preserve"><value>τελική τήρηση βιβλίων</value></data>
+  <data name="Recovery_Kind_InstallMode" xml:space="preserve"><value>Λειτουργία εγκατάστασης {0}</value></data>
+  <data name="Recovery_Kind_RevertVanilla" xml:space="preserve"><value>Επιστροφή στη βανίλια Steam</value></data>
+  <data name="Recovery_Kind_Unknown" xml:space="preserve"><value>Λειτουργία {0}</value></data>
+  <data name="Recovery_Kind_ApplyFix" xml:space="preserve"><value>Εφαρμογή διόρθωσης {0}</value></data>
+  <data name="Recovery_Kind_RevertFix" xml:space="preserve"><value>Επαναφορά διόρθωσης {0}</value></data>
+  <data name="Recovery_Kind_RepairInstall" xml:space="preserve"><value>Επιδιόρθωση κατάστασης εγκατάστασης για την εφαρμογή {0}</value></data>
+  <data name="Recovery_Repair_Ok" xml:space="preserve"><value>Η επιδιόρθωση κατάστασης εγκατάστασης ολοκληρώθηκε για την εφαρμογή {0}.</value></data>
+  <data name="Recovery_Repair_Failed" xml:space="preserve"><value>Δεν ήταν δυνατή η ολοκλήρωση της επιδιόρθωσης κατάστασης εγκατάστασης ({0}).</value></data>
+  <data name="Recovery_Resume" xml:space="preserve"><value>Συνέχιση της λειτουργίας</value></data>
+  <data name="Recovery_Revert" xml:space="preserve"><value>Επαναφέρετε τη βανίλια</value></data>
+  <data name="Recovery_Later" xml:space="preserve"><value>Όχι τώρα</value></data>
+  <data name="Home_Overall_Healthy" xml:space="preserve"><value>Όλα τα συστήματα λειτουργούν</value></data>
+  <data name="Home_Overall_Attention" xml:space="preserve"><value>{0} περιοχές χρειάζονται προσοχή</value></data>
+  <data name="Home_Overall_Unknown" xml:space="preserve"><value>Άγνωστη κατάσταση υγείας</value></data>
+  <data name="Home_RefreshHealth" xml:space="preserve"><value>Ανανέωση</value></data>
+  <data name="Home_NextAction_Title" xml:space="preserve"><value>Επόμενη προτεινόμενη ενέργεια</value></data>
+  <data name="Home_NextAction_Open" xml:space="preserve"><value>Ανοίξτε</value></data>
+  <data name="Home_OpenNotifications" xml:space="preserve"><value>Ανοίξτε τις ειδοποιήσεις</value></data>
+  <data name="Home_Section_Subsystems" xml:space="preserve"><value>Υγεία υποσυστήματος</value></data>
+  <data name="Home_Section_Operations" xml:space="preserve"><value>Επιχειρήσεις σε εξέλιξη</value></data>
+  <data name="Home_Section_Errors" xml:space="preserve"><value>Πρόσφατα σφάλματα</value></data>
+  <data name="Home_Section_Updates" xml:space="preserve"><value>Ενημερώσεις</value></data>
+  <data name="Home_NoOperations" xml:space="preserve"><value>Δεν υπάρχουν εργασίες σε εξέλιξη</value></data>
+  <data name="Home_NoErrors" xml:space="preserve"><value>Δεν υπάρχουν πρόσφατα σφάλματα</value></data>
+  <data name="Home_Operation_Progress" xml:space="preserve"><value>{0:0}% ολοκληρώθηκε</value></data>
+  <data name="Home_Operation_Started" xml:space="preserve"><value>Ξεκίνησε {0}</value></data>
+  <data name="Home_Operation_Interrupted" xml:space="preserve"><value>Διακόπηκε</value></data>
+  <data name="Home_Operation_Running" xml:space="preserve"><value>Σε εξέλιξη</value></data>
+  <data name="Home_OpKind_Download" xml:space="preserve"><value>Λήψη</value></data>
+  <data name="Home_OpKind_InstallMode" xml:space="preserve"><value>Εγκαταστήστε τη λειτουργία ξεκλειδώματος</value></data>
+  <data name="Home_OpKind_RevertVanilla" xml:space="preserve"><value>Επιστροφή στη βανίλια Steam</value></data>
+  <data name="Home_OpKind_ApplyFix" xml:space="preserve"><value>Εφαρμογή επιδιόρθωσης</value></data>
+  <data name="Home_OpKind_RevertFix" xml:space="preserve"><value>Επαναφορά επιδιόρθωσης</value></data>
+  <data name="Home_OpKind_RepairInstall" xml:space="preserve"><value>Επισκευή κατάσταση εγκατάστασης</value></data>
+  <data name="Home_OpKind_Operation" xml:space="preserve"><value>Λειτουργία</value></data>
+  <data name="Home_ErrorSource_Download" xml:space="preserve"><value>Λήψη</value></data>
+  <data name="Home_ErrorSource_Notification" xml:space="preserve"><value>Ειδοποίηση</value></data>
+  <data name="Home_Subsystem_Steam" xml:space="preserve"><value>Steam</value></data>
+  <data name="Home_Subsystem_Network" xml:space="preserve"><value>Δίκτυο</value></data>
+  <data name="Home_Subsystem_Account" xml:space="preserve"><value>Λογαριασμός</value></data>
+  <data name="Home_Subsystem_UnlockerMode" xml:space="preserve"><value>Λειτουργία ξεκλειδώματος</value></data>
+  <data name="Home_Subsystem_Plugin" xml:space="preserve"><value>Πρόσθετο</value></data>
+  <data name="Home_Subsystem_Downloads" xml:space="preserve"><value>Λήψεις</value></data>
+  <data name="Home_Subsystem_Operations" xml:space="preserve"><value>Λειτουργίες</value></data>
+  <data name="Home_Subsystem_DataStores" xml:space="preserve"><value>Αποθήκες δεδομένων</value></data>
+  <data name="Home_Subsystem_Updates" xml:space="preserve"><value>Ενημερώσεις</value></data>
+  <data name="Home_State_NetworkOnline" xml:space="preserve"><value>Διαδικτυακά</value></data>
+  <data name="Home_State_NetworkBackendUnavailable" xml:space="preserve"><value>Το backend του LuaTools δεν είναι προσβάσιμο</value></data>
+  <data name="Home_State_NetworkOffline" xml:space="preserve"><value>Εκτός σύνδεσης</value></data>
+  <data name="Home_State_NetworkUnknown" xml:space="preserve"><value>Το δίκτυο δεν έχει ελεγχθεί ακόμα</value></data>
+  <data name="Home_State_ModeUpToDate" xml:space="preserve"><value>{0} ενημερωμένο</value></data>
+  <data name="Home_State_ModeUpdateAvailable" xml:space="preserve"><value>{0} διαθέσιμη ενημέρωση · {1}</value></data>
+  <data name="Home_State_ModeNotInstalled" xml:space="preserve"><value>Το {0} δεν έχει εγκατασταθεί σωστά</value></data>
+  <data name="Home_State_ModeIncompatible" xml:space="preserve"><value>Το {0} απαιτεί μια νεότερη έκδοση LuaTools</value></data>
+  <data name="Home_State_ModeCustom" xml:space="preserve"><value>Το {0} διαχειρίζεται ο χρήστης</value></data>
+  <data name="Home_State_ModeUnknown" xml:space="preserve"><value>άγνωστη κατάσταση {0}</value></data>
+  <data name="Home_State_PluginInstalled" xml:space="preserve"><value>Εγκαταστάθηκε η προσθήκη · {0}</value></data>
+  <data name="Home_State_PluginUpdateAvailable" xml:space="preserve"><value>Διαθέσιμη ενημέρωση προσθήκης · {0}</value></data>
+  <data name="Home_State_PluginNotInstalled" xml:space="preserve"><value>Το πρόσθετο δεν έχει εγκατασταθεί</value></data>
+  <data name="Home_State_PluginPartial" xml:space="preserve"><value>Η εγκατάσταση της προσθήκης δεν έχει ολοκληρωθεί</value></data>
+  <data name="Home_State_PluginPortBusy" xml:space="preserve"><value>Εγκαταστάθηκε το πρόσθετο · Η θύρα CDP είναι κατειλημμένη</value></data>
+  <data name="Home_State_PluginOffline" xml:space="preserve"><value>Εγκαταστάθηκε το πρόσθετο · έλεγχος ενημέρωσης εκτός σύνδεσης</value></data>
+  <data name="Home_State_PluginUnknown" xml:space="preserve"><value>Άγνωστη κατάσταση προσθήκης</value></data>
+  <data name="Home_State_DownloadsIdle" xml:space="preserve"><value>Δεν υπάρχουν ενεργές λήψεις</value></data>
+  <data name="Home_State_DownloadsActive" xml:space="preserve"><value>{0} λήψεις σε εξέλιξη</value></data>
+  <data name="Home_State_DownloadsActionRequired" xml:space="preserve"><value>{0} λήψεις χρειάζονται προσοχή</value></data>
+  <data name="Home_State_DownloadsFailedRecently" xml:space="preserve"><value>{0} λήψεις απέτυχαν πρόσφατα</value></data>
+  <data name="Home_State_OperationsIdle" xml:space="preserve"><value>Καμία διακοπή λειτουργίας</value></data>
+  <data name="Home_State_OperationsRunning" xml:space="preserve"><value>Εκτελούνται {0} λειτουργίες</value></data>
+  <data name="Home_State_OperationsInterrupted" xml:space="preserve"><value>{0} διακοπείσες λειτουργίες</value></data>
+  <data name="Home_State_StoresOk" xml:space="preserve"><value>Τα δεδομένα αποθηκεύονται υγιή</value></data>
+  <data name="Home_State_StoresCorrupt" xml:space="preserve"><value>{0} κατεστραμμένα καταστήματα δεδομένων</value></data>
+  <data name="Home_State_StoresTooNew" xml:space="preserve"><value>{0} καταστήματα από νεότερη έκδοση</value></data>
+  <data name="Home_State_StoresLegacy" xml:space="preserve"><value>{0} παλαιού τύπου αποθήκευση δεδομένων</value></data>
+  <data name="Home_State_UpdatesAvailable" xml:space="preserve"><value>{0} διαθέσιμες ενημερώσεις</value></data>
+  <data name="Home_State_UpdatesNone" xml:space="preserve"><value>Όλα είναι επίκαιρα</value></data>
+  <data name="Home_State_UpdatesUnknown" xml:space="preserve"><value>Άγνωστη κατάσταση ενημέρωσης</value></data>
+  <data name="Home_Update_Component_App" xml:space="preserve"><value>Εφαρμογή LuaTools</value></data>
+  <data name="Home_Update_Component_Plugin" xml:space="preserve"><value>Πρόσθετο</value></data>
+  <data name="Home_Update_Component_Mode" xml:space="preserve"><value>Λειτουργία ξεκλειδώματος</value></data>
+  <data name="Home_Update_AppStaged" xml:space="preserve"><value>Έκδοση {0} σταδιακά — ισχύει κατά την επανεκκίνηση</value></data>
+  <data name="Home_Update_AppNotChecked" xml:space="preserve"><value>Ελέγχθηκε αυτόματα κατά την εκκίνηση</value></data>
+  <data name="Home_Update_PluginAvailable" xml:space="preserve"><value>Διαθέσιμη έκδοση {0} (εγκατεστημένη {1})</value></data>
+  <data name="Home_Update_PluginUpToDate" xml:space="preserve"><value>Ενημερωμένο · {0}</value></data>
+  <data name="Home_Update_PluginUnknown" xml:space="preserve"><value>Δεν έχει ελεγχθεί ακόμα</value></data>
+  <data name="Home_Update_PluginNotInstalled" xml:space="preserve"><value>Δεν έχει εγκατασταθεί</value></data>
+  <data name="Home_Update_ModeAvailable" xml:space="preserve"><value>Διαθέσιμη έκδοση {0}</value></data>
+  <data name="Home_Update_ModeIncompatible" xml:space="preserve"><value>Η ενημέρωση απαιτεί μια νεότερη έκδοση LuaTools</value></data>
+  <data name="Home_Update_ModeUpToDate" xml:space="preserve"><value>Επίκαιρο</value></data>
+  <data name="Home_Update_ModeNotInstalled" xml:space="preserve"><value>Δεν έχει εγκατασταθεί σωστά</value></data>
+  <data name="Home_Update_ModeUnknown" xml:space="preserve"><value>Δεν έχει ελεγχθεί ακόμα</value></data>
+  <data name="Home_Update_ModeNone" xml:space="preserve"><value>Δεν έχει επιλεγεί διαχειριζόμενη λειτουργία</value></data>
+  <data name="Home_Update_ModeCustom" xml:space="preserve"><value>Διαχείριση χρηστών</value></data>
+  <data name="Home_Recommendation_RecoverOperations" xml:space="preserve"><value>Ανάκτηση {0} διακοπτόμενων λειτουργιών</value></data>
+  <data name="Home_Recommendation_ConfigureSteam" xml:space="preserve"><value>Διαμορφώστε το φάκελο εγκατάστασης Steam</value></data>
+  <data name="Home_Recommendation_RepairStores" xml:space="preserve"><value>Ελέγξτε και επιδιορθώστε {0} κατεστραμμένα καταστήματα δεδομένων</value></data>
+  <data name="Home_Recommendation_ResolveDownloads" xml:space="preserve"><value>Επίλυση {0} λήψεων σε αναμονή εισαγωγής</value></data>
+  <data name="Home_Recommendation_ReviewDownloads" xml:space="preserve"><value>Έλεγχος {0} λήψεων που απέτυχαν πρόσφατα</value></data>
+  <data name="Home_Recommendation_RestoreNetwork" xml:space="preserve"><value>Συνδεθείτε ξανά στο δίκτυο πριν από την εγκατάσταση ή την ενημέρωση</value></data>
+  <data name="Home_Recommendation_RepairMode" xml:space="preserve"><value>Επιδιορθώστε την επιλεγμένη λειτουργία ξεκλειδώματος</value></data>
+  <data name="Home_Recommendation_ChooseMode" xml:space="preserve"><value>Επιλέξτε μια λειτουργία ξεκλειδώματος</value></data>
+  <data name="Home_Recommendation_RepairPlugin" xml:space="preserve"><value>Επιδιορθώστε την ημιτελή εγκατάσταση της προσθήκης</value></data>
+  <data name="Home_Recommendation_InstallPlugin" xml:space="preserve"><value>Εγκαταστήστε την προσθήκη καταστήματος Steam</value></data>
+  <data name="Home_Recommendation_ReviewPluginPort" xml:space="preserve"><value>Ελέγξτε τη διαδικασία χρησιμοποιώντας τη θύρα CDP της προσθήκης</value></data>
+  <data name="Home_Recommendation_UpdatePlugin" xml:space="preserve"><value>Ενημερώστε την προσθήκη καταστήματος Steam</value></data>
+  <data name="Home_Recommendation_UpdateMode" xml:space="preserve"><value>Ενημερώστε την επιλεγμένη λειτουργία ξεκλειδώματος</value></data>
+  <data name="Home_Recommendation_ApplyAppUpdate" xml:space="preserve"><value>Επανεκκινήστε το LuaTools για να εφαρμόσετε την έκδοση {0}</value></data>
+  <data name="Home_Recommendation_WatchOperations" xml:space="preserve"><value>Παρακολούθηση {0} λειτουργιών σε εξέλιξη</value></data>
+  <data name="Home_Recommendation_BrowseAdd" xml:space="preserve"><value>Προσθέστε ένα παιχνίδι ή ένα εργαλείο από τη σελίδα Προσθήκη</value></data>
+  <data name="Home_Severity_Ok" xml:space="preserve"><value>Υγιείς</value></data>
+  <data name="Home_Severity_Info" xml:space="preserve"><value>Πληροφορίες</value></data>
+  <data name="Home_Severity_Unknown" xml:space="preserve"><value>Άγνωστο</value></data>
+  <data name="Home_Severity_Warning" xml:space="preserve"><value>Προειδοποίηση</value></data>
+  <data name="Home_Severity_Error" xml:space="preserve"><value>Σφάλμα</value></data>
+  <data name="Home_Update_AppUpToDate" xml:space="preserve"><value>Επίκαιρο</value></data>
+  <data name="Home_Update_AppCheckFailed" xml:space="preserve"><value>Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις</value></data>
+  <data name="Home_Update_AppUnmanaged" xml:space="preserve"><value>Η διαχείριση γίνεται εκτός LuaTools σε αυτήν την έκδοση</value></data>
+</root>

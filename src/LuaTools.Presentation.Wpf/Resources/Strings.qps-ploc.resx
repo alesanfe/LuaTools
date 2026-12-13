@@ -159,20 +159,15 @@
   <data name="Lang_Changed_Restart" xml:space="preserve"><value>⟦··· Řéšţářţ ñów ···⟧</value></data>
   <data name="Home_Welcome" xml:space="preserve"><value>⟦······ Wéľçómé ţó ĽúáŢóóľš ······⟧</value></data>
   <data name="Home_LuasOnBoard" xml:space="preserve"><value>⟦···· Ľúáš óñ bóářð ····⟧</value></data>
-  <data name="Home_PluginStatus" xml:space="preserve"><value>⟦···· Pľúgíñ Šţáţúš ····⟧</value></data>
   <data name="Home_RecentlyAdded" xml:space="preserve"><value>⟦···· Řéçéñţľý áððéð ····⟧</value></data>
   <data name="Home_ViewDetails" xml:space="preserve"><value>⟦···· Víéw ðéţáíľš ····⟧</value></data>
   <data name="Home_ViewAll" xml:space="preserve"><value>⟦·· Víéw áľľ ··⟧</value></data>
-  <data name="Home_CheckingSteam" xml:space="preserve"><value>⟦····· Çhéçkíñg Šţéám… ·····⟧</value></data>
   <data name="Home_SteamDetected" xml:space="preserve"><value>⟦······ Šţéám ðéţéçţéð · {0} ······⟧</value></data>
   <data name="Home_SteamNotFound" xml:space="preserve"><value>⟦··············· Šţéám ñóţ fóúñð. Šéţ íţš ľóçáţíóñ íñ Šéţţíñgš. ···············⟧</value></data>
   <data name="Home_BrowsingAsGuest" xml:space="preserve"><value>⟦····· Břówšíñg áš gúéšţ ·····⟧</value></data>
   <data name="Home_SignedIn" xml:space="preserve"><value>⟦··· Šígñéð íñ ···⟧</value></data>
   <data name="Home_SignedInAs" xml:space="preserve"><value>⟦····· Šígñéð íñ áš {0} ·····⟧</value></data>
   <data name="Home_NoModeSelected" xml:space="preserve"><value>⟦····· Ñó móðé šéľéçţéð ·····⟧</value></data>
-  <data name="Home_ModeIs" xml:space="preserve"><value>⟦··· Móðé · {0} ···⟧</value></data>
-  <data name="Home_DownloadsFailed" xml:space="preserve"><value>⟦············ {0} fáíľéð ðówñľóáð(š) — ţáp ţó řévíéw ············⟧</value></data>
-  <data name="Home_DownloadsActive" xml:space="preserve"><value>⟦········· {0} ðówñľóáð(š) íñ přógřéšš ·········⟧</value></data>
   <data name="Home_UpdatedAt" xml:space="preserve"><value>⟦··· Úpðáţéð {0} ···⟧</value></data>
   <data name="Mode_Title" xml:space="preserve"><value>⟦·· Móðé ··⟧</value></data>
   <data name="Mode_Subtitle" xml:space="preserve"><value>⟦······························ Šwíţçh ţhé báçkéñð úšéð ţó úñľóçk gáméš áððéð wíţh ĽúáŢóóľš. Óñľý óñé íš áçţívé áţ á ţímé. ······························⟧</value></data>
@@ -192,8 +187,8 @@
   <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>⟦······· ÇĽÓÚÐŘÉÐÍŘÉÇŢ ŠÚPPÓŘŢ ·······⟧</value></data>
   <data name="Mode_Cmp_Bst" xml:space="preserve"><value>⟦·············· Šţábľé çháññéľ · ÇľóúðŘéðířéçţ · Áúţó-úpðáţé ··············⟧</value></data>
   <data name="Mode_Cmp_Custom" xml:space="preserve"><value>⟦·············· Úšéř-máñágéð · Ñó áúţó-úpðáţé · Fúľľ çóñţřóľ ··············⟧</value></data>
-  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>⟦······························································································ Bříñgš báçk ñáţívé Šţéám Çľóúð šúppóřţ víá ţhířð-pářţý šţóřágé přóvíðéřš šúçh áš Góógľé Ðřívé / ÓñéÐřívé / Çľóúðfľářé Ř2 + móřé. Óñľý çómpáţíbľé wíţh ÓpéñŠţéámŢóóľš / BéţţéřŠţéámŢóóľš áţ ţhé móméñţ. Ðóñ'ţ fóřgéţ ţó çóñfígúřé íţ bý çľíçkíñg "Máñágé" áfţéř éñábľíñg, ţhéñ řéšţářţ Šţéám! ······························································································⟧</value></data>
-  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>⟦···················· Šéľéçţ ÓpéñŠţéámŢóóľš / BéţţéřŠţéámŢóóľš ţó úšé ÇľóúðŘéðířéçţ. ····················⟧</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>⟦························································································· Bříñgš báçk ñáţívé Šţéám Çľóúð šúppóřţ víá ţhířð-pářţý šţóřágé přóvíðéřš šúçh áš Góógľé Ðřívé / ÓñéÐřívé / Çľóúðfľářé Ř2 + móřé. Óñľý çómpáţíbľé wíţh BéţţéřŠţéámŢóóľš áţ ţhé móméñţ. Ðóñ'ţ fóřgéţ ţó çóñfígúřé íţ bý çľíçkíñg "Máñágé" áfţéř éñábľíñg, ţhéñ řéšţářţ Šţéám! ·························································································⟧</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>⟦··············· Šéľéçţ BéţţéřŠţéámŢóóľš ţó úšé ÇľóúðŘéðířéçţ. ···············⟧</value></data>
   <data name="Mode_CloudRedirect_NotAvailable" xml:space="preserve"><value>⟦········ Úñáváíľábľé wíţh ţhíš móðé ········⟧</value></data>
   <data name="Mode_OfflineHint" xml:space="preserve"><value>⟦······················· Óffľíñé — íñšţáľľíñg á móðé óř çhéçkíñg fóř úpðáţéš ñééðš á çóññéçţíóñ. ·······················⟧</value></data>
   <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>⟦·· Éñábľé ··⟧</value></data>
@@ -410,6 +405,24 @@
   <data name="Fixes_Toast_FixInstalled_Body" xml:space="preserve"><value>⟦······· {0} máñíféšţ íñšţáľľéð. ·······⟧</value></data>
   <data name="Fixes_Toast_GameNotFound" xml:space="preserve"><value>⟦···· Gámé ñóţ fóúñð ····⟧</value></data>
   <data name="Fixes_Toast_GameNotFound_Body" xml:space="preserve"><value>⟦··············· Íñšţáľľ {0} íñ Šţéám fířšţ, ţhéñ áppľý ţhé fíx. ···············⟧</value></data>
+  <data name="Fixes_Toast_Installed" xml:space="preserve"><value>⟦····· Íñšţáľľ řépáířéð ·····⟧</value></data>
+  <data name="Add_Fix_Available" xml:space="preserve"><value>⟦············ Ţhíš gámé háš {0} fíx(éš) áváíľábľé. ············⟧</value></data>
+  <data name="Add_Fix_Available_Tags" xml:space="preserve"><value>⟦············· Ţhíš gámé háš {0} fíx(éš) áváíľábľé: {1}. ·············⟧</value></data>
+  <data name="Add_Fix_Open" xml:space="preserve"><value>⟦··· Šéé fíxéš ···⟧</value></data>
+  <data name="Mode_Revert_Title" xml:space="preserve"><value>⟦······· Řévéřţ ţó váñíľľá Šţéám ·······⟧</value></data>
+  <data name="Mode_Revert_Desc" xml:space="preserve"><value>⟦····················································· Úñðó ţhé móðé íñšţáľľ çómpľéţéľý: řéšţóřé ţhé báçkéð-úp fíľéš (óř ðéľéţé ţhé móðé-pľáçéð óñéš whéñ ţhéřé'š ñó báçkúp) áñð ľéávé Šţéám áš íţ wáš béfóřé ĽúáŢóóľš. ·····················································⟧</value></data>
+  <data name="Mode_Revert_BackupInfo" xml:space="preserve"><value>⟦························· Báçkúp fřóm {0} ({1} fíľé(š)) — ţhóšé fíľéš wíľľ bé řéšţóřéð býţé-fóř-býţé. ·························⟧</value></data>
+  <data name="Mode_Revert_NoBackupInfo" xml:space="preserve"><value>⟦······························ Ñó báçkúp fóúñð — ţhé móðé-pľáçéð fíľéš wíľľ bé ðéľéţéð, whíçh řévéřţš Šţéám áľľ ţhé šámé. ······························⟧</value></data>
+  <data name="Mode_Revert_Button" xml:space="preserve"><value>⟦········ Řévéřţ ţó váñíľľá Šţéám… ········⟧</value></data>
+  <data name="Mode_Revert_Confirm_Title" xml:space="preserve"><value>⟦········ Řévéřţ ţó váñíľľá Šţéám? ········⟧</value></data>
+  <data name="Mode_Revert_Confirm_Body" xml:space="preserve"><value>⟦···································· Šţéám çľóšéš fířšţ áñð řéšţářţš óñľý íf íţ wáš řúññíñg. Ţhíš çáñ'ţ bé úñðóñé — á ľáţéř íñšţáľľ šţářţš fřéšh. ····································⟧</value></data>
+  <data name="Mode_Revert_CleanLuas" xml:space="preserve"><value>⟦··············· Áľšó ðéľéţé gámé ľúáš (çóñfíg\šţpľúg-íñ\*.ľúá) ···············⟧</value></data>
+  <data name="Mode_Revert_CleanManifests" xml:space="preserve"><value>⟦··················· Áľšó ðéľéţé píññéð máñíféšţš (çóñfíg\ðépóţçáçhé\*.máñíféšţ) ···················⟧</value></data>
+  <data name="Mode_Revert_Confirm" xml:space="preserve"><value>⟦·· Řévéřţ ··⟧</value></data>
+  <data name="Mode_Revert_Toast_Title" xml:space="preserve"><value>⟦······· Řévéřţ ţó váñíľľá Šţéám ·······⟧</value></data>
+  <data name="Mode_Revert_Toast_Ok" xml:space="preserve"><value>⟦··························· Ðóñé — řéšţóřéð {0} fíľé(š), řémóvéð {1}. Šţéám íš báçk ţó íţš přé-ĽúáŢóóľš šţáţé. ···························⟧</value></data>
+  <data name="Mode_Revert_Toast_Partial" xml:space="preserve"><value>⟦····················· {0} fíľé(š) çóúľðñ'ţ bé řévéřţéð: {1}. Çľóšé Šţéám áñð ţřý ágáíñ. ·····················⟧</value></data>
+  <data name="Fixes_Toast_Installed_Body" xml:space="preserve"><value>⟦······································· Šţéám çóúľð ñóţ fíñð {0} whéřé íţ éxpéçţéð íţ. Íţ póíñţš áţ ýóúř éxíšţíñg fóľðéř ñów, šó ñóţhíñg géţš ðówñľóáðéð ágáíñ. ·······································⟧</value></data>
   <data name="Fixes_Toast_PartiallyApplied" xml:space="preserve"><value>⟦······· Fíx pářţíáľľý áppľíéð ·······⟧</value></data>
   <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>⟦···················· {0} fíľé(š) çóúľðñ'ţ bé wříţţéñ. Çľóšé ţhé gámé áñð ţřý ágáíñ. ····················⟧</value></data>
   <data name="Fixes_Toast_FixApplied" xml:space="preserve"><value>⟦··· Fíx áppľíéð ···⟧</value></data>
@@ -908,63 +921,177 @@
   <data name="LuaState_Blocked" xml:space="preserve"><value>⟦·· bľóçkéð ··⟧</value></data>
   <data name="LuaState_Unknown" xml:space="preserve"><value>⟦·· úñkñówñ ··⟧</value></data>
   <data name="LuaState_Incompatible" xml:space="preserve"><value>⟦···· íñçómpáţíbľé ····⟧</value></data>
-    <data name="Nav_GameTools" xml:space="preserve"><value>Tools</value></data>
-    <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>Achievements</value></data>
-    <data name="GameTools_Tab_Stats" xml:space="preserve"><value>Stats</value></data>
-    <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>Playtime</value></data>
-    <data name="GameTools_Set_Base" xml:space="preserve"><value>Base game</value></data>
-    <data name="GameTools_SearchAchievements" xml:space="preserve"><value>Search achievements</value></data>
-    <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>No achievements match your search.</value></data>
-    <data name="GameTools_NoSchema" xml:space="preserve"><value>Steam hasn't downloaded this game's achievement list yet. Open Steam and come back, and LuaTools will fetch it.</value></data>
-    <data name="GameTools_FetchingSchema" xml:space="preserve"><value>Getting the achievement list from Steam…</value></data>
-    <data name="GameTools_FetchFailed" xml:space="preserve"><value>Couldn't get the achievement list from Steam ({0}). Press Refresh to try again.</value></data>
-    <data name="GameTools_NoAccount" xml:space="preserve"><value>No Steam login was found on this PC.</value></data>
-    <data name="GameTools_NoAchievements" xml:space="preserve"><value>This game has no achievements.</value></data>
-    <data name="GameTools_NoStats" xml:space="preserve"><value>This game has no stats to edit.</value></data>
-    <data name="GameTools_UnlockAll" xml:space="preserve"><value>Unlock all</value></data>
-    <data name="GameTools_LockAll" xml:space="preserve"><value>Lock all</value></data>
-    <data name="GameTools_RestartRequired" xml:space="preserve"><value>Requires a Steam restart ({0})</value></data>
-    <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>CloudRedirect has to sync the locked achievements</value></data>
-    <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>Steam only reads playtime when it starts</value></data>
-    <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>Steam only reads launch options when it starts</value></data>
-    <data name="GameTools_Protected" xml:space="preserve"><value>Only the game itself can change this.</value></data>
-    <data name="GameTools_Hidden" xml:space="preserve"><value>Hidden achievement</value></data>
-    <data name="GameTools_UnlockedAt" xml:space="preserve"><value>Unlocked {0}</value></data>
-    <data name="GameTools_Saved_Live" xml:space="preserve"><value>Saved through Steam.</value></data>
-    <data name="GameTools_Saved_File" xml:space="preserve"><value>Saved to Steam's files.</value></data>
-    <data name="GameTools_LiveRejected" xml:space="preserve"><value>Steam didn't accept the change ({0}). You can close Steam and write it to its files instead.</value></data>
-    <data name="GameTools_SaveFailed" xml:space="preserve"><value>Couldn't save: {0}</value></data>
-    <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>Hours played</value></data>
-    <data name="GameTools_Playtime_None" xml:space="preserve"><value>Steam has no playtime recorded for this game yet.</value></data>
-      <data name="Launch_Edit" xml:space="preserve"><value>Edit</value></data>
-    <data name="Launch_AllOverrides" xml:space="preserve"><value>All overrides</value></data>
-    <data name="Launch_NoOverrides" xml:space="preserve"><value>No launch options changed for this game.</value></data>
-      <data name="Launch_RestoreAll_Body" xml:space="preserve"><value>This puts back Steam's original launch options for all {0} games and forgets every change you made. Steam will be closed and reopened. Continue?</value></data>
-    <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>Restore all launch options?</value></data>
-      <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>No game has changed launch options yet.</value></data>
-    <data name="Launch_RestoreAll" xml:space="preserve"><value>Restore all</value></data>
-  
-  <data name="LuaCloud_Button" xml:space="preserve"><value>LuaCloud™</value></data>
-
-  <data name="LuaCloud_Close" xml:space="preserve"><value>Close</value></data>
-
-  <data name="LuaCloud_Desc" xml:space="preserve"><value>Hosted cloud saves for LuaTools Supporters. Saving a key switches CloudRedirect to LuaCloud; restart Steam to apply.</value></data>
-
-  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>Get my key</value></data>
-
-  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>That isn't a LuaCloud key. Copy it from lua.tools/cloud; it starts with lc_.</value></data>
-
-  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>Paste your LuaCloud key (lc_…)</value></data>
-
-  <data name="LuaCloud_Manage" xml:space="preserve"><value>Manage on lua.tools</value></data>
-
-  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>Save key</value></data>
-
-  <data name="LuaCloud_Saved" xml:space="preserve"><value>LuaCloud is set up. Restart Steam to start syncing.</value></data>
-
-  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>Sign in to LuaTools first, or paste your key from lua.tools/cloud.</value></data>
-
-  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>CloudRedirect is using LuaCloud.</value></data>
-
-  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>CloudRedirect isn't using LuaCloud yet.</value></data>
+  <data name="LuaCloud_Button" xml:space="preserve"><value>⟦··· ĽúáÇľóúð™ ···⟧</value></data>
+  <data name="LuaCloud_Desc" xml:space="preserve"><value>⟦······································ Hóšţéð çľóúð šávéš fóř ĽúáŢóóľš Šúppóřţéřš. Šávíñg á kéý šwíţçhéš ÇľóúðŘéðířéçţ ţó ĽúáÇľóúð; řéšţářţ Šţéám ţó áppľý. ······································⟧</value></data>
+  <data name="LuaCloud_KeyPlaceholder" xml:space="preserve"><value>⟦·········· Pášţé ýóúř ĽúáÇľóúð kéý (ľç_…) ··········⟧</value></data>
+  <data name="LuaCloud_SaveKey" xml:space="preserve"><value>⟦·· Šávé kéý ··⟧</value></data>
+  <data name="LuaCloud_GetMyKey" xml:space="preserve"><value>⟦··· Géţ mý kéý ···⟧</value></data>
+  <data name="LuaCloud_Manage" xml:space="preserve"><value>⟦······ Máñágé óñ ľúá.ţóóľš ······⟧</value></data>
+  <data name="LuaCloud_Close" xml:space="preserve"><value>⟦·· Çľóšé ··⟧</value></data>
+  <data name="LuaCloud_Status_NotSet" xml:space="preserve"><value>⟦············· ÇľóúðŘéðířéçţ íšñ'ţ úšíñg ĽúáÇľóúð ýéţ. ·············⟧</value></data>
+  <data name="LuaCloud_Status_Connected" xml:space="preserve"><value>⟦·········· ÇľóúðŘéðířéçţ íš úšíñg ĽúáÇľóúð. ··········⟧</value></data>
+  <data name="LuaCloud_InvalidKey" xml:space="preserve"><value>⟦························· Ţháţ íšñ'ţ á ĽúáÇľóúð kéý. Çópý íţ fřóm ľúá.ţóóľš/çľóúð; íţ šţářţš wíţh ľç_. ·························⟧</value></data>
+  <data name="LuaCloud_SignInFirst" xml:space="preserve"><value>⟦······················ Šígñ íñ ţó ĽúáŢóóľš fířšţ, óř pášţé ýóúř kéý fřóm ľúá.ţóóľš/çľóúð. ······················⟧</value></data>
+  <data name="LuaCloud_Saved" xml:space="preserve"><value>⟦················· ĽúáÇľóúð íš šéţ úp. Řéšţářţ Šţéám ţó šţářţ šýñçíñg. ·················⟧</value></data>
+  <data name="Nav_GameTools" xml:space="preserve"><value>⟦·· Ţóóľš ··⟧</value></data>
+  <data name="GameTools_Tab_Achievements" xml:space="preserve"><value>⟦···· Áçhíévéméñţš ····⟧</value></data>
+  <data name="GameTools_Tab_Stats" xml:space="preserve"><value>⟦·· Šţáţš ··⟧</value></data>
+  <data name="GameTools_Tab_Playtime" xml:space="preserve"><value>⟦·· Pľáýţímé ··⟧</value></data>
+  <data name="GameTools_Set_Base" xml:space="preserve"><value>⟦··· Bášé gámé ···⟧</value></data>
+  <data name="GameTools_SearchAchievements" xml:space="preserve"><value>⟦······ Šéářçh áçhíévéméñţš ······⟧</value></data>
+  <data name="GameTools_NoAchievementMatch" xml:space="preserve"><value>⟦··········· Ñó áçhíévéméñţš máţçh ýóúř šéářçh. ···········⟧</value></data>
+  <data name="GameTools_NoSchema" xml:space="preserve"><value>⟦····································· Šţéám hášñ'ţ ðówñľóáðéð ţhíš gámé'š áçhíévéméñţ ľíšţ ýéţ. Ópéñ Šţéám áñð çómé báçk, áñð ĽúáŢóóľš wíľľ féţçh íţ. ·····································⟧</value></data>
+  <data name="GameTools_FetchingSchema" xml:space="preserve"><value>⟦············· Géţţíñg ţhé áçhíévéméñţ ľíšţ fřóm Šţéám… ·············⟧</value></data>
+  <data name="GameTools_FetchFailed" xml:space="preserve"><value>⟦·························· Çóúľðñ'ţ géţ ţhé áçhíévéméñţ ľíšţ fřóm Šţéám ({0}). Přéšš Řéfřéšh ţó ţřý ágáíñ. ··························⟧</value></data>
+  <data name="GameTools_NoAccount" xml:space="preserve"><value>⟦············ Ñó Šţéám ľógíñ wáš fóúñð óñ ţhíš PÇ. ············⟧</value></data>
+  <data name="GameTools_NoAchievements" xml:space="preserve"><value>⟦·········· Ţhíš gámé háš ñó áçhíévéméñţš. ··········⟧</value></data>
+  <data name="GameTools_NoStats" xml:space="preserve"><value>⟦·········· Ţhíš gámé háš ñó šţáţš ţó éðíţ. ··········⟧</value></data>
+  <data name="GameTools_UnlockAll" xml:space="preserve"><value>⟦··· Úñľóçk áľľ ···⟧</value></data>
+  <data name="GameTools_LockAll" xml:space="preserve"><value>⟦·· Ľóçk áľľ ··⟧</value></data>
+  <data name="GameTools_RestartRequired" xml:space="preserve"><value>⟦·········· Řéqúířéš á Šţéám řéšţářţ ({0}) ··········⟧</value></data>
+  <data name="GameTools_RestartReason_CloudRedirect" xml:space="preserve"><value>⟦················ ÇľóúðŘéðířéçţ háš ţó šýñç ţhé ľóçkéð áçhíévéméñţš ················⟧</value></data>
+  <data name="GameTools_RestartReason_Playtime" xml:space="preserve"><value>⟦············· Šţéám óñľý řéáðš pľáýţímé whéñ íţ šţářţš ·············⟧</value></data>
+  <data name="GameTools_RestartReason_Launch" xml:space="preserve"><value>⟦··············· Šţéám óñľý řéáðš ľáúñçh ópţíóñš whéñ íţ šţářţš ···············⟧</value></data>
+  <data name="GameTools_Protected" xml:space="preserve"><value>⟦············ Óñľý ţhé gámé íţšéľf çáñ çháñgé ţhíš. ············⟧</value></data>
+  <data name="GameTools_Hidden" xml:space="preserve"><value>⟦······ Híððéñ áçhíévéméñţ ······⟧</value></data>
+  <data name="GameTools_UnlockedAt" xml:space="preserve"><value>⟦···· Úñľóçkéð {0} ····⟧</value></data>
+  <data name="GameTools_Saved_Live" xml:space="preserve"><value>⟦······ Šávéð ţhřóúgh Šţéám. ······⟧</value></data>
+  <data name="GameTools_Saved_File" xml:space="preserve"><value>⟦······· Šávéð ţó Šţéám'š fíľéš. ·······⟧</value></data>
+  <data name="GameTools_LiveRejected" xml:space="preserve"><value>⟦······························ Šţéám ðíðñ'ţ áççépţ ţhé çháñgé ({0}). Ýóú çáñ çľóšé Šţéám áñð wříţé íţ ţó íţš fíľéš íñšţéáð. ······························⟧</value></data>
+  <data name="GameTools_SaveFailed" xml:space="preserve"><value>⟦······ Çóúľðñ'ţ šávé: {0} ······⟧</value></data>
+  <data name="GameTools_Playtime_Hours" xml:space="preserve"><value>⟦···· Hóúřš pľáýéð ····⟧</value></data>
+  <data name="GameTools_Playtime_None" xml:space="preserve"><value>⟦················ Šţéám háš ñó pľáýţímé řéçóřðéð fóř ţhíš gámé ýéţ. ················⟧</value></data>
+  <data name="Launch_Edit" xml:space="preserve"><value>⟦·· Éðíţ ··⟧</value></data>
+  <data name="Launch_AllOverrides" xml:space="preserve"><value>⟦···· Áľľ óvéřříðéš ····⟧</value></data>
+  <data name="Launch_NoOverrides" xml:space="preserve"><value>⟦············· Ñó ľáúñçh ópţíóñš çháñgéð fóř ţhíš gámé. ·············⟧</value></data>
+  <data name="Launch_RestoreAll_Body" xml:space="preserve"><value>⟦················································ Ţhíš púţš báçk Šţéám'š óřígíñáľ ľáúñçh ópţíóñš fóř áľľ {0} gáméš áñð fóřgéţš évéřý çháñgé ýóú máðé. Šţéám wíľľ bé çľóšéð áñð řéópéñéð. Çóñţíñúé? ················································⟧</value></data>
+  <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>⟦········· Řéšţóřé áľľ ľáúñçh ópţíóñš? ·········⟧</value></data>
+  <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>⟦············· Ñó gámé háš çháñgéð ľáúñçh ópţíóñš ýéţ. ·············⟧</value></data>
+  <data name="Launch_RestoreAll" xml:space="preserve"><value>⟦··· Řéšţóřé áľľ ···⟧</value></data>
+  <data name="Err_ModeRequiresNewerApp" xml:space="preserve"><value>⟦··························· Ţhíš búíľð řéqúířéš á ñéwéř ĽúáŢóóľš. Úpðáţé ĽúáŢóóľš fířšţ, ţhéñ íñšţáľľ ţhé móðé. ···························⟧</value></data>
+  <data name="Mode_Status_Incompatible" xml:space="preserve"><value>⟦·········· Úpðáţé řéqúířéš ñéwéř ĽúáŢóóľš ··········⟧</value></data>
+  <data name="Recovery_Title" xml:space="preserve"><value>⟦········· Řéçóvéř íñţéřřúpţéð ópéřáţíóñ ·········⟧</value></data>
+  <data name="Recovery_Startup_Body" xml:space="preserve"><value>⟦··································· {0} ópéřáţíóñ(š) wéřé íñţéřřúpţéð whéñ ĽúáŢóóľš ľášţ çľóšéð. Řévíéw řéçóvéřý béfóřé çháñgíñg móðéš ágáíñ. ···································⟧</value></data>
+  <data name="Recovery_Banner_Body" xml:space="preserve"><value>⟦······························· {0} íñţéřřúpţéð ópéřáţíóñ(š) ñééð řéçóvéřý. Šţéám'š móðé fíľéš máý bé háľfwáý béţwééñ šţáţéš. ·······························⟧</value></data>
+  <data name="Recovery_Review" xml:space="preserve"><value>⟦····· Řévíéw řéçóvéřý ·····⟧</value></data>
+  <data name="Recovery_Body" xml:space="preserve"><value>⟦·················································· ĽúáŢóóľš wáš çľóšéð béfóřé ţhíš ópéřáţíóñ fíñíšhéð. Úšé ţhé jóúřñáľ béľów ţó çhóóšé áñ áváíľábľé řéçóvéřý áçţíóñ. "Ñóţ ñów" ľéávéš ţhé řéçóvéřý péñðíñg. ··················································⟧</value></data>
+  <data name="Recovery_Details" xml:space="preserve"><value>⟦······················ Šţářţéð {0}. {1}/{2} šţépš çómpľéţéð ({3} fáíľéð). Ñéxţ šţép: {4}. ······················⟧</value></data>
+  <data name="Recovery_NoPendingStep" xml:space="preserve"><value>⟦····· fíñáľ bóókkéépíñg ·····⟧</value></data>
+  <data name="Recovery_Kind_InstallMode" xml:space="preserve"><value>⟦····· Íñšţáľľ móðé {0} ·····⟧</value></data>
+  <data name="Recovery_Kind_RevertVanilla" xml:space="preserve"><value>⟦······· Řévéřţ ţó váñíľľá Šţéám ·······⟧</value></data>
+  <data name="Recovery_Kind_Unknown" xml:space="preserve"><value>⟦···· Ópéřáţíóñ {0} ····⟧</value></data>
+  <data name="Recovery_Kind_ApplyFix" xml:space="preserve"><value>⟦···· Áppľý fíx {0} ····⟧</value></data>
+  <data name="Recovery_Kind_RevertFix" xml:space="preserve"><value>⟦···· Řévéřţ fíx {0} ····⟧</value></data>
+  <data name="Recovery_Kind_RepairInstall" xml:space="preserve"><value>⟦·········· Řépáíř íñšţáľľ šţáţé fóř ápp {0} ··········⟧</value></data>
+  <data name="Recovery_Repair_Ok" xml:space="preserve"><value>⟦·············· Íñšţáľľ šţáţé řépáíř çómpľéţéð fóř ápp {0}. ··············⟧</value></data>
+  <data name="Recovery_Repair_Failed" xml:space="preserve"><value>⟦··············· Íñšţáľľ šţáţé řépáíř çóúľð ñóţ çómpľéţé ({0}). ···············⟧</value></data>
+  <data name="Recovery_Resume" xml:space="preserve"><value>⟦····· Řéšúmé ópéřáţíóñ ·····⟧</value></data>
+  <data name="Recovery_Revert" xml:space="preserve"><value>⟦····· Řévéřţ ţó váñíľľá ·····⟧</value></data>
+  <data name="Recovery_Later" xml:space="preserve"><value>⟦·· Ñóţ ñów ··⟧</value></data>
+  <data name="Home_Overall_Healthy" xml:space="preserve"><value>⟦······· Áľľ šýšţémš ópéřáţíóñáľ ·······⟧</value></data>
+  <data name="Home_Overall_Attention" xml:space="preserve"><value>⟦········ {0} ářéá(š) ñééð áţţéñţíóñ ········⟧</value></data>
+  <data name="Home_Overall_Unknown" xml:space="preserve"><value>⟦······· Héáľţh šţáţúš úñkñówñ ·······⟧</value></data>
+  <data name="Home_RefreshHealth" xml:space="preserve"><value>⟦·· Řéfřéšh ··⟧</value></data>
+  <data name="Home_NextAction_Title" xml:space="preserve"><value>⟦······· Ñéxţ řéçómméñðéð áçţíóñ ·······⟧</value></data>
+  <data name="Home_NextAction_Open" xml:space="preserve"><value>⟦·· Ópéñ ··⟧</value></data>
+  <data name="Home_OpenNotifications" xml:space="preserve"><value>⟦······ Ópéñ ñóţífíçáţíóñš ······⟧</value></data>
+  <data name="Home_Section_Subsystems" xml:space="preserve"><value>⟦····· Šúbšýšţém héáľţh ·····⟧</value></data>
+  <data name="Home_Section_Operations" xml:space="preserve"><value>⟦······· Ópéřáţíóñš íñ přógřéšš ·······⟧</value></data>
+  <data name="Home_Section_Errors" xml:space="preserve"><value>⟦···· Řéçéñţ éřřóřš ····⟧</value></data>
+  <data name="Home_Section_Updates" xml:space="preserve"><value>⟦·· Úpðáţéš ··⟧</value></data>
+  <data name="Home_NoOperations" xml:space="preserve"><value>⟦········ Ñó ópéřáţíóñš íñ přógřéšš ········⟧</value></data>
+  <data name="Home_NoErrors" xml:space="preserve"><value>⟦····· Ñó řéçéñţ éřřóřš ·····⟧</value></data>
+  <data name="Home_Operation_Progress" xml:space="preserve"><value>⟦····· {0:0}% çómpľéţé ·····⟧</value></data>
+  <data name="Home_Operation_Started" xml:space="preserve"><value>⟦··· Šţářţéð {0} ···⟧</value></data>
+  <data name="Home_Operation_Interrupted" xml:space="preserve"><value>⟦··· Íñţéřřúpţéð ···⟧</value></data>
+  <data name="Home_Operation_Running" xml:space="preserve"><value>⟦··· Íñ přógřéšš ···⟧</value></data>
+  <data name="Home_OpKind_Download" xml:space="preserve"><value>⟦·· Ðówñľóáð ··⟧</value></data>
+  <data name="Home_OpKind_InstallMode" xml:space="preserve"><value>⟦······· Íñšţáľľ úñľóçkéř móðé ·······⟧</value></data>
+  <data name="Home_OpKind_RevertVanilla" xml:space="preserve"><value>⟦······· Řévéřţ ţó váñíľľá Šţéám ·······⟧</value></data>
+  <data name="Home_OpKind_ApplyFix" xml:space="preserve"><value>⟦··· Áppľý fíx ···⟧</value></data>
+  <data name="Home_OpKind_RevertFix" xml:space="preserve"><value>⟦··· Řévéřţ fíx ···⟧</value></data>
+  <data name="Home_OpKind_RepairInstall" xml:space="preserve"><value>⟦······ Řépáíř íñšţáľľ šţáţé ······⟧</value></data>
+  <data name="Home_OpKind_Operation" xml:space="preserve"><value>⟦··· Ópéřáţíóñ ···⟧</value></data>
+  <data name="Home_ErrorSource_Download" xml:space="preserve"><value>⟦·· Ðówñľóáð ··⟧</value></data>
+  <data name="Home_ErrorSource_Notification" xml:space="preserve"><value>⟦···· Ñóţífíçáţíóñ ····⟧</value></data>
+  <data name="Home_Subsystem_Steam" xml:space="preserve"><value>⟦·· Šţéám ··⟧</value></data>
+  <data name="Home_Subsystem_Network" xml:space="preserve"><value>⟦·· Ñéţwóřk ··⟧</value></data>
+  <data name="Home_Subsystem_Account" xml:space="preserve"><value>⟦·· Áççóúñţ ··⟧</value></data>
+  <data name="Home_Subsystem_UnlockerMode" xml:space="preserve"><value>⟦···· Úñľóçkéř móðé ····⟧</value></data>
+  <data name="Home_Subsystem_Plugin" xml:space="preserve"><value>⟦·· Pľúgíñ ··⟧</value></data>
+  <data name="Home_Subsystem_Downloads" xml:space="preserve"><value>⟦··· Ðówñľóáðš ···⟧</value></data>
+  <data name="Home_Subsystem_Operations" xml:space="preserve"><value>⟦··· Ópéřáţíóñš ···⟧</value></data>
+  <data name="Home_Subsystem_DataStores" xml:space="preserve"><value>⟦··· Ðáţá šţóřéš ···⟧</value></data>
+  <data name="Home_Subsystem_Updates" xml:space="preserve"><value>⟦·· Úpðáţéš ··⟧</value></data>
+  <data name="Home_State_NetworkOnline" xml:space="preserve"><value>⟦·· Óñľíñé ··⟧</value></data>
+  <data name="Home_State_NetworkBackendUnavailable" xml:space="preserve"><value>⟦········· ĽúáŢóóľš báçkéñð úñřéáçhábľé ·········⟧</value></data>
+  <data name="Home_State_NetworkOffline" xml:space="preserve"><value>⟦·· Óffľíñé ··⟧</value></data>
+  <data name="Home_State_NetworkUnknown" xml:space="preserve"><value>⟦······· Ñéţwóřk ñóţ çhéçkéð ýéţ ·······⟧</value></data>
+  <data name="Home_State_ModeUpToDate" xml:space="preserve"><value>⟦···· {0} úp ţó ðáţé ····⟧</value></data>
+  <data name="Home_State_ModeUpdateAvailable" xml:space="preserve"><value>⟦········ {0} úpðáţé áváíľábľé · {1} ········⟧</value></data>
+  <data name="Home_State_ModeNotInstalled" xml:space="preserve"><value>⟦·········· {0} íš ñóţ íñšţáľľéð çóřřéçţľý ··········⟧</value></data>
+  <data name="Home_State_ModeIncompatible" xml:space="preserve"><value>⟦············ {0} řéqúířéš á ñéwéř ĽúáŢóóľš véřšíóñ ············⟧</value></data>
+  <data name="Home_State_ModeCustom" xml:space="preserve"><value>⟦······ {0} íš úšéř-máñágéð ······⟧</value></data>
+  <data name="Home_State_ModeUnknown" xml:space="preserve"><value>⟦······ {0} šţáţúš úñkñówñ ······⟧</value></data>
+  <data name="Home_State_PluginInstalled" xml:space="preserve"><value>⟦······· Pľúgíñ íñšţáľľéð · {0} ·······⟧</value></data>
+  <data name="Home_State_PluginUpdateAvailable" xml:space="preserve"><value>⟦········· Pľúgíñ úpðáţé áváíľábľé · {0} ·········⟧</value></data>
+  <data name="Home_State_PluginNotInstalled" xml:space="preserve"><value>⟦······ Pľúgíñ ñóţ íñšţáľľéð ······⟧</value></data>
+  <data name="Home_State_PluginPartial" xml:space="preserve"><value>⟦··········· Pľúgíñ íñšţáľľáţíóñ íš íñçómpľéţé ···········⟧</value></data>
+  <data name="Home_State_PluginPortBusy" xml:space="preserve"><value>⟦·········· Pľúgíñ íñšţáľľéð · ÇÐP póřţ búšý ··········⟧</value></data>
+  <data name="Home_State_PluginOffline" xml:space="preserve"><value>⟦············· Pľúgíñ íñšţáľľéð · úpðáţé çhéçk óffľíñé ·············⟧</value></data>
+  <data name="Home_State_PluginUnknown" xml:space="preserve"><value>⟦······· Pľúgíñ šţáţúš úñkñówñ ·······⟧</value></data>
+  <data name="Home_State_DownloadsIdle" xml:space="preserve"><value>⟦······ Ñó áçţívé ðówñľóáðš ······⟧</value></data>
+  <data name="Home_State_DownloadsActive" xml:space="preserve"><value>⟦········· {0} ðówñľóáð(š) íñ přógřéšš ·········⟧</value></data>
+  <data name="Home_State_DownloadsActionRequired" xml:space="preserve"><value>⟦·········· {0} ðówñľóáð(š) ñééð áţţéñţíóñ ··········⟧</value></data>
+  <data name="Home_State_DownloadsFailedRecently" xml:space="preserve"><value>⟦·········· {0} ðówñľóáð(š) fáíľéð řéçéñţľý ··········⟧</value></data>
+  <data name="Home_State_OperationsIdle" xml:space="preserve"><value>⟦········ Ñó íñţéřřúpţéð ópéřáţíóñš ········⟧</value></data>
+  <data name="Home_State_OperationsRunning" xml:space="preserve"><value>⟦········ {0} ópéřáţíóñ(š) řúññíñg ········⟧</value></data>
+  <data name="Home_State_OperationsInterrupted" xml:space="preserve"><value>⟦········· {0} íñţéřřúpţéð ópéřáţíóñ(š) ·········⟧</value></data>
+  <data name="Home_State_StoresOk" xml:space="preserve"><value>⟦······ Ðáţá šţóřéš héáľţhý ······⟧</value></data>
+  <data name="Home_State_StoresCorrupt" xml:space="preserve"><value>⟦········ {0} çóřřúpţ ðáţá šţóřé(š) ········⟧</value></data>
+  <data name="Home_State_StoresTooNew" xml:space="preserve"><value>⟦··········· {0} šţóřé(š) fřóm á ñéwéř véřšíóñ ···········⟧</value></data>
+  <data name="Home_State_StoresLegacy" xml:space="preserve"><value>⟦········ {0} ľégáçý ðáţá šţóřé(š) ········⟧</value></data>
+  <data name="Home_State_UpdatesAvailable" xml:space="preserve"><value>⟦······· {0} úpðáţé(š) áváíľábľé ·······⟧</value></data>
+  <data name="Home_State_UpdatesNone" xml:space="preserve"><value>⟦········ Évéřýţhíñg íš úp ţó ðáţé ········⟧</value></data>
+  <data name="Home_State_UpdatesUnknown" xml:space="preserve"><value>⟦······· Úpðáţé šţáţúš úñkñówñ ·······⟧</value></data>
+  <data name="Home_Update_Component_App" xml:space="preserve"><value>⟦···· ĽúáŢóóľš ápp ····⟧</value></data>
+  <data name="Home_Update_Component_Plugin" xml:space="preserve"><value>⟦·· Pľúgíñ ··⟧</value></data>
+  <data name="Home_Update_Component_Mode" xml:space="preserve"><value>⟦···· Úñľóçkéř móðé ····⟧</value></data>
+  <data name="Home_Update_AppStaged" xml:space="preserve"><value>⟦············· Véřšíóñ {0} šţágéð — áppľíéš óñ řéšţářţ ·············⟧</value></data>
+  <data name="Home_Update_AppNotChecked" xml:space="preserve"><value>⟦·········· Çhéçkéð áúţómáţíçáľľý áţ ľáúñçh ··········⟧</value></data>
+  <data name="Home_Update_PluginAvailable" xml:space="preserve"><value>⟦············ Véřšíóñ {0} áváíľábľé (íñšţáľľéð {1}) ············⟧</value></data>
+  <data name="Home_Update_PluginUpToDate" xml:space="preserve"><value>⟦····· Úp ţó ðáţé · {0} ·····⟧</value></data>
+  <data name="Home_Update_PluginUnknown" xml:space="preserve"><value>⟦····· Ñóţ çhéçkéð ýéţ ·····⟧</value></data>
+  <data name="Home_Update_PluginNotInstalled" xml:space="preserve"><value>⟦···· Ñóţ íñšţáľľéð ····⟧</value></data>
+  <data name="Home_Update_ModeAvailable" xml:space="preserve"><value>⟦······· Véřšíóñ {0} áváíľábľé ·······⟧</value></data>
+  <data name="Home_Update_ModeIncompatible" xml:space="preserve"><value>⟦············· Úpðáţé řéqúířéš á ñéwéř ĽúáŢóóľš véřšíóñ ·············⟧</value></data>
+  <data name="Home_Update_ModeUpToDate" xml:space="preserve"><value>⟦··· Úp ţó ðáţé ···⟧</value></data>
+  <data name="Home_Update_ModeNotInstalled" xml:space="preserve"><value>⟦······· Ñóţ íñšţáľľéð çóřřéçţľý ·······⟧</value></data>
+  <data name="Home_Update_ModeUnknown" xml:space="preserve"><value>⟦····· Ñóţ çhéçkéð ýéţ ·····⟧</value></data>
+  <data name="Home_Update_ModeNone" xml:space="preserve"><value>⟦········ Ñó máñágéð móðé šéľéçţéð ········⟧</value></data>
+  <data name="Home_Update_ModeCustom" xml:space="preserve"><value>⟦···· Úšéř-máñágéð ····⟧</value></data>
+  <data name="Home_Recommendation_RecoverOperations" xml:space="preserve"><value>⟦············ Řéçóvéř {0} íñţéřřúpţéð ópéřáţíóñ(š) ············⟧</value></data>
+  <data name="Home_Recommendation_ConfigureSteam" xml:space="preserve"><value>⟦············· Çóñfígúřé ţhé Šţéám íñšţáľľáţíóñ fóľðéř ·············⟧</value></data>
+  <data name="Home_Recommendation_RepairStores" xml:space="preserve"><value>⟦·············· Řévíéw áñð řépáíř {0} çóřřúpţ ðáţá šţóřé(š) ··············⟧</value></data>
+  <data name="Home_Recommendation_ResolveDownloads" xml:space="preserve"><value>⟦············· Řéšóľvé {0} ðówñľóáð(š) wáíţíñg fóř íñpúţ ·············⟧</value></data>
+  <data name="Home_Recommendation_ReviewDownloads" xml:space="preserve"><value>⟦············ Řévíéw {0} řéçéñţľý fáíľéð ðówñľóáð(š) ············⟧</value></data>
+  <data name="Home_Recommendation_RestoreNetwork" xml:space="preserve"><value>⟦·················· Řéçóññéçţ ţó ţhé ñéţwóřk béfóřé íñšţáľľíñg óř úpðáţíñg ··················⟧</value></data>
+  <data name="Home_Recommendation_RepairMode" xml:space="preserve"><value>⟦··········· Řépáíř ţhé šéľéçţéð úñľóçkéř móðé ···········⟧</value></data>
+  <data name="Home_Recommendation_ChooseMode" xml:space="preserve"><value>⟦······· Çhóóšé áñ úñľóçkéř móðé ·······⟧</value></data>
+  <data name="Home_Recommendation_RepairPlugin" xml:space="preserve"><value>⟦············· Řépáíř ţhé íñçómpľéţé pľúgíñ íñšţáľľáţíóñ ·············⟧</value></data>
+  <data name="Home_Recommendation_InstallPlugin" xml:space="preserve"><value>⟦·········· Íñšţáľľ ţhé Šţéám šţóřé pľúgíñ ··········⟧</value></data>
+  <data name="Home_Recommendation_ReviewPluginPort" xml:space="preserve"><value>⟦·············· Řévíéw ţhé přóçéšš úšíñg ţhé pľúgíñ ÇÐP póřţ ··············⟧</value></data>
+  <data name="Home_Recommendation_UpdatePlugin" xml:space="preserve"><value>⟦········· Úpðáţé ţhé Šţéám šţóřé pľúgíñ ·········⟧</value></data>
+  <data name="Home_Recommendation_UpdateMode" xml:space="preserve"><value>⟦··········· Úpðáţé ţhé šéľéçţéð úñľóçkéř móðé ···········⟧</value></data>
+  <data name="Home_Recommendation_ApplyAppUpdate" xml:space="preserve"><value>⟦············ Řéšţářţ ĽúáŢóóľš ţó áppľý véřšíóñ {0} ············⟧</value></data>
+  <data name="Home_Recommendation_WatchOperations" xml:space="preserve"><value>⟦············ Móñíţóř {0} ópéřáţíóñ(š) íñ přógřéšš ············⟧</value></data>
+  <data name="Home_Recommendation_BrowseAdd" xml:space="preserve"><value>⟦············ Áðð á gámé óř ţóóľ fřóm ţhé Áðð págé ············⟧</value></data>
+  <data name="Home_Severity_Ok" xml:space="preserve"><value>⟦·· Héáľţhý ··⟧</value></data>
+  <data name="Home_Severity_Info" xml:space="preserve"><value>⟦·· Íñfó ··⟧</value></data>
+  <data name="Home_Severity_Unknown" xml:space="preserve"><value>⟦·· Úñkñówñ ··⟧</value></data>
+  <data name="Home_Severity_Warning" xml:space="preserve"><value>⟦·· Wářñíñg ··⟧</value></data>
+  <data name="Home_Severity_Error" xml:space="preserve"><value>⟦·· Éřřóř ··⟧</value></data>
+  <data name="Home_Update_AppUpToDate" xml:space="preserve"><value>⟦··· Úp ţó ðáţé ···⟧</value></data>
+  <data name="Home_Update_AppCheckFailed" xml:space="preserve"><value>⟦········· Çóúľð ñóţ çhéçk fóř úpðáţéš ·········⟧</value></data>
+  <data name="Home_Update_AppUnmanaged" xml:space="preserve"><value>⟦············ Máñágéð óúţšíðé ĽúáŢóóľš íñ ţhíš búíľð ············⟧</value></data>
 </root>

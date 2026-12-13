@@ -24,6 +24,10 @@ public sealed class OperationJournalStore
 
     public OperationJournalStore(string journalDir) => _dir = journalDir;
 
+    /// <summary>Raised after any journal transition. Listeners must treat this as a nudge to rescan;
+    /// the record passed by value is not shared through the event.</summary>
+    public event EventHandler? Changed;
+
     public OperationJournal Begin(string kind, string target, IReadOnlyList<string> stepNames, IClock clock,
         IReadOnlyDictionary<string, string>? options = null)
     {
@@ -41,11 +45,12 @@ public sealed class OperationJournalStore
         return new OperationJournal(this, record);
     }
 
-    /// <summary>All journals still marked in-progress whose operation is not live in this process.
-    /// At startup — before any new operation begins — every one of these is an interrupted operation
-    /// the user never saw finish. A same-process scan excludes live operations so navigation during
-    /// a running install can never mislabel it as a crash.</summary>
-    public IReadOnlyList<OperationRecord> ScanInterrupted()
+    /// <summary>True while this process still owns the operation. Interrupted detection uses this to
+    /// distinguish a crashed/killed operation from one that is merely running in the background.</summary>
+    public bool IsLive(string operationId) => _active.ContainsKey(operationId);
+
+    /// <summary>All well-formed journals still marked in-progress, whether or not this process owns them.</summary>
+    public IReadOnlyList<OperationRecord> ScanInProgress()
     {
         if (!Directory.Exists(_dir)) return Array.Empty<OperationRecord>();
         var result = new List<OperationRecord>();
@@ -58,13 +63,19 @@ public sealed class OperationJournalStore
             // The filename is the authority for the id. A hand-edited record whose embedded id
             // points elsewhere is hostile or corrupt; it must never become a write path later.
             if (!string.Equals(rec.Id, Path.GetFileNameWithoutExtension(file), StringComparison.Ordinal)) continue;
-            if (_active.ContainsKey(rec.Id)) continue;
             result.Add(rec);
         }
         return result
             .OrderByDescending(r => r.StartedUtc, StringComparer.Ordinal)
             .ToList();
     }
+
+    /// <summary>All journals still marked in-progress whose operation is not live in this process.
+    /// At startup — before any new operation begins — every one of these is an interrupted operation
+    /// the user never saw finish. A same-process scan excludes live operations so navigation during
+    /// a running install can never mislabel it as a crash.</summary>
+    public IReadOnlyList<OperationRecord> ScanInterrupted() =>
+        ScanInProgress().Where(r => !IsLive(r.Id)).ToList();
 
     /// <summary>Close an interrupted journal as superseded by the recovery operation just created.
     /// Returns false when the original is missing, live, already terminal, or unsafe — the recovery
@@ -93,11 +104,18 @@ public sealed class OperationJournalStore
         return true;
     }
 
-    internal void Release(string id) => _active.TryRemove(id, out _);
+    internal void Release(string id)
+    {
+        _active.TryRemove(id, out _);
+        Changed?.Invoke(this, EventArgs.Empty);
+    }
 
-    internal void Write(OperationRecord record) =>
+    internal void Write(OperationRecord record)
+    {
         AtomicFileWriter.ReplaceAllText(Path.Combine(_dir, record.Id + ".json"),
             JsonSerializer.Serialize(record, JsonOpts));
+        Changed?.Invoke(this, EventArgs.Empty);
+    }
 
     private static bool IsSafeId(string id) =>
         id.StartsWith("op-", StringComparison.Ordinal)

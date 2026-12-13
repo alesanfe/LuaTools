@@ -54,6 +54,22 @@ public sealed class OperationJournalTests : IDisposable
     }
 
     [Fact]
+    public void ScanInProgress_Includes_Live_Operations_Without_Marking_Them_Interrupted()
+    {
+        var owner = FreshStore();
+        var journal = owner.Begin("install-mode", "Bst", new[] { "stage" }, SystemClock.Instance);
+
+        var live = Assert.Single(owner.ScanInProgress());
+        Assert.Equal(journal.Id, live.Id);
+        Assert.True(owner.IsLive(journal.Id));
+        Assert.Empty(owner.ScanInterrupted());
+
+        journal.Complete();
+        Assert.Empty(owner.ScanInProgress());
+        Assert.False(owner.IsLive(journal.Id));
+    }
+
+    [Fact]
     public void Failed_Operation_Records_The_Error_And_Is_Not_Interrupted()
     {
         var store = FreshStore();
