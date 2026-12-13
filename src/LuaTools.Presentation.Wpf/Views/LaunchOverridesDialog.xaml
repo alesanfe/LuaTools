@@ -26,8 +26,8 @@
             x:Name="Empty"
             Grid.Row="1"
             Margin="16,8,16,16"
-            FontSize="12"
-            Foreground="#9ca3af"
+            FontSize="{StaticResource FontBody}"
+            Foreground="{StaticResource MutedTextBrush}"
             Text="{x:Static res:Strings.Launch_AllOverrides_Empty}"
             Visibility="Collapsed" />
 
@@ -39,10 +39,10 @@
                         <Border
                             Margin="0,0,0,10"
                             Padding="12,10"
-                            Background="#0DFFFFFF"
-                            BorderBrush="#1FFFFFFF"
+                            Background="{StaticResource CardBgBrush}"
+                            BorderBrush="{StaticResource CardBorderStrongBrush}"
                             BorderThickness="1"
-                            CornerRadius="8">
+                            CornerRadius="{StaticResource RadiusCard}">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
@@ -50,26 +50,26 @@
                                 </Grid.ColumnDefinitions>
                                 <StackPanel>
                                     <TextBlock
-                                        FontSize="13.5"
+                                        FontSize="{StaticResource FontSection}"
                                         FontWeight="SemiBold"
                                         Text="{Binding Name}"
                                         TextTrimming="CharacterEllipsis" />
                                     <TextBlock
                                         Margin="0,1,0,6"
-                                        FontSize="11"
-                                        Foreground="#9ca3af"
+                                        FontSize="{StaticResource FontSmall}"
+                                        Foreground="{StaticResource MutedTextBrush}"
                                         Text="{Binding AppId, StringFormat={x:Static res:Strings.Common_AppId}}" />
                                     <ItemsControl ItemsSource="{Binding Entries}">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
                                                 <StackPanel Margin="0,3,0,0">
                                                     <TextBlock
-                                                        FontSize="12.5"
+                                                        FontSize="{StaticResource FontEmphasis}"
                                                         Text="{Binding Title}"
                                                         TextTrimming="CharacterEllipsis" />
                                                     <TextBlock
-                                                        FontSize="10.5"
-                                                        Foreground="#6b7280"
+                                                        FontSize="{StaticResource FontCaption}"
+                                                        Foreground="{StaticResource FaintTextBrush}"
                                                         Text="{Binding Subtitle}"
                                                         TextTrimming="CharacterEllipsis" />
                                                 </StackPanel>

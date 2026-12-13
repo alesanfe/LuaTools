@@ -257,7 +257,7 @@
                                     <ui:SymbolIcon
                                         HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
-                                        FontSize="26"
+                                        FontSize="{StaticResource FontGlyphPlaceholder}"
                                         Foreground="{StaticResource GhostIconBrush}"
                                         Symbol="Games24" />
                                     <Image Source="{Binding Cover}" Stretch="UniformToFill"  AutomationProperties.Name="{Binding Name}" />

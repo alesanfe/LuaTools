@@ -24,7 +24,7 @@
         Background="{DynamicResource FlyoutBgBrush}"
         BorderBrush="{DynamicResource CardBorderStrongBrush}"
         BorderThickness="1"
-        CornerRadius="12"
+        CornerRadius="{StaticResource RadiusPanel}"
         Padding="24">
     <Grid MaxWidth="512">
         <Grid.RowDefinitions>
@@ -42,7 +42,7 @@
             <ui:SymbolIcon
                 x:Name="KindIcon"
                 Margin="0,2,10,0"
-                FontSize="20"
+                FontSize="{StaticResource FontGlyphDialog}"
                 Symbol="Info24" />
             <TextBlock
                 x:Name="TitleText"

@@ -44,14 +44,14 @@
                                 x:Name="HeaderText"
                                 Margin="2,4,2,9"
                                 ContentSource="Header"
-                                TextElement.FontSize="13"
+                                TextElement.FontSize="{StaticResource FontEmphasis}"
                                 TextElement.FontWeight="SemiBold"
-                                TextElement.Foreground="#9ca3af" />
+                                TextElement.Foreground="{StaticResource MutedTextBrush}" />
                             <Border
                                 x:Name="Bar"
                                 Height="2"
                                 VerticalAlignment="Bottom"
-                                Background="#a78bfa"
+                                Background="{StaticResource AccentBrush}"
                                 CornerRadius="1"
                                 Visibility="Hidden" />
                         </Grid>
@@ -76,7 +76,7 @@
                     <ControlTemplate TargetType="TabControl">
                         <DockPanel>
                             <Border
-                                BorderBrush="#1FFFFFFF"
+                                BorderBrush="{StaticResource CardBorderStrongBrush}"
                                 BorderThickness="0,0,0,1"
                                 DockPanel.Dock="Top">
                                 <WrapPanel IsItemsHost="True" />
@@ -1121,7 +1121,7 @@
                                 </Grid.ColumnDefinitions>
                                 <TextBlock
                                     VerticalAlignment="Center"
-                                    Foreground="#e8c07a"
+                                    Foreground="{StaticResource GoldLightBrush}"
                                     Style="{StaticResource Hint}"
                                     Text="{Binding StatsRestartNote}"
                                     Visibility="{Binding StatsRestartNote, Converter={StaticResource NullToCollapsed}}" />
@@ -1198,11 +1198,11 @@
                                                                     Cursor="Hand"
                                                                     Visibility="{Binding DataContext.ShowsSets, RelativeSource={RelativeSource AncestorType=ListBox}, Converter={StaticResource BoolToVis}}">
                                                                     <TextBlock
-                                                                        FontSize="13"
+                                                                        FontSize="{StaticResource FontEmphasis}"
                                                                         FontWeight="SemiBold"
-                                                                        Foreground="#d1d5db">
+                                                                        Foreground="{StaticResource BodyTextBrush}">
                                                                         <Run Text="{Binding Name.ToggleLabel, Mode=OneWay}" />
-                                                                        <Run Foreground="#6b7280" Text="{Binding Name.Summary, StringFormat='({0})', Mode=OneWay}" />
+                                                                        <Run Foreground="{StaticResource FaintTextBrush}" Text="{Binding Name.Summary, StringFormat='({0})', Mode=OneWay}" />
                                                                     </TextBlock>
                                                                 </Button>
                                                                 <ItemsPresenter Visibility="{Binding Name.IsExpanded, Converter={StaticResource BoolToVis}}" />
@@ -1222,11 +1222,11 @@
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
-                                            <Border Width="44" Height="44" CornerRadius="4" ClipToBounds="True" Background="#14FFFFFF">
+                                            <Border Width="44" Height="44" CornerRadius="{StaticResource RadiusBadge}" ClipToBounds="True" Background="{StaticResource HoverBgBrush}">
                                                 <Image Source="{Binding IconPath, Converter={StaticResource ImagePathToSource}}" />
                                             </Border>
                                             <StackPanel Grid.Column="1" Margin="12,0,12,0" VerticalAlignment="Center">
-                                                <TextBlock FontSize="13" FontWeight="Medium" Text="{Binding Info.Name}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock FontSize="{StaticResource FontEmphasis}" FontWeight="Medium" Text="{Binding Info.Name}" TextTrimming="CharacterEllipsis" />
                                                 <TextBlock Margin="0,2,0,0" Style="{StaticResource Hint}" Text="{Binding Info.Description}" />
                                                 <StackPanel
                                                     Margin="0,4,0,0"
@@ -1248,7 +1248,7 @@
                                                 <StackPanel Margin="0,2,0,0" Orientation="Horizontal">
                                                     <TextBlock
                                                         Margin="0,0,10,0"
-                                                        Foreground="#a78bfa"
+                                                        Foreground="{StaticResource AccentBrush}"
                                                         Style="{StaticResource Hint}"
                                                         Text="{x:Static res:Strings.GameTools_Hidden}"
                                                         Visibility="{Binding Info.Hidden, Converter={StaticResource BoolToVis}}" />
@@ -1292,7 +1292,7 @@
                                 </Grid.ColumnDefinitions>
                                 <TextBlock
                                     VerticalAlignment="Center"
-                                    Foreground="#e8c07a"
+                                    Foreground="{StaticResource GoldLightBrush}"
                                     Style="{StaticResource Hint}"
                                     Text="{Binding StatsRestartNote}"
                                     Visibility="{Binding StatsRestartNote, Converter={StaticResource NullToCollapsed}}" />
@@ -1330,7 +1330,7 @@
                                                 <ColumnDefinition Width="180" />
                                             </Grid.ColumnDefinitions>
                                             <StackPanel VerticalAlignment="Center">
-                                                <TextBlock FontSize="13" FontWeight="Medium" Text="{Binding Info.Name}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock FontSize="{StaticResource FontEmphasis}" FontWeight="Medium" Text="{Binding Info.Name}" TextTrimming="CharacterEllipsis" />
                                                 <TextBlock Style="{StaticResource Hint}" Text="{Binding Info.ApiName}" />
                                             </StackPanel>
                                             <ui:TextBox
@@ -1385,10 +1385,10 @@
                                 Margin="0,12,0,0"
                                 Padding="12,8"
                                 VerticalAlignment="Top"
-                                Background="#0DFFFFFF"
-                                BorderBrush="#1FFFFFFF"
+                                Background="{StaticResource CardBgBrush}"
+                                BorderBrush="{StaticResource CardBorderStrongBrush}"
                                 BorderThickness="1"
-                                CornerRadius="8"
+                                CornerRadius="{StaticResource RadiusCard}"
                                 Visibility="{Binding HasLaunchOverrides, Converter={StaticResource BoolToVis}}">
                                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                                     <ItemsControl ItemsSource="{Binding LaunchOverrides}">
@@ -1396,12 +1396,12 @@
                                             <DataTemplate>
                                                 <StackPanel Margin="0,4">
                                                     <TextBlock
-                                                        FontSize="12.5"
+                                                        FontSize="{StaticResource FontEmphasis}"
                                                         Text="{Binding Title}"
                                                         TextTrimming="CharacterEllipsis" />
                                                     <TextBlock
-                                                        FontSize="10.5"
-                                                        Foreground="#6b7280"
+                                                        FontSize="{StaticResource FontCaption}"
+                                                        Foreground="{StaticResource FaintTextBrush}"
                                                         Text="{Binding Subtitle}"
                                                         TextTrimming="CharacterEllipsis" />
                                                 </StackPanel>
@@ -1416,7 +1416,7 @@
                     <!-- ── Playtime ── -->
                     <TabItem Header="{x:Static res:Strings.GameTools_Tab_Playtime}">
                         <StackPanel Margin="0,16,0,0" HorizontalAlignment="Left" MinWidth="320" DataContext="{Binding Tools}">
-                            <TextBlock FontSize="13" FontWeight="Medium" Text="{x:Static res:Strings.GameTools_Playtime_Hours}" />
+                            <TextBlock FontSize="{StaticResource FontEmphasis}" FontWeight="Medium" Text="{x:Static res:Strings.GameTools_Playtime_Hours}" />
                             <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
                                 <ui:TextBox Width="160" AutomationProperties.Name="{x:Static res:Strings.GameTools_Playtime_Hours}" Text="{Binding PlaytimeHours, UpdateSourceTrigger=PropertyChanged}" />
                                 <ui:Button
@@ -1432,7 +1432,7 @@
                                 Visibility="{Binding PlaytimeMessage, Converter={StaticResource NullToCollapsed}}" />
                             <TextBlock
                                 Margin="0,8,0,0"
-                                Foreground="#e8c07a"
+                                Foreground="{StaticResource GoldLightBrush}"
                                 Style="{StaticResource Hint}"
                                 Text="{Binding PlaytimeRestartNote}"
                                 Visibility="{Binding PlaytimeRestartNote, Converter={StaticResource NullToCollapsed}}" />

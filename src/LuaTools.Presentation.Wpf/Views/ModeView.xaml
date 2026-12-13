@@ -344,7 +344,7 @@
                         TextWrapping="Wrap" />
                     <TextBlock
                         Margin="0,10,0,0"
-                        FontSize="12.5"
+                        FontSize="{StaticResource FontEmphasis}"
                         Text="{Binding LuaCloudStatus}"
                         TextWrapping="Wrap">
                         <TextBlock.Style>

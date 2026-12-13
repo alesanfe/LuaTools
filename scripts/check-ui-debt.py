@@ -27,8 +27,12 @@ SRC_DIR = os.path.join("src", "LuaTools.Presentation.Wpf")
 # 2026-12-13 one-time BOOTSTRAP re-baseline: this gate never actually ran in CI
 # (the workflow YAML was invalid for weeks — zero jobs), and the upstream game-tools
 # ports landed with hardcoded values. Budget set at measured reality so the ratchet
-# starts biting NOW (any growth fails); paying it down is tracked in the backlog.
-BUDGET = {"fontsize": 36, "radius": 5, "hex": 33}
+# starts biting NOW (any growth fails).
+# 2026-12-13 paydown COMPLETE: all 74 literals substituted — fonts snapped up to the
+# ramp (12.5→13 etc.), exact palette hexes repointed at semantic brushes, glyph sizes and
+# unmatched hues extracted to FontGlyph*/AccentBright/Tint* tokens in App.xaml. Budget 0:
+# any new literal is a CI failure.
+BUDGET = {"fontsize": 0, "radius": 0, "hex": 0}
 
 FONTSIZE_RE = re.compile(r'FontSize="\d')
 # Uniform literals only; asymmetric recipes (10,10,0,0 / 8,8,0,0 / …) are

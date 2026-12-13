@@ -53,7 +53,7 @@
                 <Button Margin="0,0,6,0" Command="{Binding OpenManageCommand}" Style="{StaticResource CardTileButton}" AutomationProperties.LabeledBy="{Binding ElementName=lblLuasTile}">
                     <StackPanel>
                         <TextBlock
-                            FontSize="28"
+                            FontSize="{StaticResource FontGlyphStat}"
                             FontWeight="Bold"
                             Foreground="{StaticResource AccentBrush}"
                             Text="{Binding GameCount}" />

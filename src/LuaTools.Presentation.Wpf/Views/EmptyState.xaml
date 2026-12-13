@@ -15,7 +15,7 @@
         <ui:SymbolIcon
             x:Name="IconElement"
             HorizontalAlignment="Center"
-            FontSize="42"
+            FontSize="{StaticResource FontGlyphEmpty}"
             Foreground="{StaticResource GhostIconBrush}" />
         <TextBlock
             x:Name="TitleElement"

@@ -355,7 +355,7 @@
                                     TextDecorations="Strikethrough"
                                     Visibility="{Binding Details.InitialPriceText, Converter={StaticResource NullToCollapsed}}" />
                                 <TextBlock
-                                    FontSize="15"
+                                    FontSize="{StaticResource FontTitle}"
                                     FontWeight="SemiBold"
                                     Text="{Binding Details.PriceText}"
                                     Visibility="{Binding Details.PriceText, Converter={StaticResource NullToCollapsed}}" />
@@ -375,7 +375,7 @@
                                         Text="{Binding Details.DiscountPercent, StringFormat=-{0}%}" />
                                 </Border>
                                 <TextBlock
-                                    FontSize="15"
+                                    FontSize="{StaticResource FontTitle}"
                                     FontWeight="SemiBold"
                                     Foreground="{StaticResource SuccessBrush}"
                                     Text="{x:Static res:Strings.Manage_Opt_Free}"
@@ -456,7 +456,7 @@
                                         <StackPanel>
                                             <TextBlock
                                                 HorizontalAlignment="Center"
-                                                FontSize="13"
+                                                FontSize="{StaticResource FontEmphasis}"
                                                 FontWeight="SemiBold"
                                                 Text="{Binding Number}" />
                                             <TextBlock

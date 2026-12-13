@@ -172,6 +172,13 @@
             <sys:Double x:Key="FontDisplay">22</sys:Double>
             <!-- Ghost-placeholder glyph in the big media slots (Manage tile, flyouts). -->
             <sys:Double x:Key="FontHero">34</sys:Double>
+            <!-- Display glyph sizes — NOT text. One-off icon/hero visuals documented in UI-0003;
+                 extracted to tokens so markup never carries raw numbers (they are off the text
+                 ramp by design: they size SymbolIcon glyphs, not copy). -->
+            <sys:Double x:Key="FontGlyphDialog">20</sys:Double>
+            <sys:Double x:Key="FontGlyphPlaceholder">26</sys:Double>
+            <sys:Double x:Key="FontGlyphStat">28</sys:Double>
+            <sys:Double x:Key="FontGlyphEmpty">42</sys:Double>
 
             <!-- TECH-002: spacing scale — multiples of 4; Margins compose two steps
                  (Margin="0,SpaceSm,0,0" style bindings are deliberately NOT forced — spacing
