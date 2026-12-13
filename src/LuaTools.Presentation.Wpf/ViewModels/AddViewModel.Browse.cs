@@ -465,11 +465,13 @@ public sealed partial class AddViewModel : ObservableObject, IDisposable
         Infrastructure.Caching.LocalUsageService? usage = null,
         Infrastructure.Network.SteamPublicApi? steamApi = null,
         Infrastructure.Platform.SteamService? steam = null,
-        Infrastructure.Platform.SteamLibraryService? lib = null)
+        Infrastructure.Platform.SteamLibraryService? lib = null,
+        Infrastructure.Network.DenuvoCatalogService? catalog = null)
     {
         _steamApi = steamApi;
         _steam = steam;
         _lib = lib;
+        _catalog = catalog;
         _ui = ui ?? new Services.Platform.WpfUiMarshaller();
         _fs = fs ?? LuaTools.Infrastructure.FileSystem.PhysicalFileSystem.Instance;
         _net = new ConnectivityGate(connectivity, _ui, () => { }); // search checks BackendReachable inline — no CanExecute to refresh

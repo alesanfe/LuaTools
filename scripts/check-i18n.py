@@ -47,6 +47,9 @@ PENDING_TRANSLATION: set[str] = {
     "Mode_Revert_Toast_Title",
     "Mode_Revert_Toast_Ok",
     "Mode_Revert_Toast_Partial",
+    "Add_Fix_Available",
+    "Add_Fix_Available_Tags",
+    "Add_Fix_Open",
 }
 
 # Add a key here ONLY while its feature's UI is still moving, and clear it again

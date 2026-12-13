@@ -665,6 +665,9 @@ public static class Strings
     public static string Fixes_Toast_FixInstalled_Body => Get(nameof(Fixes_Toast_FixInstalled_Body));
     public static string Fixes_Toast_GameNotFound => Get(nameof(Fixes_Toast_GameNotFound));
     public static string Fixes_Toast_GameNotFound_Body => Get(nameof(Fixes_Toast_GameNotFound_Body));
+    public static string Add_Fix_Available => Get(nameof(Add_Fix_Available));
+    public static string Add_Fix_Available_Tags => Get(nameof(Add_Fix_Available_Tags));
+    public static string Add_Fix_Open => Get(nameof(Add_Fix_Open));
     public static string Mode_Revert_Title => Get(nameof(Mode_Revert_Title));
     public static string Mode_Revert_Desc => Get(nameof(Mode_Revert_Desc));
     public static string Mode_Revert_BackupInfo => Get(nameof(Mode_Revert_BackupInfo));

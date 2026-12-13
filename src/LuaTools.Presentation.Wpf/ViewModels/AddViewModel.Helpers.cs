@@ -27,6 +27,8 @@ public sealed partial class AddViewModel : ObservableObject, IDisposable
         DlcDepots.Clear();
         Error = null;
         LastDownload = null;
+        HasFixBanner = false;
+        FixBannerText = "";
         _fastFetchSource = null;
         SearchReturnedEmpty = false;
         NoResultsLabel = null;

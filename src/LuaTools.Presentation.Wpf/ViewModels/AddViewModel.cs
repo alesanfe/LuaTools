@@ -27,6 +27,7 @@ public sealed partial class AddViewModel : ObservableObject, IDisposable
     private readonly SteamAppInfoCache _appInfo;
     private readonly SteamDepotInfo _depotInfo;
     private readonly Infrastructure.Caching.LocalUsageService? _usage;
+    private readonly Infrastructure.Network.DenuvoCatalogService? _catalog;
 
     // S6444: pasted URLs are arbitrary input — bound the matches.
     private static readonly Regex BareAppIdRegex = new(@"^\d{5,}$", RegexOptions.None, TimeSpan.FromMilliseconds(200));

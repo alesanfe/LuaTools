@@ -329,7 +329,11 @@ public sealed partial class AddViewModel : ObservableObject, IDisposable
             }
             else
             {
+                var detailsSnapshot = Details;
                 await FetchSourcesAsync();
+                // PR40: fix banner lookup fires alongside/after the fetch, never blocking it.
+                if (detailsSnapshot is not null)
+                    CheckFixesAfterFetch(detailsSnapshot.AppId, detailsSnapshot);
             }
         }
         catch (ApiException ex)

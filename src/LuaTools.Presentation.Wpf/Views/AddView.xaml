@@ -654,6 +654,32 @@
                 </Grid>
             </Border>
 
+            <!-- PR40: post-fetch "this game has fixes" banner. Never blocks the fetch;
+                 a stale lookup is dropped rather than advertising the previous game. -->
+            <Border
+                Margin="0,12,0,0"
+                Style="{StaticResource Card}"
+                Visibility="{Binding HasFixBanner, Converter={StaticResource BoolToVis}}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        Style="{StaticResource MutedBodyText}"
+                        Text="{Binding FixBannerText}"
+                        TextWrapping="Wrap" />
+                    <ui:Button
+                        Grid.Column="1"
+                        Margin="10,0,0,0"
+                        AutomationProperties.Name="{x:Static res:Strings.Add_Fix_Open}"
+                        Command="{Binding OpenFixBannerCommand}"
+                        Content="{x:Static res:Strings.Add_Fix_Open}"
+                        Icon="{ui:SymbolIcon Wrench24}" />
+                </Grid>
+            </Border>
+
             <!-- Manifest sources -->
             <ItemsControl
                 Margin="0,12,0,0"

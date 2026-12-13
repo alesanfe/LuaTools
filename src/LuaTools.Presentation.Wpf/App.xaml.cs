@@ -514,6 +514,9 @@ public sealed partial class App : System.Windows.Application, IDisposable
             Ui.Post(() => { window.NavigateToManage(); _ = manage.OpenDetailForAppIdAsync(appId); });
         home.NavigateToGame = openInManage;
         download.NavigateToGame = openInManage;
+        // Add page fix banner → open the game in Fixes (same route as luatools://fix/).
+        download.OpenFixesForGame = fixAppId => Ui.Post(() =>
+        { window.NavigateToFixes(); _ = _host.Services.GetRequiredService<FixesViewModel>().OpenForAppIdAsync(fixAppId); });
         builds.NavigateToManage = openInManage; // Builds "Manage" button: the reverse of "Manage Build"
         builds.NavigateToManagePage = () => Ui.Post(window.NavigateToManage);
         // Depot download queues one item covering the whole selection; show the user where it went.
