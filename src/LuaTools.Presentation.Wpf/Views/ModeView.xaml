@@ -75,6 +75,41 @@
                     </StackPanel>
                 </Border>
 
+                <!-- DEBT-004: crash recovery is sticky on the Mode page, not just a transient toast. -->
+                <Border
+                    Margin="0,12,0,0"
+                    Padding="12,10"
+                    BorderBrush="{StaticResource WarningBrush}"
+                    Style="{StaticResource SubtleCard}"
+                    Visibility="{Binding HasInterruptedOperations, Converter={StaticResource BoolToVis}}">
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon
+                            Margin="0,0,10,0"
+                            VerticalAlignment="Center"
+                            Foreground="{StaticResource WarningBrush}"
+                            Symbol="Warning24" />
+                        <StackPanel>
+                            <TextBlock
+                                Style="{StaticResource EmphasisText}"
+                                Text="{x:Static res:Strings.Recovery_Title}" />
+                            <TextBlock
+                                Margin="0,2,0,0"
+                                Style="{StaticResource MutedBodyText}"
+                                Text="{Binding InterruptedOperationsBanner}"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ui:Button
+                            Margin="12,0,0,0"
+                            VerticalAlignment="Center"
+                            AutomationProperties.AutomationId="Mode_OpenRecovery"
+                            AutomationProperties.Name="{x:Static res:Strings.Recovery_Review}"
+                            Command="{Binding OpenRecoveryCommand}"
+                            Content="{x:Static res:Strings.Recovery_Review}"
+                            Icon="{ui:SymbolIcon ArrowSync24}"
+                            IsEnabled="{Binding NotBusy}" />
+                    </StackPanel>
+                </Border>
+
                 <!-- Mode cards -->
                 <ItemsControl Margin="{StaticResource SectionTopMargin}" ItemsSource="{Binding Cards}">
                     <ItemsControl.ItemTemplate>
@@ -483,6 +518,74 @@
                             Command="{Binding ConfirmRevertCommand}"
                             Content="{x:Static res:Strings.Mode_Revert_Confirm}"
                             Icon="{ui:SymbolIcon ArrowUndo24}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- DEBT-004 guided recovery overlay: the operation record decides which exits are safe. -->
+        <Grid
+            Grid.Row="0"
+            Grid.RowSpan="2"
+            Background="{StaticResource BlackTint99Brush}"
+            Visibility="{Binding IsRecoveryOpen, Converter={StaticResource BoolToVis}}">
+            <Border
+                MaxWidth="500"
+                Margin="8"
+                Padding="20"
+                Style="{StaticResource ModalCard}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon
+                            VerticalAlignment="Center"
+                            Foreground="{StaticResource WarningBrush}"
+                            Symbol="Warning24" />
+                        <TextBlock
+                            Margin="10,0,0,0"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource ConfirmTitle}"
+                            Text="{x:Static res:Strings.Recovery_Title}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                    <TextBlock
+                        Margin="0,8,0,0"
+                        Style="{StaticResource MutedBodyText}"
+                        Text="{x:Static res:Strings.Recovery_Body}"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        Margin="0,12,0,0"
+                        Style="{StaticResource EmphasisText}"
+                        Text="{Binding RecoveryKindText}"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        Margin="0,4,0,0"
+                        Style="{StaticResource MutedBodyText}"
+                        Text="{Binding RecoveryDetailsText}"
+                        TextWrapping="Wrap" />
+                    <StackPanel
+                        Margin="0,16,0,0"
+                        HorizontalAlignment="Right"
+                        Orientation="Horizontal">
+                        <ui:Button
+                            Margin="0,0,8,0"
+                            AutomationProperties.Name="{x:Static res:Strings.Recovery_Later}"
+                            Command="{Binding CloseRecoveryCommand}"
+                            Content="{x:Static res:Strings.Recovery_Later}" />
+                        <ui:Button
+                            Margin="0,0,8,0"
+                            AutomationProperties.Name="{x:Static res:Strings.Recovery_Revert}"
+                            Command="{Binding RevertRecoveryCommand}"
+                            Content="{x:Static res:Strings.Recovery_Revert}"
+                            Icon="{ui:SymbolIcon ArrowUndo24}"
+                            IsEnabled="{Binding NotBusy}"
+                            Visibility="{Binding CanRevertInterruptedOperation, Converter={StaticResource BoolToVis}}" />
+                        <ui:Button
+                            Appearance="Primary"
+                            AutomationProperties.Name="{x:Static res:Strings.Recovery_Resume}"
+                            Command="{Binding ResumeRecoveryCommand}"
+                            Content="{x:Static res:Strings.Recovery_Resume}"
+                            Icon="{ui:SymbolIcon ArrowSync24}"
+                            IsEnabled="{Binding CanResumeInterruptedOperation}" />
                     </StackPanel>
                 </StackPanel>
             </Border>

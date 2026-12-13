@@ -35,6 +35,9 @@ public class PlatformAbstractionTests : IDisposable
             _values.Remove($"{subKey}\\{valueName}");
     }
 
+    private SettingsService IsolatedSettings() =>
+        new(Path.Combine(_tmp, "settings.json"), secretsDir: _tmp);
+
     private string FakeSteam()
     {
         string dir = Path.Combine(_tmp, "steam");
@@ -50,7 +53,7 @@ public class PlatformAbstractionTests : IDisposable
         var reg = new FakeRegistry()
             .With(@"SOFTWARE\Valve\Steam", "SteamPath", steam);
 
-        var svc = new SteamService(new SettingsService(), reg);
+        var svc = new SteamService(IsolatedSettings(), reg);
         Assert.Equal(steam, svc.AutoDetectedPath);
         Assert.True(svc.IsValid);
     }
@@ -58,7 +61,7 @@ public class PlatformAbstractionTests : IDisposable
     [Fact]
     public void SteamService_No_Registry_Value_Means_Not_Detected()
     {
-        var svc = new SteamService(new SettingsService(), new FakeRegistry());
+        var svc = new SteamService(IsolatedSettings(), new FakeRegistry());
         Assert.Null(svc.AutoDetectedPath);
         Assert.False(svc.IsValid);
     }
@@ -68,7 +71,7 @@ public class PlatformAbstractionTests : IDisposable
     {
         var reg = new FakeRegistry()
             .With(@"SOFTWARE\Valve\Steam", "SteamPath", Path.Combine(_tmp, "nonexistent"));
-        var svc = new SteamService(new SettingsService(), reg);
+        var svc = new SteamService(IsolatedSettings(), reg);
         Assert.Null(svc.AutoDetectedPath); // value present but steam.exe missing → falls through
     }
 

@@ -274,6 +274,7 @@ public sealed partial class App : System.Windows.Application, IDisposable
 
         RegisterRelaunchSignals(tray);
         WirePagesAndEvents(window, main, settingsVm);
+        SurfaceInterruptedOperations(window);
         await HandleStartupVisibilityAsync(window, main, tray);
         StartBackgroundWork();
     }
@@ -592,6 +593,32 @@ public sealed partial class App : System.Windows.Application, IDisposable
             if (await appInfo.EnsureFullDetailsAsync(e.AppId))
                 await home.RefreshLibraryAsync();
         });
+    }
+
+    /// <summary>DEBT-004 startup surfacing: an interrupted multi-file mutation is not a transient
+    /// error toast — it is a persistent recovery prompt whose action lands directly in the guided
+    /// Mode-page flow. Scanning stays inert for journal IO failures so recovery can never block boot.</summary>
+    private void SurfaceInterruptedOperations(MainWindow window)
+    {
+        try
+        {
+            var mode = _host.Services.GetRequiredService<ModeViewModel>();
+            mode.RefreshInterruptedOperations();
+            if (!mode.HasInterruptedOperations) return;
+
+            var toast = _host.Services.GetRequiredService<ToastService>();
+            toast.ShowAction(
+                LuaTools.Presentation.Resources.Strings.Recovery_Title,
+                string.Format(CultureInfo.CurrentCulture,
+                    LuaTools.Presentation.Resources.Strings.Recovery_Startup_Body, mode.InterruptedOperationsCount),
+                LuaTools.Presentation.Resources.Strings.Recovery_Review,
+                () => Ui.Post(() =>
+                {
+                    window.NavigateToMode();
+                    mode.OpenRecoveryOverlay();
+                }));
+        }
+        catch { /* journal surfacing is advisory; startup must continue */ }
     }
 
     // Silent-install launch stays headless in the tray; normal launch shows the window and gates

@@ -20,7 +20,8 @@ public partial class UnlockerService
     /// Revert to vanilla Steam (port of upstream PR49+#48 into the layered services).
     ///
     /// Order of operations — each step is best-effort per file so one locked file can't abort the rest:
-    /// 1. Stop Steam (restarted afterwards ONLY if it was running).
+    /// 1. Stop Steam (restarted afterwards ONLY if it was running, or if the interrupted operation
+    ///    being recovered had already been started while Steam was running).
     /// 2. If a backup exists: restore entries, each sha256-verified before landing (a corrupted copy
     ///    is deleted rather than propagated).
     /// 3. Remove mode payload files NOT covered by the backup — with no backup entry they were placed
@@ -29,32 +30,106 @@ public partial class UnlockerService
     /// 4. Optional opt-in cleanups: config/stplug-in/*.lua and config/depotcache/*.manifest.
     /// 5. Clear the selected mode — after a revert no mode is active.
     /// </summary>
-    public RevertToVanillaResult RevertToVanilla(bool cleanLuas, bool cleanManifests)
+    public RevertToVanillaResult RevertToVanilla(bool cleanLuas, bool cleanManifests,
+        string? recoveryOf = null, string? recoveryAction = null, bool restartWhenDone = false)
     {
         string? root = steam.EffectivePath;
         if (root is null || !steam.IsValid)
             return RevertToVanillaResult.Fail();
 
-        bool wasRunning = IsSteamRunningHook();
-        if (wasRunning) StopSteamHook();
+        bool steamRunning = IsSteamRunningHook();
+        bool shouldRestart = steamRunning || restartWhenDone;
+        string action = string.IsNullOrWhiteSpace(recoveryAction) ? "revert" : recoveryAction;
+        Operations.OperationJournal? journal = BeginRevertJournal(cleanLuas, cleanManifests,
+            steamRunning, shouldRestart, recoveryOf, action);
+        MarkRecoveryStarted(recoveryOf, action, journal);
 
-        var restored = new List<string>();
-        var removed = new List<string>();
-        var failed = new List<string>();
-        var hashMismatch = new List<string>();
-
-        // 1+2. Restore what the backup covers.
-        var covered = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        if (Backup.HasBackup)
+        try
         {
-            var outcome = Backup.RestoreEntries(root);
-            restored.AddRange(outcome.Restored);
-            failed.AddRange(outcome.Failed);
-            hashMismatch.AddRange(outcome.HashMismatch);
-            foreach (string f in outcome.Restored) covered.Add(f);
+            return RunRevertSteps(root, steamRunning, shouldRestart,
+                cleanLuas, cleanManifests, journal);
+        }
+        catch (Exception ex)
+        {
+            journal?.Fail(ex.Message);
+            throw;
+        }
+    }
+
+    private Operations.OperationJournal? BeginRevertJournal(bool cleanLuas, bool cleanManifests,
+        bool steamRunning, bool shouldRestart, string? recoveryOf, string action)
+    {
+        var options = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["clean-luas"] = cleanLuas ? "true" : "false",
+            ["clean-manifests"] = cleanManifests ? "true" : "false",
+            ["steam-was-running"] = steamRunning ? "true" : "false",
+            ["restart-when-done"] = shouldRestart ? "true" : "false",
+            ["recovery-action"] = action,
+        };
+        if (recoveryOf is not null) options["recovery-of"] = recoveryOf;
+
+        return JournalStore?.Begin("revert-vanilla", "steam",
+            ["stop-steam", "restore-backup", "remove-payloads", "cleanups", "clear-mode", "restart-steam"],
+            _clock, options);
+    }
+
+    private RevertToVanillaResult RunRevertSteps(string root, bool steamRunning, bool shouldRestart,
+        bool cleanLuas, bool cleanManifests, Operations.OperationJournal? journal)
+    {
+        if (steamRunning) StopSteamHook();
+        journal?.StepDone("stop-steam");
+
+        var progress = new RevertProgress();
+        var covered = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        RestoreBackupEntries(root, progress, covered, journal);
+        RemoveUncoveredPayloads(root, progress, covered, journal);
+
+        int failuresBeforeCleanup = progress.Failed.Count;
+        int luas = cleanLuas ? CleanFolder(root, Path.Combine("config", "stplug-in"), "*.lua", progress.Failed) : 0;
+        int manifests = cleanManifests ? CleanFolder(root, Path.Combine("config", "depotcache"), "*.manifest", progress.Failed) : 0;
+        if (progress.Failed.Count == failuresBeforeCleanup) journal?.StepDone("cleanups"); else journal?.StepFailed("cleanups");
+
+        settings.SelectedMode = null;
+        journal?.StepDone("clear-mode");
+
+        bool restarted = false;
+        if (shouldRestart) restarted = StartSteamHook(steam);
+        journal?.StepDone("restart-steam");
+
+        bool success = !progress.HasFailures;
+        if (success) journal?.Complete(); else journal?.Fail(progress.FailureSummary());
+        return new RevertToVanillaResult(success, progress.Restored, progress.Removed, progress.Failed,
+            progress.HashMismatch, luas, manifests, restarted);
+    }
+
+    private void RestoreBackupEntries(string root, RevertProgress progress,
+        HashSet<string> covered, Operations.OperationJournal? journal)
+    {
+        if (!Backup.HasBackup)
+        {
+            journal?.StepDone("restore-backup"); // no backup is a completed no-op, not a failure
+            return;
         }
 
-        // 3. Remove mode payloads the backup does not cover.
+        int failedBefore = progress.Failed.Count;
+        int mismatchBefore = progress.HashMismatch.Count;
+        var outcome = Backup.RestoreEntries(root);
+        progress.Restored.AddRange(outcome.Restored);
+        progress.Failed.AddRange(outcome.Failed);
+        progress.HashMismatch.AddRange(outcome.HashMismatch);
+        foreach (string f in outcome.Restored) covered.Add(f);
+
+        if (progress.Failed.Count == failedBefore && progress.HashMismatch.Count == mismatchBefore)
+            journal?.StepDone("restore-backup");
+        else
+            journal?.StepFailed("restore-backup");
+    }
+
+    private void RemoveUncoveredPayloads(string root, RevertProgress progress,
+        HashSet<string> covered, Operations.OperationJournal? journal)
+    {
+        int failedBefore = progress.Failed.Count;
         foreach (string file in VanillaBackupService.ModePayloadFiles)
         {
             if (covered.Contains(file)) continue;
@@ -63,27 +138,30 @@ public partial class UnlockerService
             {
                 if (!_fs.FileExists(path)) continue;
                 _fs.DeleteFile(path);
-                removed.Add(file);
+                progress.Removed.Add(file);
             }
             catch
             {
-                failed.Add(file); // locked or read-only — reported, doesn't abort the rest
+                progress.Failed.Add(file); // locked or read-only — reported, doesn't abort the rest
             }
         }
 
-        // 4. Opt-in cleanups.
-        int luas = cleanLuas ? CleanFolder(root, Path.Combine("config", "stplug-in"), "*.lua", failed) : 0;
-        int manifests = cleanManifests ? CleanFolder(root, Path.Combine("config", "depotcache"), "*.manifest", failed) : 0;
+        if (progress.Failed.Count == failedBefore) journal?.StepDone("remove-payloads"); else journal?.StepFailed("remove-payloads");
+    }
 
-        // 5. No mode is active after a revert.
-        settings.SelectedMode = null;
+    private sealed class RevertProgress
+    {
+        public List<string> Restored { get; } = [];
+        public List<string> Removed { get; } = [];
+        public List<string> Failed { get; } = [];
+        public List<string> HashMismatch { get; } = [];
+        public bool HasFailures => Failed.Count > 0 || HashMismatch.Count > 0;
 
-        bool restarted = false;
-        if (wasRunning) restarted = StartSteamHook(steam);
-
-        bool success = failed.Count == 0 && hashMismatch.Count == 0;
-        return new RevertToVanillaResult(success, restored, removed, failed, hashMismatch,
-            luas, manifests, restarted);
+        public string FailureSummary()
+        {
+            var bad = Failed.Concat(HashMismatch).ToList();
+            return bad.Count == 0 ? "revert incomplete" : $"{bad.Count} file(s) failed: {string.Join(", ", bad)}";
+        }
     }
 
     /// <summary>Delete matching files in a folder under the Steam root. Returns the count removed;

@@ -429,8 +429,6 @@ public static class Strings
     public static string Mode_NotInstalled => Get(nameof(Mode_NotInstalled));
     public static string Mode_UpToDate => Get(nameof(Mode_UpToDate));
     public static string Mode_UpdateAvailable => Get(nameof(Mode_UpdateAvailable));
-    public static string Err_ModeRequiresNewerApp => Get(nameof(Err_ModeRequiresNewerApp));
-    public static string Mode_Status_Incompatible => Get(nameof(Mode_Status_Incompatible));
     public static string Mode_Btn_Reinstall => Get(nameof(Mode_Btn_Reinstall));
     public static string Mode_Btn_Update => Get(nameof(Mode_Btn_Update));
     public static string Mode_Btn_Install => Get(nameof(Mode_Btn_Install));
@@ -442,9 +440,23 @@ public static class Strings
     public static string Mode_Toast_Updated_Start => Get(nameof(Mode_Toast_Updated_Start));
     public static string Mode_Toast_InstallFailed => Get(nameof(Mode_Toast_InstallFailed));
     public static string Mode_Toast_InstallFailed_Body => Get(nameof(Mode_Toast_InstallFailed_Body));
+    public static string Mode_Revert_Title => Get(nameof(Mode_Revert_Title));
+    public static string Mode_Revert_Desc => Get(nameof(Mode_Revert_Desc));
+    public static string Mode_Revert_BackupInfo => Get(nameof(Mode_Revert_BackupInfo));
+    public static string Mode_Revert_NoBackupInfo => Get(nameof(Mode_Revert_NoBackupInfo));
+    public static string Mode_Revert_Button => Get(nameof(Mode_Revert_Button));
+    public static string Mode_Revert_Confirm_Title => Get(nameof(Mode_Revert_Confirm_Title));
+    public static string Mode_Revert_Confirm_Body => Get(nameof(Mode_Revert_Confirm_Body));
+    public static string Mode_Revert_CleanLuas => Get(nameof(Mode_Revert_CleanLuas));
+    public static string Mode_Revert_CleanManifests => Get(nameof(Mode_Revert_CleanManifests));
+    public static string Mode_Revert_Confirm => Get(nameof(Mode_Revert_Confirm));
+    public static string Mode_Revert_Toast_Title => Get(nameof(Mode_Revert_Toast_Title));
+    public static string Mode_Revert_Toast_Ok => Get(nameof(Mode_Revert_Toast_Ok));
+    public static string Mode_Revert_Toast_Partial => Get(nameof(Mode_Revert_Toast_Partial));
     public static string Mode_NotDetected_Title => Get(nameof(Mode_NotDetected_Title));
     public static string Mode_NotDetected_Body => Get(nameof(Mode_NotDetected_Body));
     public static string Mode_DetectAgain => Get(nameof(Mode_DetectAgain));
+    public static string Mode_Status_Incompatible => Get(nameof(Mode_Status_Incompatible));
 
     // ── Onboarding ──
     public static string Onboarding_Title => Get(nameof(Onboarding_Title));
@@ -504,6 +516,7 @@ public static class Strings
     public static string Err_NotFound => Get(nameof(Err_NotFound));
     public static string Err_RateLimited => Get(nameof(Err_RateLimited));
     public static string Err_ServerError => Get(nameof(Err_ServerError));
+    public static string Err_ModeRequiresNewerApp => Get(nameof(Err_ModeRequiresNewerApp));
 
     // ── Cmd ──
     public static string Cmd_Palette => Get(nameof(Cmd_Palette));
@@ -667,22 +680,6 @@ public static class Strings
     public static string Fixes_Toast_FixInstalled_Body => Get(nameof(Fixes_Toast_FixInstalled_Body));
     public static string Fixes_Toast_GameNotFound => Get(nameof(Fixes_Toast_GameNotFound));
     public static string Fixes_Toast_GameNotFound_Body => Get(nameof(Fixes_Toast_GameNotFound_Body));
-    public static string Add_Fix_Available => Get(nameof(Add_Fix_Available));
-    public static string Add_Fix_Available_Tags => Get(nameof(Add_Fix_Available_Tags));
-    public static string Add_Fix_Open => Get(nameof(Add_Fix_Open));
-    public static string Mode_Revert_Title => Get(nameof(Mode_Revert_Title));
-    public static string Mode_Revert_Desc => Get(nameof(Mode_Revert_Desc));
-    public static string Mode_Revert_BackupInfo => Get(nameof(Mode_Revert_BackupInfo));
-    public static string Mode_Revert_NoBackupInfo => Get(nameof(Mode_Revert_NoBackupInfo));
-    public static string Mode_Revert_Button => Get(nameof(Mode_Revert_Button));
-    public static string Mode_Revert_Confirm_Title => Get(nameof(Mode_Revert_Confirm_Title));
-    public static string Mode_Revert_Confirm_Body => Get(nameof(Mode_Revert_Confirm_Body));
-    public static string Mode_Revert_CleanLuas => Get(nameof(Mode_Revert_CleanLuas));
-    public static string Mode_Revert_CleanManifests => Get(nameof(Mode_Revert_CleanManifests));
-    public static string Mode_Revert_Confirm => Get(nameof(Mode_Revert_Confirm));
-    public static string Mode_Revert_Toast_Title => Get(nameof(Mode_Revert_Toast_Title));
-    public static string Mode_Revert_Toast_Ok => Get(nameof(Mode_Revert_Toast_Ok));
-    public static string Mode_Revert_Toast_Partial => Get(nameof(Mode_Revert_Toast_Partial));
     public static string Fixes_Toast_Installed => Get(nameof(Fixes_Toast_Installed));
     public static string Fixes_Toast_Installed_Body => Get(nameof(Fixes_Toast_Installed_Body));
     public static string Fixes_Toast_PartiallyApplied => Get(nameof(Fixes_Toast_PartiallyApplied));
@@ -713,6 +710,9 @@ public static class Strings
     public static string Fixes_Locked_Hint => Get(nameof(Fixes_Locked_Hint));
 
     // ── Add / Download ──
+    public static string Add_Fix_Available => Get(nameof(Add_Fix_Available));
+    public static string Add_Fix_Available_Tags => Get(nameof(Add_Fix_Available_Tags));
+    public static string Add_Fix_Open => Get(nameof(Add_Fix_Open));
     public static string Add_Title => Get(nameof(Add_Title));
     public static string Add_Subtitle => Get(nameof(Add_Subtitle));
     public static string Add_SearchPlaceholder => Get(nameof(Add_SearchPlaceholder));
@@ -1065,5 +1065,25 @@ public static class Strings
     public static string GameTools_SaveFailed => Get(nameof(GameTools_SaveFailed));
     public static string GameTools_Playtime_Hours => Get(nameof(GameTools_Playtime_Hours));
     public static string GameTools_Playtime_None => Get(nameof(GameTools_Playtime_None));
+
+    // ── Recovery ──
+    public static string Recovery_Title => Get(nameof(Recovery_Title));
+    public static string Recovery_Startup_Body => Get(nameof(Recovery_Startup_Body));
+    public static string Recovery_Banner_Body => Get(nameof(Recovery_Banner_Body));
+    public static string Recovery_Review => Get(nameof(Recovery_Review));
+    public static string Recovery_Body => Get(nameof(Recovery_Body));
+    public static string Recovery_Details => Get(nameof(Recovery_Details));
+    public static string Recovery_NoPendingStep => Get(nameof(Recovery_NoPendingStep));
+    public static string Recovery_Kind_InstallMode => Get(nameof(Recovery_Kind_InstallMode));
+    public static string Recovery_Kind_RevertVanilla => Get(nameof(Recovery_Kind_RevertVanilla));
+    public static string Recovery_Kind_Unknown => Get(nameof(Recovery_Kind_Unknown));
+    public static string Recovery_Kind_ApplyFix => Get(nameof(Recovery_Kind_ApplyFix));
+    public static string Recovery_Kind_RevertFix => Get(nameof(Recovery_Kind_RevertFix));
+    public static string Recovery_Kind_RepairInstall => Get(nameof(Recovery_Kind_RepairInstall));
+    public static string Recovery_Repair_Ok => Get(nameof(Recovery_Repair_Ok));
+    public static string Recovery_Repair_Failed => Get(nameof(Recovery_Repair_Failed));
+    public static string Recovery_Resume => Get(nameof(Recovery_Resume));
+    public static string Recovery_Revert => Get(nameof(Recovery_Revert));
+    public static string Recovery_Later => Get(nameof(Recovery_Later));
 
 }

@@ -1,4 +1,6 @@
 using System.IO;
+using LuaTools.Infrastructure.Operations;
+using System.Text.Json;
 using Microsoft.Extensions.Logging.Abstractions;
 using Xunit;
 
@@ -17,6 +19,7 @@ public sealed class InstallStateRepairRoundTripTests : IDisposable
     private readonly string _tmp = Path.Combine(Path.GetTempPath(), "lt-repair-" + Guid.NewGuid().ToString("N"));
     private readonly SteamFixture _fx;
     private readonly InstallStateRepairService _repair;
+    private readonly OperationJournalStore _journalStore;
 
     private string SteamApps => _fx.SteamApps;
     private string Common => _fx.CommonDir;
@@ -32,8 +35,10 @@ public sealed class InstallStateRepairRoundTripTests : IDisposable
         var library = _fx.Libraries(steam);
         var atomic = new AtomicFileWriter();
         var acfStore = new AppManifestStore(atomic, new ResourceLockService());
+        _journalStore = new OperationJournalStore(Path.Combine(_tmp, "journal"));
         _repair = new InstallStateRepairService(
-            steam, library, acfStore, atomic, NullLogger<InstallStateRepairService>.Instance);
+            steam, library, acfStore, atomic, NullLogger<InstallStateRepairService>.Instance,
+            journalStore: _journalStore);
     }
 
     public void Dispose()
@@ -61,6 +66,47 @@ public sealed class InstallStateRepairRoundTripTests : IDisposable
 
     private Task<InstallStateRepairResult> Run() =>
         _repair.RepairCoreAsync(AppId, InstallDir, "game.exe", "Some Game");
+
+    private OperationRecord LoadJournal(string? id = null)
+    {
+        string journalDir = Path.Combine(_tmp, "journal");
+        string path = id is null
+            ? Assert.Single(Directory.GetFiles(journalDir, "op-*.json"))
+            : Path.Combine(journalDir, id + ".json");
+        return JsonSerializer.Deserialize<OperationRecord>(File.ReadAllText(path))!;
+    }
+
+
+    [Fact]
+    public async Task RepairAsync_Journals_A_Failed_Repair()
+    {
+        var result = await _repair.RepairAsync(AppId);
+
+        Assert.False(result.Repaired);
+        var journal = LoadJournal();
+        Assert.Equal("repair-install", journal.Kind);
+        Assert.Equal(AppId.ToString(), journal.Target);
+        Assert.Equal("failed", journal.State);
+        Assert.Equal("pending", journal.Steps.Single(s => s.Name == "read-inputs").State);
+    }
+
+    [Fact]
+    public async Task RepairRecovery_Supersedes_The_Interrupted_Repair()
+    {
+        // A fresh store over the same directory is the in-test equivalent of a process restart:
+        // ownership is per process, so the current store correctly sees the record as orphaned.
+        var crashStore = new OperationJournalStore(Path.Combine(_tmp, "journal"));
+        var original = crashStore.Begin("repair-install", AppId.ToString(),
+            ["stop-steam", "write-manifest"], SystemClock.Instance,
+            new Dictionary<string, string> { ["app-id"] = AppId.ToString() });
+
+        await _repair.RepairAsync(AppId, recoveryOf: original.Id, recoveryAction: "resume");
+
+        var superseded = LoadJournal(original.Id);
+        Assert.Equal("superseded", superseded.State);
+        Assert.Equal("resume", superseded.RecoveryAction);
+        Assert.False(string.IsNullOrWhiteSpace(superseded.RecoveryOperationId));
+    }
 
     [Fact]
     public async Task AdoptsTheFolderUnderItsRealName()

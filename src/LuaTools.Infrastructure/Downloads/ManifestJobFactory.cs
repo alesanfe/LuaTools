@@ -41,13 +41,15 @@ public partial class ManifestJobFactory(
     Sources.ManifestDexService? manifestDex = null,
     Network.SteamToolsService? steamTools = null,
     Sources.LocalFolderService? local = null,
-    ISteamKitGateway? steamKit = null)
+    ISteamKitGateway? steamKit = null,
+    Operations.OperationJournalStore? journalStore = null)
 {
     private readonly IFileSystem _fs = fs ?? PhysicalFileSystem.Instance;
     private readonly IClock _clock = clock ?? SystemClock.Instance;
     private readonly IAppStrings _strings = strings ?? NullAppStrings.Instance;
     private readonly AppManifestStore? _acfStore = acfStore;
     private readonly Microsoft.Extensions.Logging.ILogger<ManifestJobFactory>? _log = log;
+    private readonly Operations.OperationJournalStore? _journal = journalStore;
 
     /// <summary>The native depot engine, built lazily on first use — only when a depot run actually
     /// reaches the download phase (manifest/key resolution doesn't need it). Null when no SteamKit

@@ -27,12 +27,13 @@ namespace LuaTools.Infrastructure.FileSystem;
 /// </para>
 /// </remarks>
 public class AppliedFixIndexService(SteamLibraryService library, ILogger<AppliedFixIndexService> log,
-    IFileSystem? fs = null)
+    IFileSystem? fs = null, IPlatformPaths? paths = null)
 {
     private static readonly string Dir =
         Path.Combine(Platform.AppData.Dir);
 
-    private static readonly string FilePath = Path.Combine(Dir, "applied-fixes.json");
+    private readonly string _dir = paths?.DataDir ?? Dir;
+    private readonly string _filePath = Path.Combine(paths?.DataDir ?? Dir, "applied-fixes.json");
 
     private static readonly JsonSerializerOptions JsonOpts =
         new() { PropertyNameCaseInsensitive = true, WriteIndented = true };
@@ -138,8 +139,8 @@ public class AppliedFixIndexService(SteamLibraryService library, ILogger<Applied
     {
         try
         {
-            if (!_fs.FileExists(FilePath)) return new AppliedFixIndex();
-            return JsonSerializer.Deserialize<AppliedFixIndex>(_fs.ReadAllText(FilePath), JsonOpts)
+            if (!_fs.FileExists(_filePath)) return new AppliedFixIndex();
+            return JsonSerializer.Deserialize<AppliedFixIndex>(_fs.ReadAllText(_filePath), JsonOpts)
                    ?? new AppliedFixIndex();
         }
         catch { return new AppliedFixIndex(); } // corrupt or half-written: start clean, a rebuild restores it
@@ -149,8 +150,8 @@ public class AppliedFixIndexService(SteamLibraryService library, ILogger<Applied
     {
         try
         {
-            _fs.CreateDirectory(Dir);
-            _fs.WriteAllText(FilePath, JsonSerializer.Serialize(index, JsonOpts));
+            _fs.CreateDirectory(_dir);
+            _fs.WriteAllText(_filePath, JsonSerializer.Serialize(index, JsonOpts));
         }
         catch { /* best effort: this is a cache */ }
     }

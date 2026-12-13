@@ -6,6 +6,7 @@ using CommunityToolkit.Mvvm.Input;
 using LuaTools.Domain;
 using LuaTools.Application.Abstractions;
 using LuaTools.Domain.Downloads;
+using LuaTools.Infrastructure.Operations;
 using LuaTools.Presentation.Services;
 
 namespace LuaTools.Presentation.ViewModels;
@@ -23,13 +24,86 @@ public partial class ModeViewModel : ObservableObject
     private readonly CloudRedirectService _cloudRedirect;
     private readonly Infrastructure.Network.AuthService _auth;
     private readonly Infrastructure.Network.LuaToolsApiClient _api;
+    private readonly Infrastructure.Downloads.ManifestJobFactory? _fixJobs;
+    private readonly Infrastructure.Platform.InstallStateRepairService? _installRepair;
     private readonly LuaTools.Application.Abstractions.IFileSystem _fs;
 
     public ObservableCollection<ModeCardViewModel> Cards { get; } = [];
 
+    /// <summary>DEBT-004: interrupted operations found by the post-crash journal scan. Newest first.</summary>
+    public ObservableCollection<OperationRecord> InterruptedOperations { get; } = [];
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasInterruptedOperations))]
+    [NotifyPropertyChangedFor(nameof(InterruptedOperationsBanner))]
+    private int _interruptedOperationsCount;
+
+    public bool HasInterruptedOperations => InterruptedOperationsCount > 0;
+    public string InterruptedOperationsBanner => string.Format(CultureInfo.CurrentCulture,
+        Resources.Strings.Recovery_Banner_Body, InterruptedOperationsCount);
+
+    [ObservableProperty] private bool _isRecoveryOpen;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(RecoveryKindText))]
+    [NotifyPropertyChangedFor(nameof(RecoveryDetailsText))]
+    [NotifyPropertyChangedFor(nameof(CanResumeInterruptedOperation))]
+    [NotifyPropertyChangedFor(nameof(CanRevertInterruptedOperation))]
+    private OperationRecord? _selectedInterruptedOperation;
+
+    public string RecoveryKindText => SelectedInterruptedOperation is { } rec
+        ? rec.Kind switch
+        {
+            "install-mode" => string.Format(CultureInfo.CurrentCulture, Resources.Strings.Recovery_Kind_InstallMode, rec.Target),
+            "revert-vanilla" => Resources.Strings.Recovery_Kind_RevertVanilla,
+            "apply-fix" => string.Format(CultureInfo.CurrentCulture, Resources.Strings.Recovery_Kind_ApplyFix, rec.Target),
+            "revert-fix" => string.Format(CultureInfo.CurrentCulture, Resources.Strings.Recovery_Kind_RevertFix, rec.Target),
+            "repair-install" => string.Format(CultureInfo.CurrentCulture, Resources.Strings.Recovery_Kind_RepairInstall, rec.Target),
+            _ => string.Format(CultureInfo.CurrentCulture, Resources.Strings.Recovery_Kind_Unknown, rec.Kind),
+        }
+        : "";
+
+    public string RecoveryDetailsText
+    {
+        get
+        {
+            if (SelectedInterruptedOperation is not { } rec) return "";
+            int done = rec.Steps.Count(s => string.Equals(s.State, "done", StringComparison.Ordinal));
+            int failed = rec.Steps.Count(s => string.Equals(s.State, "failed", StringComparison.Ordinal));
+            string next = rec.Steps.FirstOrDefault(s => string.Equals(s.State, "pending", StringComparison.Ordinal))?.Name
+                ?? Resources.Strings.Recovery_NoPendingStep;
+            return string.Format(CultureInfo.CurrentCulture, Resources.Strings.Recovery_Details,
+                FormatStarted(rec.StartedUtc), done, rec.Steps.Count, failed, next);
+        }
+    }
+
+    public bool CanResumeInterruptedOperation => SelectedInterruptedOperation is { } rec
+        && !IsBusy && CanResumeRecord(rec);
+
+    public bool CanRevertInterruptedOperation => SelectedInterruptedOperation is { } rec
+        && !IsBusy && CanRevertRecord(rec);
+
+    private bool CanResumeRecord(OperationRecord rec) => rec.Kind switch
+    {
+        "revert-vanilla" => true,
+        "install-mode" => IsNetworkAvailable && TryGetInstallTarget(rec, out _),
+        "revert-fix" => _fixJobs is not null && TryGetFixTarget(rec, out _, out _, out _),
+        "repair-install" => _installRepair is not null && TryGetAppIdTarget(rec, out _),
+        _ => false,
+    };
+
+    private bool CanRevertRecord(OperationRecord rec) => rec.Kind switch
+    {
+        "install-mode" => true,
+        "apply-fix" => _fixJobs is not null && TryGetFixTarget(rec, out _, out _, out _),
+        _ => false,
+    };
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(NotBusy))]
     [NotifyPropertyChangedFor(nameof(CanUseCloudRedirect))]
+    [NotifyPropertyChangedFor(nameof(CanResumeInterruptedOperation))]
+    [NotifyPropertyChangedFor(nameof(CanRevertInterruptedOperation))]
     private bool _isBusy;
     public bool NotBusy => !IsBusy;
 
@@ -46,7 +120,9 @@ public partial class ModeViewModel : ObservableObject
         Infrastructure.Network.LuaToolsApiClient api,
         LuaTools.Application.Abstractions.IFileSystem? fs = null,
         LuaTools.Application.Abstractions.IUiMarshaller? ui = null,
-        Infrastructure.Network.ConnectivityService? connectivity = null)
+        Infrastructure.Network.ConnectivityService? connectivity = null,
+        Infrastructure.Downloads.ManifestJobFactory? fixJobs = null,
+        Infrastructure.Platform.InstallStateRepairService? installRepair = null)
     {
         _fs = fs ?? LuaTools.Infrastructure.FileSystem.PhysicalFileSystem.Instance;
         _unlocker = unlocker;
@@ -55,6 +131,8 @@ public partial class ModeViewModel : ObservableObject
         _cloudRedirect = cloudRedirect;
         _auth = auth;
         _api = api;
+        _fixJobs = fixJobs;
+        _installRepair = installRepair;
         // RES-004: installs and update checks fetch payloads from GitHub release feeds.
         _net = new ConnectivityGate(connectivity, ui ?? new Services.Platform.WpfUiMarshaller(), () =>
         {
@@ -66,6 +144,7 @@ public partial class ModeViewModel : ObservableObject
             OnPropertyChanged(nameof(CanToggleCloudRedirect));
             UpdateCloudRedirectCommand.NotifyCanExecuteChanged();
             CheckForUpdatesCommand.NotifyCanExecuteChanged();
+            OnPropertyChanged(nameof(CanResumeInterruptedOperation));
         });
     }
 
@@ -76,6 +155,94 @@ public partial class ModeViewModel : ObservableObject
     public string? NetworkOfflineHint => IsNetworkAvailable ? null : Resources.Strings.Mode_OfflineHint;
 
     private readonly ConnectivityGate _net;
+
+    // ── DEBT-004: interrupted-operation recovery ─────────────────────
+
+    /// <summary>Re-scan the journal directory. The store excludes operations live in this process,
+    /// so navigating away/back during an install cannot mislabel that install as interrupted.</summary>
+    public void RefreshInterruptedOperations()
+    {
+        string? selectedId = SelectedInterruptedOperation?.Id;
+        var records = _unlocker.ScanInterruptedOperations();
+        InterruptedOperations.Clear();
+        foreach (var rec in records) InterruptedOperations.Add(rec);
+        InterruptedOperationsCount = records.Count;
+
+        if (records.Count == 0)
+        {
+            SelectedInterruptedOperation = null;
+            IsRecoveryOpen = false;
+        }
+        else if (selectedId is null || records.All(r => !string.Equals(r.Id, selectedId, StringComparison.Ordinal)))
+        {
+            SelectedInterruptedOperation = records[0];
+        }
+    }
+
+    /// <summary>Startup toast entry point: navigate lands on Mode, then this opens the guided overlay.</summary>
+    public void OpenRecoveryOverlay()
+    {
+        RefreshInterruptedOperations();
+        if (InterruptedOperations.Count > 0) IsRecoveryOpen = true;
+    }
+
+    [RelayCommand]
+    private void OpenRecovery() => OpenRecoveryOverlay();
+
+    [RelayCommand]
+    private void CloseRecovery() => IsRecoveryOpen = false; // "not now" leaves the journal visible for the next startup
+
+    internal static bool TryGetInstallTarget(OperationRecord rec, out UnlockerMode mode)
+    {
+        mode = default;
+        return string.Equals(rec.Kind, "install-mode", StringComparison.Ordinal)
+            && Enum.TryParse(rec.Target, out mode)
+            && Enum.IsDefined(mode);
+    }
+
+    internal static (bool CleanLuas, bool CleanManifests, bool RestartWhenDone) GetRevertOptions(OperationRecord rec)
+    {
+        static bool IsTrue(OperationRecord r, string key) =>
+            r.Options is not null
+            && r.Options.TryGetValue(key, out string? value)
+            && string.Equals(value, "true", StringComparison.Ordinal);
+
+        return (IsTrue(rec, "clean-luas"), IsTrue(rec, "clean-manifests"),
+            IsTrue(rec, "restart-when-done") || IsTrue(rec, "steam-was-running"));
+    }
+
+    internal static bool TryGetFixTarget(OperationRecord rec,
+        out long appId, out string fixId, out string gameName)
+    {
+        appId = 0;
+        fixId = "";
+        gameName = "";
+        if (rec.Options is null
+            || !rec.Options.TryGetValue("app-id", out string? appText)
+            || !long.TryParse(appText, NumberStyles.Integer, CultureInfo.InvariantCulture, out appId)
+            || appId <= 0
+            || !rec.Options.TryGetValue("fix-id", out string? id)
+            || string.IsNullOrWhiteSpace(id))
+        {
+            appId = 0;
+            return false;
+        }
+
+        fixId = id;
+        gameName = rec.Options.TryGetValue("game-name", out string? name) && !string.IsNullOrWhiteSpace(name)
+            ? name
+            : appId.ToString(CultureInfo.InvariantCulture);
+        return true;
+    }
+
+    internal static bool TryGetAppIdTarget(OperationRecord rec, out long appId) =>
+        long.TryParse(rec.Target, NumberStyles.Integer, CultureInfo.InvariantCulture, out appId) && appId > 0;
+
+    private static string FormatStarted(string startedUtc) =>
+        DateTimeOffset.TryParse(startedUtc, CultureInfo.InvariantCulture,
+            System.Globalization.DateTimeStyles.RoundtripKind, out var parsed)
+            ? parsed.LocalDateTime.ToString("g", CultureInfo.CurrentCulture)
+            : startedUtc;
 
     // ── LuaCloud popup: point CloudRedirect at LuaCloud (paste a key, or fetch it with the account) ──
     private const string LuaCloudTitle = "LuaCloud™"; // product name, not localized
@@ -350,6 +517,7 @@ public partial class ModeViewModel : ObservableObject
         // Render visible cards immediately so the page never shows a blank body while
         // detection/refresh below runs.
         SyncCards();
+        RefreshInterruptedOperations();
 
         // First time with no mode selected: try to auto-detect an existing install by hashing the
         // on-disk DLLs against published releases, and adopt the match as active.
@@ -474,7 +642,7 @@ public partial class ModeViewModel : ObservableObject
         await RunInstallAsync(card.Mode);
     }
 
-    private async Task RunInstallAsync(UnlockerMode mode)
+    private async Task RunInstallAsync(UnlockerMode mode, string? recoveryOf = null)
     {
         if (IsBusy) return;
         IsBusy = true;
@@ -493,7 +661,7 @@ public partial class ModeViewModel : ObservableObject
             //  Steam itself, but stopping first is harmless and keeps all modes consistent.)
             await Task.Run(SteamService.StopSteam);
 
-            var result = await _unlocker.InstallAsync(mode, prog);
+            var result = await _unlocker.InstallAsync(mode, prog, recoveryOf: recoveryOf);
 
             if (result.Success)
             {
@@ -517,6 +685,103 @@ public partial class ModeViewModel : ObservableObject
             IsProgressIndeterminate = false;
         }
     }
+
+    // ── Guided recovery for interrupted operations (DEBT-004) ────────
+
+    [RelayCommand]
+    private async Task ResumeRecoveryAsync()
+    {
+        var rec = SelectedInterruptedOperation;
+        if (rec is null || !CanResumeInterruptedOperation) return;
+        IsRecoveryOpen = false;
+
+        if (string.Equals(rec.Kind, "install-mode", StringComparison.Ordinal) && TryGetInstallTarget(rec, out var mode))
+        {
+            await RunInstallAsync(mode, rec.Id);
+        }
+        else if (string.Equals(rec.Kind, "revert-vanilla", StringComparison.Ordinal))
+        {
+            var options = GetRevertOptions(rec);
+            await RunRevertAsync(options.CleanLuas, options.CleanManifests,
+                recoveryOf: rec.Id, restartWhenDone: options.RestartWhenDone, recoveryAction: "resume");
+        }
+        else if (string.Equals(rec.Kind, "revert-fix", StringComparison.Ordinal)
+            && TryGetFixTarget(rec, out long revertAppId, out string revertFixId, out string revertGameName))
+        {
+            await RunFixRevertRecoveryAsync(revertAppId, revertFixId, revertGameName, rec.Id);
+        }
+        else if (string.Equals(rec.Kind, "repair-install", StringComparison.Ordinal)
+            && TryGetAppIdTarget(rec, out long repairAppId))
+        {
+            await RunRepairRecoveryAsync(repairAppId, rec.Id);
+        }
+    }
+
+    /// <summary>Recovery exit ramp for an interrupted install: abandon the install and put Steam back
+    /// to vanilla. User content (luas/manifests) is never swept as a side effect of crash recovery.</summary>
+    [RelayCommand]
+    private async Task RevertRecoveryAsync()
+    {
+        var rec = SelectedInterruptedOperation;
+        if (rec is null || !CanRevertInterruptedOperation) return;
+        IsRecoveryOpen = false;
+        if (string.Equals(rec.Kind, "install-mode", StringComparison.Ordinal))
+        {
+            await RunRevertAsync(cleanLuas: false, cleanManifests: false,
+                recoveryOf: rec.Id, restartWhenDone: false, recoveryAction: "revert");
+        }
+        else if (string.Equals(rec.Kind, "apply-fix", StringComparison.Ordinal)
+            && TryGetFixTarget(rec, out long appId, out string fixId, out string gameName))
+        {
+            await RunFixRevertRecoveryAsync(appId, fixId, gameName, rec.Id, recoveryAction: "revert");
+        }
+    }
+
+    private async Task RunFixRevertRecoveryAsync(long appId, string fixId, string gameName,
+        string recoveryOf, string recoveryAction = "resume")
+    {
+        if (_fixJobs is null || IsBusy) return;
+        IsBusy = true;
+        try
+        {
+            await Task.Run(() => _fixJobs.RevertDenuvoFix(appId, fixId, gameName,
+                recoveryOf: recoveryOf, recoveryAction: recoveryAction));
+            await LoadAsync();
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
+    private async Task RunRepairRecoveryAsync(long appId, string recoveryOf)
+    {
+        if (_installRepair is null || IsBusy) return;
+        IsBusy = true;
+        IsProgressIndeterminate = true;
+        try
+        {
+            var result = await _installRepair.RepairAsync(appId,
+                recoveryOf: recoveryOf, recoveryAction: "resume");
+            if (result.Repaired)
+            {
+                _toast.Show(Resources.Strings.Recovery_Title,
+                    string.Format(CultureInfo.CurrentCulture, Resources.Strings.Recovery_Repair_Ok, appId));
+            }
+            else
+            {
+                _toast.ShowError(Resources.Strings.Recovery_Title,
+                    string.Format(CultureInfo.CurrentCulture, Resources.Strings.Recovery_Repair_Failed, result.Reason));
+            }
+            await LoadAsync();
+        }
+        finally
+        {
+            IsBusy = false;
+            IsProgressIndeterminate = false;
+        }
+    }
+
     // ── Revert to vanilla Steam (PR49+#48) ───────────────────────────
     // Single toast owner for the whole flow (PR48 pattern): only ConfirmRevertAsync emits
     // revert feedback, so the user never sees doubled or contradictory toasts.
@@ -549,12 +814,18 @@ public partial class ModeViewModel : ObservableObject
     private async Task ConfirmRevertAsync()
     {
         IsConfirmingRevert = false;
+        await RunRevertAsync(RevertCleanLuas, RevertCleanManifests);
+    }
+
+    private async Task RunRevertAsync(bool cleanLuas, bool cleanManifests,
+        string? recoveryOf = null, bool restartWhenDone = false, string recoveryAction = "revert")
+    {
         if (IsBusy) return;
         IsBusy = true;
         try
         {
-            bool cleanLuas = RevertCleanLuas, cleanManifests = RevertCleanManifests;
-            var result = await Task.Run(() => _unlocker.RevertToVanilla(cleanLuas, cleanManifests));
+            var result = await Task.Run(() => _unlocker.RevertToVanilla(cleanLuas, cleanManifests,
+                recoveryOf: recoveryOf, recoveryAction: recoveryAction, restartWhenDone: restartWhenDone));
             if (result.Success)
             {
                 _toast.Show(Resources.Strings.Mode_Revert_Toast_Title,

@@ -14,7 +14,8 @@ public partial class UnlockerService
     /// <summary>Download + verify a mode's files, place them in the Steam root, remove the other mode's
     /// unique files, and persist the selection. Best-effort per file (locked files land in Failed).</summary>
     public async Task<ModeInstallResult> InstallAsync(
-        UnlockerMode mode, IProgress<double?>? progress = null, CancellationToken ct = default)
+        UnlockerMode mode, IProgress<double?>? progress = null, CancellationToken ct = default,
+        string? recoveryOf = null)
     {
         var def = Def(mode);
 
@@ -37,9 +38,8 @@ public partial class UnlockerService
 
         // DEBT-004: journal every mutation step before it happens — a kill mid-install must
         // leave a truthful record of intent and progress, or recovery is guesswork.
-        Operations.OperationJournal? journal = JournalStore?.Begin(
-            "install-mode", mode.ToString(),
-            new[] { "stage", "backup", "copy-to-root", "activate" }, _clock);
+        Operations.OperationJournal? journal = BeginInstallJournal(mode, recoveryOf);
+        MarkRecoveryStarted(recoveryOf, "resume", journal);
         try
         {
             _fs.CreateDirectory(staging);
@@ -75,6 +75,16 @@ public partial class UnlockerService
         {
             try { _fs.DeleteDirectory(staging, recursive: true); } catch { /* best effort */ }
         }
+    }
+
+    private Operations.OperationJournal? BeginInstallJournal(UnlockerMode mode, string? recoveryOf)
+    {
+        var journalOptions = recoveryOf is null
+            ? null
+            : new Dictionary<string, string>(StringComparer.Ordinal) { ["recovery-of"] = recoveryOf };
+        return JournalStore?.Begin(
+            "install-mode", mode.ToString(),
+            new[] { "stage", "backup", "copy-to-root", "activate" }, _clock, journalOptions);
     }
 
     /// <summary>Install steps 2-4: backup, copy verified files into the Steam root, activate.

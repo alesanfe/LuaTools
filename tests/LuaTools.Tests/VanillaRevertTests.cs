@@ -1,8 +1,11 @@
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.Json;
 using LuaTools.Infrastructure.Configuration;
+using LuaTools.Infrastructure.Operations;
 using LuaTools.Infrastructure.Platform;
+using LuaTools.Presentation.ViewModels;
 using Xunit;
 
 namespace LuaTools.Tests;
@@ -53,7 +56,9 @@ public class VanillaRevertTests : IDisposable
 
     private (SteamService steam, SettingsService settings) Steam()
     {
-        var settings = new SettingsService();
+        // Isolated settings: the default constructor would write this throwaway Steam path into the
+        // developer's real %AppData% settings and race every parallel test that reads them.
+        var settings = new SettingsService(Path.Combine(_dataDir, "settings.json"), secretsDir: _dataDir);
         settings.SteamPathOverride = _steamRoot;
         return (new SteamService(settings), settings);
     }
@@ -66,6 +71,18 @@ public class VanillaRevertTests : IDisposable
 
     private static string Sha256Of(string path) =>
         Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))).ToLowerInvariant();
+
+    private string JournalDir => Path.Combine(_dataDir, "journal");
+
+    private List<OperationRecord> ReadJournals() =>
+        Directory.Exists(JournalDir)
+            ? Directory.EnumerateFiles(JournalDir, "op-*.json")
+                .Select(f => JsonSerializer.Deserialize<OperationRecord>(File.ReadAllText(f))!)
+                .ToList()
+            : [];
+
+    private OperationRecord ReadJournal(string id) =>
+        JsonSerializer.Deserialize<OperationRecord>(File.ReadAllText(Path.Combine(JournalDir, id + ".json")))!;
 
     // ── backup ───────────────────────────────────────────────────────
 
@@ -273,6 +290,180 @@ public class VanillaRevertTests : IDisposable
         Assert.Contains("cloud_redirect.dll", result.FailedFiles);
         Assert.False(File.Exists(Path.Combine(_steamRoot, "OpenSteamTool.dll"))); // still processed
         Assert.Null(settings.SelectedMode); // mode cleared regardless
+
+        var rec = Assert.Single(ReadJournals());
+        Assert.Equal("failed", rec.State);
+        Assert.Equal("failed", rec.Steps.First(s => s.Name == "remove-payloads").State);
+        Assert.Equal("done", rec.Steps.First(s => s.Name == "clear-mode").State);
+    }
+
+    [Fact]
+    public void Revert_Success_Completes_Journal_With_Truthful_Steps_And_Options()
+    {
+        var (steam, settings) = Steam();
+        WriteRootFile("OpenSteamTool.dll", "payload");
+        settings.SelectedMode = "Bst";
+
+        UnlockerService.IsSteamRunningHook = () => false;
+        UnlockerService.StopSteamHook = () => { };
+        UnlockerService.StartSteamHook = _ => true;
+
+        var svc = Reverter(settings, steam);
+        var result = svc.RevertToVanilla(cleanLuas: true, cleanManifests: false);
+
+        Assert.True(result.Success);
+        var rec = Assert.Single(ReadJournals());
+        Assert.Equal("revert-vanilla", rec.Kind);
+        Assert.Equal("completed", rec.State);
+        Assert.All(rec.Steps, step => Assert.Equal("done", step.State));
+        Assert.Equal("true", rec.Options!["clean-luas"]);
+        Assert.Equal("false", rec.Options["clean-manifests"]);
+        Assert.Equal("false", rec.Options["steam-was-running"]);
+        Assert.Equal("false", rec.Options["restart-when-done"]);
+    }
+
+    [Fact]
+    public void Revert_Recovery_Supersedes_Interrupted_Operation_And_Links_Lineage()
+    {
+        var (steam, settings) = Steam();
+        WriteRootFile("OpenSteamTool.dll", "payload");
+        settings.SelectedMode = "Bst";
+
+        var interrupted = new OperationJournalStore(JournalDir).Begin(
+            "install-mode", "Bst", new[] { "stage", "copy-to-root" }, SystemClock.Instance);
+        interrupted.StepDone("stage");
+        // simulated kill: no terminal transition for the original operation
+
+        UnlockerService.IsSteamRunningHook = () => false;
+        UnlockerService.StopSteamHook = () => { };
+        UnlockerService.StartSteamHook = _ => true;
+
+        var svc = Reverter(settings, steam);
+        var result = svc.RevertToVanilla(cleanLuas: false, cleanManifests: false,
+            recoveryOf: interrupted.Id, recoveryAction: "resume");
+
+        Assert.True(result.Success);
+        Assert.Equal(2, ReadJournals().Count);
+        var original = ReadJournal(interrupted.Id);
+        Assert.Equal("superseded", original.State);
+        Assert.Equal("resume", original.RecoveryAction);
+        Assert.Equal("pending", original.Steps.First(s => s.Name == "copy-to-root").State);
+
+        var recovery = ReadJournals().Single(j => j.Id != interrupted.Id);
+        Assert.Equal("completed", recovery.State);
+        Assert.Equal(original.RecoveryOperationId, recovery.Id);
+        Assert.Equal(interrupted.Id, recovery.Options!["recovery-of"]);
+        Assert.Equal("resume", recovery.Options["recovery-action"]);
+    }
+
+    [Fact]
+    public void Revert_Recovery_Restarts_When_The_Original_Intent_Required_It()
+    {
+        var (steam, settings) = Steam();
+        WriteRootFile("OpenSteamTool.dll", "payload");
+        settings.SelectedMode = "Bst";
+
+        int starts = 0;
+        UnlockerService.IsSteamRunningHook = () => false; // the interrupted attempt already stopped Steam
+        UnlockerService.StopSteamHook = () => { };
+        UnlockerService.StartSteamHook = _ => { starts++; return true; };
+
+        var svc = Reverter(settings, steam);
+        var result = svc.RevertToVanilla(cleanLuas: false, cleanManifests: false, restartWhenDone: true);
+
+        Assert.True(result.Success);
+        Assert.True(result.SteamRestarted);
+        Assert.Equal(1, starts);
+        var rec = Assert.Single(ReadJournals());
+        Assert.Equal("false", rec.Options!["steam-was-running"]);
+        Assert.Equal("true", rec.Options["restart-when-done"]);
+    }
+
+    [Fact]
+    public async Task Guided_Resume_Of_Interrupted_Revert_Replays_Options_And_Closes_Lineage()
+    {
+        var (steam, settings) = Steam();
+        WriteRootFile("OpenSteamTool.dll", "payload");
+        settings.SelectedMode = "Bst";
+        string luaDir = Path.Combine(_steamRoot, "config", "stplug-in");
+        string manifestDir = Path.Combine(_steamRoot, "config", "depotcache");
+        Directory.CreateDirectory(luaDir);
+        Directory.CreateDirectory(manifestDir);
+        string lua = Path.Combine(luaDir, "123.lua");
+        string manifest = Path.Combine(manifestDir, "456_789.manifest");
+        File.WriteAllText(lua, "addappid(123)");
+        File.WriteAllText(manifest, "x");
+
+        // A different store instance models the crashed process: its operation is not live here,
+        // while its frozen options carry the user's original cleanup/restart intent.
+        var interrupted = new OperationJournalStore(JournalDir).Begin(
+            "revert-vanilla", "steam",
+            ["stop-steam", "restore-backup", "remove-payloads", "cleanups", "clear-mode", "restart-steam"],
+            SystemClock.Instance,
+            new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                ["clean-luas"] = "true",
+                ["clean-manifests"] = "true",
+                ["steam-was-running"] = "true",
+                ["restart-when-done"] = "true",
+            });
+        interrupted.StepDone("stop-steam");
+        // simulated kill: no terminal transition for the original operation
+
+        int starts = 0;
+        UnlockerService.IsSteamRunningHook = () => false; // the interrupted attempt already stopped Steam
+        UnlockerService.StopSteamHook = () => { };
+        UnlockerService.StartSteamHook = _ => { starts++; return true; };
+
+        var svc = Reverter(settings, steam);
+        var vm = new ModeViewModel(svc, new LuaTools.Presentation.Services.ToastService(), steam,
+            null!, null!, null!); // LuaCloud/manage dependencies are not touched by recovery or LoadAsync
+        vm.RefreshInterruptedOperations();
+
+        Assert.True(vm.HasInterruptedOperations);
+        Assert.True(vm.CanResumeInterruptedOperation);
+        Assert.False(vm.CanRevertInterruptedOperation); // already a revert — there is no further exit ramp
+        await vm.ResumeRecoveryCommand.ExecuteAsync(null);
+
+        Assert.False(File.Exists(Path.Combine(_steamRoot, "OpenSteamTool.dll")));
+        Assert.False(File.Exists(lua));       // original opt-in cleanup intent replayed
+        Assert.False(File.Exists(manifest));
+        Assert.Equal(1, starts);              // original "Steam was running" intent replayed
+        Assert.Empty(svc.ScanInterruptedOperations());
+
+        var original = ReadJournal(interrupted.Id);
+        Assert.Equal("superseded", original.State);
+        Assert.Equal("resume", original.RecoveryAction);
+        var recovery = ReadJournals().Single(j => j.Id != interrupted.Id);
+        Assert.Equal("completed", recovery.State);
+        Assert.Equal(original.RecoveryOperationId, recovery.Id);
+        Assert.Equal(interrupted.Id, recovery.Options!["recovery-of"]);
+        Assert.Equal("true", recovery.Options["clean-luas"]);
+        Assert.Equal("true", recovery.Options["clean-manifests"]);
+    }
+
+    [Fact]
+    public void Recovery_Target_And_Option_Parsing_Are_Conservative()
+    {
+        static OperationRecord Rec(string kind, string target, IReadOnlyDictionary<string, string>? options = null) =>
+            new("op-20261213-120000-1-deadbeef", kind, target,
+                "2026-12-13T12:00:00.0000000+00:00", "in-progress", null,
+                [new OperationStep("stage", "pending")], options);
+
+        Assert.True(ModeViewModel.TryGetInstallTarget(Rec("install-mode", "Bst"), out var mode));
+        Assert.Equal(UnlockerMode.Bst, mode);
+        Assert.False(ModeViewModel.TryGetInstallTarget(Rec("install-mode", "bst"), out _));
+        Assert.False(ModeViewModel.TryGetInstallTarget(Rec("install-mode", "../Bst"), out _));
+        Assert.False(ModeViewModel.TryGetInstallTarget(Rec("revert-vanilla", "Bst"), out _));
+
+        var opts = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["clean-luas"] = "true",
+            ["clean-manifests"] = "false",
+            ["steam-was-running"] = "true",
+        };
+        Assert.Equal((true, false, true), ModeViewModel.GetRevertOptions(Rec("revert-vanilla", "steam", opts)));
+        Assert.Equal((false, false, false), ModeViewModel.GetRevertOptions(Rec("revert-vanilla", "steam")));
     }
 
     [Fact]

@@ -21,12 +21,14 @@ public sealed partial class InstallStateRepairService(
     IAtomicFileWriter atomic,
     ILogger<InstallStateRepairService>? log = null,
     IFileSystem? fs = null,
-    IClock? clock = null)
+    IClock? clock = null,
+    Operations.OperationJournalStore? journalStore = null)
 {
     private const long FullyInstalledFlag = 4;
 
     private readonly IFileSystem _fs = fs ?? PhysicalFileSystem.Instance;
     private readonly IClock _clock = clock ?? SystemClock.Instance;
+    private readonly Operations.OperationJournalStore? _journal = journalStore;
 
     /// <summary>Depot ids Steam never installs directly, mapped to the app that owns them.</summary>
     [GeneratedRegex(@"[Ss]hared from [Aa]pp (?<owner>\d+)", RegexOptions.None, 500)]
@@ -41,22 +43,66 @@ public sealed partial class InstallStateRepairService(
     /// exit, so the write only sticks with Steam shut; it is restarted when this call stopped it.
     /// Never throws for an ordinary IO/format failure — the reason is in the result.
     /// </summary>
-    public async Task<InstallStateRepairResult> RepairAsync(long appId, CancellationToken ct = default)
+    public async Task<InstallStateRepairResult> RepairAsync(long appId, CancellationToken ct = default,
+        string? recoveryOf = null, string? recoveryAction = null)
     {
         bool wasRunning = SteamService.IsSteamRunning();
-        if (wasRunning) SteamService.StopSteam();
+        string action = string.IsNullOrWhiteSpace(recoveryAction) ? "repair" : recoveryAction;
+        Operations.OperationJournal? journal = BeginRepairJournal(appId, wasRunning, recoveryOf, action);
+        MarkRecoveryStarted(recoveryOf, action, journal);
+
         try
         {
-            return await Task.Run(() => RepairFromAppInfoAsync(appId, ct), ct).ConfigureAwait(false);
+            if (wasRunning) SteamService.StopSteam();
+            journal?.StepDone("stop-steam");
+
+            InstallStateRepairResult result;
+            try
+            {
+                result = await Task.Run(() => RepairFromAppInfoAsync(appId, ct, journal), ct).ConfigureAwait(false);
+            }
+            finally
+            {
+                if (wasRunning) steam.StartSteam();
+                journal?.StepDone("restart-steam"); // the step is the restart attempt; result stays file-centric
+            }
+
+            if (result.Repaired) journal?.Complete(); else journal?.Fail(result.Reason);
+            return result;
         }
-        finally
+        catch (Exception ex)
         {
-            if (wasRunning) steam.StartSteam();
+            journal?.Fail(ex.Message);
+            throw;
         }
     }
 
+    private Operations.OperationJournal? BeginRepairJournal(long appId, bool wasRunning,
+        string? recoveryOf, string action)
+    {
+        var options = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["app-id"] = appId.ToString(CultureInfo.InvariantCulture),
+            ["steam-was-running"] = wasRunning ? "true" : "false",
+            ["recovery-action"] = action,
+        };
+        if (recoveryOf is not null) options["recovery-of"] = recoveryOf;
+        return _journal?.Begin("repair-install", appId.ToString(CultureInfo.InvariantCulture),
+            ["stop-steam", "read-inputs", "write-manifest", "index-library", "shared-depots",
+                "write-appid", "clear-staging", "restart-steam"],
+            _clock, options);
+    }
+
+    private void MarkRecoveryStarted(string? recoveryOf, string action, Operations.OperationJournal? journal)
+    {
+        if (recoveryOf is null || journal is null || _journal is null) return;
+        try { _journal.TryMarkRecoveryStarted(recoveryOf, action, journal.Id, _clock); }
+        catch { /* lineage is best-effort; losing it must never make the repair less safe */ }
+    }
+
     /// <summary>Read the appinfo inputs, then run the repair pass with Steam assumed closed.</summary>
-    private async Task<InstallStateRepairResult> RepairFromAppInfoAsync(long appId, CancellationToken ct)
+    private async Task<InstallStateRepairResult> RepairFromAppInfoAsync(long appId, CancellationToken ct,
+        Operations.OperationJournal? journal)
     {
         if (steam.AppInfoPath is not { } appInfoPath || !_fs.FileExists(appInfoPath))
             return InstallStateRepairResult.Fail("no-appinfo");
@@ -77,7 +123,7 @@ public sealed partial class InstallStateRepairService(
                 ?.Executable ?? "";
         }
 
-        return await RepairCoreAsync(appId, installDir, launchExe, name, ct).ConfigureAwait(false);
+        return await RepairCoreAsync(appId, installDir, launchExe, name, ct, journal).ConfigureAwait(false);
     }
 
     /// <summary>
@@ -85,7 +131,8 @@ public sealed partial class InstallStateRepairService(
     /// without a multi-hundred-megabyte appinfo fixture.
     /// </summary>
     internal async Task<InstallStateRepairResult> RepairCoreAsync(
-        long appId, string? installDir, string? launchExe, string name, CancellationToken ct = default)
+        long appId, string? installDir, string? launchExe, string name, CancellationToken ct = default,
+        Operations.OperationJournal? journal = null)
     {
         try
         {
@@ -102,11 +149,17 @@ public sealed partial class InstallStateRepairService(
                 Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
             string serialized = BuildAcf(appId, name, folderName, depots, shared, size, buildId);
 
-            await WriteManifestAsync(acf, serialized, appId, ct).ConfigureAwait(false);
-            await EnsureLibraryIndexEntryAsync(candidate.SteamAppsDir, appId, size, ct).ConfigureAwait(false);
-            await EnsureSharedDepotsInstalledAsync(candidate.SteamAppsDir, shared, depots, ct).ConfigureAwait(false);
-            await WriteSteamAppIdAsync(candidate.FullPath, appId, ct).ConfigureAwait(false);
+            journal?.StepDone("read-inputs");
+            await RunJournalStepAsync(journal, "write-manifest",
+                () => WriteManifestAsync(acf, serialized, appId, ct)).ConfigureAwait(false);
+            await RunJournalStepAsync(journal, "index-library",
+                () => EnsureLibraryIndexEntryAsync(candidate.SteamAppsDir, appId, size, ct)).ConfigureAwait(false);
+            await RunJournalStepAsync(journal, "shared-depots",
+                () => EnsureSharedDepotsInstalledAsync(candidate.SteamAppsDir, shared, depots, ct)).ConfigureAwait(false);
+            await RunJournalStepAsync(journal, "write-appid",
+                () => WriteSteamAppIdAsync(candidate.FullPath, appId, ct)).ConfigureAwait(false);
             ClearStaging(candidate.SteamAppsDir, appId);
+            journal?.StepDone("clear-staging");
 
             log?.LogInformation(
                 "Repaired install state for {AppId}: {Dir} ({Size} bytes, {Depots} depots, {Shared} shared)",
@@ -117,6 +170,20 @@ public sealed partial class InstallStateRepairService(
         {
             log?.LogWarning(ex, "Install state repair for {AppId} failed", appId);
             return InstallStateRepairResult.Fail("write-failed");
+        }
+    }
+
+    private static async Task RunJournalStepAsync(Operations.OperationJournal? journal, string name, Func<Task> step)
+    {
+        try
+        {
+            await step().ConfigureAwait(false);
+            journal?.StepDone(name);
+        }
+        catch
+        {
+            journal?.StepFailed(name);
+            throw;
         }
     }
 

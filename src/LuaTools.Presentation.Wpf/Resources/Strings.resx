@@ -1066,10 +1066,24 @@ Cancel - keep downloading</value></data>
     <data name="Launch_RestoreAll_Title" xml:space="preserve"><value>Restore all launch options?</value></data>
       <data name="Launch_AllOverrides_Empty" xml:space="preserve"><value>No game has changed launch options yet.</value></data>
     <data name="Launch_RestoreAll" xml:space="preserve"><value>Restore all</value></data>
-    <data name="Err_ModeRequiresNewerApp" xml:space="preserve">
-    <value>This build requires a newer LuaTools. Update LuaTools first, then install the mode.</value>
-  </data>
-  <data name="Mode_Status_Incompatible" xml:space="preserve">
-    <value>Update requires newer LuaTools</value>
-  </data>
+    <data name="Err_ModeRequiresNewerApp" xml:space="preserve"><value>This build requires a newer LuaTools. Update LuaTools first, then install the mode.</value></data>
+    <data name="Mode_Status_Incompatible" xml:space="preserve"><value>Update requires newer LuaTools</value></data>
+  <data name="Recovery_Title" xml:space="preserve"><value>Recover interrupted operation</value></data>
+  <data name="Recovery_Startup_Body" xml:space="preserve"><value>{0} operation(s) were interrupted when LuaTools last closed. Review recovery before changing modes again.</value></data>
+  <data name="Recovery_Banner_Body" xml:space="preserve"><value>{0} interrupted operation(s) need recovery. Steam's mode files may be halfway between states.</value></data>
+  <data name="Recovery_Review" xml:space="preserve"><value>Review recovery</value></data>
+  <data name="Recovery_Body" xml:space="preserve"><value>LuaTools was closed before this operation finished. Use the journal below to choose an available recovery action. "Not now" leaves the recovery pending.</value></data>
+  <data name="Recovery_Details" xml:space="preserve"><value>Started {0}. {1}/{2} steps completed ({3} failed). Next step: {4}.</value></data>
+  <data name="Recovery_NoPendingStep" xml:space="preserve"><value>final bookkeeping</value></data>
+  <data name="Recovery_Kind_InstallMode" xml:space="preserve"><value>Install mode {0}</value></data>
+  <data name="Recovery_Kind_RevertVanilla" xml:space="preserve"><value>Revert to vanilla Steam</value></data>
+  <data name="Recovery_Kind_Unknown" xml:space="preserve"><value>Operation {0}</value></data>
+  <data name="Recovery_Kind_ApplyFix" xml:space="preserve"><value>Apply fix {0}</value></data>
+  <data name="Recovery_Kind_RevertFix" xml:space="preserve"><value>Revert fix {0}</value></data>
+  <data name="Recovery_Kind_RepairInstall" xml:space="preserve"><value>Repair install state for app {0}</value></data>
+  <data name="Recovery_Repair_Ok" xml:space="preserve"><value>Install state repair completed for app {0}.</value></data>
+  <data name="Recovery_Repair_Failed" xml:space="preserve"><value>Install state repair could not complete ({0}).</value></data>
+  <data name="Recovery_Resume" xml:space="preserve"><value>Resume operation</value></data>
+  <data name="Recovery_Revert" xml:space="preserve"><value>Revert to vanilla</value></data>
+  <data name="Recovery_Later" xml:space="preserve"><value>Not now</value></data>
 </root>

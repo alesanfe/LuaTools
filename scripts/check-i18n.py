@@ -51,7 +51,24 @@ PENDING_TRANSLATION: set[str] = {
     "Add_Fix_Available_Tags",
     "Add_Fix_Open",    "Err_ModeRequiresNewerApp",
     "Mode_Status_Incompatible",
-
+    "Recovery_Title",
+    "Recovery_Startup_Body",
+    "Recovery_Banner_Body",
+    "Recovery_Review",
+    "Recovery_Body",
+    "Recovery_Details",
+    "Recovery_NoPendingStep",
+    "Recovery_Kind_InstallMode",
+    "Recovery_Kind_RevertVanilla",
+    "Recovery_Kind_Unknown",
+    "Recovery_Kind_ApplyFix",
+    "Recovery_Kind_RevertFix",
+    "Recovery_Kind_RepairInstall",
+    "Recovery_Repair_Ok",
+    "Recovery_Repair_Failed",
+    "Recovery_Resume",
+    "Recovery_Revert",
+    "Recovery_Later",
 }
 
 # Add a key here ONLY while its feature's UI is still moving, and clear it again

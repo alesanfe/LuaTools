@@ -158,6 +158,11 @@ public static class ServiceCollectionExtensions
     public static IServiceCollection AddSteamIntegration(this IServiceCollection services)
     {
         services
+            // DEBT-004: ONE process-wide journal store. Its live-operation ownership set is what
+            // prevents an in-flight install/revert/fix/repair from being misread as a crash; handing
+            // each service its own store would make cross-service operations look interrupted.
+            .AddSingleton(sp => new LuaTools.Infrastructure.Operations.OperationJournalStore(
+                System.IO.Path.Combine(sp.GetRequiredService<IPlatformPaths>().DataDir, "journal")))
             .AddSingleton<SteamService>()
             .AddSingleton<SteamDepotInfo>()
             .AddSingleton<LuaInstaller>()

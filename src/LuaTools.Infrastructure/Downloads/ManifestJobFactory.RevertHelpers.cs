@@ -24,6 +24,27 @@ public partial class ManifestJobFactory
     /// </summary>
     public static string SafeFixKey(string fixId) => FixRecordStore.SafeFixKey(fixId);
 
+    private Operations.OperationJournal? BeginFixJournal(string kind, long appId, string fixId,
+        string gameName, IReadOnlyList<string> steps, string? recoveryOf, string action)
+    {
+        var options = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            ["app-id"] = appId.ToString(CultureInfo.InvariantCulture),
+            ["fix-id"] = fixId,
+            ["game-name"] = gameName,
+            ["recovery-action"] = action,
+        };
+        if (recoveryOf is not null) options["recovery-of"] = recoveryOf;
+        return _journal?.Begin(kind, SafeFixKey(fixId), steps, _clock, options);
+    }
+
+    private void MarkFixRecoveryStarted(string? recoveryOf, string action, Operations.OperationJournal? journal)
+    {
+        if (recoveryOf is null || journal is null || _journal is null) return;
+        try { _journal.TryMarkRecoveryStarted(recoveryOf, action, journal.Id, _clock); }
+        catch { /* lineage is best-effort; losing it must never make the file mutation less safe */ }
+    }
+
     /// <summary>Resolve the revert-record path for a given fix inside a game's install folder.</summary>
     public static string GetFixRecordPath(string installDir, string fixId) =>
         FixRecordStore.GetRecordPath(installDir, fixId);
@@ -66,56 +87,56 @@ public partial class ManifestJobFactory
     /// the view model used to show one on any failure, so every partial revert (the common case, from a
     /// locked file while the game is running) fired two toasts for a single action.
     /// </remarks>
-    public JobResult RevertDenuvoFix(long appId, string fixId, string gameName)
+    public JobResult RevertDenuvoFix(long appId, string fixId, string gameName,
+        string? recoveryOf = null, string? recoveryAction = null)
     {
+        Operations.OperationJournal? journal = null;
         try
         {
-            string? installDir = library.GetInstallDir(appId);
-            if (installDir is null)
-            {
-                string err = _strings.Format(StringKey.Fixes_Toast_GameNotFound_Body, gameName);
-                toast.ShowError(_strings.Get(StringKey.Fixes_Toast_GameNotFound), err);
-                return new JobResult(false, err);
-            }
+            var (installDir, recordPath, record, validationError) = ResolveRevertContext(appId, fixId, gameName);
+            if (validationError is not null) return validationError;
 
-            string recordPath = GetFixRecordPath(installDir, fixId);
-            var record = ReadFixRecord(recordPath);
-            if (record is null)
-            {
-                string err = _strings.Get(StringKey.Fixes_Revert_NoRecord);
-                toast.ShowError(_strings.Get(StringKey.Fixes_Revert_Failed), err);
-                return new JobResult(false, err);
-            }
+            string action = string.IsNullOrWhiteSpace(recoveryAction) ? "revert" : recoveryAction;
+            journal = BeginFixJournal("revert-fix", appId, fixId, gameName,
+                ["load-record", "revert-files", "cleanup-record", "update-index"], recoveryOf, action);
+            MarkFixRecoveryStarted(recoveryOf, action, journal);
+            journal?.StepDone("load-record");
 
             var (restored, deleted, errors, conflicts, conflictFile) =
-                RevertDenuvoEntries(record, installDir);
+                RevertDenuvoEntries(record!, installDir!);
 
             // Reported before plain errors because it is the only outcome the user can act on, and the
             // action is specific: revert the fix that was applied later, then come back to this one.
             if (conflicts > 0)
             {
+                journal?.StepFailed("revert-files");
                 string conflictErr = string.Format(CultureInfo.CurrentCulture,
                     _strings.Get(StringKey.Fixes_Revert_Conflict_Body), conflictFile, conflicts);
+                journal?.Fail(conflictErr);
                 toast.ShowError(_strings.Get(StringKey.Fixes_Revert_Conflict), conflictErr);
                 return new JobResult(false, conflictErr);
             }
 
             if (errors > 0)
             {
+                journal?.StepFailed("revert-files");
                 // Backups and record stay put ON PURPOSE. The usual reason a revert fails is a locked
                 // file because the game is running, and deleting the .bak files here would leave the user
                 // half-reverted with no way to ever finish. Keeping them means the revert is simply
                 // retryable once the game is closed. Same principle the apply path already follows: it
                 // writes the record even on partial failure so the backups stay recoverable.
                 string err = _strings.Format(StringKey.Fixes_Revert_Partial_Body, errors);
+                journal?.Fail(err);
                 toast.ShowError(_strings.Get(StringKey.Fixes_Revert_Partial), err);
                 return new JobResult(false, err);
             }
 
-            return FinishRevert(appId, fixId, installDir, recordPath, restored, deleted);
+            journal?.StepDone("revert-files");
+            return FinishRevert(appId, fixId, installDir!, recordPath!, restored, deleted, journal);
         }
         catch (Exception ex)
         {
+            journal?.Fail(ex.Message);
             // "Couldn't revert", not "Couldn't apply" — this is the revert path, and the old title said
             // the opposite of what had just happened.
             toast.ShowError(_strings.Get(StringKey.Fixes_Revert_Failed), ex.Message, ex.ToString());
@@ -125,11 +146,34 @@ public partial class ManifestJobFactory
 
     // ── Helpers ──────────────────────────────────────────────────────
 
+    private (string? InstallDir, string? RecordPath, DenuvoFixRecord? Record, JobResult? Error)
+        ResolveRevertContext(long appId, string fixId, string gameName)
+    {
+        string? installDir = library.GetInstallDir(appId);
+        if (installDir is null)
+        {
+            string err = _strings.Format(StringKey.Fixes_Toast_GameNotFound_Body, gameName);
+            toast.ShowError(_strings.Get(StringKey.Fixes_Toast_GameNotFound), err);
+            return (null, null, null, new JobResult(false, err));
+        }
+
+        string recordPath = GetFixRecordPath(installDir, fixId);
+        var record = ReadFixRecord(recordPath);
+        if (record is null)
+        {
+            string err = _strings.Get(StringKey.Fixes_Revert_NoRecord);
+            toast.ShowError(_strings.Get(StringKey.Fixes_Revert_Failed), err);
+            return (null, null, null, new JobResult(false, err));
+        }
+        return (installDir, recordPath, record, null);
+    }
+
     private enum RevertOutcome { Restored, Deleted, Conflict, Error, Skipped }
 
     // Fully reverted, so the backups have served their purpose and the record is what makes the
     // Revert button appear — both go, and the fix reads as un-applied again.
-    private JobResult FinishRevert(long appId, string fixId, string installDir, string recordPath, int restored, int deleted)
+    private JobResult FinishRevert(long appId, string fixId, string installDir, string recordPath,
+        int restored, int deleted, Operations.OperationJournal? journal = null)
     {
         string backupDir = Path.Combine(installDir, FixRecordDir, SafeFixKey(fixId));
         try { if (_fs.DirectoryExists(backupDir)) _fs.DeleteDirectory(backupDir, recursive: true); }
@@ -141,10 +185,13 @@ public partial class ManifestJobFactory
             // confusing state, so it needs a trace.
             PluginLog.Log($"Fix revert: record '{recordPath}' not removed: {ex.Message}");
         }
+        journal?.StepDone("cleanup-record"); // best-effort cleanup is deliberately non-blocking
 
         // Drop it from the index last, so the index is never emptier than the truth. If this fails the
         // stale entry is pruned on the next read anyway, since its record file is now gone.
         fixIndex.Remove(appId, fixId);
+        journal?.StepDone("update-index");
+        journal?.Complete();
 
         string message = _strings.Format(StringKey.Fixes_Revert_Done_Body, restored, deleted);
         toast.Show(_strings.Get(StringKey.Fixes_Revert_Done), message);

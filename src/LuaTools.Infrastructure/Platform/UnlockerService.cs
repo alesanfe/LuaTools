@@ -17,7 +17,8 @@ namespace LuaTools.Infrastructure.Platform;
 /// </summary>
 public partial class UnlockerService(SteamService steam, SettingsService settings, CacheService cache, GithubProxy gh,
     IClock? clock = null, IFileSystem? fs = null, IAppStrings? strings = null,
-    ToolVersionPins? pins = null, IPlatformPaths? paths = null)
+    ToolVersionPins? pins = null, IPlatformPaths? paths = null,
+    Operations.OperationJournalStore? journalStore = null)
 {
     private readonly ToolVersionPins _pins = pins ?? ToolVersionPins.Empty;
     private readonly IPlatformPaths? _paths = paths;
@@ -25,7 +26,27 @@ public partial class UnlockerService(SteamService steam, SettingsService setting
     /// <summary>DEBT-004 operation journal — null only when no platform paths are injected
     /// (legacy tests), in which case operations run unjournaled exactly as before.</summary>
     internal Operations.OperationJournalStore? JournalStore { get; } =
-        paths is not null ? new Operations.OperationJournalStore(System.IO.Path.Combine(paths.DataDir, "journal")) : null;    private static readonly JsonSerializerOptions JsonOpts = new() { PropertyNameCaseInsensitive = true };
+        journalStore ?? (paths is not null ? new Operations.OperationJournalStore(System.IO.Path.Combine(paths.DataDir, "journal")) : null);
+
+    /// <summary>Interrupted operations visible to recovery. IO/parse failures degrade to an empty
+    /// scan rather than breaking startup; individual corrupt journals are already skipped by the store.</summary>
+    public IReadOnlyList<Operations.OperationRecord> ScanInterruptedOperations()
+    {
+        try { return JournalStore?.ScanInterrupted() ?? []; }
+        catch { return []; }
+    }
+
+    /// <summary>Mark the interrupted operation as superseded only after its replacement journal exists.
+    /// A lineage-write failure must not block recovery: the original then remains visible, which is noisy
+    /// but fail-safe, whereas hiding it without a replacement would lose the only recovery evidence.</summary>
+    private void MarkRecoveryStarted(string? recoveryOf, string action, Operations.OperationJournal? journal)
+    {
+        if (recoveryOf is null || journal is null || JournalStore is null) return;
+        try { JournalStore.TryMarkRecoveryStarted(recoveryOf, action, journal.Id, _clock); }
+        catch { /* best-effort lineage — see above */ }
+    }
+
+    private static readonly JsonSerializerOptions JsonOpts = new() { PropertyNameCaseInsensitive = true };
 
     // S6444: config files are user-controlled input — bound every match so a hostile toml can't ReDoS the UI thread.
     private static readonly TimeSpan RegexTimeout = TimeSpan.FromMilliseconds(200);

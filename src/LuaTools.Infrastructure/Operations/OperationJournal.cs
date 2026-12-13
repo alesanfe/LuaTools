@@ -10,8 +10,10 @@ namespace LuaTools.Infrastructure.Operations;
 /// </summary>
 public sealed class OperationJournal
 {
+    private readonly object _gate = new();
     private readonly OperationJournalStore _store;
     private OperationRecord _record;
+    private bool _terminal;
 
     internal OperationJournal(OperationJournalStore store, OperationRecord record)
     {
@@ -31,16 +33,26 @@ public sealed class OperationJournal
 
     private void SetStep(string name, string state)
     {
-        List<OperationStep> steps = _record.Steps
-            .Select(st => string.Equals(st.Name, name, System.StringComparison.Ordinal) ? st with { State = state } : st)
-            .ToList();
-        _record = _record with { Steps = steps };
-        _store.Write(_record);
+        lock (_gate)
+        {
+            if (_terminal) return;
+            List<OperationStep> steps = _record.Steps
+                .Select(st => string.Equals(st.Name, name, System.StringComparison.Ordinal) ? st with { State = state } : st)
+                .ToList();
+            _record = _record with { Steps = steps };
+            _store.Write(_record);
+        }
     }
 
     private void SetState(string state, string? error)
     {
-        _record = _record with { State = state, Error = error };
-        _store.Write(_record);
+        lock (_gate)
+        {
+            if (_terminal) return;
+            _terminal = true;
+            _record = _record with { State = state, Error = error };
+            _store.Write(_record);
+            _store.Release(_record.Id);
+        }
     }
 }

@@ -105,6 +105,7 @@ public partial class ManifestJobFactory
     /// </remarks>
     private JobResult ApplyDenuvoFix(DownloadedFile file, long appId, string fixId, string gameName)
     {
+        Operations.OperationJournal? journal = null;
         try
         {
             string? installDir = library.GetInstallDir(appId);
@@ -134,24 +135,26 @@ public partial class ManifestJobFactory
             if (TryCommitFixRecord(plan, fixDir, recordPath, record) is { } commitErr)
                 return new JobResult(false, commitErr);
 
-            // ── Phase 3: apply, recording what really happened rather than what was planned. ───────
-            var (applied, applyFailed) = ApplyDenuvoPlan(plan, fixDir);
-            failed += applyFailed;
+            // DEBT-004: the journal begins once the revert record exists but BEFORE the first game
+            // file is moved. A kill earlier costs nothing; a kill later is always revertable.
+            journal = BeginApplyFixJournal(appId, fixId, gameName);
 
-            // ── Phase 4: settle. Replace the promise with the facts. ───────────────────────────────
-            record.Files = applied;
-            try { _fs.WriteAllText(recordPath, SerializeRecord(record)); }
-            catch { /* the provisional record from phase 2 stands: over-broad, but still revertable */ }
+            var applyFailed = ApplyAndSettleDenuvoPlan(plan, fixDir, recordPath, record, journal);
+            failed += applyFailed;
 
             // Index it even on partial failure, for the same reason the record is written: files were
             // backed up, so the fix IS applied and must be listable and revertable. The index is only a
             // hint, so a failure to update it is not a failure to apply.
             fixIndex.Add(appId, fixId, gameName, installDir, record.AppliedAt, record.Files.Count);
+            journal?.StepDone("index");
 
-            return ReportApplyOutcome(failed, gameName, installDir);
+            var outcome = ReportApplyOutcome(failed, gameName, installDir);
+            if (outcome.Ok) journal?.Complete(); else journal?.Fail(outcome.Message ?? "apply-fix failed");
+            return outcome;
         }
         catch (Exception ex)
         {
+            journal?.Fail(ex.Message);
             toast.ShowError(_strings.Get(StringKey.Fixes_Toast_CouldntApply), ex.Message, ex.ToString());
             return new JobResult(false, ex.Message);
         }
@@ -159,6 +162,31 @@ public partial class ManifestJobFactory
         {
             DeleteStaged(file.FilePath);
         }
+    }
+
+    private Operations.OperationJournal? BeginApplyFixJournal(long appId, string fixId, string gameName)
+    {
+        var journal = BeginFixJournal("apply-fix", appId, fixId, gameName,
+            ["plan", "commit-record", "apply-files", "settle-record", "index"],
+            recoveryOf: null, action: "apply");
+        journal?.StepDone("plan");
+        journal?.StepDone("commit-record");
+        return journal;
+    }
+
+    // Phases 3+4: apply each entry, then replace the provisional promise with the factual record.
+    private int ApplyAndSettleDenuvoPlan(
+        List<(string RelPath, string Dest, string? BakRel, ArchiveEntryDescriptor Entry)> plan,
+        string fixDir, string recordPath, DenuvoFixRecord record, Operations.OperationJournal? journal)
+    {
+        var (applied, failed) = ApplyDenuvoPlan(plan, fixDir);
+        if (failed == 0) journal?.StepDone("apply-files"); else journal?.StepFailed("apply-files");
+
+        record.Files = applied;
+        try { _fs.WriteAllText(recordPath, SerializeRecord(record)); }
+        catch { /* the provisional record from phase 2 stands: over-broad, but still revertable */ }
+        journal?.StepDone("settle-record"); // either form is a valid revert record — see phase 4 above
+        return failed;
     }
 
     // Phase 2: write the provisional record before any file moves. Returns the error message on
