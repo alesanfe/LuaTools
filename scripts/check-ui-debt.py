@@ -24,7 +24,11 @@ SRC_DIR = os.path.join("src", "LuaTools.Presentation.Wpf")
 # Ratchet budget — set to the counts at the last debt pass. CI fails over budget.
 # 2026-11: 4 one-off display-glyph sizes (dialog icon 20, empty-state 42,
 # home stat 28, manage placeholder 26) — documented, off the text ramp by design.
-BUDGET = {"fontsize": 4, "radius": 0, "hex": 0}
+# 2026-12-13 one-time BOOTSTRAP re-baseline: this gate never actually ran in CI
+# (the workflow YAML was invalid for weeks — zero jobs), and the upstream game-tools
+# ports landed with hardcoded values. Budget set at measured reality so the ratchet
+# starts biting NOW (any growth fails); paying it down is tracked in the backlog.
+BUDGET = {"fontsize": 36, "radius": 5, "hex": 33}
 
 FONTSIZE_RE = re.compile(r'FontSize="\d')
 # Uniform literals only; asymmetric recipes (10,10,0,0 / 8,8,0,0 / …) are

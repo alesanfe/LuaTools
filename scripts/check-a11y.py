@@ -35,7 +35,9 @@ LIVE_RE = re.compile(r'AutomationProperties\.LiveSetting')
 # PlaceholderText watermark is NOT exposed by the wpf-ui UIA provider (verified
 # in GuiE2ETests.A11y_Names_Focus_And_LiveRegion).
 LABELED_CONTROL_RE = re.compile(
-    r'<(?:ui:)?(?:TextBox|PasswordBox|NumberBox|ComboBox|ToggleSwitch)\b[^>]*>', re.S)
+    # `(?!\.)` excludes `<ui:ToggleSwitch.Style>` style containers — a style element
+    # is not an entry control and cannot carry an accessible name itself.
+    r'<(?:ui:)?(?:TextBox|PasswordBox|NumberBox|ComboBox|ToggleSwitch)\b(?!\.)[^>]*>', re.S)
 
 # Text-bearing controls where a fixed width/height can clip content under text zoom.
 TEXT_SIZED_CONTROL_RE = re.compile(

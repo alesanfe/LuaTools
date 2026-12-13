@@ -1143,6 +1143,7 @@
                             <!-- Search over every set at once, outside the list so it stays put while scrolling (as on Depots). -->
                             <ui:TextBox
                                 Margin="0,12,0,0"
+                                AutomationProperties.Name="{x:Static res:Strings.GameTools_SearchAchievements}"
                                 DockPanel.Dock="Top"
                                 Icon="{ui:SymbolIcon Search24}"
                                 PlaceholderText="{x:Static res:Strings.GameTools_SearchAchievements}"
@@ -1259,6 +1260,7 @@
                                             </StackPanel>
                                             <ui:ToggleSwitch
                                                 Grid.Column="2"
+                                                AutomationProperties.Name="{Binding Info.Name}"
                                                 VerticalAlignment="Center"
                                                 IsChecked="{Binding Unlocked, Mode=TwoWay}"
                                                 IsEnabled="{Binding CanToggle}"
@@ -1333,6 +1335,7 @@
                                             </StackPanel>
                                             <ui:TextBox
                                                 Grid.Column="1"
+                                                AutomationProperties.Name="{Binding Info.Name}"
                                                 IsReadOnly="{Binding IsReadOnly}"
                                                 Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}"
                                                 ToolTipService.ShowOnDisabled="True">
@@ -1415,7 +1418,7 @@
                         <StackPanel Margin="0,16,0,0" HorizontalAlignment="Left" MinWidth="320" DataContext="{Binding Tools}">
                             <TextBlock FontSize="13" FontWeight="Medium" Text="{x:Static res:Strings.GameTools_Playtime_Hours}" />
                             <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
-                                <ui:TextBox Width="160" Text="{Binding PlaytimeHours, UpdateSourceTrigger=PropertyChanged}" />
+                                <ui:TextBox Width="160" AutomationProperties.Name="{x:Static res:Strings.GameTools_Playtime_Hours}" Text="{Binding PlaytimeHours, UpdateSourceTrigger=PropertyChanged}" />
                                 <ui:Button
                                     Margin="8,0,0,0"
                                     Appearance="Primary"

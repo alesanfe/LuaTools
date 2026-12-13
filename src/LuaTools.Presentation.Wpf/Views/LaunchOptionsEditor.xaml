@@ -172,28 +172,28 @@
                         FontSize="11.5"
                         Foreground="#9ca3af"
                         Text="{x:Static res:Strings.Launch_Field_Executable}" />
-                    <ui:TextBox Margin="0,4,0,0" Text="{Binding Executable, UpdateSourceTrigger=PropertyChanged}" />
+                    <ui:TextBox Margin="0,4,0,0" AutomationProperties.Name="{x:Static res:Strings.Launch_Field_Executable}" Text="{Binding Executable, UpdateSourceTrigger=PropertyChanged}" />
 
                     <TextBlock
                         Margin="0,12,0,0"
                         FontSize="11.5"
                         Foreground="#9ca3af"
                         Text="{x:Static res:Strings.Launch_Field_Arguments}" />
-                    <ui:TextBox Margin="0,4,0,0" Text="{Binding Arguments, UpdateSourceTrigger=PropertyChanged}" />
+                    <ui:TextBox Margin="0,4,0,0" AutomationProperties.Name="{x:Static res:Strings.Launch_Field_Arguments}" Text="{Binding Arguments, UpdateSourceTrigger=PropertyChanged}" />
 
                     <TextBlock
                         Margin="0,12,0,0"
                         FontSize="11.5"
                         Foreground="#9ca3af"
                         Text="{x:Static res:Strings.Launch_Field_WorkingDir}" />
-                    <ui:TextBox Margin="0,4,0,0" Text="{Binding WorkingDir, UpdateSourceTrigger=PropertyChanged}" />
+                    <ui:TextBox Margin="0,4,0,0" AutomationProperties.Name="{x:Static res:Strings.Launch_Field_WorkingDir}" Text="{Binding WorkingDir, UpdateSourceTrigger=PropertyChanged}" />
 
                     <TextBlock
                         Margin="0,12,0,0"
                         FontSize="11.5"
                         Foreground="#9ca3af"
                         Text="{x:Static res:Strings.Launch_Field_Description}" />
-                    <ui:TextBox Margin="0,4,0,0" Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" />
+                    <ui:TextBox Margin="0,4,0,0" AutomationProperties.Name="{x:Static res:Strings.Launch_Field_Description}" Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" />
 
                     <Grid Margin="0,12,0,0">
                         <Grid.ColumnDefinitions>
@@ -207,6 +207,7 @@
                                 Text="{x:Static res:Strings.Launch_Field_Os}" />
                             <ComboBox
                                 Margin="0,4,0,0"
+                                AutomationProperties.Name="{x:Static res:Strings.Launch_Field_Os}"
                                 HorizontalAlignment="Stretch"
                                 IsEditable="True"
                                 ItemsSource="{Binding DataContext.OsOptions, ElementName=Root}"
@@ -219,6 +220,7 @@
                                 Text="{x:Static res:Strings.Launch_Field_Type}" />
                             <ComboBox
                                 Margin="0,4,0,0"
+                                AutomationProperties.Name="{x:Static res:Strings.Launch_Field_Type}"
                                 HorizontalAlignment="Stretch"
                                 IsEditable="True"
                                 ItemsSource="{Binding DataContext.TypeOptions, ElementName=Root}"
@@ -238,6 +240,7 @@
                                 Text="{x:Static res:Strings.Launch_Field_BetaKey}" />
                             <ComboBox
                                 Margin="0,4,0,0"
+                                AutomationProperties.Name="{x:Static res:Strings.Launch_Field_BetaKey}"
                                 HorizontalAlignment="Stretch"
                                 IsEditable="True"
                                 ItemsSource="{Binding DataContext.BranchOptions, ElementName=Root}"
@@ -249,7 +252,7 @@
                                 FontSize="11.5"
                                 Foreground="#9ca3af"
                                 Text="{x:Static res:Strings.Launch_Field_OwnsDlc}" />
-                            <ui:TextBox Margin="0,4,0,0" Text="{Binding OwnsDlc, UpdateSourceTrigger=PropertyChanged}" />
+                            <ui:TextBox Margin="0,4,0,0" AutomationProperties.Name="{x:Static res:Strings.Launch_Field_OwnsDlc}" Text="{Binding OwnsDlc, UpdateSourceTrigger=PropertyChanged}" />
                         </StackPanel>
                     </Grid>
                 </StackPanel>

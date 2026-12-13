@@ -21,6 +21,8 @@ EXCLUDE_PREFIXES = (
     "LuaTools.Presentation.Program",
 )
 
+# NOTE: ModConflict was removed from the gates — the class no longer exists (mods
+# feature removed in the layered restructure). A gate on a dead class can never pass.
 # class name -> minimum line rate. Gates at the measured baseline = regression
 # floor; the security-critical paths already sit at 85-100%. Raise floors as
 # coverage grows toward the backlog targets (85% critical / 90% parsers).
@@ -37,7 +39,6 @@ CRITICAL_GATES = {
     "SecureRedirectHandler": 0.85,              # HTTPS downgrade rejection
     "SecureCredentialStore": 0.80,              # DPAPI provider keys
     "QueuePersistence": 0.80,                   # queue snapshot restore
-    "ModConflict": 0.80,                        # conflict classification
     # ── ratchet floors (measured; raise, never lower) ──
     "DiagnosticsService": 0.78,
     "ConnectivityService": 0.63,

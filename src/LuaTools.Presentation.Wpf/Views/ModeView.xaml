@@ -338,6 +338,7 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <ui:PasswordBox
+                            AutomationProperties.Name="{x:Static res:Strings.LuaCloud_KeyPlaceholder}"
                             Password="{Binding LuaCloudKey, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                             PlaceholderText="{x:Static res:Strings.LuaCloud_KeyPlaceholder}" />
                         <ui:Button
