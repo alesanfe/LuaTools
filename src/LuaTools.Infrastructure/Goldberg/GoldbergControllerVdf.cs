@@ -24,26 +24,39 @@ internal static class GoldbergControllerVdf
 
     private static readonly Dictionary<string, string> KeymapDigital = new(StringComparer.Ordinal)
     {
-        ["button_a"] = "A", ["button_b"] = "B", ["button_x"] = "X", ["button_y"] = "Y",
-        ["dpad_north"] = "DUP", ["dpad_south"] = "DDOWN",
-        ["dpad_east"] = "DRIGHT", ["dpad_west"] = "DLEFT",
-        ["button_escape"] = "START", ["button_menu"] = "BACK",
-        ["left_bumper"] = "LBUMPER", ["right_bumper"] = "RBUMPER",
-        ["button_back_left"] = "Y", ["button_back_right"] = "A",
-        ["button_back_left_upper"] = "X", ["button_back_right_upper"] = "B",
+        ["button_a"] = "A",
+        ["button_b"] = "B",
+        ["button_x"] = "X",
+        ["button_y"] = "Y",
+        ["dpad_north"] = "DUP",
+        ["dpad_south"] = "DDOWN",
+        ["dpad_east"] = "DRIGHT",
+        ["dpad_west"] = "DLEFT",
+        ["button_escape"] = "START",
+        ["button_menu"] = "BACK",
+        ["left_bumper"] = "LBUMPER",
+        ["right_bumper"] = "RBUMPER",
+        ["button_back_left"] = "Y",
+        ["button_back_right"] = "A",
+        ["button_back_left_upper"] = "X",
+        ["button_back_right_upper"] = "B",
     };
 
     private static readonly Dictionary<string, string> KeymapLeftJoystick = new(StringComparer.Ordinal)
     {
-        ["dpad_north"] = "DLJOYUP", ["dpad_south"] = "DLJOYDOWN",
-        ["dpad_west"] = "DLJOYLEFT", ["dpad_east"] = "DLJOYRIGHT",
+        ["dpad_north"] = "DLJOYUP",
+        ["dpad_south"] = "DLJOYDOWN",
+        ["dpad_west"] = "DLJOYLEFT",
+        ["dpad_east"] = "DLJOYRIGHT",
         ["click"] = "LSTICK",
     };
 
     private static readonly Dictionary<string, string> KeymapRightJoystick = new(StringComparer.Ordinal)
     {
-        ["dpad_north"] = "DRJOYUP", ["dpad_south"] = "DRJOYDOWN",
-        ["dpad_west"] = "DRJOYLEFT", ["dpad_east"] = "DRJOYRIGHT",
+        ["dpad_north"] = "DRJOYUP",
+        ["dpad_south"] = "DRJOYDOWN",
+        ["dpad_west"] = "DRJOYLEFT",
+        ["dpad_east"] = "DRJOYRIGHT",
         ["click"] = "RSTICK",
     };
 

@@ -7,7 +7,8 @@ using LuaTools.Domain;
 using System.Globalization;
 namespace LuaTools.Infrastructure.Platform;
 
-public partial class UnlockerService {
+public partial class UnlockerService
+{
     // ── State query ─────────────────────────────────────────────────
 
     /// <summary>Query GitHub + local files → this mode's status. Returns Unknown on any failure/offline.

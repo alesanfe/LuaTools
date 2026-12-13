@@ -13,7 +13,8 @@ using Microsoft.Win32;
 
 namespace LuaTools.Presentation.ViewModels;
 
-public partial class SettingsViewModel : ObservableObject {
+public partial class SettingsViewModel : ObservableObject
+{
     // ── Login-required redirect banner ─────────────────────────────
     /// <summary>Set by App when navigating here from a protected action. Null = banner hidden.</summary>
     [ObservableProperty] private string? _loginRequiredMessage;

@@ -188,7 +188,9 @@ public class UnlockEpicTests
         long big = 76561197960287930; // steamid-scale — doubles would lose precision
         var record = new TicketRecord
         {
-            Mechanism = TicketMechanism.Unknown, AppId = big, Origin = "synthetic",
+            Mechanism = TicketMechanism.Unknown,
+            AppId = big,
+            Origin = "synthetic",
             PayloadSha256 = new string('0', 64),
         };
         string json = JsonSerializer.Serialize(record);

@@ -6,7 +6,8 @@ using Microsoft.Extensions.Logging;
 using System.Globalization;
 namespace LuaTools.Infrastructure.Downloads;
 
-public partial class ManifestJobFactory {
+public partial class ManifestJobFactory
+{
     // ── Install phases ───────────────────────────────────────────────
 
     /// <summary>

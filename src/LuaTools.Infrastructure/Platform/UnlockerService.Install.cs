@@ -7,7 +7,8 @@ using LuaTools.Domain;
 using System.Globalization;
 namespace LuaTools.Infrastructure.Platform;
 
-public partial class UnlockerService {
+public partial class UnlockerService
+{
     // ── Install / switch ─────────────────────────────────────────────
 
     /// <summary>Download + verify a mode's files, place them in the Steam root, remove the other mode's

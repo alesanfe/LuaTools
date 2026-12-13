@@ -15,7 +15,8 @@ using LuaTools.Application.Abstractions;
 using System.Globalization;
 namespace LuaTools.Presentation.ViewModels;
 
-public sealed partial class AddViewModel : ObservableObject, IDisposable {
+public sealed partial class AddViewModel : ObservableObject, IDisposable
+{
     // ── Search ──────────────────────────────────────────────────────
 
     partial void OnSearchTextChanged(string value)

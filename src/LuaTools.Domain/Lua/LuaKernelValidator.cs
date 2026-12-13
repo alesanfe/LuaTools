@@ -80,13 +80,17 @@ public static partial class LuaKernelValidator
         if (fn == "addtoken" && !valid)
             issues.Add(new LuaKernelIssue
             {
-                Line = line, Function = fn, AppId = appId,
+                Line = line,
+                Function = fn,
+                AppId = appId,
                 Kind = overflow ? LuaKernelIssueKind.TokenOutOfRange : LuaKernelIssueKind.TokenNotNumeric,
             });
         else if (fn == "setstat" && !valid)
             issues.Add(new LuaKernelIssue
             {
-                Line = line, Function = fn, AppId = appId,
+                Line = line,
+                Function = fn,
+                AppId = appId,
                 Kind = overflow ? LuaKernelIssueKind.SteamIdOutOfRange : LuaKernelIssueKind.SteamIdNotNumeric,
             });
     }

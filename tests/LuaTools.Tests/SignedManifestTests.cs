@@ -27,8 +27,11 @@ public class SignedManifestTests : IDisposable
         Signature: null);
 
     private SignedManifest Signed(SignedManifest m) =>
-        m with { Signature = Convert.ToBase64String(
-            SignatureAlgorithm.Ed25519.Sign(_signingKey, ManifestSignature.CanonicalPayload(m))) };
+        m with
+        {
+            Signature = Convert.ToBase64String(
+            SignatureAlgorithm.Ed25519.Sign(_signingKey, ManifestSignature.CanonicalPayload(m)))
+        };
 
     private IReadOnlyDictionary<string, byte[]> Trusted() =>
         new Dictionary<string, byte[]> { ["bst-2026-01"] = _signingKey.Export(KeyBlobFormat.RawPublicKey) };
@@ -59,8 +62,11 @@ public class SignedManifestTests : IDisposable
     {
         // Signed correctly but under a keyId the client doesn't trust.
         var forged = Unsigned() with { KeyId = "attacker-key" };
-        var signedForged = forged with { Signature = Convert.ToBase64String(
-            SignatureAlgorithm.Ed25519.Sign(_signingKey, ManifestSignature.CanonicalPayload(forged))) };
+        var signedForged = forged with
+        {
+            Signature = Convert.ToBase64String(
+            SignatureAlgorithm.Ed25519.Sign(_signingKey, ManifestSignature.CanonicalPayload(forged)))
+        };
         Assert.Equal(ManifestSignatureStatus.UnknownKey,
             ManifestSignature.Verify(signedForged, Now, Trusted()));
     }
@@ -106,8 +112,11 @@ public class SignedManifestTests : IDisposable
         using var other = Key.Create(SignatureAlgorithm.Ed25519,
             new KeyCreationParameters { ExportPolicy = KeyExportPolicies.AllowPlaintextExport });
         var m = Unsigned();
-        var forged = m with { Signature = Convert.ToBase64String(
-            SignatureAlgorithm.Ed25519.Sign(other, ManifestSignature.CanonicalPayload(m))) };
+        var forged = m with
+        {
+            Signature = Convert.ToBase64String(
+            SignatureAlgorithm.Ed25519.Sign(other, ManifestSignature.CanonicalPayload(m)))
+        };
         Assert.Equal(ManifestSignatureStatus.BadSignature, ManifestSignature.Verify(forged, Now, Trusted()));
     }
 }

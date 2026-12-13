@@ -76,8 +76,11 @@ public sealed class ManifestFetchChain
     private static ProviderOutcome Classify(Exception ex) => ex switch
     {
         ApiException { Status: System.Net.HttpStatusCode.TooManyRequests } => ProviderOutcome.RateLimited,
-        ApiException { Status: System.Net.HttpStatusCode.Unauthorized
-            or System.Net.HttpStatusCode.Forbidden } => ProviderOutcome.Unauthorized,
+        ApiException
+        {
+            Status: System.Net.HttpStatusCode.Unauthorized
+            or System.Net.HttpStatusCode.Forbidden
+        } => ProviderOutcome.Unauthorized,
         _ => ProviderOutcome.Transient,
     };
 }

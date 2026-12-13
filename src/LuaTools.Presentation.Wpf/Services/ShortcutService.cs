@@ -87,8 +87,10 @@ public sealed class ShortcutService
     private static async Task RunSafelyAsync(AppCommand command)
     {
         try { if (command.Execute is not null) await command.Execute(); }
-        catch { /* command bodies own their error surfacing (toast/dialog); the
-                    dispatcher must never take the window down for a shortcut. */ }
+        catch
+        { /* command bodies own their error surfacing (toast/dialog); the
+                    dispatcher must never take the window down for a shortcut. */
+        }
     }
 
     /// <summary>Commands visible to the palette/cheat-sheet: enabled-or-not, in the

@@ -6,7 +6,8 @@ using Microsoft.Extensions.Logging;
 using System.Globalization;
 namespace LuaTools.Infrastructure.Downloads;
 
-public partial class ManifestJobFactory {
+public partial class ManifestJobFactory
+{
     // ── Job builders ─────────────────────────────────────────────────
 
     /// <summary>A base-game manifest from a named source (Hubcap uses the user's own key).</summary>

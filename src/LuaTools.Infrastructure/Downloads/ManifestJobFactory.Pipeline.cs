@@ -6,7 +6,8 @@ using Microsoft.Extensions.Logging;
 using System.Globalization;
 namespace LuaTools.Infrastructure.Downloads;
 
-public partial class ManifestJobFactory {
+public partial class ManifestJobFactory
+{
     // ── Phase 0: the downloader itself ───────────────────────────────────────────────────────────
     // Hoisted out of the per-depot loop so the ~37 MB first fetch (and any update) happens once, with
     // visible progress. RunAsync still calls EnsureToolAsync per depot, but those hit its fast path.

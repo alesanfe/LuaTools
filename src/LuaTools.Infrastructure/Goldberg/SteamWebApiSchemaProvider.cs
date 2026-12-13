@@ -40,7 +40,8 @@ public sealed class SteamWebApiSchemaProvider : IGoldbergSchemaProvider
         : this(AppHttp.Create(Timeout, new Uri(AppConfig.SteamWebApiBaseUrl)),
               secrets,
               new GoldbergSchemaCache(GoldbergSchemaCache.DefaultDir(paths), fs, clock),
-              clock) { }
+              clock)
+    { }
 
     internal SteamWebApiSchemaProvider(HttpClient http, IProviderSecrets secrets,
         GoldbergSchemaCache cache, IClock? clock = null)

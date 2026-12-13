@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.IO;
 using System.Text;
 using System.Text.Json;
@@ -8,7 +8,8 @@ using LuaTools.Domain;
 using System.Globalization;
 namespace LuaTools.Infrastructure.Platform;
 
-public partial class UnlockerService {
+public partial class UnlockerService
+{
     // ── OpenSteamTool config ─────────────────────────────────────────
 
     private const string OstLuaPath = "config/stplug-in";

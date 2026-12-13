@@ -15,7 +15,8 @@ using LuaTools.Application.Abstractions;
 using System.Globalization;
 namespace LuaTools.Presentation.ViewModels;
 
-public sealed partial class AddViewModel : ObservableObject, IDisposable {
+public sealed partial class AddViewModel : ObservableObject, IDisposable
+{
     // ── Featured strips (Steam top-sellers / new-releases), shown when the page is idle ──
     public ObservableCollection<FeaturedItem> TopSellers { get; } = [];
     public ObservableCollection<FeaturedItem> NewReleases { get; } = [];

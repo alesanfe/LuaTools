@@ -13,7 +13,8 @@ using Microsoft.Win32;
 
 namespace LuaTools.Presentation.ViewModels;
 
-public partial class SettingsViewModel : ObservableObject {
+public partial class SettingsViewModel : ObservableObject
+{
     // ── Hubcap API key ──────────────────────────────────────────────
     /// <summary>The key the user is typing/pasting. Starts blank. The saved key is never shown back.</summary>
     [ObservableProperty] private string _hubcapKeyInput = "";

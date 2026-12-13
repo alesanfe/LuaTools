@@ -14,7 +14,8 @@ using Microsoft.Win32;
 using System.Globalization;
 namespace LuaTools.Presentation.ViewModels;
 
-public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel> {
+public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
+{
     // ── Depot / DLC breakdown (moved here from the Manage flyout) ───
 
     [ObservableProperty] private bool _isLoadingDepots;

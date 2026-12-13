@@ -97,7 +97,8 @@ public class GameStatsService
             // A recorded time means unlocked even if the bit says otherwise, same as OST's reader.
             return d with
             {
-                Unlocked = unlocked || at is not null, UnlockedAt = at,
+                Unlocked = unlocked || at is not null,
+                UnlockedAt = at,
                 Progress = d.Progress is { } p && statValues.TryGetValue(p.StatName, out double v) ? p with { Value = v } : d.Progress,
             };
         }).ToList();
@@ -201,8 +202,12 @@ public class GameStatsService
         {
             return Str(node).ToLowerInvariant() switch
             {
-                "int" or "integer" => 1, "float" => 2, "avgrate" or "averagerate" => 3,
-                "achievements" => 4, "groupachievements" => 5, _ => int.TryParse(Str(node), NumberStyles.Integer, CultureInfo.InvariantCulture, out int n) ? n : 0,
+                "int" or "integer" => 1,
+                "float" => 2,
+                "avgrate" or "averagerate" => 3,
+                "achievements" => 4,
+                "groupachievements" => 5,
+                _ => int.TryParse(Str(node), NumberStyles.Integer, CultureInfo.InvariantCulture, out int n) ? n : 0,
             };
         }
         return Child(stat, "type_int") is { } ti ? Int(ti) : Int(node);

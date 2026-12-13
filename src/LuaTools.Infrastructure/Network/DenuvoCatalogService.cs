@@ -32,7 +32,8 @@ public sealed class DenuvoCatalogService
     public DenuvoCatalogService(LuaToolsApiClient api, IPlatformPaths? paths = null, IFileSystem? fs = null,
         Func<CancellationToken, Task<string?>>? ryuuFixes = null)
         : this(api.GetDenuvoListingsAsync, api.GetDenuvoFixesAsync,
-            paths is null ? null : Path.Combine(paths.DataDir, "denuvo-cache.json"), fs, ryuuFixes) { }
+            paths is null ? null : Path.Combine(paths.DataDir, "denuvo-cache.json"), fs, ryuuFixes)
+    { }
 
     /// <summary>Test seam: fetch delegates + a caller-chosen file (null → memory only).</summary>
     internal DenuvoCatalogService(

@@ -8,7 +8,8 @@ using LuaTools.Infrastructure.Security;
 using System.Globalization;
 namespace LuaTools.Infrastructure.Platform;
 
-public partial class UnlockerService {
+public partial class UnlockerService
+{
     // ── Helpers ──────────────────────────────────────────────────────
 
     private async Task<GithubRelease?> FetchReleaseAsync(ModeDefinition def, bool forceRefresh, CancellationToken ct)

@@ -2,3 +2,14 @@
 
 # shell scripts must stay LF or bash chokes on CRLF
 *.sh text eol=lf
+
+# editorconfig mandates end_of_line=crlf for these types; pin checkout EOL so
+# the dotnet format gate in CI is deterministic regardless of contributor
+# autocrlf settings (repo blobs stay LF-normalized internally).
+*.cs text eol=crlf
+*.xaml text eol=crlf
+*.json text eol=crlf
+*.yml text eol=crlf
+*.yaml text eol=crlf
+*.md text eol=crlf
+*.py text eol=crlf

@@ -13,7 +13,8 @@ using Microsoft.Win32;
 
 namespace LuaTools.Presentation.ViewModels;
 
-public partial class SettingsViewModel : ObservableObject {
+public partial class SettingsViewModel : ObservableObject
+{
     // ── Discord bot code sign-in ────────────────────────────────────
 
     /// <summary>The 6-char code the user typed from the Discord <c>/login</c> DM.</summary>

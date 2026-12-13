@@ -13,7 +13,8 @@ using Microsoft.Win32;
 
 namespace LuaTools.Presentation.ViewModels;
 
-public partial class SettingsViewModel : ObservableObject {
+public partial class SettingsViewModel : ObservableObject
+{
     // ── Provider health dashboard ─────────────────────────────────────
     public System.Collections.ObjectModel.ObservableCollection<ProviderHealth> Providers { get; } = [];
     public bool HasProviders => Providers.Count > 0;

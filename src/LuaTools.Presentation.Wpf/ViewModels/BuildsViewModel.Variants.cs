@@ -14,7 +14,8 @@ using Microsoft.Win32;
 using System.Globalization;
 namespace LuaTools.Presentation.ViewModels;
 
-public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel> {
+public partial class BuildsViewModel : PagedListViewModel<LuaTileViewModel>
+{
     // ── Variants (right) ────────────────────────────────────────────
 
     public ObservableCollection<VariantRowViewModel> Variants { get; } = [];

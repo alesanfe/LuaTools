@@ -37,7 +37,8 @@ public sealed class BackendSchemaProvider : IGoldbergSchemaProvider
     public BackendSchemaProvider(IPlatformPaths paths, IFileSystem? fs = null, IClock? clock = null)
         : this(AppHttp.Create(Timeout, new Uri(AppConfig.ApiBaseUrl)),
               new GoldbergSchemaCache(GoldbergSchemaCache.DefaultDir(paths), fs, clock),
-              clock) { }
+              clock)
+    { }
 
     internal BackendSchemaProvider(HttpClient http, GoldbergSchemaCache cache, IClock? clock = null)
     {

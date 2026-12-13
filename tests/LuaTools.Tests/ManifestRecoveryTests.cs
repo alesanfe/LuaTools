@@ -27,8 +27,11 @@ public class ManifestRecoveryTests : IDisposable
     {
         var m = new SignedManifest("1.2.3", "opensteamtool/v1.2.3/OpenSteamTool.dll",
             new string('a', 64), "1", "bst-2026-01", "2026-01-01T00:00:00Z", expiresAt, null);
-        m = m with { Signature = Convert.ToBase64String(
-            SignatureAlgorithm.Ed25519.Sign(_signingKey, ManifestSignature.CanonicalPayload(m))) };
+        m = m with
+        {
+            Signature = Convert.ToBase64String(
+            SignatureAlgorithm.Ed25519.Sign(_signingKey, ManifestSignature.CanonicalPayload(m)))
+        };
         return string.Join('\n',
             $"version = \"{m.Version}\"",
             $"path = \"{m.FilePath}\"",
