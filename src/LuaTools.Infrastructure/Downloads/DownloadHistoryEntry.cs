@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using LuaTools.Domain;
 using LuaTools.Domain.Downloads;
 
 using System.Globalization;
@@ -23,8 +24,17 @@ public partial class DownloadHistoryEntry : ObservableObject
     public long AppId => Record.AppId;
     public string Title => Record.Title;
     public string SubTitle => Record.SubTitle;
-    public string? Message => Record.Message;
+    public string? Message => LocalizeLegacyKey(Record.Message);
     public bool HasMessage => !string.IsNullOrWhiteSpace(Record.Message);
+
+    private string? LocalizeLegacyKey(string? message) => message switch
+    {
+        nameof(StringKey.Add_Err_Download) =>
+            _strings.Format(StringKey.Add_Err_Download, _strings.Get(StringKey.Nav_SignInDiscord)),
+        nameof(StringKey.Downloads_Err_Dependency) => _strings.Get(StringKey.Downloads_Err_Dependency),
+        _ => message,
+    };
+
     public bool Failed => Status is DownloadStatus.Failed;
 
     public string SizeLabel => Record.Bytes > 0 ? ByteFormat.Size(Record.Bytes) : "";

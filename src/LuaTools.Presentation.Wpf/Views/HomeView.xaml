@@ -45,7 +45,7 @@
     </UserControl.Resources>
 
     <Grid>
-        <ScrollViewer x:Name="Root" VerticalScrollBarVisibility="Auto">
+        <ScrollViewer x:Name="Root" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
             <StackPanel Style="{StaticResource FormPageColumn}">
 
                 <!-- Title + explicit refresh (event-driven refreshes are automatic; this one also re-probes remotely). -->
@@ -200,7 +200,7 @@
 
                 <!-- Operations and recent errors side-by-side on desktop widths. -->
                 <UniformGrid Margin="0,10,0,0" Columns="2">
-                    <Border Margin="0,0,6,0" Padding="14,12" Style="{StaticResource TileCard}">
+                    <Border Margin="0,0,6,0" Padding="14,12" VerticalAlignment="Top" Style="{StaticResource TileCard}">
                         <StackPanel>
                             <TextBlock Style="{StaticResource DialogTitle}" Text="{x:Static res:Strings.Home_Section_Operations}" />
                             <TextBlock
@@ -253,7 +253,7 @@
                         </StackPanel>
                     </Border>
 
-                    <Border Margin="6,0,0,0" Padding="14,12" Style="{StaticResource TileCard}">
+                    <Border Margin="6,0,0,0" Padding="14,12" VerticalAlignment="Top" Style="{StaticResource TileCard}">
                         <StackPanel>
                             <Grid>
                                 <TextBlock Style="{StaticResource DialogTitle}" Text="{x:Static res:Strings.Home_Section_Errors}" />
