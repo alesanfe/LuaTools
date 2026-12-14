@@ -45,12 +45,19 @@ public class RelAtomicWriteTests : IDisposable
                     sawPartial = true;
             }
         });
+        reader.IsBackground = true;
         reader.Start();
-        for (int i = 0; i < 30; i++)
-            AtomicFileWriter.ReplaceAllText(path, new string(i % 2 == 0 ? 'a' : 'b', 10_000));
-        stop.Set();
-        reader.Join(5_000);
+        try
+        {
+            for (int i = 0; i < 30; i++)
+                AtomicFileWriter.ReplaceAllText(path, new string(i % 2 == 0 ? 'a' : 'b', 10_000));
+        }
+        finally
+        {
+            stop.Set();
+        }
 
+        Assert.True(reader.Join(5_000), "reader thread did not stop");
         Assert.False(sawPartial);
         Assert.Empty(Directory.GetFiles(_tmp, AtomicFileWriter.TempPrefix + "*"));
     }

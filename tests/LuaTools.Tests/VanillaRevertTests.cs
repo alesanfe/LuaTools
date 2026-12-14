@@ -2,6 +2,7 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using LuaTools.Application.Abstractions;
 using LuaTools.Infrastructure.Configuration;
 using LuaTools.Infrastructure.Operations;
 using LuaTools.Infrastructure.Platform;
@@ -416,7 +417,7 @@ public partial class VanillaRevertTests : IDisposable
         UnlockerService.StartSteamHook = _ => { starts++; return true; };
 
         var svc = Reverter(settings, steam);
-        var vm = new ModeViewModel(svc, new LuaTools.Presentation.Services.ToastService(), steam,
+        var vm = new ModeViewModel(svc, new LuaTools.Presentation.Services.ToastService(new InlineUiMarshaller()), steam,
             null!, null!, null!); // LuaCloud/manage dependencies are not touched by recovery or LoadAsync
         vm.RefreshInterruptedOperations();
 
