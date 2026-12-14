@@ -38,6 +38,10 @@ public class ToastService : IToastService
 
         void Post()
         {
+            // Startup can legitimately raise warnings before MainWindow exists (compatibility
+            // preflight is one). The feed above still keeps them; the transient toast waits for
+            // a presenter rather than taking the whole application down.
+            if (_presenter is null) return;
             _snackbar.Show(
                 title, message,
                 error ? ControlAppearance.Caution : ControlAppearance.Secondary,

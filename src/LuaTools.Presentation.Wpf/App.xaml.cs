@@ -274,6 +274,7 @@ public sealed partial class App : System.Windows.Application, IDisposable
 
         RegisterRelaunchSignals(tray);
         WirePagesAndEvents(window, main, settingsVm);
+        RunCompatibilityPreflight();
         SurfaceInterruptedOperations(window);
         await HandleStartupVisibilityAsync(window, main, tray);
         StartBackgroundWork();
@@ -335,24 +336,6 @@ public sealed partial class App : System.Windows.Application, IDisposable
         _ = _host.Services.GetRequiredService<LuaTools.Infrastructure.Network.SteamCapabilityService>()
             .EnsureFreshAsync();
 
-        // PORT-003: preflight against compatibility.json. Blocking findings stop the user before
-        // they operate on an unsupported combo; warnings surface as a toast (the app still runs in
-        // degraded mode — e.g. no Steam → manage-only).
-        var findings = _host.Services.GetRequiredService<CompatibilityService>().Preflight();
-        if (findings.Any(f => f.Severity == CompatSeverity.Blocking))
-        {
-            MessageBox.Show(
-                string.Join("\n", findings.Select(CompatFindingLocalizer.Localize)),
-                LuaTools.Presentation.Resources.Strings.Preflight_Title,
-                MessageBoxButton.OK, MessageBoxImage.Error);
-        }
-        else if (findings.Count > 0)
-        {
-            _host.Services.GetRequiredService<ToastService>().Show(
-                LuaTools.Presentation.Resources.Strings.Preflight_Title,
-                string.Join(" ", findings.Select(CompatFindingLocalizer.Localize)));
-        }
-
         // CACHE-002: bound the LuaVault — clean orphans/corrupt + LRU on a background pass
         // each launch. Never touches live/pinned/preset content; a failure can't break startup.
         var vault = _host.Services.GetRequiredService<LuaVault>();
@@ -382,6 +365,27 @@ public sealed partial class App : System.Windows.Application, IDisposable
         // Steam for a lua change, so this registration is what makes that promise true — and it
         // previously only ever ran during a mode install through this app.
         _host.Services.GetRequiredService<UnlockerService>().EnsureLuaPathRegistered();
+    }
+
+    // PORT-003: preflight against compatibility.json. This runs only after ToastService has a
+    // presenter: warnings must never crash startup by touching a SnackbarPresenter that does not
+    // exist yet. Blocking findings still stop the user before the main window is shown.
+    private void RunCompatibilityPreflight()
+    {
+        var findings = _host.Services.GetRequiredService<CompatibilityService>().Preflight();
+        if (findings.Any(f => f.Severity == CompatSeverity.Blocking))
+        {
+            MessageBox.Show(
+                string.Join("\n", findings.Select(CompatFindingLocalizer.Localize)),
+                LuaTools.Presentation.Resources.Strings.Preflight_Title,
+                MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+        else if (findings.Count > 0)
+        {
+            _host.Services.GetRequiredService<ToastService>().Show(
+                LuaTools.Presentation.Resources.Strings.Preflight_Title,
+                string.Join(" ", findings.Select(CompatFindingLocalizer.Localize)));
+        }
     }
 
     // Relaunching the app (single-instance) signals these named events → restore the window / enable

@@ -97,7 +97,7 @@
 
                         <Separator Margin="0,12" Background="{StaticResource HoverBgBrush}" />
 
-                        <TextBlock Style="{StaticResource GroupLabel}" Text="{x:Static res:Strings.Home_NextAction_Title}" />
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="{x:Static res:Strings.Home_NextAction_Title}" />
                         <Grid Margin="0,6,0,0">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
