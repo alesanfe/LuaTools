@@ -72,7 +72,12 @@ public class QueueResumeTests : IClassFixture<IntegrationTests.DispatcherHost>
         for (int i = 0; i < 40 && !consumed; i++)
         {
             if (!File.Exists(file)) { consumed = true; break; }
-            var replay = JsonSerializer.Deserialize<QueueSnapshot>(File.ReadAllText(file));
+            string text;
+            using (var fs = new FileStream(file, FileMode.Open, FileAccess.Read,
+                       FileShare.ReadWrite | FileShare.Delete))
+            using (var sr = new StreamReader(fs))
+                text = sr.ReadToEnd();
+            var replay = JsonSerializer.Deserialize<QueueSnapshot>(text);
             consumed = replay is null || replay.Items.Count == 0;
             if (!consumed) await Task.Delay(50);
         }

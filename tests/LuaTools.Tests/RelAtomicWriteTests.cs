@@ -32,7 +32,13 @@ public class RelAtomicWriteTests : IDisposable
             while (!stop.IsSet)
             {
                 string content;
-                try { content = File.ReadAllText(path); }
+                try
+                {
+                    using var fs = new FileStream(path, FileMode.Open, FileAccess.Read,
+                        FileShare.ReadWrite | FileShare.Delete);
+                    using var sr = new StreamReader(fs);
+                    content = sr.ReadToEnd();
+                }
                 catch (IOException) { continue; } // transient window in the atomic replace — retry (what the DLL does)
                 catch (UnauthorizedAccessException) { continue; }
                 if (content.Length != 10_000 || (content.Contains('a') && content.Contains('b')))

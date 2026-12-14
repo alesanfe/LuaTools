@@ -16,7 +16,7 @@ namespace LuaTools.Tests;
 /// the no-backup path deletes mode payloads, opt-in cleanups are honored, and Steam is only
 /// restarted when it was running (via the process-control seams — never a real steam.exe here).
 /// </summary>
-public class VanillaRevertTests : IDisposable
+public partial class VanillaRevertTests : IDisposable
 {
     private readonly string _dir;
     private readonly string _steamRoot;

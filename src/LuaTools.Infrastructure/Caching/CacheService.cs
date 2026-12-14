@@ -12,8 +12,10 @@ public class CacheService
 {
     private static readonly string Dir =
         Path.Combine(Platform.AppData.Dir);
-    private static readonly string FilePath = Path.Combine(Dir, "cache.json");
-    private static readonly string TmpPath = FilePath + ".tmp";
+
+    private readonly string _dir;
+    private readonly string _filePath;
+    private readonly string _tmpPath;
 
     /// <summary>
     /// Serializes every read-modify-write of the cache.
@@ -32,8 +34,16 @@ public class CacheService
     private CacheData _cache = new();
 
     public CacheService(IFileSystem? fs = null)
+        : this(Path.Combine(Dir, "cache.json"), fs)
+    { }
+
+    /// <summary>Test seam: persist to an isolated cache file instead of the shared per-user cache.</summary>
+    internal CacheService(string filePath, IFileSystem? fs = null)
     {
         _fs = fs ?? PhysicalFileSystem.Instance;
+        _filePath = filePath;
+        _tmpPath = filePath + ".tmp";
+        _dir = Path.GetDirectoryName(filePath) is { Length: > 0 } dir ? dir : Dir;
         Load();
     }
 
@@ -191,8 +201,8 @@ public class CacheService
     {
         try
         {
-            if (_fs.FileExists(FilePath))
-                _cache = JsonSerializer.Deserialize<CacheData>(_fs.ReadAllText(FilePath)) ?? new CacheData();
+            if (_fs.FileExists(_filePath))
+                _cache = JsonSerializer.Deserialize<CacheData>(_fs.ReadAllText(_filePath)) ?? new CacheData();
         }
         catch
         {
@@ -225,18 +235,18 @@ public class CacheService
             && _cache.SteamAutoCrackCheckedAtMs == 0;
         if (empty)
         {
-            try { if (_fs.FileExists(FilePath)) _fs.DeleteFile(FilePath); } catch { /* best effort */ }
+            try { if (_fs.FileExists(_filePath)) _fs.DeleteFile(_filePath); } catch { /* best effort */ }
             return;
         }
 
-        _fs.CreateDirectory(Dir);
+        _fs.CreateDirectory(_dir);
 
         // Write-then-move, the same shape SettingsService uses. A bare WriteAllText that is interrupted
         // (crash, power loss, or a second writer) leaves truncated JSON, and Load() answers that by
         // resetting to an empty cache — silently discarding everything, including the permanent
         // DonatedAppIds list. File.Move over an existing file is atomic on NTFS.
         string json = JsonSerializer.Serialize(_cache, new JsonSerializerOptions { WriteIndented = true });
-        _fs.WriteAllText(TmpPath, json);
-        _fs.MoveFile(TmpPath, FilePath, overwrite: true);
+        _fs.WriteAllText(_tmpPath, json);
+        _fs.MoveFile(_tmpPath, _filePath, overwrite: true);
     }
 }
